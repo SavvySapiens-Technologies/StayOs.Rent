@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=67">
-<script src="assets/auth.js?v=67"></script>
-<script>Auth.requireUser();</script>
+<link rel="stylesheet" href="assets/common.css?v=69">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js?v=69"></script>
+<script src="assets/auth.js?v=69"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -42,6 +43,7 @@
   .search-clear:hover { color: var(--fg); }
   .top-actions { margin-left: auto; display: flex; gap: var(--space-4); align-items: center; }
   .avatar { width: 42px; height: 42px; font: 800 18px/1 var(--font-sans); }
+  .avatar.has-photo { background-size: cover; background-position: center; }
   .menu { position: relative; }
   .menu-pop { position: absolute; right: 3px; top: 56px; width: 260px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke), 3px 3px 0 0 var(--fg); padding: var(--space-4); opacity: 0; transform: translateY(-6px); visibility: hidden; transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease), visibility 0s var(--duration-base); }
   .menu-pop.open { opacity: 1; transform: none; visibility: visible; transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease); }
@@ -798,6 +800,7 @@
           <button data-goto="messages" data-icon="message">Messages</button>
           <button data-goto="mine" data-icon="key">My listings</button>
           <a href="index.html" data-icon="home">Back to homepage</a>
+          <button id="login" data-icon="key" hidden>Sign in with Google</button>
           <button id="logout" data-icon="logout">Log out</button>
         </div>
       </div>
@@ -1248,19 +1251,19 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=67"></script>
-<script src="assets/data.js?v=67"></script>
-<script src="assets/nearby.js?v=67"></script>
+<script src="assets/shared.js?v=69"></script>
+<script src="assets/data.js?v=69"></script>
+<script src="assets/nearby.js?v=69"></script>
 <script>
-  const user = Auth.current();
-  if (user) init();
+  // Start once we know who's signed in and their data has loaded
+  let user;
+  Data.ready.then(() => { user = Auth.current(); init(); });
 
   function init() {
     injectRoomSymbol();
     hydrateIcons();
     const params = new URLSearchParams(location.search);
-    const SAVED_KEY = 'stayos.saved.' + user.email;
-    const saved = new Set(Store.get(SAVED_KEY, []));
+    const saved = new Set(Data.saved());
     let pool = Data.listings(user.email);
     const refreshPool = () => { pool = Data.listings(user.email); };
     const all = () => pool;
@@ -1313,9 +1316,10 @@
 
     // Account menu
     const menuPop = $('menuPop'), avatarBtn = $('avatarBtn');
-    avatarBtn.textContent = user.name.trim()[0].toUpperCase();
-    $('uName').textContent = user.name;
-    $('uEmail').textContent = user.email;
+    avatarBtn.textContent = (user.name.trim()[0] || 'G').toUpperCase();
+    if (user.avatar) { avatarBtn.textContent = ''; avatarBtn.style.backgroundImage = `url("${user.avatar.replace(/"/g, '')}")`; avatarBtn.classList.add('has-photo'); }
+    $('uName').textContent = user.guest ? 'Browsing as a guest' : user.name;
+    $('uEmail').textContent = user.guest ? 'Sign in to save homes, message owners and list your place.' : user.email;
     function setMenu(open) {
       menuPop.classList.toggle('open', open);
       avatarBtn.setAttribute('aria-expanded', open);
@@ -1323,9 +1327,11 @@
     avatarBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menuPop.classList.contains('open')); });
     document.addEventListener('click', e => { if (!menuPop.contains(e.target)) setMenu(false); });
     menuPop.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { setMenu(false); setView(g.dataset.goto); } });
-    $('logout').addEventListener('click', () => { Auth.logout(); location.href = 'index.html'; });
-    // Guests (login bypass) have no session to end
-    $('logout').hidden = Auth.BYPASS && user.email === 'guest@stayos.local';
+    $('logout').addEventListener('click', async () => { await Auth.logout(); location.href = 'index.html'; });
+    $('login').addEventListener('click', () => Auth.promptSignIn());
+    // Signed-out visitors get a sign-in button; the demo build has no session to end
+    $('logout').hidden = !!(user.guest || user.demo);
+    $('login').hidden = !user.guest;
 
     // ---- Main map ----
     const map = L.map('map', MAP_OPTS);
@@ -1592,8 +1598,9 @@
     map.on('moveend', () => { if (state.view === 'explore' && !returnView && !flying && !anchor) renderList(); });
 
     async function toggleSave(id) {
+      if (Auth.isGuest()) return Auth.promptSignIn();
       saved.has(id) ? saved.delete(id) : saved.add(id);
-      Store.set(SAVED_KEY, [...saved]);
+      Data.setSaved([...saved]);
       if (popupId === id && popup?.isOpen()) popup.setContent(popupFor(byId(id)));
       if (detailId === id) renderDetailFoot(byId(id));
       render();
@@ -1604,8 +1611,7 @@
     async function removeListing(id) {
       if (!await ask('Its pin will disappear from the map. Conversations about it stay in Messages.')) return;
       Data.removeListing(id);
-      saved.delete(id);
-      Store.set(SAVED_KEY, [...saved]);
+      if (saved.delete(id)) Data.setSaved([...saved]);
       refreshPool();
       if (detailId === id) closeDetail(false);
       map.closePopup();
@@ -2389,6 +2395,7 @@
     }
 
     function openDrawer({ as, edit } = {}) {
+      if (Auth.isGuest()) return Auth.promptSignIn();
       ensurePinMap();
       const mode = edit ? 'edit:' + edit.id : 'new';
       if (mode !== drawerMode) { resetDrawer(); drawerMode = mode; }
@@ -3174,6 +3181,7 @@
     const alertForm = $('alertForm');
     enhanceSelects(alertForm);
     function openAlert() {
+      if (Auth.isGuest()) return Auth.promptSignIn();
       alertForm.reset();
       alertForm.elements.area.value = state.q || (anchor ? '' : '');
       if (adv.max != null) alertForm.elements.maxRent.value = adv.max;
@@ -3501,6 +3509,7 @@
     let chatThread = null;
 
     function openChat({ threadId, listing }) {
+      if (Auth.isGuest()) return Auth.promptSignIn();
       chatThread = threadId ? Data.thread(threadId) : Data.threadFor(listing, user);
       if (!chatThread) return;
       closeDetail(false);
@@ -3580,15 +3589,16 @@
     $('closeChat').addEventListener('click', closeChat);
 
     // Another tab (or account) changed listings or messages
-    addEventListener('storage', e => {
-      if (!e.key || !e.key.startsWith('stayos.')) return;
+    function onDataChange() {
       refreshPool();
       cmp = cmp.filter(id => byId(id));
       renderTray();
       checkAlerts(true);
       render();
       if (chatThread) { chatThread = Data.thread(chatThread.id) || chatThread; renderChat(false); }
-    });
+    }
+    // The other person on a visit or conversation changed something (live from Supabase)
+    addEventListener('stayos:data', onDataChange);
 
     // ---- What's nearby a listing: hospital, medical store, mall, food, grocery, police, fire (within 5 km) ----
     let amenDetail = null, nearbyFor = null, nearbyTargets = {};

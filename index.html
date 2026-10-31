@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=68">
+<link rel="stylesheet" href="assets/common.css?v=69">
 <style>
   /* Floating nav: elevated square keys */
   .fnav { position: fixed; top: 16px; left: 16px; right: 16px; z-index: 1200; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -1067,11 +1067,15 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/auth.js?v=68"></script>
-<script src="assets/shared.js?v=68"></script>
-<script src="assets/data.js?v=68"></script>
-<script src="assets/nearby.js?v=68"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js?v=69"></script>
+<script src="assets/auth.js?v=69"></script>
+<script src="assets/shared.js?v=69"></script>
+<script src="assets/data.js?v=69"></script>
+<script src="assets/nearby.js?v=69"></script>
 <script>
+// Start once we know who's signed in and the listings have loaded
+Data.ready.then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const user = Auth.current();
@@ -1103,7 +1107,8 @@
       const f = form.elements, err = document.getElementById('wErr');
       const area = f.area.value.trim(), size = f.size.value, maxRent = +f.maxRent.value > 0 ? Math.round(+f.maxRent.value) : null;
       if (!area && size === 'any' && !maxRent) { err.textContent = 'Add an area, a home size or a budget.'; err.hidden = false; return; }
-      const a = user && Data.addAlert(user.email, { area, size, maxRent, notify: false });
+      if (Auth.isGuest()) return Auth.promptSignIn();
+      const a = Data.addAlert(user.email, { area, size, maxRent, notify: false });
       if (!a) { err.textContent = 'Couldn’t save the alert. Your browser is blocking storage.'; err.hidden = false; return; }
       const n = LISTINGS.filter(l => Data.alertMatches(a, l)).length;
       const what = [size === 'any' ? 'Homes' : size === 'room' ? 'Rooms' : size, area && `in ${area}`, maxRent && `under ₹${maxRent.toLocaleString('en-IN')}`].filter(Boolean).join(' ');
@@ -1112,7 +1117,7 @@
   })();
 
   // Signed-in visitors go straight to their dashboard
-  if (user) {
+  if (!user.guest) {
     Object.assign(document.getElementById('navPrimary'), { textContent: 'Dashboard', href: 'dashboard.html' });
     Object.assign(document.getElementById('navLogin'), { textContent: 'Dashboard', href: 'dashboard.html' });
     document.getElementById('listLink').href = 'dashboard.html?mode=list&new=1&as=landlord';
@@ -1675,6 +1680,7 @@
     heroCopy.addEventListener('focusout', () => setTimeout(() => requestAnimationFrame(scrub), 150));
     scrub();
   }
+});
 </script>
 </body>
 </html>
