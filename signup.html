@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — StayOs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=67">
+<script src="assets/auth.js?v=67"></script>
+<script>
+  if (Auth.current()) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || 'dashboard.html');
+</script>
+<style>
+  .choice { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 440px) { .choice { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="auth-grid">
+  <main class="auth-main">
+    <div class="auth-top"><a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a></div>
+
+    <div class="auth-box">
+      <h1 class="mh"><span class="a">Find your room,</span><span class="b">or fill one</span></h1>
+      <p class="lead">Free for renters, landlords and anyone moving out.</p>
+
+      <form class="auth-form" id="form" novalidate>
+        <div class="field">
+          <span class="field-label">I'm here to</span>
+          <div class="choice">
+            <label><input type="radio" name="role" value="seeker" checked><strong>Find a place</strong><small>Room or flat</small></label>
+            <label><input type="radio" name="role" value="landlord"><strong>Rent mine out</strong><small>I'm the owner</small></label>
+            <label><input type="radio" name="role" value="tenant"><strong>Move out</strong><small>Find a replacement</small></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="name">Full name</label>
+          <div class="input"><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        </div>
+        <div class="field">
+          <label for="password">Password <small>At least 8 characters</small></label>
+          <div class="input">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Choose a password" minlength="8" required>
+            <button type="button" class="pw-toggle" data-toggle="password">Show</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="city">City <small>Live in Bengaluru only · more cities soon</small></label>
+          <div class="input">
+            <select id="city" name="city"><option>Bengaluru</option></select>
+          </div>
+        </div>
+        <p class="form-error" id="err" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+        <p class="legal">By signing up you agree to our <a href="legal.html#terms">Terms</a> and <a href="legal.html#privacy">Privacy Policy</a>.</p>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html" id="toLogin">Log in</a></p>
+    </div>
+
+    <p class="demo-note">Demo build: accounts are saved only in this browser.</p>
+  </main>
+
+  <aside class="auth-art" aria-hidden="true">
+    <div>
+      <h2 class="mh on-dark"><span class="a">Moving out?</span><span class="b">Drop a pin, pass it on</span></h2>
+      <p class="lead">Pin your room or flat on the map. Renters searching nearby find it first, and you skip the broker.</p>
+    </div>
+    <div class="art-card">
+      <svg viewBox="0 0 440 280" fill="none">
+        <rect width="440" height="280" fill="#161616"/>
+        <path d="M-10 200C90 170 140 240 240 205S380 140 450 160" stroke="#20104D" stroke-width="22" stroke-linecap="round"/>
+        <g stroke="#ffffff" stroke-opacity=".12" stroke-linecap="round">
+          <path d="M0 74H440" stroke-width="8"/><path d="M0 132H440" stroke-width="4"/><path d="M120 0V280" stroke-width="8"/>
+          <path d="M300 0V280" stroke-width="4"/><path d="M40 0 210 280" stroke-width="4"/><path d="M380 0V280" stroke-width="3"/><path d="M0 252H440" stroke-width="3"/>
+        </g>
+        <circle cx="220" cy="142" r="48" fill="#E5FE40" fill-opacity=".45"/>
+        <circle cx="220" cy="142" r="26" fill="#E5FE40" fill-opacity=".6"/>
+        <path d="M223 147s22-22.5 22-39.5a22 22 0 0 0-44 0c0 17 22 39.5 22 39.5z" fill="#727F20"/>
+        <path d="M220 144s22-22.5 22-39.5a22 22 0 0 0-44 0c0 17 22 39.5 22 39.5z" fill="#E5FE40" stroke="#15102e" stroke-width="1.5"/>
+        <circle cx="220" cy="104" r="7" fill="#ffffff" stroke="#15102e" stroke-width="1.5"/>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#15102e">
+          <g transform="translate(88 206)"><rect x="-29" y="-25" width="64" height="28" fill="#3D3D3D"/><rect x="-32" y="-28" width="64" height="28"  fill="#B49AFF" stroke="#15102e"/><text y="-9">₹13K</text></g>
+          <g transform="translate(352 112)"><rect x="-29" y="-25" width="64" height="28" fill="#3D3D3D"/><rect x="-32" y="-28" width="64" height="28"  fill="#ffffff" stroke="#15102e"/><text y="-9">₹45K</text></g>
+        </g>
+      </svg>
+    </div>
+  </aside>
+</div>
+
+<script src="assets/shared.js?v=67"></script>
+<script>
+  enhanceSelects(document);
+  const params = new URLSearchParams(location.search);
+  const next = Auth.safeNext(params.get('next'));
+  if (next) document.getElementById('toLogin').href = 'login.html?next=' + encodeURIComponent(next);
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  const role = params.get('role');
+  if (['seeker', 'landlord', 'tenant'].includes(role)) form.elements.role.value = role;
+
+  document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+    const input = document.getElementById(b.dataset.toggle);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    b.textContent = show ? 'Hide' : 'Show';
+  }));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = form.elements;
+    const checks = [
+      [f.name, !f.name.value.trim(), 'Enter your name.'],
+      [f.email, !f.email.value.trim() || !f.email.checkValidity(), 'Enter a valid email address.'],
+      [f.password, f.password.value.length < 8, 'Use a password with at least 8 characters.'],
+    ];
+    checks.forEach(([input, bad]) => input.closest('.field').classList.toggle('invalid', bad));
+    const firstBad = checks.find(c => c[1]);
+    if (firstBad) {
+      err.textContent = firstBad[2];
+      err.hidden = false;
+      firstBad[0].focus();
+      return;
+    }
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      const user = await Auth.signup({ name: f.name.value, email: f.email.value, password: f.password.value, role: f.role.value, city: f.city.value });
+      // Listers land straight in the pin-your-place flow
+      location.href = next || (user.role === 'seeker' ? 'dashboard.html' : `dashboard.html?new=1&as=${user.role}`);
+    } catch (ex) {
+      err.textContent = ex.message;
+      err.hidden = false;
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

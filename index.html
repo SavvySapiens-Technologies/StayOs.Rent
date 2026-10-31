@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayOs — Rooms, flats and move-outs, straight from the person with the keys</title>
+<meta name="description" content="Live in Bengaluru. Find a room, flat or move-out on a map. See the full monthly cost, the house rules and how far the nearest hospital and grocery store are, then talk to the owner or outgoing tenant directly. Zero brokerage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/common.css?v=68">
+<style>
+  /* Floating nav: elevated square keys */
+  .fnav { position: fixed; top: 16px; left: 16px; right: 16px; z-index: 1200; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  .fnav > * { pointer-events: auto; }
+  .fnav .logo-capsule { position: relative; --er: var(--fg); --eb: var(--fg); }
+  .fnav-right { display: flex; gap: 12px; align-items: flex-start; }
+  .fnav-cta { height: 48px; }
+  .menu { position: relative; }
+  .menu-toggle { width: 48px; height: 48px; }
+  .burger { width: 18px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .burger i { display: block; height: 2px; background: var(--fg); transition: transform var(--duration-base) var(--ease), opacity var(--duration-base) var(--ease); }
+  .menu.open .burger i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .menu.open .burger i:nth-child(2) { opacity: 0; }
+  .menu.open .burger i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  .menu-links { position: absolute; right: 3px; top: 60px; width: 200px; display: flex; flex-direction: column; padding: 8px 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke), 3px 3px 0 0 var(--fg); opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease), visibility 0s var(--duration-base); }
+  .menu.open .menu-links { opacity: 1; transform: none; visibility: visible; transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease); }
+  .menu-links a { padding: 11px 18px; font: 700 13px/1.25 var(--font-sans); letter-spacing: .2px; color: var(--ink); transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
+  .menu-links a:hover { background: var(--neo-paccha-500); color: var(--black); }
+
+  /* Sections: square containers */
+  .sec { padding: var(--space-16) 0; }
+  .contain { position: relative; margin: 0 calc(var(--space-6) + var(--plunk)) var(--plunk) var(--space-6); padding: var(--space-16) var(--space-12); }
+  .contain.cocoa { background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke), 6px 6px 0 0 var(--fg); }
+  .contain.sunk { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--stroke); }
+  .contain.emerald-panel { background: var(--neo-paccha-500); color: var(--black); box-shadow: 6px 6px 0 0 var(--fg); }
+  .inner { max-width: 1200px; margin: 0 auto; }
+  .center { display: flex; justify-content: center; }
+
+  /* Hero */
+  .hero { position: relative; max-width: 1360px; margin: 0 auto; min-height: 720px; padding: 150px var(--space-6) var(--space-12); }
+  .hero-copy { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; text-align: center; }
+  .hero-copy .live-pill { margin-bottom: var(--space-3); }
+  .hero-copy .eyebrow { margin-bottom: var(--space-4); }
+  /* Two flows in the hero: search or list */
+  /* Above the stats row, so the search suggestions open over it */
+  .flow { position: relative; z-index: 6; max-width: 620px; margin: var(--space-8) auto 0; }
+  .flow-tabs { display: inline-flex; gap: 4px; padding: 4px; background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .flow-tabs button { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; background: none; color: var(--ink-70); font: 700 14px/1 var(--font-sans); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .flow-tabs button .ico { width: 16px; height: 16px; }
+  .flow-tabs button:hover { color: var(--fg); }
+  .flow-tabs button[data-flow="list"]:hover { color: var(--ink-pink); }
+  .flow-tabs button[data-flow="list"][aria-selected="true"] { background: var(--neon-pink); }
+  .flow-tabs button[aria-selected="true"] { background: var(--neo-paccha-500); color: var(--black); box-shadow: 3px 3px 0 0 var(--fg); }
+  .flow-panel { animation: reveal-up .45s var(--ease-out-expo); }
+  .flow-panel .hero-search { margin-top: var(--space-5); }
+  .flow-lead { margin: var(--space-5) 0 var(--space-4); color: var(--ink-70); font-size: 15px; line-height: 1.55; }
+  .flow-steps { display: grid; gap: 8px; max-width: 460px; margin: 0 auto; padding: 0; list-style: none; text-align: left; }
+  .flow-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1px var(--stroke); font: 600 14px/1.35 var(--font-sans); animation: reveal-up .45s var(--ease-out-expo) backwards; }
+  .flow-steps li:nth-child(2) { animation-delay: 60ms; } .flow-steps li:nth-child(3) { animation-delay: 120ms; }
+  .flow-steps b { width: 24px; height: 24px; flex: none; display: grid; place-items: center; background: var(--neo-paccha-500); color: var(--black); font: 800 12px/1 var(--font-sans); }
+  @media (max-width: 520px) {
+    .lp-more, .eb-more { display: none; }
+    .flow-tabs { display: flex; width: 100%; }
+    .flow-tabs button { flex: 1; justify-content: center; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+    .flow-panel .hero-search { flex-direction: column; align-items: stretch; }
+    .flow-steps li { font-size: 13px; }
+  }
+  @media (max-width: 360px) { .flow-tabs button .ico { display: none; } }
+  .flow-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: var(--space-6); }
+  .hero-search { display: flex; gap: var(--space-3); align-items: flex-start; max-width: 600px; margin: var(--space-8) auto 0; }
+  .hero-search .input { flex: 1; min-height: 50px; }
+  .hero-alt { margin: var(--space-6) 0 0; color: var(--ink-70); font-size: 14px; }
+  .hero-tiles { position: absolute; inset: 0; pointer-events: none; }
+  .tile { position: absolute; display: block; width: 224px; margin: 0 var(--plunk) var(--plunk) 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); pointer-events: auto; transition: transform var(--duration-press) ease-in-out; animation: fade-up .6s var(--ease) backwards; }
+  .tile .ph { height: 150px; margin: 1px 1px 0; }
+  .tile .figcap { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px 12px; }
+  .tile .figcap span { font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); }
+  .tile .figcap b { font: 800 16px/1.25 var(--font-sans); letter-spacing: .2px; }
+  .tile:nth-child(1) { left: 2%; top: 130px; }
+  .tile:nth-child(2) { left: 2%; bottom: 40px; animation-delay: .1s; }
+  .tile:nth-child(3) { right: 2%; top: 150px; animation-delay: .2s; }
+  .tile:nth-child(4) { right: 2%; bottom: 20px; animation-delay: .3s; }
+  /* Below this the side tiles would reach the search and stats, so they line up under the hero instead */
+  @media (max-width: 1320px) {
+    .hero { min-height: 0; padding-bottom: 0; }
+    .hero-tiles { position: static; display: flex; justify-content: safe center; gap: var(--space-4); overflow-x: auto; padding: var(--space-12) var(--space-2) var(--space-8); scrollbar-width: none; }
+    .tile { position: static; flex: none; width: 210px; }
+  }
+
+  /* Inventory: map + listing carousel */
+  .map-controls { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin: var(--space-8) 0 var(--space-4); }
+  .map-shell { position: relative; height: 460px; overflow: hidden; box-shadow: 0 0 0 1px var(--stroke); }
+  #lmap { position: absolute; inset: 0; }
+  .map-legend { position: absolute; left: 12px; bottom: 12px; z-index: 1000; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); padding: 8px 12px; }
+  .map-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1000; background: var(--neon); color: var(--black); padding: 6px 12px 5px; font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; pointer-events: none; transition: opacity var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease); white-space: nowrap; }
+  .map-hint.gone, .pop-open .map-hint { opacity: 0; transform: translate(-50%, -8px); }
+  .carousel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin: var(--space-8) 0 var(--space-4); }
+  .count { font: 700 10px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); }
+  .count em { font: 800 22px/1.25 var(--font-sans); font-style: normal; letter-spacing: .2px; text-transform: none; color: var(--ink); margin-right: 6px; }
+  .arrows { display: flex; gap: var(--space-3); }
+  .carousel { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 6px var(--space-6) 2px; scrollbar-width: none; }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel .lc { flex: none; width: 288px; scroll-snap-align: start; }
+  .grid-empty { padding: var(--space-8); text-align: center; border: 1px dashed var(--stroke); color: var(--ink-70); font-weight: 600; }
+
+  /* Stats: elevated cards in NeoPOP brand colours */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); max-width: 1000px; margin: var(--space-12) auto 0; }
+  .stat { margin: 0 var(--plunk) var(--plunk) 0; padding: 28px 22px; text-align: left; }
+  .stat b { display: block; font: 800 44px/1.25 var(--font-sans); letter-spacing: 0; }
+  .stat em { display: block; margin-top: 6px; font: 700 10px/1.25 var(--font-sans); font-style: normal; letter-spacing: 2px; text-transform: uppercase; }
+  .stat span { display: block; margin-top: 6px; font: 500 14px/1.5 var(--font-sans); }
+  .stat.brick { background: var(--poli-purple-500); color: var(--white); --er: var(--fg); --eb: var(--fg); }
+  .stat.emerald { background: var(--park-green-500); color: var(--black); --er: var(--fg); --eb: var(--fg); }
+  .stat.cocoa { background: var(--pink-pong-500); color: var(--black); --er: var(--fg); --eb: var(--fg); }
+
+  /* Positioning marquee */
+  .marquee { padding: var(--space-8) 0 var(--space-16); overflow: hidden; }
+  .line { white-space: nowrap; font: 800 34px/1.25 var(--font-sans); letter-spacing: .2px; }
+  .line em { font-family: var(--font-serif); font-style: normal; font-weight: 400; letter-spacing: 0; }
+  .them { color: var(--ink-faint); padding-bottom: var(--space-4); }
+  .us { background: var(--neon-violet); color: var(--neo-paccha-500); padding: 22px 0; transform: rotate(-1deg); margin: 0 -12px; border-bottom: 3px solid var(--fg); border-top: 3px solid var(--fg); }
+  .track { display: inline-flex; }
+  .track span { padding-right: 64px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .them .track { animation: slide-l 40s linear infinite; }
+    .us .track { animation: slide-r 40s linear infinite; }
+  }
+  @keyframes slide-l { to { transform: translateX(-50%); } }
+  @keyframes slide-r { from { transform: translateX(-50%); } to { transform: none; } }
+
+  /* Both sides of the lease */
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); margin-top: var(--space-12); }
+  .side-title { font: 800 22px/1.25 var(--font-sans); letter-spacing: .2px; margin: var(--space-4) 0 var(--space-6); }
+  .steps { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; gap: var(--space-4); }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: var(--space-3); margin: 0 var(--plunk) var(--plunk) 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); padding: 18px 20px; }
+  .step b { font: 800 22px/1.25 var(--font-sans); color: var(--accent-ink); }
+  .step h4 { font: 700 15px/1.25 var(--font-sans); letter-spacing: .2px; }
+  .step p { margin: 4px 0 0; color: var(--ink-70); font-size: 13px; line-height: 1.5; }
+
+  /* Neighbourhoods */
+  .hood-row { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-12) 6px var(--space-6) 2px; scrollbar-width: none; }
+  .hood-row::-webkit-scrollbar { display: none; }
+  .hood { flex: none; width: 204px; margin: 0 var(--plunk) var(--plunk) 0; scroll-snap-align: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); padding-top: 18px; text-align: center; transition: transform var(--duration-press) ease-in-out; }
+  .hood h4 { font-family: var(--font-serif); font-weight: 400; font-size: 21px; line-height: 1.25; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 0 10px; }
+  .hood .muted { display: block; margin: 6px 0 12px; font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; }
+  .arch { position: relative; height: 210px; margin: 0 8px 1px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--stroke); overflow: hidden; }
+  .arch i { position: absolute; left: 0; right: 0; top: 0; height: 44%; }
+  .arch b { position: absolute; bottom: 0; border: 1.5px solid var(--black); background: var(--neon); }
+  .arch b.dome { border-radius: 60px 60px 0 0; }
+  .arch b::before { content: ""; position: absolute; left: 22%; right: 22%; top: 14px; height: 10px; border: 1.5px solid var(--black); border-width: 1.5px 0; }
+  .hood-nav { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
+  .hood-nav span { font: 700 10px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; min-width: 64px; text-align: center; color: var(--ink-70); }
+
+  /* Move-out panel on neo-paccha */
+  .emerald-panel .mh .a { color: var(--black); }
+  .emerald-panel .mh .b { color: var(--poli-purple-500); }
+  .emerald-panel .tag.butter { background: var(--fg); color: var(--neon); }
+  .mo-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--space-12); align-items: center; }
+  .mo-grid .mh { margin: var(--space-4) 0 var(--space-8); }
+  .mo-card { margin: 0 var(--plunk) var(--plunk) 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg); color: var(--ink); padding: var(--space-8); --er: var(--fg); --eb: var(--fg); }
+  .mo-card > p { margin: 0 0 var(--space-6); color: var(--ink-70); font-size: 14px; line-height: 1.5; }
+  .tl-item { display: grid; grid-template-columns: 24px 1fr; gap: 14px; position: relative; padding-bottom: 20px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; border-left: 1px dashed var(--stroke); }
+  .tl-item:last-child::before { display: none; }
+  .tl-item .tl-dot { width: 24px; height: 24px; flex: none; background: var(--neo-paccha-500); color: var(--black); display: grid; place-items: center; font: 800 11px/1 var(--font-sans); }
+  .tl-item strong { display: block; font: 700 14px/1.25 var(--font-sans); letter-spacing: .2px; }
+  .tl-item span { font-size: 13px; color: var(--ink-muted); }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: var(--space-12) auto 0; border-top: 1px solid var(--stroke); }
+  details { border-bottom: 1px solid var(--stroke); padding: 20px 4px; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 700 16px/1.25 var(--font-sans); letter-spacing: .2px; transition: color var(--duration-fast) var(--ease); }
+  summary:hover { color: var(--accent-ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; width: 30px; height: 30px; box-shadow: inset 0 0 0 1.5px var(--fg), 3px 3px 0 0 var(--fg); color: var(--fg); display: grid; place-items: center; font: 600 18px/1 var(--font-sans); transition: transform var(--duration-base) var(--ease), background-color var(--duration-base) var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); background: var(--neo-paccha-500); color: var(--black); box-shadow: 3px 3px 0 0 var(--fg); }
+  details p { color: var(--ink-70); margin: 0; padding-top: 12px; max-width: 64ch; overflow: hidden; font-size: 14px; line-height: 1.5; }
+
+  /* Footer */
+  /* Header: who are you? */
+  .fnav-mid { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: rgba(255, 255, 255, 0.87); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .fnav-mid a { position: relative; padding: 12px 16px 11px; font: 700 13px/1.25 var(--font-sans); letter-spacing: .2px; color: var(--ink-70); transition: color .2s var(--ease); }
+  .fnav-mid a::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px; background: var(--neo-paccha-500); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out-expo); }
+  .fnav-mid a:hover { color: var(--fg); }
+  .fnav-mid a[aria-current="true"] { color: var(--fg); }
+  .fnav-mid a[aria-current="true"]::after { transform: none; }
+  @media (max-width: 900px) { .fnav-mid { display: none; } }
+
+  /* Feature cards + live map */
+  .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+  .feat-lead { margin: var(--space-3) 0 var(--space-8); text-align: left; }
+  .feat-cards { display: grid; gap: 14px; }
+  .fcard { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; width: calc(100% - var(--plunk)); margin: 0 var(--plunk) var(--plunk) 0; padding: 22px 24px; border: 0; background: rgba(255, 255, 255, 0.75); color: var(--ink); box-shadow: inset 0 0 0 1px var(--stroke); text-align: left; cursor: pointer; overflow: visible; transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease), transform var(--duration-press) ease-in-out; }
+  .fcard:hover { box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.35); }
+  .fcard::before, .fcard::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease); }
+  .fcard::before { left: 100%; top: 0; width: var(--plunk); height: calc(100% + var(--plunk)); background: var(--er); clip-path: polygon(0 0, 100% var(--plunk), 100% 100%, 0 calc(100% - var(--plunk))); }
+  .fcard::after { left: 0; top: 100%; width: calc(100% + var(--plunk)); height: var(--plunk); background: var(--eb); clip-path: polygon(0 0, calc(100% - var(--plunk)) 0, 100% 100%, var(--plunk) 100%); }
+  .fcard[aria-selected="true"] { background: var(--fc); color: var(--fc-ink); box-shadow: none; }
+  .fcard[aria-selected="true"]::before, .fcard[aria-selected="true"]::after { opacity: 1; }
+  .fcard:active { transform: translate(var(--plunk), var(--plunk)); }
+  .fcard:active::before, .fcard:active::after { opacity: 0; }
+  .fc-txt b { display: block; font: 800 19px/1.25 var(--font-sans); letter-spacing: .1px; }
+  .fc-txt small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); transition: color .35s var(--ease); }
+  .fcard[aria-selected="true"] .fc-txt small { color: inherit; opacity: .85; }
+  .fc-ico { display: flex; align-items: center; gap: 6px; color: var(--ink-faint); transition: color .35s var(--ease); }
+  .fc-ico .ico { width: 20px; height: 20px; }
+  .fc-ico .dots { width: 14px; height: 2px; background: currentColor; -webkit-mask: radial-gradient(circle, #000 1px, transparent 1.5px) 0 0 / 5px 2px; mask: radial-gradient(circle, #000 1px, transparent 1.5px) 0 0 / 5px 2px; }
+  .fcard[aria-selected="true"] .fc-ico { color: inherit; }
+  .fcard[aria-selected="true"] .fc-ico > * { animation: pop .4s var(--ease-spring) backwards; }
+  .fcard[aria-selected="true"] .fc-ico > :nth-child(2) { animation-delay: 60ms; } .fcard[aria-selected="true"] .fc-ico > :nth-child(3) { animation-delay: 120ms; } .fcard[aria-selected="true"] .fc-ico > :nth-child(4) { animation-delay: 180ms; } .fcard[aria-selected="true"] .fc-ico > :nth-child(5) { animation-delay: 240ms; }
+  .fc-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: left; }
+  .feat.cycling .fcard[aria-selected="true"] .fc-bar { animation: fc-fill var(--feat-ms, 8s) linear forwards; }
+  .feat.paused .fc-bar { animation-play-state: paused !important; }
+  @keyframes fc-fill { to { transform: scaleX(1); } }
+  .feat-stage { position: relative; height: 560px; margin: 0 6px 6px 0; background: var(--surface); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.25), 6px 6px 0 0 var(--fg); }
+  #featMap { position: absolute; inset: 0; }
+  .feat-cap { position: absolute; left: 14px; bottom: 14px; z-index: 500; max-width: calc(100% - 28px); padding: 7px 10px 6px; background: rgba(255, 255, 255, 1); box-shadow: inset 0 0 0 1px var(--stroke); font: 700 11px/1.35 var(--font-sans); letter-spacing: .3px; color: var(--ink-70); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .feat-cap:empty { display: none; }
+  .leaflet-tooltip.ftag { padding: 7px 11px 6px; border: 0; background: var(--tc, var(--poli-purple-500)); color: var(--tk, var(--white)); box-shadow: 3px 3px 0 0 rgba(40, 30, 90, 0.154); font: 800 12px/1.2 var(--font-sans); letter-spacing: .2px; white-space: nowrap; }
+  .leaflet-tooltip.ftag::before { display: none; }
+  .leaflet-tooltip.ftag span { display: block; animation: ftag-in .45s var(--ease-spring) backwards; animation-delay: var(--d, 0ms); }
+  .leaflet-tooltip.ftag small { display: block; margin-top: 2px; font: 600 10px/1.2 var(--font-sans); opacity: .8; }
+  @keyframes ftag-in { from { opacity: 0; transform: translateY(6px) scale(.9); } }
+  .ftag.paccha { --tc: var(--neo-paccha-500); --tk: var(--black); }
+  .ftag.mint { --tc: #1AFFA0; --tk: var(--black); }
+  .ftag.dark { --tc: var(--black); --tk: var(--white); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.4), 3px 3px 0 0 rgba(40, 30, 90, 0.154); }
+  .ftag.white { --tc: var(--white); --tk: var(--black); }
+  .home-dot { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: 34px; height: 34px; display: grid; place-items: center; background: var(--neon); color: var(--black); box-shadow: 3px 3px 0 0 var(--fg); animation: drop .45s var(--ease-spring); }
+  .home-dot .ico { width: 18px; height: 18px; }
+  @media (max-width: 900px) { .feat-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } .feat-stage { height: 420px; order: -1; } }
+  @media (max-width: 520px) { .fcard { grid-template-columns: minmax(0, 1fr); padding: 18px; } .fc-ico { display: none; } .fc-txt b { font-size: 17px; } .feat-stage { height: 360px; } }
+
+  /* Footer: a big send-off */
+  .foot.foot-big { position: relative; overflow: hidden; padding: var(--space-16) 0 var(--space-8); border-top: 0; background:
+      radial-gradient(60% 45% at 18% 0%, rgba(229,254,64,.22), transparent 70%),
+      radial-gradient(55% 50% at 85% 10%, rgba(106,53,255,.35), transparent 70%),
+      linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 55%, var(--surface-2) 100%); }
+  .fb-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-12); align-items: end; padding-top: var(--space-16); }
+  .fb-line { margin: 0; font: 800 clamp(36px, 5vw, 64px)/1.05 var(--font-sans); letter-spacing: -.5px; color: var(--fg); }
+  .fb-line em { display: block; font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent-ink); }
+  .fb-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .fb-h { display: block; margin-bottom: var(--space-3); font: 700 10px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); }
+  .fb-cols a { display: block; padding: 6px 0; font: 600 15px/1.3 var(--font-sans); color: var(--ink); transition: color .2s var(--ease), transform .2s var(--ease); }
+  .fb-cols a:hover { color: var(--accent-ink); transform: translateX(3px); }
+  .fb-mark { margin: var(--space-12) 0 -0.12em; font: 900 clamp(90px, 21vw, 300px)/0.85 var(--font-sans); letter-spacing: -.04em; text-align: center; user-select: none; background: linear-gradient(180deg, rgba(229,254,64,.85) 0%, rgba(106,53,255,.65) 55%, rgba(106,53,255,0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .55; }
+  .fb-mark i { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+  .foot-big .foot-bottom { position: relative; margin-top: 0; align-items: center; background: transparent; }
+  .foot-big .foot-bottom .live { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--accent-ink); }
+  .foot-big .foot-bottom .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--neo-paccha-500); }
+  @media (max-width: 900px) { .fb-top { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .fb-cols { grid-template-columns: 1fr 1fr; } .foot-big .foot-bottom .live { margin-left: 0; } }
+
+  .foot { padding: var(--space-16) 0 var(--space-8); border-top: 1px solid var(--stroke); }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: var(--space-8); }
+  .foot-brand p { color: var(--ink-muted); font-size: 13px; margin: var(--space-2) 0 0; max-width: 260px; }
+  .foot ul { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: 10px; font-size: 14px; color: var(--ink-70); }
+  .foot ul a { display: inline-block; padding: 4px 0; transition: color var(--duration-fast) var(--ease); }
+  .foot ul a:hover { color: var(--accent-ink); }
+  .foot-bottom { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--stroke); color: var(--ink-muted); font-size: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+
+  /* ---- Motion ---- */
+  .progress { position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 1300; background: linear-gradient(90deg, var(--neon-lime), var(--neon-yellow), var(--neon-orange), var(--neon-red), var(--neon-pink), var(--neon-violet), var(--neon-blue), var(--neon-cyan), var(--neon-green)); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+  /* Hero: headline lines rise from behind a mask, the copy follows */
+  .hero .mh .a, .hero .mh .b { animation: line-up 1s var(--ease-out-expo) backwards; }
+  .hero .mh .b { animation-delay: .12s; }
+  .hero-copy > :not(h1) { animation: reveal-up .8s var(--ease-out-expo) backwards; }
+  .hero-copy > .lead { animation-delay: .25s; }
+  .hero-copy > .hero-search { animation-delay: .35s; }
+  .hero-copy > .hero-alt { animation-delay: .45s; }
+  .hero-copy > .hero-near { margin-top: 8px; animation-delay: .5s; }
+  /* Tiles land, then drift */
+  .tile { animation: reveal-up .9s var(--ease-out-expo) backwards, drift 7s ease-in-out infinite; }
+  .tile:nth-child(1) { animation-delay: .45s, 1.4s; }
+  .tile:nth-child(2) { animation-delay: .6s, 2.6s; }
+  .tile:nth-child(3) { animation-delay: .55s, 2s; }
+  .tile:nth-child(4) { animation-delay: .7s, 3.2s; }
+  .tile:hover { animation-play-state: running, paused; }
+  .hero-search .input { z-index: 5; }
+
+  @media (max-width: 980px) {
+    .sides, .mo-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .fnav-cta { display: none; }
+    .hero { padding-top: 112px; }
+    .hero-search { flex-direction: column; align-items: stretch; }
+    .contain { margin: 0 calc(12px + var(--plunk)) var(--plunk) 12px; padding: var(--space-12) var(--space-4); }
+    .sec { padding: var(--space-12) 0; }
+    .map-shell { height: 380px; }
+    .map-legend { display: none; }
+    .carousel .lc { width: 270px; }
+    .stats { grid-template-columns: 1fr; gap: var(--space-4); }
+    .line { font-size: 26px; }
+    .mo-card { padding: var(--space-6); }
+  }
+
+  /* ===== Premium layer: ambient light, glass, scroll motion ===== */
+  :root { --glass: rgba(255, 255, 255, 0.65); --glass-strong: rgba(255, 255, 255, 0.93); --glass-line: rgba(13, 13, 13, 0.12); --glass-hi: rgba(255, 255, 255, 0.9); --blur: blur(18px) saturate(150%); }
+  /* Landing reveals rise out of a soft blur */
+  @keyframes reveal-up { from { opacity: 0; transform: translateY(32px); filter: blur(8px); } }
+  @keyframes word-up { from { transform: translateY(110%); } }
+  @keyframes orb { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6vw, -4vh) scale(1.15); } 100% { transform: translate(-4vw, 5vh) scale(.94); } }
+
+  /* Ambient light behind everything */
+  .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; width: 52vmax; height: 52vmax; border-radius: 50%; filter: blur(90px); opacity: .34; translate: 0 var(--par, 0px); animation: orb 22s ease-in-out infinite alternate; will-change: transform; }
+  .aurora .o1 { left: -14vmax; top: -18vmax; background: radial-gradient(circle, #7B3BFF 0%, transparent 65%); opacity: .2; }
+  .aurora .o2 { right: -18vmax; top: 22vh; background: radial-gradient(circle, #D4FF1F 0%, transparent 62%); opacity: .45; animation-duration: 28s; animation-delay: -6s; }
+  .aurora .o3 { left: 18vw; top: 70vh; background: radial-gradient(circle, #FF2E93 0%, transparent 60%); opacity: .16; animation-duration: 32s; animation-delay: -12s; }
+  .aurora .gridlines { position: absolute; inset: 0; background-image: linear-gradient(rgba(13, 13, 13, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(13, 13, 13, 0.035) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 22%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse 70% 55% at 50% 22%, #000 15%, transparent 72%); }
+  .aurora .grain { position: absolute; inset: 0; opacity: .06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  main, footer { position: relative; z-index: 1; }
+
+  /* Glass nav: one floating frosted bar, fixed while you scroll */
+  .fnav { top: 14px; left: 50%; right: auto; width: min(1240px, calc(100% - 32px)); transform: translateX(-50%); align-items: center; padding: 8px; pointer-events: auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2)), rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 50px -24px rgba(40, 30, 90, 0.238);
+    transition: top .35s var(--ease-out-expo), padding .35s var(--ease-out-expo), background-color .35s var(--ease), box-shadow .35s var(--ease); }
+  .fnav::after { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(229,254,64,.55), transparent); pointer-events: none; }
+  .fnav.scrolled { top: 10px; padding: 6px 8px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2)), rgba(255, 255, 255, 0.86); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 60px -20px rgba(40, 30, 90, 0.252); }
+  .fnav .fnav-right { align-items: center; }
+  @media (max-width: 760px) { .fnav, .fnav.scrolled { top: 10px; width: calc(100% - 20px); padding: 6px; } }
+  .fnav-mid { top: 50%; transform: translate(-50%, -50%); background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .fnav-mid a { border-radius: 0; transition: color .2s var(--ease), background-color .2s var(--ease); }
+  .fnav-mid a:hover { background: rgba(13, 13, 13, 0.06); }
+  .fnav .logo-capsule, .fnav .menu-toggle { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-hi); }
+  .menu-links { background: var(--glass-strong); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 0 0 0 1px var(--glass-line), 0 30px 70px -20px rgba(40, 30, 90, 0.224); }
+
+  /* Hero: cursor glow, sheen on the headline, glass search, live facts */
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(460px circle at var(--cx, 50%) var(--cy, 32%), rgba(106, 53, 255, .2), transparent 62%); }
+  .hero .mh .a { color: var(--fg); }
+  .hero .mh .b { text-shadow: none; }
+  .hero-copy { will-change: transform, opacity; }
+  .hero-search { padding: 10px; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-hi), 0 34px 90px -30px rgba(106, 53, 255, .6); }
+  .hero-search .input { background: var(--surface); border-color: var(--fg); }
+  .hero-search .input:focus-within { border-color: var(--fg); }
+  .hero-stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .hero-copy > .hero-stats { animation-delay: .55s; }
+  .hero-stats span { display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 13px 7px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px var(--glass-line); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-70); }
+  .hero-stats b { font: 800 15px/1 var(--font-sans); letter-spacing: .2px; color: var(--fg); padding: 2px 5px 1px; background: var(--hs, var(--neon-lime)); }
+  .hero-stats span:nth-child(2) { --hs: var(--neon-cyan); }
+  .hero-stats span:nth-child(3) { --hs: var(--neon-pink); }
+  .hero-stats span:nth-child(4) { --hs: var(--neon-orange); }
+  .tile { padding: 6px; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line), 0 40px 70px -35px rgba(40, 30, 90, 0.252); transform: translate3d(0, var(--py, 0px), 0); }
+  .tile .ph { margin: 0; }
+  .hero-tiles .tile:not([disabled]):active { transform: translate3d(3px, calc(var(--py, 0px) + 3px), 0); }
+
+  /* Glass rooms */
+  .contain.cocoa, .contain.sunk { background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2) 38%), var(--glass); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-hi), 0 50px 120px -50px rgba(40, 30, 90, 0.252); }
+  .contain.emerald-panel { box-shadow: 6px 6px 0 0 var(--fg), 0 50px 140px -40px rgba(229, 254, 64, .35); }
+  .map-shell { transform: scale(calc(.93 + .07 * var(--p, 1))); opacity: calc(.35 + .65 * var(--p, 1)); transform-origin: 50% 0; box-shadow: 0 0 0 1px var(--glass-line), 0 40px 100px -40px rgba(106, 53, 255, .5); }
+  .map-legend, .map-hint { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .map-legend { background: var(--glass-strong); }
+
+  /* Stats: glass tiles lit by their own colour */
+  .stats .stat { background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 45%), var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 0 0 1px var(--glass-line), 0 30px 80px -40px var(--glow); color: var(--ink); }
+  .stats .stat b { color: var(--accent); text-shadow: 0 0 36px var(--glow); }
+  .stats .stat em { color: var(--ink-muted); }
+  .stats .stat span { color: var(--ink-70); }
+  .stats .stat.brick { --accent: #B49AFF; --glow: rgba(106, 53, 255, .75); }
+  .stats .stat.emerald { --accent: #1AFFA0; --glow: rgba(59, 255, 173, .55); }
+  .stats .stat.cocoa { --accent: #FF7B9A; --glow: rgba(255, 66, 111, .6); }
+
+  /* Marquee leans with scroll speed */
+  .them { transform: skewX(var(--skew, 0deg)); }
+  .us { transform: rotate(-1deg) skewX(var(--skew, 0deg)); box-shadow: 0 0 90px -10px rgba(106, 53, 255, .65); }
+
+  /* Steps light up as they pass the middle of the screen */
+  .step { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--glass-line); transition: background-color .5s var(--ease), box-shadow .5s var(--ease), transform var(--duration-press) ease-in-out; }
+  .step b { color: var(--ink-faint); transition: color .5s var(--ease), text-shadow .5s var(--ease); }
+  .steps .step:nth-child(3n+2) { --lit: var(--neon-cyan); }
+  .steps .step:nth-child(3n+3) { --lit: var(--neon-pink); }
+  .sides > div + div .step { --lit: var(--neon-orange); }
+  .sides > div + div .step:nth-child(3n+2) { --lit: var(--neon-green); }
+  .sides > div + div .step:nth-child(3n+3) { --lit: var(--neon-yellow); }
+  .step.lit { background: var(--lit, var(--neon)); box-shadow: inset 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg); }
+  .step.lit p { color: var(--ink); }
+  .step.lit b { color: var(--fg); text-shadow: none; }
+
+  /* Neighbourhood cards: glass that tilts toward the pointer with a moving highlight */
+  .hood { background-color: var(--glass); background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(212, 255, 31, 0.35), transparent 60%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--glass-line); transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s var(--ease-out-expo); }
+  .hood-row .hood:not([disabled]):active { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(3px, 3px); }
+  .hood-row { perspective: 1000px; }
+
+  /* FAQ rows and footer */
+  .faq { border-top: 0; }
+  .faq details { margin-bottom: 10px; padding: 20px 20px; border: 0; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--glass-line); transition: box-shadow .3s var(--ease); }
+  .faq details[open] { box-shadow: inset 0 0 0 1.5px var(--fg), inset 8px 0 0 0 var(--fq, var(--neon)), 4px 4px 0 0 var(--fq, var(--neon)), 4px 4px 0 1.5px var(--fg); }
+  .faq details:nth-child(6n+2) { --fq: var(--neon-pink); } .faq details:nth-child(6n+3) { --fq: var(--neon-cyan); } .faq details:nth-child(6n+4) { --fq: var(--neon-orange); } .faq details:nth-child(6n+5) { --fq: var(--neon-violet); } .faq details:nth-child(6n+6) { --fq: var(--neon-green); }
+  .faq details[open] summary::after { background: var(--fq, var(--neon)); }
+  /* Each section's headline gets its own highlighter colour */
+  #map { --mark: var(--neon-pink); --mark-ink: var(--fg); } #hoods { --mark: var(--neon-cyan); --mark-ink: var(--fg); } #why { --mark: var(--neon-orange); --mark-ink: var(--fg); } #tools { --mark: var(--neon-green); --mark-ink: var(--fg); } #how { --mark: var(--neon-yellow); --mark-ink: var(--accent-ink); } #faq { --mark: var(--neon-pink); --mark-ink: var(--accent-ink); }
+  .foot { background: linear-gradient(180deg, transparent, rgba(106, 53, 255, .08)); border-top-color: var(--glass-line); }
+
+  /* Headlines rise word by word */
+  [data-reveal="words"]:not(.in) { opacity: 1; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+  .w > span { display: inline-block; }
+  [data-reveal="words"]:not(.in) .w > span { transform: translateY(115%); }
+  [data-reveal="words"].in .w > span { animation: word-up .9s var(--ease-out-expo) backwards; animation-delay: calc(var(--wi, 0) * 55ms); }
+
+  @media (max-width: 760px) {
+    .aurora i { filter: blur(70px); }
+    .hero-stats span { padding: 7px 10px 6px; }
+  }
+
+  /* ===== Homes: shortlist cards in a soft cocoa room ===== */
+  .homes-room { position: relative; margin: 0 calc(var(--space-6) + 6px) 6px var(--space-6); padding: var(--space-12) 0 var(--space-12) var(--space-12); color: #fff; background-color: var(--poli-purple-500); background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px), radial-gradient(640px circle at 88% -10%, rgba(229,254,64,.16), transparent 60%), radial-gradient(520px circle at 0% 110%, rgba(106,53,255,.45), transparent 65%); background-size: 18px 18px, auto, auto; }
+  /* NeoPOP elevated edges, 6px deep: lighter right face, darker bottom face */
+  .homes-room::before, .homes-room::after { content: ""; position: absolute; pointer-events: none; }
+  .homes-room::before { left: 100%; top: 0; width: 6px; height: calc(100% + 6px); background: var(--fg); clip-path: polygon(0 0, 100% 6px, 100% 100%, 0 calc(100% - 6px)); }
+  .homes-room::after { left: 0; top: 100%; width: calc(100% + 6px); height: 6px; background: var(--fg); clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 6px 100%); }
+  .homes-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-right: var(--space-12); }
+  .fh { margin: 0; font: 600 clamp(32px, 4vw, 48px)/1.08 var(--font-sans); letter-spacing: -.02em; color: #fff; }
+  .fh span, .fh em { display: block; }
+  .fh em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; line-height: 1.15; color: var(--neon); }
+  .fh-sub { margin: 14px 0 0; font: 500 18px/1.5 var(--font-sans); letter-spacing: 0; color: rgba(255, 255, 255, 0.85); }
+  .homes-arrows { display: flex; gap: 12px; flex: none; }
+  .fround { width: 48px; height: 48px; background: var(--neon); color: var(--black); box-shadow: none; --er: var(--fg); --eb: var(--fg); }
+  .fround[disabled] { background: #B9A6FF; color: rgba(13, 13, 13, 0.45); opacity: 1; --er: var(--fg); --eb: var(--fg); }
+  .homes-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 28px var(--space-12) 0 0; }
+  .homes-room .chips-row { gap: 10px 9px; }
+  .homes-room .chip:not(.on) { background: rgba(255, 255, 255, 0.7); }
+  .homes-room .soon-chip { color: rgba(255, 255, 255, 0.85); border-color: rgba(255, 255, 255, 0.55); }
+
+  .hcarousel { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 32px var(--space-12) 30px 0; scrollbar-width: none; }
+  .hcarousel::-webkit-scrollbar { display: none; }
+  .hc { position: relative; flex: none; width: 380px; scroll-snap-align: start; display: flex; flex-direction: column; background: #fcfbf7; color: #15102e; border-radius: 16px; overflow: hidden; cursor: pointer; box-shadow: 0 6px 18px rgba(21,16,46,.18); transition: transform .45s var(--ease-out-expo), box-shadow .45s var(--ease-out-expo); }
+  .hc:hover { transform: translateY(-6px); box-shadow: 0 26px 44px -14px rgba(40, 30, 90, 0.14); }
+  .hc:focus-visible { outline: 2px solid #fbf8eb; outline-offset: 3px; }
+  .hc-media { position: relative; height: 260px; overflow: hidden; background: #f5f5ee; }
+  .hc-media > svg, .hc-media > img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out-expo); }
+  .hc:hover .hc-media > :is(svg, img) { transform: scale(1.05); }
+  .hc-loc { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #ffe3ee; color: #15102e; box-shadow: inset 0 0 0 1px #15102e; font: 500 14px/20px var(--font-sans); letter-spacing: 0; }
+  .hc-loc .ico { width: 15px; height: 15px; }
+  .hc-next { position: absolute; right: 14px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; color: #15102e; display: grid; place-items: center; cursor: pointer; opacity: 0; box-shadow: 0 4px 12px rgba(40, 30, 90, 0.056); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+  .hc:hover .hc-next, .hc-next:focus-visible { opacity: 1; }
+  .hc-next:active { transform: scale(.9); }
+  .hc-dots { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; display: flex; gap: 5px; }
+  .hc-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.65); transition: width .35s var(--ease-out-expo), background-color .3s var(--ease); }
+  .hc-dots i.on { width: 18px; background: #fff; }
+  .hc-strip { padding: 11px 16px; background: #fbf8eb; border-bottom: 1px solid rgba(21,16,46,.08); text-align: center; font: 500 15px/1.3 var(--font-sans); letter-spacing: 0; color: #15102e; }
+  .hc-strip em { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: #008e75; }
+  .hc-body { position: relative; flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
+  .hc-body h3 { margin: 0 0 16px; font: 400 32px/1.1 var(--font-serif); letter-spacing: -.01em; color: #15102e; }
+  .hc .ico { color: #15102e; }
+  .hc-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(21,16,46,.12); font: 500 14px/1.4 var(--font-sans); letter-spacing: 0; color: rgba(21,16,46,.8); }
+  .hc-body > .hc-row:first-of-type { padding-top: 0; }
+  .hc-specs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid rgba(21,16,46,.12); font: 500 14px/1.35 var(--font-sans); letter-spacing: 0; color: rgba(21,16,46,.8); }
+  .hc-specs span { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .hc-price { margin-top: auto; padding-top: 22px; }
+  .hc-price small { display: block; font: 500 13px/1.4 var(--font-sans); letter-spacing: 0; color: rgba(21,16,46,.6); }
+  .hc-price b { display: block; margin: 4px 0 2px; font: 400 34px/1.1 var(--font-serif); color: #15102e; }
+  .hc-go { position: absolute; right: 22px; bottom: 26px; color: #15102e; opacity: 0; transform: translate(-6px, 6px); transition: opacity .3s var(--ease), transform .45s var(--ease-out-expo); }
+  .hc:hover .hc-go { opacity: 1; transform: none; }
+  .homes-foot { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-right: var(--space-12); }
+  .hcount { font: 500 13px/1 var(--font-sans); letter-spacing: 0; color: rgba(255, 255, 255, 0.8); }
+  .homes-room .grid-empty { margin: 32px var(--space-12) 30px 0; color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.4); }
+  @media (max-width: 760px) {
+    .homes-room { margin: 0 calc(12px + 6px) 6px 12px; padding: 32px 0 32px 18px; }
+    .homes-head { flex-direction: column; align-items: flex-start; padding-right: 18px; }
+    .homes-arrows { display: none; }
+    .homes-controls { margin-right: 18px; }
+    .hcarousel { padding-right: 18px; }
+    .hc { width: 300px; }
+    .hc-media { height: 210px; }
+    .hc-body h3 { font-size: 27px; }
+    .homes-foot { padding-right: 18px; }
+    .homes-room .grid-empty { margin-right: 18px; }
+  }
+
+  /* Neighbourhood sketch cards: the image is the card; it tilts toward the pointer with a moving highlight */
+  .hood-row { gap: 24px; }
+  .hoodcard { position: relative; flex: none; width: 260px; scroll-snap-align: center; display: block; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--ease-out-expo); }
+  .hoodcard-art { position: relative; display: block; }
+  .hoodcard-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 28px 36px rgba(40, 30, 90, 0.154)); transition: filter .35s var(--ease); }
+  .hoodcard-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.35), transparent 60%); opacity: 0; transition: opacity .3s var(--ease); }
+  .hoodcard:hover .hoodcard-art::after { opacity: 1; }
+  .hoodcard-fallback { display: none; }
+  .hoodcard-art.noimg img { display: none; }
+  .hoodcard-art.noimg .hoodcard-fallback { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; aspect-ratio: 560 / 785; padding: 22px; background: var(--neon-violet) radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px) 0 0 / 16px 16px; color: var(--white); font: 400 34px/1.1 var(--font-serif); box-shadow: inset 0 0 0 1.5px var(--fg), 6px 6px 0 0 var(--fg); }
+  .hoodcard-fallback small { font: 700 10px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; opacity: .8; }
+  .hoodcard:hover .hoodcard-art img { filter: drop-shadow(0 34px 44px rgba(106,53,255,.35)); }
+  .hoodcard:active { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(2px, 2px) scale(.99); }
+  .hoodcard:focus-visible { outline: 2px solid var(--info-400); outline-offset: 4px; }
+  .hoodcard-count { display: block; margin-top: 12px; text-align: center; font: 700 10px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); }
+  .hoodcard-count b { font-size: 12px; color: var(--accent-ink); }
+  @media (max-width: 760px) { .hoodcard { width: 220px; } }
+
+  /* Tools for each side */
+  .tools .lead + .tools-group { margin-top: var(--space-8); }
+  .tools-group + .tools-group { margin-top: var(--space-12); }
+  .tg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 var(--space-5); }
+  .tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+  .tools-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .tools-grid, .tools-grid.three { grid-template-columns: minmax(0, 1fr); } }
+  .tool { position: relative; display: flex; flex-direction: column; margin: 0 var(--plunk) var(--plunk) 0; padding: 18px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg); color: var(--ink); text-decoration: none; transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease); }
+  .tool::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: var(--tc); transform: scaleX(.18); transform-origin: left; transition: transform .5s var(--ease-out-expo); }
+  .tool:hover { transform: translate(-3px, -4px); box-shadow: inset 0 0 0 1.5px var(--fg), 8px 8px 0 0 var(--tc), 8px 8px 0 1.5px var(--fg); }
+  .tool:hover::before { transform: none; }
+  .tool:focus-visible { outline: 2px solid var(--neo-paccha-500); outline-offset: 3px; }
+  .tool h3 { margin: 18px 0 6px; font: 400 21px/1.25 var(--font-serif); }
+  .tool > p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-70); }
+  .tool-ui { position: relative; min-height: 150px; padding: 14px; background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.08); overflow: hidden; font-family: var(--font-sans); }
+
+  .ui-rate { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: center; gap: 2px 12px; }
+  .ui-rate strong { grid-row: span 2; font: 400 48px/1 var(--font-serif); color: var(--accent-ink); }
+  .ui-stars { display: flex; gap: 2px; }
+  .ui-stars i { width: 14px; height: 14px; background: var(--neon-orange); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .ui-stars i.half { background: linear-gradient(90deg, var(--neon-orange) 50%, rgba(13, 13, 13, 0.2) 50%); }
+  .ui-rate small { font-size: 11px; line-height: 1.35; color: var(--ink-muted); }
+  .ui-rate p { grid-column: 1 / -1; margin: 10px 0 0; padding-left: 10px; box-shadow: inset 2px 0 0 var(--neo-paccha-500); font-size: 12px; line-height: 1.45; color: var(--ink-70); }
+
+  .ui-alert { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: center; }
+  .ua-chip { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--poli-purple-500); color: #fff; font-size: 12px; }
+  .ua-chip b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ua-chip em { flex: none; padding: 2px 6px; background: var(--neo-paccha-500); color: var(--black); font: 800 10px/1.3 var(--font-sans); font-style: normal; }
+  .ua-bell { width: 14px; height: 14px; flex: none; background: var(--neon); clip-path: polygon(50% 0, 70% 12%, 78% 40%, 92% 78%, 58% 78%, 50% 100%, 42% 78%, 8% 78%, 22% 40%, 30% 12%); }
+  .tool:hover .ua-bell { animation: ring 1.2s var(--ease); }
+  @keyframes ring { 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } 50% { transform: none; } }
+  .ua-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; background: rgba(13, 13, 13, 0.05); font-size: 11.5px; }
+  .ua-row b { flex: none; }
+  .ua-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-70); }
+  .ua-row i { padding: 2px 5px; background: var(--neo-paccha-500); color: var(--black); font: 800 9px/1.2 var(--font-sans); font-style: normal; letter-spacing: 1px; text-transform: uppercase; }
+
+  .ui-cmp { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; font-size: 11.5px; }
+  .uc-row b { white-space: nowrap; }
+  .uc-row { display: grid; grid-template-columns: 54px repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(13, 13, 13, 0.08); }
+  .uc-row > * { padding: 7px 5px; }
+  .uc-row span { color: var(--ink-muted); font-size: 9.5px; letter-spacing: .4px; text-transform: uppercase; }
+  .uc-h b { color: var(--ink-muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .uc-row b.best { background: var(--neon); box-shadow: inset 2px 0 0 var(--fg); color: var(--fg); }
+
+  .ui-flag { display: grid; place-items: center; align-content: center; gap: 18px; background-image: linear-gradient(rgba(13, 13, 13, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(13, 13, 13, 0.05) 1px, transparent 1px); background-size: 22px 22px; }
+  .uf-pin { position: relative; padding: 7px 11px; background: var(--neo-paccha-500); color: var(--black); font: 800 13px/1 var(--font-sans); box-shadow: 0 0 0 2px #FF5A5A; }
+  .uf-pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 10px; background: var(--neo-paccha-500); }
+  .uf-pin i { position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #FF5A5A; color: #fff; font: 900 11px/1 var(--font-sans); font-style: normal; animation: flag-pulse 1.8s infinite; }
+  @keyframes flag-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,90,90,.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(255,90,90,0); } }
+  .uf-note { padding: 4px 8px 3px; background: #FF3B3B; color: #fff; font: 700 10.5px/1.3 var(--font-sans); }
+
+  .ui-phone { display: grid; gap: 6px; align-content: center; justify-items: center; }
+  .up-num { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 12px; background: rgba(13, 13, 13, 0.05); font: 800 15px/1 var(--font-sans); letter-spacing: 1px; }
+  .up-num.locked { color: var(--ink-muted); }
+  .up-num.open { box-shadow: inset 3px 0 0 var(--green); }
+  .up-lock, .up-ok { width: 10px; height: 10px; flex: none; }
+  .up-lock { background: var(--neo-paccha-500); border-radius: 2px; }
+  .up-ok { border-radius: 50%; background: var(--green); }
+  .up-arrow { font: 700 9.5px/1 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--green); }
+  .up-arrow::before { content: "↓ "; }
+  .tool:hover .up-num.open { animation: unlock .6s var(--ease-out-expo); }
+  @keyframes unlock { from { transform: translateY(-8px); opacity: 0; } }
+
+  .ui-life { display: grid; gap: 12px; align-content: center; }
+  .ul-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ul-pills span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font: 800 10px/1 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-muted); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.2); }
+  .ul-pills span.on { color: var(--fg); box-shadow: inset 0 0 0 1px var(--green); }
+  .ul-pills i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: live-dot 2s infinite; }
+  @keyframes live-dot { 0% { box-shadow: 0 0 0 0 rgba(6,194,112,.6); } 70%, 100% { box-shadow: 0 0 0 6px rgba(6,194,112,0); } }
+  .ul-warn { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; background: rgba(255,135,68,.12); box-shadow: inset 3px 0 0 #FF8744; font-size: 12px; color: var(--ink-70); }
+  .ul-warn b { padding: 4px 8px; background: var(--neo-paccha-500); color: var(--black); font-size: 10.5px; }
+
+  .ui-visit { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-content: center; }
+  .uv-date { display: grid; justify-items: center; padding: 6px 10px; background: var(--poli-purple-500); color: #fff; }
+  .uv-date b { font-size: 9px; letter-spacing: 1.4px; }
+  .uv-date strong { font: 400 24px/1 var(--font-serif); }
+  .uv-txt { display: grid; align-content: center; gap: 3px; font-size: 13px; min-width: 0; }
+  .uv-txt small { font-size: 11px; color: var(--ink-muted); }
+  .uv-acts { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .uv-acts span { flex: 1; padding: 8px; text-align: center; font: 700 11.5px/1 var(--font-sans); box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.3); }
+  .uv-acts span.yes { background: var(--neo-paccha-500); color: var(--black); box-shadow: 3px 3px 0 0 rgba(229,254,64,.35); }
+  @media (prefers-reduced-motion: reduce) { .tool, .tool::before { transition: none; } .uf-pin i, .ul-pills i { animation: none; } }
+
+  /* ===== Borrowed from the Flent UI/UX playbook ===== */
+  /* Announcement bar: one message, one CTA, dismissible; the floating nav sits below it until you scroll */
+  .annc { position: relative; z-index: 1250; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 8px 52px; background: var(--fg); color: var(--white); font: 500 13px/1.4 var(--font-sans); letter-spacing: .2px; text-align: center; }
+  .annc p { margin: 0; }
+  .annc b { color: var(--neon-lime); font-weight: 800; }
+  .annc-cta { display: inline-block; margin-left: 10px; padding: 3px 10px 2px; background: var(--neon-pink); color: var(--fg); font: 800 12px/1.4 var(--font-sans); white-space: nowrap; box-shadow: 2px 2px 0 0 var(--white); transition: transform var(--duration-press) ease-in-out, box-shadow var(--duration-press) ease-in-out; }
+  .annc-cta:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 0 var(--white); }
+  .annc-x { position: absolute; right: 10px; top: 50%; translate: 0 -50%; width: 30px; height: 30px; display: grid; place-items: center; border: 0; background: none; color: var(--white); font: 400 20px/1 var(--font-sans); cursor: pointer; opacity: .75; }
+  .annc-x:hover { opacity: 1; }
+  .has-annc .fnav:not(.scrolled) { top: calc(var(--annc-h, 40px) + 14px); }
+  @media (max-width: 760px) { .annc { justify-content: flex-start; padding: 8px 44px 8px 14px; text-align: left; font-size: 12px; } .has-annc .fnav:not(.scrolled) { top: calc(var(--annc-h, 56px) + 10px); } }
+
+  /* Groups of three or more cards lean a degree each way and straighten when you point at them */
+  .tools-grid > .tool { rotate: -1deg; transition: transform .35s var(--ease-out-expo), box-shadow .35s var(--ease), rotate .35s var(--ease-out-expo); }
+  .tools-grid > .tool:nth-child(even) { rotate: 1deg; }
+  .tools-grid > .tool:hover, .tools-grid > .tool:focus-visible { rotate: 0deg; }
+
+  /* Footer group headers are tags, one neon each */
+  .fb-cols .fb-h { display: inline-block; padding: 5px 10px 4px; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
+  .fb-cols > div:nth-child(1) .fb-h { background: var(--neon-lime); }
+  .fb-cols > div:nth-child(2) .fb-h { background: var(--neon-pink); }
+  .fb-cols > div:nth-child(3) .fb-h { background: var(--neon-cyan); }
+
+  /* Not listed yet: turn "nothing fits" into an alert, the way a waitlist turns sold-out into demand */
+  #alertme { --mark: var(--neon-yellow); --mark-ink: var(--fg); }
+  .wait { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-12); align-items: center; margin: 0 calc(var(--space-6) + 6px) 6px var(--space-6); padding: var(--space-12); background-color: var(--neon-orange); background-image: radial-gradient(rgba(13, 13, 13, 0.07) 1.2px, transparent 1.6px); background-size: 16px 16px; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg), 6px 6px 0 0 var(--fg); }
+  .wait .tag { background: var(--fg); color: var(--neon-yellow); }
+  .wait .mh { margin: var(--space-3) 0 var(--space-4); }
+  .wait .lead { margin: 0; color: rgba(13, 13, 13, 0.82); text-align: left; }
+  .wait-facts { display: grid; gap: 10px; margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+  .wait-facts li { display: flex; align-items: center; gap: 10px; font: 600 14px/1.4 var(--font-sans); }
+  .wait-facts li::before { content: ""; width: 10px; height: 10px; flex: none; background: var(--fg); }
+  .wait-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 0 var(--plunk) var(--plunk) 0; padding: var(--space-6); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg); }
+  .wait-form .field { min-width: 0; }
+  .wait-form .field.wide, .wait-form .wf-foot { grid-column: 1 / -1; }
+  .wait-form .input input { width: 100%; }
+  .wf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .wf-err { margin: 0; color: var(--ink-red); font: 600 13px/1.4 var(--font-sans); }
+  .wf-done { grid-column: 1 / -1; display: grid; gap: 10px; justify-items: start; padding: 4px 0; animation: reveal-up .5s var(--ease-out-expo); }
+  .wf-done b { font: 800 20px/1.3 var(--font-sans); }
+  .wf-done p { margin: 0; color: var(--ink-70); font-size: 14px; line-height: 1.5; }
+  @media (max-width: 900px) { .wait { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } }
+  @media (max-width: 760px) { .wait { margin: 0 calc(12px + 6px) 6px 12px; padding: var(--space-8) var(--space-4); } .wait-form { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); } }
+
+  /* Proof tiles: three numbers a broker site can't claim, tilted, counted up as they arrive */
+  #proof { --mark: var(--neon-pink); --mark-ink: var(--fg); }
+  .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); max-width: 1000px; margin: var(--space-12) auto 0; }
+  .ptile { position: relative; margin: 0 6px 6px 0; padding: 30px 26px 26px; background: var(--pt); color: var(--pk, var(--fg)); box-shadow: inset 0 0 0 1.5px var(--fg), 6px 6px 0 0 var(--fg); rotate: -1.5deg; transition: rotate .4s var(--ease-out-expo), transform .4s var(--ease-out-expo); }
+  .ptile:nth-child(2) { rotate: 1.5deg; --pt: var(--neon-violet); --pk: var(--white); }
+  .ptile:nth-child(1) { --pt: var(--neon-lime); }
+  .ptile:nth-child(3) { --pt: var(--neon-cyan); }
+  .ptile:hover { rotate: 0deg; transform: translateY(-4px); }
+  .ptile b { display: block; font: 400 clamp(56px, 7vw, 76px)/1 var(--font-serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .ptile b small { font-size: .45em; letter-spacing: 0; }
+  .ptile span { display: block; margin-top: 14px; font: 700 15px/1.4 var(--font-sans); max-width: 24ch; }
+  .ptile em { display: block; margin-top: 8px; font: 500 13px/1.45 var(--font-sans); font-style: normal; opacity: .78; }
+  @media (max-width: 900px) { .proof-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; gap: var(--space-8); } }
+
+  /* Neighbourhood numbers: serif italic, under the carousel */
+  .hood-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6) var(--space-16); margin-top: var(--space-12); text-align: center; }
+  .hood-stats div { min-width: 140px; }
+  .hood-stats b { display: block; font: 400 italic 44px/1.05 var(--font-serif); color: var(--accent-ink); }
+  .hood-stats div:nth-child(2) b { color: var(--ink-pink); }
+  .hood-stats div:nth-child(3) b { color: var(--ink-blue); }
+  .hood-stats span { display: block; margin-top: 6px; font: 700 10px/1.3 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); }
+
+  /* A faint geometric tile on section grounds, faint enough to vanish in a half-size screenshot */
+  .contain.sunk, #tools, #faq { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%230d0d0d' stroke-opacity='.028' stroke-width='1'%3E%3Cpath d='M20 4a8 8 0 0 1 0 16a8 8 0 0 1 0-16zM20 20a8 8 0 0 1 0 16a8 8 0 0 1 0-16zM4 20a8 8 0 0 1 16 0a8 8 0 0 1-16 0zM20 20a8 8 0 0 1 16 0a8 8 0 0 1-16 0z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 40px 40px; }
+  .contain.sunk { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%230d0d0d' stroke-opacity='.028' stroke-width='1'%3E%3Cpath d='M20 4a8 8 0 0 1 0 16a8 8 0 0 1 0-16zM20 20a8 8 0 0 1 0 16a8 8 0 0 1 0-16zM4 20a8 8 0 0 1 16 0a8 8 0 0 1-16 0zM20 20a8 8 0 0 1 16 0a8 8 0 0 1-16 0z'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2) 38%); }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="gridlines"></span><span class="grain"></span></div>
+
+<div class="annc" id="annc" role="region" aria-label="Announcement" hidden>
+  <p><b>New</b> · Alerts tell you the moment a home that fits goes live<a class="annc-cta" href="#alertme">Set an alert →</a></p>
+  <button type="button" class="annc-x" id="anncX" aria-label="Dismiss announcement">×</button>
+</div>
+
+<header class="fnav">
+  <a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
+  <nav class="fnav-mid" aria-label="Who are you?">
+    <a href="#top" data-side="search" aria-current="true">I’m looking for a home</a>
+    <a href="#top" data-side="list">I have a home to let</a>
+  </nav>
+  <div class="fnav-right">
+    <a href="signup.html" class="btn btn-primary fnav-cta" id="navPrimary">Sign up</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <button class="menu-toggle round" id="menuToggle" aria-expanded="false" aria-controls="menuLinks">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <div class="menu-links" id="menuLinks" inert>
+        <a href="#homes">Homes</a>
+        <a href="#map">The map</a>
+        <a href="#hoods">Neighbourhoods</a>
+        <a href="#why">Why StayOs</a>
+        <a href="#tools">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#moveout">Moving out</a>
+        <a href="#faq">FAQ</a>
+        <a href="login.html" id="navLogin">Log in</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero: promise + one CTA, real inventory floating around it -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div class="live-pill"><i aria-hidden="true"></i>Live in Bengaluru’s 560 pincodes<span class="lp-more">&nbsp;· more cities soon</span></div>
+      <div class="eyebrow">Rooms · Flats · Move-outs<span class="eb-more"> · Zero brokerage</span></div>
+      <h1 class="mh mh-xl"><span class="a">Your next home is</span><span class="b">someone's move-out</span></h1>
+      <p class="lead">Rooms and flats across Bengaluru from owners, and leases from tenants moving out, on one map. See the monthly total, the house rules and the nearest hospital before you visit, then talk to the person with the keys.</p>
+      <div class="flow" id="flow">
+        <div class="flow-tabs" role="tablist" aria-label="What do you want to do?">
+          <button type="button" role="tab" id="tabSearch" aria-controls="panelSearch" aria-selected="true" data-flow="search" data-icon="search">Search properties</button>
+          <button type="button" role="tab" id="tabList" aria-controls="panelList" aria-selected="false" data-flow="list" data-icon="key">List property</button>
+        </div>
+        <div class="flow-panel" id="panelSearch" role="tabpanel" aria-labelledby="tabSearch">
+          <form class="hero-search" id="heroSearch" role="search">
+        <label class="input pill-input" data-icon="search"><span class="visually-hidden">Area, society or landmark</span><input id="loc" type="text" placeholder="Search a Bengaluru area, society or landmark" autocomplete="off"></label>
+        <button class="btn btn-primary btn-lg" type="submit" data-icon="arrowRight" data-icon-end>Find homes</button>
+      </form>
+          <p class="hero-alt hero-near">Know where you work or study? <a class="text-link" href="dashboard.html?mode=search&near=1">See homes by distance from it →</a></p>
+        </div>
+        <div class="flow-panel" id="panelList" role="tabpanel" aria-labelledby="tabList" hidden>
+          <p class="flow-lead">Own a home, or moving out early? Pin it on the map and hear from renters directly, with zero brokerage.</p>
+          <ol class="flow-steps">
+            <li><b>1</b>Pin it and add photos room by room</li>
+            <li><b>2</b>Set rent, charges and who can stay</li>
+            <li><b>3</b>Open visiting hours, accept the visits you want</li>
+          </ol>
+          <div class="flow-cta"><a class="btn btn-pink btn-lg" href="signup.html?role=landlord" id="listLink" data-icon="arrowRight" data-icon-end>Start listing</a><a class="text-link" href="dashboard.html?mode=list" id="manageLink">Manage my listings →</a></div>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats" aria-label="StayOs at a glance"></div>
+    </div>
+    <div class="hero-tiles" id="heroTiles" aria-label="A few homes on StayOs"></div>
+  </section>
+
+  <!-- Inventory: map + cards -->
+  <!-- Homes: shortlist cards in a soft cocoa room -->
+  <section class="sec" id="homes">
+    <div class="homes-room">
+      <div class="homes-head">
+        <div>
+          <h2 class="fh"><span>What you see</span><em>is what you rent</em></h2>
+          <p class="fh-sub">Across Bengaluru: a room in a shared flat, a whole flat, or a lease someone is handing over. Photos sorted room by room.</p>
+        </div>
+        <div class="homes-arrows">
+          <button class="round fround" id="prev" aria-label="Previous homes" data-icon="arrowLeft" data-icon-size="20"></button>
+          <button class="round fround" id="next" aria-label="Next homes" data-icon="arrowRight" data-icon-size="20"></button>
+        </div>
+      </div>
+      <div class="homes-controls">
+        <div class="chips-row" id="cities" aria-label="Cities"></div>
+        <div class="chips-row" id="filters" aria-label="Filter by type">
+          <button class="chip on" data-filter="all">All</button>
+          <button class="chip" data-filter="room">Rooms</button>
+          <button class="chip" data-filter="flat">Flats</button>
+          <button class="chip" data-filter="move">Move-outs</button>
+        </div>
+      </div>
+      <div class="hcarousel" id="grid" aria-label="Homes"></div>
+      <div class="grid-empty" id="gridEmpty" hidden>No homes of this type in this city yet. Try another city or filter.</div>
+      <div class="homes-foot">
+        <span class="hcount" id="viewCount" aria-live="polite"></span>
+        <a class="btn btn-primary btn-lg" href="dashboard.html" data-icon="arrowRight" data-icon-end>See every home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map: every home, pinned -->
+  <section class="sec" id="map" style="padding-top:0">
+    <div class="contain cocoa">
+      <div class="inner">
+        <h2 class="mh on-dark"><span class="a">Every home,</span><span class="b">pinned where it is</span></h2>
+        <p class="lead on-dark">The owner or tenant drops the pin on the building itself. Pick a home and the map draws the road route to its nearest hospital, medical store, grocery store, police station and more.</p>
+        <div class="map-shell" id="mapShell" style="margin-top:var(--space-8)">
+          <div id="lmap" aria-label="Map of available homes"></div>
+          <div class="map-hint" id="mapHint">Click the map, then scroll to zoom</div>
+          <div class="legend map-legend" aria-hidden="true">
+            <span><i style="background:var(--neon-lime);box-shadow:inset 0 0 0 1.5px var(--fg)"></i>Move-out</span>
+            <span><i style="background:#B79BFF;box-shadow:inset 0 0 0 1.5px var(--fg)"></i>Room</span>
+            <span><i style="background:var(--neon-cyan);box-shadow:inset 0 0 0 1.5px var(--fg)"></i>Full flat</span>
+            <span><i class="lg-flag"></i>Flagged</span>
+          </div>
+        </div>
+        <div class="center" style="margin-top:var(--space-6)">
+          <a class="btn btn-cyan" href="dashboard.html" data-icon="map">Open the full map</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse by place -->
+  <section class="sec" id="hoods">
+    <div class="wrap">
+      <h2 class="mh"><span class="a">Explore by</span><span class="b">neighbourhood</span></h2>
+      <p class="lead">Start with a Bengaluru neighbourhood you know. Each card opens the map on that area.</p>
+      <div class="hood-row" id="hoodRow" aria-label="Neighbourhoods"></div>
+      <div class="hood-nav">
+        <button class="round" id="hoodPrev" aria-label="Previous neighbourhoods" data-icon="arrowLeft" data-icon-size="20"></button>
+        <span id="hoodCount" aria-live="polite"></span>
+        <button class="round" id="hoodNext" aria-label="Next neighbourhoods" data-icon="arrowRight" data-icon-size="20"></button>
+      </div>
+      <div class="hood-stats" id="hoodStats" data-reveal="stagger"></div>
+    </div>
+  </section>
+
+  <!-- Not listed yet: set an alert -->
+  <section class="sec" id="alertme">
+    <div class="wait">
+      <div>
+        <span class="tag">Not listed yet?</span>
+        <h2 class="mh mh-left"><span class="a">Didn’t find it?</span><span class="b">We’ll tell you first.</span></h2>
+        <p class="lead">Tell us the area, the size and your budget. When a home like that goes live, it’s waiting for you in Saved with a New tag.</p>
+        <ul class="wait-facts">
+          <li>Every new listing is checked against your alert</li>
+          <li>Pause or delete it whenever you like</li>
+          <li>No phone number, no spam</li>
+        </ul>
+      </div>
+      <form class="wait-form" id="waitForm" novalidate>
+        <div class="field wide"><label for="wArea">Area, society or pincode</label><span class="input" data-icon="pin"><input id="wArea" name="area" type="text" maxlength="40" autocomplete="off" placeholder="e.g. HSR Layout"></span></div>
+        <div class="field"><label for="wSize">Home</label><span class="input"><select id="wSize" name="size"><option value="any">Any home</option><option value="room">Room in a shared flat</option><option>1 RK</option><option>1 BHK</option><option>2 BHK</option><option value="3 BHK+">3 BHK or bigger</option></select></span></div>
+        <div class="field"><label for="wRent">Rent up to ₹</label><span class="input"><input id="wRent" name="maxRent" type="number" inputmode="numeric" min="1000" step="500" placeholder="25000"></span></div>
+        <div class="wf-foot"><button class="btn btn-dark btn-lg" type="submit" data-icon="bell">Alert me</button><p class="wf-err" id="wErr" role="alert" hidden></p></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Positioning by contrast -->
+  <section class="marquee" aria-label="How StayOs is different">
+    <div class="line them" aria-hidden="true"><div class="track">
+      <span>Others send you to <em>a broker</em></span><span>Others send you to <em>a broker</em></span><span>Others send you to <em>a broker</em></span><span>Others send you to <em>a broker</em></span>
+    </div></div>
+    <div class="line us"><div class="track">
+      <span>We put you through to <em>the person with the keys.</em></span><span aria-hidden="true">We put you through to <em>the person with the keys.</em></span><span aria-hidden="true">We put you through to <em>the person with the keys.</em></span><span aria-hidden="true">We put you through to <em>the person with the keys.</em></span>
+    </div></div>
+  </section>
+
+  <!-- What StayOs shows you: three cards drive a live map -->
+  <section class="sec feat" id="why">
+    <div class="wrap feat-grid">
+      <div class="feat-copy">
+        <h2 class="mh mh-left"><span class="a">Renting, minus</span><span class="b">the guesswork</span></h2>
+        <p class="lead feat-lead">Three things StayOs shows you before you spend a Saturday on visits.</p>
+        <div class="feat-cards" id="featCards" role="tablist" aria-label="What StayOs shows you">
+          <button type="button" class="fcard" role="tab" id="feat0" aria-controls="featStage" aria-selected="true" data-feat="0" style="--fc: var(--poli-purple-500); --fc-ink: var(--white); --er: var(--fg); --eb: var(--fg)">
+            <span class="fc-txt"><b>Every pin is a real home</b><small>Dropped by the owner or tenant on the building itself, with the rent and the day it’s free.</small></span>
+            <span class="fc-ico" aria-hidden="true" data-icons="home home home home"></span>
+            <i class="fc-bar" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="fcard" role="tab" id="feat1" aria-controls="featStage" aria-selected="false" data-feat="1" style="--fc: var(--neo-paccha-500); --fc-ink: var(--black); --er: var(--fg); --eb: var(--fg)">
+            <span class="fc-txt"><b>One trip, several homes</b><small>Book visiting slots back to back, then follow the road route from one home to the next.</small></span>
+            <span class="fc-ico" aria-hidden="true" data-icons="pin route pin route pin"></span>
+            <i class="fc-bar" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="fcard" role="tab" id="feat2" aria-controls="featStage" aria-selected="false" data-feat="2" style="--fc: #1AFFA0; --fc-ink: var(--black); --er: var(--fg); --eb: var(--fg)">
+            <span class="fc-txt"><b>The neighbourhood, measured</b><small>Road distance to the nearest hospital, grocery, mall, police station and more, within 5 km.</small></span>
+            <span class="fc-ico" aria-hidden="true" data-icons="cross cart bag police utensils"></span>
+            <i class="fc-bar" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="feat-stage" id="featStage" role="tabpanel" aria-labelledby="feat0">
+        <div id="featMap" role="img" aria-label="Map of homes in HSR Layout and Koramangala"></div>
+        <div class="feat-cap" id="featCap" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof: the work behind every listing, in numbers -->
+  <section class="sec" id="proof">
+    <div class="wrap">
+      <h2 class="mh"><span class="a">A lot is checked before</span><span class="b">you spend a Saturday</span></h2>
+      <p class="lead">Numbers that come from how StayOs works, not from a marketing slide.</p>
+      <div class="proof-grid" data-reveal="stagger">
+        <div class="ptile"><b data-count="0" data-prefix="₹">₹0</b><span>brokerage, for renters and for owners</span><em>You talk to the owner or the tenant moving out, never an agent.</em></div>
+        <div class="ptile"><b data-count="7" id="pCats">7</b><span>kinds of essentials measured by road around each home</span><em>Hospital, medical store, grocery, food, mall, police and fire station, within 5 km.</em></div>
+        <div class="ptile"><b data-count="30" id="pDays">30<small> days</small></b><span>before a listing nobody renews leaves search</span><em>So the homes you see are homes that are still free.</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools for each side: reviews, alerts, compare, flags; private numbers, listing status, visits -->
+  <section class="sec tools" id="tools">
+    <div class="wrap">
+      <h2 class="mh"><span class="a">Tools that keep it</span><span class="b">honest on both sides</span></h2>
+      <p class="lead">Everything a renter needs to choose with confidence, and everything an owner needs to stay in control.</p>
+
+      <div class="tools-group">
+        <div class="tg-head"><span class="tag lavender">For renters</span><a class="text-link" href="dashboard.html?mode=search">Start searching →</a></div>
+        <div class="tools-grid">
+          <a class="tool" href="dashboard.html?mode=search" style="--tc: var(--neo-paccha-500)">
+            <div class="tool-ui ui-rate" aria-hidden="true">
+              <strong>4.5</strong>
+              <span class="ui-stars"><i></i><i></i><i></i><i></i><i class="half"></i></span>
+              <small>12 reviews · all after confirmed visits</small>
+              <p>“Matched the photos. Owner explained every charge.”</p>
+            </div>
+            <h3>Reviews from people who visited</h3>
+            <p>Only renters whose visit was confirmed can rate the home and the lister. No drive-by ratings.</p>
+          </a>
+          <a class="tool" href="dashboard.html?mode=search&amp;view=saved" style="--tc: var(--poli-purple-500)">
+            <div class="tool-ui ui-alert" aria-hidden="true">
+              <div class="ua-chip"><span class="ua-bell"></span><b>1 BHK in HSR under ₹25K</b><em>2 new</em></div>
+              <div class="ua-row"><i>New</i><span>1 BHK near BDA complex</span><b>₹22,000</b></div>
+              <div class="ua-row"><i>New</i><span>Sunny 1 BHK, sector 2</span><b>₹24,500</b></div>
+            </div>
+            <h3>Alerts for the home you want</h3>
+            <p>Say “1 BHK under ₹25K in HSR”. When a home like that goes live, it’s waiting in Saved with a New tag.</p>
+          </a>
+          <a class="tool" href="dashboard.html?mode=search" style="--tc: #1AFFA0">
+            <div class="tool-ui ui-cmp" aria-hidden="true">
+              <div class="uc-row uc-h"><span></span><b>HSR</b><b>BTM</b><b>Kora</b></div>
+              <div class="uc-row"><span>Rent</span><b>₹22K</b><b class="best">₹18.5K</b><b>₹28K</b></div>
+              <div class="uc-row"><span>Rating</span><b>4.0</b><b class="best">4.5</b><b>—</b></div>
+              <div class="uc-row"><span>Hospital</span><b>300 m</b><b class="best">80 m</b><b>200 m</b></div>
+            </div>
+            <h3>Compare up to three homes</h3>
+            <p>Rent, monthly total, deposit, rules, ratings and the nearest hospital, side by side. The best in each row is marked.</p>
+          </a>
+          <a class="tool" href="dashboard.html?mode=search" style="--tc: #FF5A5A">
+            <div class="tool-ui ui-flag" aria-hidden="true">
+              <span class="uf-pin">₹14.5K<i>!</i></span>
+              <span class="uf-note">Flagged by 2 visitors · Fake listing</span>
+            </div>
+            <h3>Warnings you can see on the map</h3>
+            <p>After a visit, renters can flag a listing as suspicious or fake. The warning shows right on its pin.</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="tools-group">
+        <div class="tg-head"><span class="tag blush">For owners &amp; tenants moving out</span><a class="text-link" href="dashboard.html?mode=list&amp;new=1" id="toolsList">List a property →</a></div>
+        <div class="tools-grid three">
+          <a class="tool" href="dashboard.html?mode=list&amp;new=1" style="--tc: var(--neo-paccha-500)">
+            <div class="tool-ui ui-phone" aria-hidden="true">
+              <div class="up-num locked"><span class="up-lock"></span>+91 98••• •••45</div>
+              <span class="up-arrow">Visit confirmed</span>
+              <div class="up-num open"><span class="up-ok"></span>+91 98450 12345</div>
+            </div>
+            <h3>Your number stays private</h3>
+            <p>Renters see a masked number. It shows in full only to visitors whose visit you confirm, so no cold calls.</p>
+          </a>
+          <a class="tool" href="dashboard.html?mode=list" style="--tc: var(--green)">
+            <div class="tool-ui ui-life" aria-hidden="true">
+              <div class="ul-pills"><span class="on"><i></i>Live</span><span>Paused</span><span>Rented</span></div>
+              <div class="ul-warn">Expires in 5 days <b>Renew</b></div>
+            </div>
+            <h3>Pause, mark rented, renew</h3>
+            <p>Hide a home while you’re away, mark it rented in one tap, and renew every 30 days so search stays fresh.</p>
+          </a>
+          <a class="tool" href="dashboard.html?mode=list&amp;view=visits" style="--tc: var(--poli-purple-500)">
+            <div class="tool-ui ui-visit" aria-hidden="true">
+              <div class="uv-date"><b>SAT</b><strong>14</strong></div>
+              <div class="uv-txt"><b>Priya wants to visit</b><small>11:00 am · 30 min</small></div>
+              <div class="uv-acts"><span class="yes">Accept</span><span>Decline</span></div>
+            </div>
+            <h3>Visits on your terms</h3>
+            <p>Set visiting hours. Renters request a slot, you accept or decline, and clashing requests clear themselves.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Both sides of the lease -->
+  <section class="sec" id="how" style="padding-top:0">
+    <div class="contain sunk">
+      <div class="inner">
+        <h2 class="mh"><span class="a">One platform,</span><span class="b">both sides of the lease</span></h2>
+        <div class="sides">
+          <div>
+            <span class="tag lavender">For renters</span>
+            <h3 class="side-title">Looking for a room or flat</h3>
+            <ol class="steps">
+              <li class="step"><b>01</b><div><h4>Start from your office or college</h4><p>Add where you work or study and see homes sorted by distance, with the commute drawn on the map.</p></div></li>
+              <li class="step"><b>02</b><div><h4>Shortlist and compare</h4><p>Check the monthly total, rules, photos and reviews, compare up to three homes, and set an alert for the ones not listed yet.</p></div></li>
+              <li class="step"><b>03</b><div><h4>Book a visit, move in</h4><p>Pick a slot from their visiting hours. Once it’s confirmed, their number unlocks. Move in without paying brokerage.</p></div></li>
+            </ol>
+            <a href="#homes" class="btn btn-primary" data-icon="arrowRight" data-icon-end>Find homes</a>
+          </div>
+          <div>
+            <span class="tag blush">For owners and tenants moving out</span>
+            <h3 class="side-title">Filling a room or flat</h3>
+            <ol class="steps">
+              <li class="step"><b>01</b><div><h4>Pin it and show it</h4><p>Drop the pin on your building, pick the size, from a 1 RK to a penthouse, and add photos room by room.</p></div></li>
+              <li class="step"><b>02</b><div><h4>Set your terms upfront</h4><p>Rent, deposit, maintenance, notice period, lock-in and who can stay. Fewer questions later.</p></div></li>
+              <li class="step"><b>03</b><div><h4>Choose who moves in</h4><p>Accept the visits you want, share your number only with them, and mark the home rented when the keys change hands.</p></div></li>
+            </ol>
+            <a href="signup.html?role=landlord" class="btn btn-pink" id="listLink2">List a property</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The one policy that matters: move-out handover -->
+  <section class="sec" id="moveout" style="padding-top:0">
+    <div class="contain emerald-panel">
+      <div class="inner mo-grid">
+        <div>
+          <span class="tag butter">Moving out</span>
+          <h2 class="mh mh-left on-dark"><span class="a">Leaving before your lease ends?</span><span class="b">Hand it over instead.</span></h2>
+          <a href="signup.html?role=tenant" class="btn btn-pink btn-lg" id="moveLink" data-icon="key">List my move-out</a>
+        </div>
+        <div class="mo-card">
+          <p>Breaking a lease early can cost you a notice period or part of your deposit. List your room or flat as a move-out, find someone to take it over, and agree the handover with your landlord.</p>
+          <div class="tl-item"><span class="tl-dot">1</span><div><strong>Your move-out goes on the map</strong><span>Photos, rent, charges and the date you leave</span></div></div>
+          <div class="tl-item"><span class="tl-dot">2</span><div><strong>Renters message you</strong><span>Including people searching from offices nearby</span></div></div>
+          <div class="tl-item"><span class="tl-dot">3</span><div><strong>They visit, your landlord agrees</strong><span>Get your landlord’s okay on the new tenant</span></div></div>
+          <div class="tl-item"><span class="tl-dot">4</span><div><strong>Keys handed over</strong><span>They move in, you move on</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="mh"><span class="a">Good</span><span class="b">to know</span></h2>
+      <div class="faq">
+        <details open>
+          <summary>Is StayOs free to use?</summary>
+          <p>Yes. Searching, messaging and listing are free. Nobody pays brokerage, whether you’re renting or listing.</p>
+        </details>
+        <details>
+          <summary>Can I list my room if I'm a tenant, not the owner?</summary>
+          <p>Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.</p>
+        </details>
+        <details>
+          <summary>What does the monthly total include?</summary>
+          <p>The rent plus every monthly charge the lister adds, such as maintenance, a cook’s share or club fees. One-time costs like the deposit or a society move-in fee are shown separately, along with the notice period and lock-in.</p>
+        </details>
+        <details>
+          <summary>How are distances to hospitals and shops worked out?</summary>
+          <p>We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.</p>
+        </details>
+        <details>
+          <summary>When do I see the owner’s phone number?</summary>
+          <p>Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.</p>
+        </details>
+        <details>
+          <summary>Who can leave a review?</summary>
+          <p>Only renters whose visit was confirmed and has already happened. They rate the home and the lister separately, so every rating comes from someone who’s been inside.</p>
+        </details>
+        <details>
+          <summary>Can StayOs tell me when a new home comes up?</summary>
+          <p>Yes. Set an alert with an area, a home size and your budget, like a 1 BHK under ₹25K in HSR. Homes that match show up in Saved → Alerts with a New tag, and you can turn on browser notifications.</p>
+        </details>
+        <details>
+          <summary>What happens when my home is rented?</summary>
+          <p>Mark it rented and it leaves search straight away; anyone with an upcoming visit is told. You can relist it later. Listings you don’t update for 30 days expire, so renters only see homes that are really free.</p>
+        </details>
+        <details>
+          <summary>How do I know where the home is?</summary>
+          <p>The owner or tenant pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.</p>
+        </details>
+        <details>
+          <summary>Which cities are you in?</summary>
+          <p>Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting with 560, and listings outside it can’t be published yet. More cities are coming soon.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot foot-big">
+  <div class="wrap">
+    <div class="fb-top">
+      <h2 class="fb-line">Your next home,<em>straight from the keys.</em></h2>
+      <nav class="fb-cols" aria-label="Footer">
+        <div><span class="fb-h">For renters</span><a href="dashboard.html?mode=search">Explore homes</a><a href="dashboard.html?mode=search&amp;view=visits">My visits</a><a href="dashboard.html?mode=search&amp;view=saved">Saved &amp; alerts</a><a href="#hoods">Neighbourhoods</a></div>
+        <div><span class="fb-h">For owners &amp; movers</span><a href="dashboard.html?mode=list&amp;new=1" id="footList">List a property</a><a href="dashboard.html?mode=list&amp;view=visits">Visit requests</a><a href="#moveout">Hand over a lease</a></div>
+        <div><span class="fb-h">StayOs</span><a href="#tools">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="login.html">Log in</a></div>
+      </nav>
+    </div>
+    <div class="fb-mark" aria-hidden="true">Stay<i>Os</i></div>
+    <div class="foot-bottom"><span>© 2026 StayOs</span><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><span class="live"><i aria-hidden="true"></i>Live in Bengaluru · more cities soon</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/auth.js?v=68"></script>
+<script src="assets/shared.js?v=68"></script>
+<script src="assets/data.js?v=68"></script>
+<script src="assets/nearby.js?v=68"></script>
+<script>
+  injectRoomSymbol();
+  hydrateIcons();
+  const user = Auth.current();
+  const LISTINGS = Data.listings(user?.email);
+
+  // Announcement bar: shown until dismissed; the nav floats below it while it's on screen
+  (() => {
+    const bar = document.getElementById('annc');
+    if (!bar || Store.get('stayos.annc.alerts')) return;
+    bar.hidden = false;
+    document.body.classList.add('has-annc');
+    const fit = () => document.documentElement.style.setProperty('--annc-h', bar.offsetHeight + 'px');
+    fit(); addEventListener('resize', fit);
+    document.getElementById('anncX').addEventListener('click', () => {
+      Store.set('stayos.annc.alerts', 1);
+      bar.hidden = true;
+      document.body.classList.remove('has-annc');
+    });
+  })();
+
+  // Not listed yet: create a real alert, the same one the dashboard makes
+  (() => {
+    const form = document.getElementById('waitForm');
+    if (!form) return;
+    enhanceSelects(form);
+    attachSuggest(form.elements.area, () => placeOptions(LISTINGS).filter(o => o.type === 'area'), o => { form.elements.area.value = o.label; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements, err = document.getElementById('wErr');
+      const area = f.area.value.trim(), size = f.size.value, maxRent = +f.maxRent.value > 0 ? Math.round(+f.maxRent.value) : null;
+      if (!area && size === 'any' && !maxRent) { err.textContent = 'Add an area, a home size or a budget.'; err.hidden = false; return; }
+      const a = user && Data.addAlert(user.email, { area, size, maxRent, notify: false });
+      if (!a) { err.textContent = 'Couldn’t save the alert. Your browser is blocking storage.'; err.hidden = false; return; }
+      const n = LISTINGS.filter(l => Data.alertMatches(a, l)).length;
+      const what = [size === 'any' ? 'Homes' : size === 'room' ? 'Rooms' : size, area && `in ${area}`, maxRent && `under ₹${maxRent.toLocaleString('en-IN')}`].filter(Boolean).join(' ');
+      form.innerHTML = `<div class="wf-done" role="status"><span class="tag mint">Alert set</span><b>${esc(what)}</b><p>${n ? `${n} home${n === 1 ? ' already matches' : 's already match'}. ` : ''}New ones show up in Saved → Alerts with a New tag.</p><a class="btn btn-orange" href="dashboard.html?mode=search&amp;view=saved&amp;stab=alerts">See my alerts</a></div>`;
+    });
+  })();
+
+  // Signed-in visitors go straight to their dashboard
+  if (user) {
+    Object.assign(document.getElementById('navPrimary'), { textContent: 'Dashboard', href: 'dashboard.html' });
+    Object.assign(document.getElementById('navLogin'), { textContent: 'Dashboard', href: 'dashboard.html' });
+    document.getElementById('listLink').href = 'dashboard.html?mode=list&new=1&as=landlord';
+    document.getElementById('listLink2').href = 'dashboard.html?mode=list&new=1&as=landlord';
+    document.getElementById('moveLink').href = 'dashboard.html?mode=list&new=1&as=tenant';
+  }
+
+  // Floating menu capsule
+  const menu = document.getElementById('menu');
+  const menuToggle = document.getElementById('menuToggle');
+  const menuLinks = document.getElementById('menuLinks');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menuLinks.inert = !open;
+    menuToggle.setAttribute('aria-expanded', open);
+  }
+  menuToggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menuLinks.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
+
+  // Hero tiles: real inventory around the headline, each opens its listing
+  document.getElementById('heroTiles').innerHTML = ['s1', 's7', 's4', 's9'].map(id => {
+    const l = SAMPLE_LISTINGS.find(x => x.id === id);
+    return `<a class="tile" href="dashboard.html?listing=${l.id}" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month"><div class="ph">${listingArt(l)}${locPill(l.area)}</div>
+      <div class="figcap"><span>${esc(l.kind)}</span><b>${fmtRentShort(l.rent)}/mo</b></div></a>`;
+  }).join('');
+
+  // FAQ answers slide open and closed
+  document.querySelectorAll('.faq details').forEach(d => {
+    const answer = d.querySelector('p');
+    d.querySelector('summary').addEventListener('click', e => {
+      if (!MOTION) return;
+      e.preventDefault();
+      if (d.open) {
+        const anim = answer.animate([{ height: answer.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 220, easing: 'ease-out' });
+        anim.onfinish = () => { d.open = false; };
+      } else {
+        d.open = true;
+        answer.animate([{ height: '0px', opacity: 0 }, { height: answer.offsetHeight + 'px', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(0,0,.2,1)' });
+      }
+    });
+  });
+
+  if (matchMedia('(max-width: 520px)').matches) document.getElementById('loc').placeholder = 'Area, society or landmark';
+  // ---- Header: "I'm looking" / "I have a home" switch the hero to that flow ----
+  const sideLinks = document.querySelectorAll('.fnav-mid [data-side]');
+  sideLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(`.flow-tabs [data-flow="${a.dataset.side}"]`).click();
+    window.scrollTo({ top: 0, behavior: MOTION ? 'smooth' : 'auto' });
+  }));
+  const markSide = side => sideLinks.forEach(a => a.setAttribute('aria-current', String(a.dataset.side === side)));
+
+  // ---- What StayOs shows you: three cards drive a small live map ----
+  (function features() {
+    const section = document.getElementById('why'), cards = [...document.querySelectorAll('#featCards .fcard')];
+    // Card icon rows
+    cards.forEach(c => { const box = c.querySelector('.fc-ico'); box.innerHTML = box.dataset.icons.split(' ').map(n => (n === 'route' ? '<i class="dots"></i>' : icon(n, 20))).join(''); });
+    const fmap = L.map('featMap', { ...MAP_OPTS, zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false });
+    addTiles(fmap);
+    fmap.setView([12.925, 77.63], 13, { animate: false });
+    let layer = L.layerGroup().addTo(fmap), idx = 0, run = 0, timer = null, started = false;
+    const MS = 8000;
+    section.style.setProperty('--feat-ms', MS + 'ms');
+    const cap = document.getElementById('featCap');
+    const tag = (latlng, html, cls = '', dir = 'top', delay = 0, offset = [0, -26]) =>
+      L.tooltip({ permanent: true, direction: dir, className: 'ftag ' + cls, offset, interactive: false }).setLatLng(latlng).setContent(`<span style="--d:${delay}ms">${html}</span>`).addTo(layer);
+    const homeDot = (l, z = 600) => L.marker([l.lat, l.lng], { icon: L.divIcon({ className: 'pin-wrap', iconSize: [0, 0], html: `<div class="home-dot">${icon('home', 18)}</div>` }), zIndexOffset: z, keyboard: false, interactive: false }).addTo(layer);
+    const near = (lat, lng, km) => LISTINGS.filter(l => Nearby.distance(lat, lng, l.lat, l.lng) < km * 1000);
+    const frame = pts => { fmap.invalidateSize(); flyToBounds(fmap, L.latLngBounds(pts), { padding: [70, 70], maxZoom: 15, duration: 1 }); };
+    const HSR = [12.9116, 77.6474];
+
+    const scenes = [
+      // Live homes around HSR Layout and Koramangala
+      function () {
+        const homes = near(...HSR, 7).slice(0, 8);
+        if (!homes.length) return;
+        homes.forEach((l, i) => L.marker([l.lat, l.lng], { icon: pinIcon(l), keyboard: false, interactive: false, zIndexOffset: i }).addTo(layer));
+        // Label three homes spread west to east so the labels never overlap
+        const byLng = [...homes].sort((a, b) => a.lng - b.lng);
+        const spread = [byLng[0], byLng[Math.floor(byLng.length / 2)], byLng[byLng.length - 1]].filter((l, i, arr) => arr.indexOf(l) === i);
+        const say = l => (l.moveOut ? `Move-out<small>Take over the lease · ${fmtRentShort(l.rent)}/mo</small>`
+          : isAvailableNow(l.from) ? `Available now<small>${esc(kindLabel(l))} · ${fmtRentShort(l.rent)}/mo</small>`
+          : `Free from ${esc(fmtDate(l.from))}<small>${esc(kindLabel(l))} · ${fmtRentShort(l.rent)}/mo</small>`);
+        // Edge homes get labels pointing inward, so nothing spills off the map
+        const place = [['right', [16, -18], 'white'], ['top', [0, -26], 'paccha'], ['left', [-16, -18], '']];
+        spread.forEach((l, i) => { const [dir, off, cls] = place[spread.length === 3 ? i : i * 2]; tag([l.lat, l.lng], say(l), l.moveOut ? 'paccha' : cls, dir, 300 + i * 250, off); });
+        cap.textContent = `${homes.length} homes pinned around HSR Layout and Koramangala`;
+        frame(homes.map(l => [l.lat, l.lng]));
+      },
+      // A visit day: three homes, in order, with the road route between them
+      async function (my) {
+        const pick = ['s1', 's4', 's3'].map(id => LISTINGS.find(l => l.id === id)).filter(Boolean);
+        const homes = pick.length === 3 ? pick : near(...HSR, 6).slice(0, 3);
+        if (homes.length < 2) return;
+        const times = ['10:30 am', '11:30 am', '12:30 pm'], cls = ['', 'paccha', 'mint'];
+        homes.forEach((l, i) => { homeDot(l); tag([l.lat, l.lng], `Home ${i + 1}<small>${i === 0 ? 'Visited ✓' : times[i]}</small>`, cls[i], 'top', 200 + i * 250); });
+        cap.textContent = 'Saturday: three visits, one route';
+        frame(homes.map(l => [l.lat, l.lng]));
+        await wait(1100);
+        for (let i = 0; i < homes.length - 1; i++) {
+          if (my !== run) return;
+          let coords = [[homes[i].lat, homes[i].lng], [homes[i + 1].lat, homes[i + 1].lng]];
+          try { const r = await Nearby.route(homes[i], homes[i + 1], 'drive'); coords = [coords[0], ...r.coords, coords[1]]; } catch { /* straight line */ }
+          if (my !== run) return;
+          Nearby.animateRoute(fmap, coords, i ? '#1AFFA0' : '#D4FF1F').addTo(layer);
+          await wait(MOTION ? 1500 : 0);
+        }
+      },
+      // One home and what's around it
+      async function (my) {
+        const home = LISTINGS.find(l => l.id === 's1') || near(...HSR, 3)[0];
+        if (!home) return;
+        homeDot(home, 900);
+        tag([home.lat, home.lng], 'Your home', 'dark', 'bottom', 150, [0, 22]);
+        cap.textContent = 'Finding what’s nearby…';
+        fmap.invalidateSize();
+        flyTo(fmap, [home.lat, home.lng], 15, 1);
+        let data = null;
+        try { data = await Nearby.places(home.lat, home.lng); } catch { /* shown below */ }
+        if (my !== run) return;
+        if (!data) { cap.textContent = 'Map services are busy. Open any home to see what’s nearby.'; return; }
+        const picks = ['hospital', 'grocery', 'mall', 'police', 'food'].map(k => ({ c: Nearby.CATS.find(c => c.key === k), pl: data.lists[k]?.[0] })).filter(x => x.c && x.pl);
+        const cls = { hospital: '', grocery: 'white', mall: 'paccha', police: 'dark', food: 'mint' };
+        const pts = [[home.lat, home.lng]];
+        picks.forEach(({ c, pl }, i) => {
+          pts.push([pl.lat, pl.lng]);
+          L.marker([pl.lat, pl.lng], { icon: Nearby.catIcon(c), keyboard: false, interactive: false }).addTo(layer);
+          Nearby.animateRoute(fmap, [[home.lat, home.lng], [pl.lat, pl.lng]], c.color, { delay: 600 + i * 220 }).addTo(layer);
+          // Labels sit in a ring around the home, so places a few metres apart don't stack
+          const ang = [-150, -90, -30, 30, 150][i] * Math.PI / 180, R = 130;
+          tag([home.lat, home.lng], `${esc(c.label)}<small>${Nearby.fmtDist(pl.dist)} away</small>`, cls[c.key], 'center', 900 + i * 220, [Math.cos(ang) * R * 1.25, Math.sin(ang) * R]);
+        });
+        cap.textContent = picks.length ? 'Nearest essentials, measured from the front door' : 'Nothing found nearby';
+        // Keep the ring of labels in view: frame the places, but not closer than street level
+        fmap.invalidateSize();
+        flyToBounds(fmap, L.latLngBounds(pts).pad(0.2), { padding: [150, 150], maxZoom: 15, duration: 1 });
+      },
+    ];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    function show(i, user) {
+      idx = i;
+      const my = ++run;
+      cards.forEach((c, n) => c.setAttribute('aria-selected', String(n === i)));
+      document.getElementById('featStage').setAttribute('aria-labelledby', 'feat' + i);
+      layer.eachLayer(l => l.stop?.());
+      layer.remove();
+      layer = L.layerGroup().addTo(fmap);
+      cap.textContent = '';
+      scenes[i](my);
+      // Restart the progress bar
+      section.classList.remove('cycling'); void section.offsetWidth;
+      if (started && MOTION) section.classList.add('cycling');
+      clearTimeout(timer);
+      if (started && MOTION && !user) timer = setTimeout(() => !section.classList.contains('paused') && show((idx + 1) % cards.length), MS);
+      else if (started && MOTION) timer = setTimeout(() => show((idx + 1) % cards.length), MS * 1.5);
+    }
+    cards.forEach((c, n) => c.addEventListener('click', () => show(n, true)));
+    document.getElementById('featCards').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const n = (idx + (e.key === 'ArrowDown' ? 1 : cards.length - 1)) % cards.length;
+      show(n, true);
+      cards[n].focus();
+    });
+    // Pause while the pointer is over the section; resume with a fresh cycle
+    section.addEventListener('mouseenter', () => { section.classList.add('paused'); clearTimeout(timer); });
+    section.addEventListener('mouseleave', () => { section.classList.remove('paused'); if (started && MOTION) show(idx); });
+    // Start when the section scrolls into view
+    new IntersectionObserver((entries, obs) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      started = true;
+      show(0);
+    }, { threshold: 0.35 }).observe(section);
+  })();
+
+  // Hero tabs: Search properties or List property
+  const flowTabs = document.querySelectorAll('.flow-tabs [data-flow]');
+  flowTabs.forEach(t => t.addEventListener('click', () => {
+    flowTabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    document.getElementById('panelSearch').hidden = t.dataset.flow !== 'search';
+    document.getElementById('panelList').hidden = t.dataset.flow !== 'list';
+    markSide(t.dataset.flow);
+  }));
+  document.querySelector('.flow-tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const next = [...flowTabs].find(t => t.getAttribute('aria-selected') !== 'true');
+    next.click();
+    next.focus();
+  });
+  document.getElementById('heroSearch').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = document.getElementById('loc').value.trim();
+    location.href = 'dashboard.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+  });
+
+  // Map + listing carousel
+  const lmap = L.map('lmap', { ...MAP_OPTS, scrollWheelZoom: false, dragging: !L.Browser.mobile });
+  addTiles(lmap);
+  let activeCity = 'Bengaluru';
+  enhanceMap(lmap, {
+    fit: () => { returnView = null; lmap.closePopup(); showCity(lmap, LISTINGS, activeCity); },
+    locate: btn => { returnView = null; locateMe(lmap, btn); },
+  });
+
+  wirePopups(lmap);
+
+  // The page keeps scrolling over the map until someone clicks into it
+  const mapHint = document.getElementById('mapHint');
+  lmap.on('click', () => { lmap.scrollWheelZoom.enable(); mapHint.classList.add('gone'); });
+  lmap.getContainer().addEventListener('mouseleave', () => lmap.scrollWheelZoom.disable());
+  if (L.Browser.mobile) mapHint.hidden = true;
+
+  // Clicking a card or pin zooms in on the home; closing its popup zooms back out
+  let returnView = null, flying = false;
+  const markers = {};
+  LISTINGS.forEach(l => {
+    markers[l.id] = L.marker([l.lat, l.lng], { icon: pinIcon(l), riseOnHover: true });
+    markers[l.id].on('click', () => showOnMap(l.id, false));
+  });
+  function openPopup(l) {
+    L.popup(POPUP_OPTS).setLatLng([l.lat, l.lng])
+      .setContent(popupHTML(l, `<a class="btn btn-primary btn-sm" href="dashboard.html?listing=${l.id}">View</a>`))
+      .openOn(lmap);
+  }
+  let lastPopupOpen = 0;
+  lmap.on('popupopen', () => { lastPopupOpen = Date.now(); });
+  lmap.on('popupclose', () => { const closedAt = Date.now(); setTimeout(() => {
+    if (flying || lastPopupOpen >= closedAt || !returnView) return;
+    const v = returnView;
+    returnView = null;
+    flyTo(lmap, v.center, v.zoom, 0.8);
+  }, 80); });
+  lmap.on('dragstart', () => { returnView = null; });
+
+  let filter = 'all';
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('viewCount');
+  const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+  let homesCount = 0;
+  const cardStep = () => (grid.firstElementChild?.offsetWidth || 380) + 24;
+
+  // Shortlist card: where, which home, when, what it is, who listed it, how much
+  function homeCard(l) {
+    const photos = l.photos?.length ? l.photos : null;
+    const specs = [
+      ['bed', kindLabel(l)],
+      ['sofa', l.furnishing],
+      l.deposit ? ['rupee', fmtRent(l.deposit) + ' deposit'] : null,
+      l.extra ? ['sparkle', l.extra] : null,
+    ].filter(Boolean);
+    return `<article class="hc" data-id="${l.id}" tabindex="0" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month">
+      <div class="hc-media" data-i="0">${photos ? `<img src="${photos[0]}" alt="">` : roomArt(l)}
+        <span class="hc-loc">${icon('pin')}${esc(l.area)}</span>
+        ${photos && photos.length > 1 ? `<button class="hc-next" data-next aria-label="Next photo">${icon('arrowRight')}</button><div class="hc-dots" aria-hidden="true">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
+      </div>
+      <div class="hc-strip"><em>${l.moveOut ? 'Move-out' : 'Direct'}</em> · ${l.moveOut ? 'Take over the lease' : 'Zero brokerage'} →</div>
+      <div class="hc-body">
+        <h3>${esc(l.title)}</h3>
+        <div class="hc-row">${icon('calendar')}<span>${fmtAvail(l.from)}</span></div>
+        <div class="hc-specs">${specs.map(([ic, t]) => `<span>${icon(ic)}${esc(t)}</span>`).join('')}</div>
+        <div class="hc-row">${icon('users')}<span>${listedBy(l)}</span></div>
+        <div class="hc-price"><small>Monthly rent</small><b>${fmtRent(l.rent)}</b><small>/ month</small></div>
+        <span class="hc-go" aria-hidden="true">${icon('arrowUpRight', 22)}</span>
+      </div>
+    </article>`;
+  }
+
+  function updateCount() {
+    if (!homesCount) { countEl.textContent = ''; prevBtn.disabled = nextBtn.disabled = true; return; }
+    const step = cardStep();
+    const first = Math.min(homesCount, Math.round(grid.scrollLeft / step) + 1);
+    const shown = Math.max(1, Math.floor((grid.clientWidth + 24) / step));
+    const last = Math.min(homesCount, first + shown - 1);
+    countEl.textContent = `${first === last ? first : first + '–' + last} of ${homesCount} home${homesCount === 1 ? '' : 's'} in ${activeCity}`;
+    prevBtn.disabled = grid.scrollLeft <= 4;
+    nextBtn.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+  }
+
+  // Cards show the chosen city and type; the map shows every pin of that type
+  let lastIds = '';
+  function renderListings() {
+    const items = LISTINGS.filter(l => matchesFilter(l, filter));
+    LISTINGS.forEach(l => {
+      const m = markers[l.id], on = items.includes(l);
+      if (on && !lmap.hasLayer(m)) m.addTo(lmap);
+      if (!on && lmap.hasLayer(m)) m.remove();
+    });
+    const homes = items.filter(l => l.city === activeCity);
+    homesCount = homes.length;
+    const ids = activeCity + ':' + homes.map(l => l.id).join();
+    if (ids !== lastIds) {
+      lastIds = ids;
+      grid.innerHTML = homes.map(homeCard).join('');
+      grid.scrollLeft = 0;
+      animateIn(grid.children);
+    }
+    document.getElementById('gridEmpty').hidden = homes.length > 0;
+    requestAnimationFrame(updateCount);
+  }
+  grid.addEventListener('scroll', updateCount, { passive: true });
+  addEventListener('resize', updateCount);
+  prevBtn.addEventListener('click', () => grid.scrollBy({ left: -cardStep(), behavior: MOTION ? 'smooth' : 'auto' }));
+  nextBtn.addEventListener('click', () => grid.scrollBy({ left: cardStep(), behavior: MOTION ? 'smooth' : 'auto' }));
+
+  const citiesEl = document.getElementById('cities');
+  citiesEl.innerHTML = Object.keys(CITIES).map((c, i) => `<button class="chip${i ? '' : ' on'}" data-city="${c}">${c}</button>`).join('') + '<span class="soon-chip">More cities soon</span>';
+  citiesEl.addEventListener('click', e => {
+    const city = e.target.dataset.city;
+    if (!city) return;
+    citiesEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target));
+    activeCity = city;
+    returnView = null;
+    lmap.closePopup();
+    showCity(lmap, LISTINGS, city);
+    renderListings();
+  });
+
+  const filters = document.getElementById('filters');
+  filters.addEventListener('click', e => {
+    const f = e.target.dataset.filter;
+    if (!f) return;
+    filter = f;
+    filters.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target));
+    lmap.closePopup();
+    renderListings();
+  });
+
+  // The whole card is the link: it zooms in on its pin
+  function showOnMap(id, scroll = true) {
+    const l = LISTINGS.find(x => x.id === id);
+    if (scroll) document.getElementById('mapShell').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'center' });
+    if (!returnView) returnView = { center: lmap.getCenter(), zoom: lmap.getZoom() };
+    flying = true;
+    lmap.closePopup();
+    flyTo(lmap, [l.lat, l.lng], Math.max(lmap.getZoom(), 15), 1);
+    lmap.once('moveend', () => { flying = false; openPopup(l); });
+  }
+  // The arrow on a photo steps through that home's photos; anywhere else opens its pin
+  grid.addEventListener('click', e => {
+    const next = e.target.closest('[data-next]');
+    if (next) {
+      e.stopPropagation();
+      const card = next.closest('.hc'), media = card.querySelector('.hc-media');
+      const l = LISTINGS.find(x => x.id === card.dataset.id);
+      const i = (+media.dataset.i + 1) % l.photos.length;
+      media.dataset.i = i;
+      const img = media.querySelector('img');
+      img.src = l.photos[i];
+      if (MOTION) img.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+      media.querySelectorAll('.hc-dots i').forEach((d, j) => d.classList.toggle('on', j === i));
+      return;
+    }
+    const c = e.target.closest('.hc');
+    if (c) showOnMap(c.dataset.id);
+  });
+  grid.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('hc')) showOnMap(e.target.dataset.id); });
+
+  showCity(lmap, LISTINGS, 'Bengaluru', false);
+  renderListings();
+
+  // Neighbourhood sketch cards (Bengaluru); each opens the dashboard searched to that area
+  const HOODS = [
+    { name: 'Koramangala', img: 'koramangala' },
+    { name: 'Indiranagar', img: 'indiranagar' },
+    { name: 'HSR Layout', img: 'hsr-layout' },
+    { name: 'Whitefield', img: 'whitefield' },
+    { name: 'Bellandur', img: 'bellandur' },
+    { name: 'Sarjapura Road', img: 'sarjapura-road' },
+    { name: 'MG Road', img: 'mg-road' },
+  ];
+  const hoodRow = document.getElementById('hoodRow');
+  hoodRow.innerHTML = HOODS.map(h => {
+    const n = LISTINGS.filter(l => l.city === 'Bengaluru' && l.area.toLowerCase().includes(h.name.toLowerCase())).length;
+    const homes = n ? `${n} home${n === 1 ? '' : 's'}` : 'no homes yet';
+    return `<a class="hoodcard" href="dashboard.html?q=${encodeURIComponent(h.name)}&city=Bengaluru" aria-label="${esc(h.name)}, Bengaluru: ${homes}">
+      <span class="hoodcard-art"><img src="assets/hoods/${h.img}.png" alt="" width="560" height="785" loading="lazy" decoding="async"><span class="hoodcard-fallback" aria-hidden="true"><small>Neighbourhood</small>${esc(h.name)}</span></span>
+      <span class="hoodcard-count">${n ? `<b>${n}</b> home${n === 1 ? '' : 's'} on StayOs` : 'No homes yet'}</span>
+    </a>`;
+  }).join('');
+  // A dropped image request retries twice, then the card falls back to the name on a neon panel instead of a broken icon
+  hoodRow.querySelectorAll('.hoodcard-art img').forEach(img => {
+    let tries = 0;
+    img.addEventListener('error', () => {
+      if (tries++ < 2) { setTimeout(() => { img.src = img.src.split('?')[0] + '?retry=' + tries; }, 800 * tries); return; }
+      img.closest('.hoodcard-art').classList.add('noimg');
+    });
+    img.addEventListener('load', () => img.closest('.hoodcard-art').classList.remove('noimg'));
+  });
+  const hoodCount = document.getElementById('hoodCount');
+  const hoodStep = () => (hoodRow.firstElementChild?.offsetWidth || 260) + 24;
+  function updateHoodCount() {
+    const first = Math.round(hoodRow.scrollLeft / hoodStep()) + 1;
+    hoodCount.textContent = `${Math.min(first, HOODS.length)} of ${HOODS.length}`;
+  }
+  hoodRow.addEventListener('scroll', updateHoodCount, { passive: true });
+  document.getElementById('hoodPrev').addEventListener('click', () => hoodRow.scrollBy({ left: -hoodStep(), behavior: MOTION ? 'smooth' : 'auto' }));
+  document.getElementById('hoodNext').addEventListener('click', () => hoodRow.scrollBy({ left: hoodStep(), behavior: MOTION ? 'smooth' : 'auto' }));
+
+  // Arrow keys move the carousels a card at a time
+  [[grid, cardStep], [hoodRow, hoodStep]].forEach(([row, step]) => row.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    row.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * step(), behavior: MOTION ? 'smooth' : 'auto' });
+  }));
+
+  // Neighbourhood numbers, worked out from the live listings
+  (() => {
+    const live = LISTINGS.filter(l => Data.isLive(l));
+    if (!live.length) return;
+    const areas = new Set(live.map(l => l.area.toLowerCase())).size;
+    const low = Math.min(...live.map(l => l.rent));
+    const moves = live.filter(l => l.moveOut).length;
+    document.getElementById('hoodStats').innerHTML = [
+      [areas, `neighbourhood${areas === 1 ? '' : 's'} with homes`],
+      [low >= 1000 ? '₹' + (low / 1000).toFixed(low % 1000 ? 1 : 0).replace(/\.0$/, '') + 'K' : '₹' + low, 'lowest rent on the map'],
+      [moves, `lease${moves === 1 ? '' : 's'} being handed over`],
+    ].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+  })();
+
+  // Proof tiles count up once, ending on the real value
+  (() => {
+    document.getElementById('pCats').firstChild.nodeValue = String(Nearby.CATS.length);
+    document.getElementById('pCats').dataset.count = Nearby.CATS.length;
+    document.getElementById('pDays').firstChild.nodeValue = String(Data.EXPIRE_DAYS);
+    document.getElementById('pDays').dataset.count = Data.EXPIRE_DAYS;
+    const nums = [...document.querySelectorAll('.ptile b[data-count]')];
+    if (!MOTION || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target, end = +el.dataset.count, pre = el.dataset.prefix || '', node = el.firstChild, t0 = performance.now();
+      if (!end) return;
+      const tick = t => { const k = Math.min(1, (t - t0) / 1100); node.nodeValue = pre + Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      node.nodeValue = pre + '0'; requestAnimationFrame(tick);
+    }), { threshold: .6 });
+    nums.forEach(n => io.observe(n));
+  })();
+  updateHoodCount();
+
+  // ---- Motion: scroll reveals, stat counters, progress bar, a nav that steps aside ----
+  // Section headlines rise word by word
+  document.querySelectorAll('.sec h2.mh').forEach(h => {
+    h.dataset.reveal = 'words';
+    let wi = 0;
+    h.querySelectorAll('.a, .b').forEach(line => {
+      line.innerHTML = line.textContent.trim().split(/\s+/).map(w => `<span class="w"><span style="--wi:${wi++}">${esc(w)}</span></span>`).join(' ');
+    });
+  });
+  document.querySelectorAll('.sec .lead, .homes-head, .homes-controls, .homes-foot, .marquee').forEach(el => { el.dataset.reveal = ''; });
+  document.querySelectorAll('.steps, .hood-row, .mo-grid, .fb-cols, .faq, .tools-grid, .proof-grid, .hood-stats').forEach(el => { el.dataset.reveal = 'stagger'; });
+  initReveal();
+
+  const progress = document.getElementById('progress'), navBar = document.querySelector('.fnav');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      navBar.classList.toggle('scrolled', scrollY > 24);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Area and city suggestions in the hero search
+  attachSuggest(document.getElementById('loc'), () => placeOptions(LISTINGS), o => {
+    if (o.type === 'place') {
+      location.href = `dashboard.html?place=${o.lat.toFixed(5)},${o.lng.toFixed(5)}&label=${encodeURIComponent(o.short)}&sub=${encodeURIComponent(o.sub || '')}`;
+      return;
+    }
+    location.href = 'dashboard.html?' + (o.type === 'city'
+      ? 'city=' + encodeURIComponent(o.city)
+      : 'q=' + encodeURIComponent(o.label) + '&city=' + encodeURIComponent(o.city));
+  }, q => Nearby.search(q, CITIES.Bengaluru.center));
+
+  // ===== Premium motion: scroll-linked layers and pointer effects =====
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // Live facts under the hero search, from the listings themselves
+  const moveOuts = LISTINGS.filter(l => l.moveOut).length;
+  document.getElementById('heroStats').innerHTML = [
+    [LISTINGS.length, 'homes pinned'],
+    [new Set(LISTINGS.map(l => l.area)).size, 'neighbourhoods'],
+    [moveOuts, 'move-outs'],
+    ['₹0', 'brokerage'],
+  ].map(([n, label]) => `<span><b>${n}</b>${label}</span>`).join('');
+  setTimeout(() => document.querySelectorAll('#heroStats b').forEach(b => countUp(b, 1400)), 650);
+
+  // Soft light that follows the pointer across the hero
+  const hero = document.querySelector('.hero');
+  if (MOTION && fine) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+      hero.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  // Neighbourhood cards tilt toward the pointer
+  if (MOTION && fine) {
+    hoodRow.addEventListener('pointermove', e => {
+      const c = e.target.closest('.hoodcard');
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    hoodRow.addEventListener('pointerout', e => {
+      const c = e.target.closest('.hoodcard');
+      if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
+    });
+  }
+
+  // Steps light up as they cross the middle of the screen
+  if ('IntersectionObserver' in window) {
+    const lit = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('lit', en.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    document.querySelectorAll('.step').forEach(s => lit.observe(s));
+  }
+
+  // One scroll loop drives the parallax, the hero exit, the map's arrival and the marquee lean
+  if (MOTION) {
+    const orbs = document.querySelectorAll('.aurora i');
+    const tiles = [...document.querySelectorAll('.hero-tiles .tile')];
+    const TILE_SPEED = [-0.2, -0.09, -0.15, -0.06];
+    const heroCopy = document.querySelector('.hero-copy');
+    const mapShellEl = document.getElementById('mapShell');
+    const marqueeEl = document.querySelector('.marquee');
+    let skew = 0, prevY = scrollY, running = false;
+
+    const scrub = () => {
+      const y = scrollY, vh = innerHeight;
+      orbs.forEach((o, i) => o.style.setProperty('--par', (-y * (0.06 + i * 0.05)).toFixed(1) + 'px'));
+      if (y < vh * 1.3) {
+        if (innerWidth > 1180) tiles.forEach((t, i) => t.style.setProperty('--py', (y * TILE_SPEED[i]).toFixed(1) + 'px'));
+        const p = Math.min(1, y / (vh * .85));
+        // Stay solid while someone is typing in the search, so its suggestions stay readable
+        heroCopy.style.opacity = heroCopy.contains(document.activeElement) && document.activeElement.matches('input') ? '1' : (1 - p * .75).toFixed(3);
+        heroCopy.style.transform = `translateY(${(p * -60).toFixed(1)}px) scale(${(1 - p * .05).toFixed(3)})`;
+      }
+      const r = mapShellEl.getBoundingClientRect();
+      mapShellEl.style.setProperty('--p', Math.max(0, Math.min(1, (vh - r.top) / (vh * .55))).toFixed(3));
+      const v = y - prevY;
+      prevY = y;
+      skew += (Math.max(-9, Math.min(9, v * -0.3)) - skew) * 0.18;
+      marqueeEl.style.setProperty('--skew', skew.toFixed(2) + 'deg');
+      if (v !== 0 || Math.abs(skew) > 0.05) requestAnimationFrame(scrub);
+      else { marqueeEl.style.setProperty('--skew', '0deg'); running = false; }
+    };
+    addEventListener('scroll', () => { if (!running) { running = true; requestAnimationFrame(scrub); } }, { passive: true });
+    addEventListener('resize', () => requestAnimationFrame(scrub));
+    heroCopy.addEventListener('focusin', () => requestAnimationFrame(scrub));
+    heroCopy.addEventListener('focusout', () => setTimeout(() => requestAnimationFrame(scrub), 150));
+    scrub();
+  }
+</script>
+</body>
+</html>

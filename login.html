@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — StayOs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=67">
+<script src="assets/auth.js?v=67"></script>
+<script>
+  // Already signed in? Skip straight to where they were going.
+  if (Auth.current()) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || 'dashboard.html');
+</script>
+</head>
+<body>
+<div class="auth-grid">
+  <main class="auth-main">
+    <div class="auth-top"><a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a></div>
+
+    <div class="auth-box">
+      <h1 class="mh"><span class="a">Welcome back,</span><span class="b">your map is waiting</span></h1>
+      <p class="lead">Log in to see your saved places, your listings and every home pinned near you.</p>
+
+      <form class="auth-form" id="form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="pw-toggle" data-toggle="password">Show</button>
+          </div>
+        </div>
+        <p class="form-error" id="err" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-switch">New to StayOs? <a href="signup.html" id="toSignup">Create an account</a></p>
+    </div>
+
+    <p class="demo-note">Demo build: accounts are saved only in this browser.</p>
+  </main>
+
+  <aside class="auth-art" aria-hidden="true">
+    <div>
+      <h2 class="mh on-dark"><span class="a">Every room and flat,</span><span class="b">pinned where it is</span></h2>
+      <p class="lead">See exactly where a place is before you visit, and talk straight to the person with the keys.</p>
+    </div>
+    <div class="art-card">
+      <svg viewBox="0 0 440 280" fill="none">
+        <rect width="440" height="280" fill="#161616"/>
+        <path d="M-10 200C90 170 140 240 240 205S380 140 450 160" stroke="#20104D" stroke-width="22" stroke-linecap="round"/>
+        <g stroke="#ffffff" stroke-opacity=".12" stroke-linecap="round">
+          <path d="M0 74H440" stroke-width="8"/><path d="M0 132H440" stroke-width="4"/><path d="M120 0V280" stroke-width="8"/>
+          <path d="M300 0V280" stroke-width="4"/><path d="M40 0 210 280" stroke-width="4"/><path d="M380 0V280" stroke-width="3"/><path d="M0 252H440" stroke-width="3"/>
+        </g>
+        <rect x="150" y="88" width="70" height="34" rx="6" fill="#1E8057"/>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#15102e">
+          <g transform="translate(212 66)"><rect x="-35" y="-25" width="76" height="28" fill="#3D3D3D"/><rect x="-38" y="-28" width="76" height="28"  fill="#E5FE40" stroke="#15102e"/><text y="-9">₹18.5K</text></g>
+          <g transform="translate(88 186)"><rect x="-29" y="-25" width="64" height="28" fill="#3D3D3D"/><rect x="-32" y="-28" width="64" height="28"  fill="#B49AFF" stroke="#15102e"/><text y="-9">₹13K</text></g>
+          <g transform="translate(344 118)"><rect x="-29" y="-25" width="64" height="28" fill="#3D3D3D"/><rect x="-32" y="-28" width="64" height="28"  fill="#ffffff" stroke="#15102e"/><text y="-9">₹45K</text></g>
+          <g transform="translate(316 236)"><rect x="-29" y="-25" width="64" height="28" fill="#3D3D3D"/><rect x="-32" y="-28" width="64" height="28"  fill="#E5FE40" stroke="#15102e"/><text y="-9">₹28K</text></g>
+        </g>
+      </svg>
+    </div>
+  </aside>
+</div>
+
+<script src="assets/shared.js?v=67"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const next = Auth.safeNext(params.get('next'));
+  if (next) document.getElementById('toSignup').href = 'signup.html?next=' + encodeURIComponent(next);
+
+  document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+    const input = document.getElementById(b.dataset.toggle);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    b.textContent = show ? 'Hide' : 'Show';
+  }));
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const { email, password } = form.elements;
+    const missing = [email, password].filter(i => !i.value.trim() || (i.type === 'email' && !i.checkValidity()));
+    form.querySelectorAll('.field').forEach(f => f.classList.toggle('invalid', missing.some(i => f.contains(i))));
+    if (missing.length) {
+      err.textContent = missing.includes(email) ? 'Enter a valid email address.' : 'Enter your password.';
+      err.hidden = false;
+      missing[0].focus();
+      return;
+    }
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      await Auth.login(email.value, password.value);
+      location.href = next || 'dashboard.html';
+    } catch (ex) {
+      err.textContent = ex.message;
+      err.hidden = false;
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

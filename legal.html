@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and Terms — StayOs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=67">
+<style>
+  .page { max-width: 720px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
+  .page > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: var(--space-16); }
+  .tabs { display: flex; gap: 10px; justify-content: center; padding-left: 3px; margin: var(--space-8) 0 var(--space-12); }
+  section { scroll-margin-top: 24px; padding: var(--space-8); background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); margin-bottom: var(--space-6); animation: fade-up .5s var(--ease) backwards; }
+  section + section { animation-delay: .1s; }
+  section h2 { font: 800 24px/32px var(--font-sans); letter-spacing: .2px; margin-bottom: var(--space-2); }
+  section h2 em { font-family: var(--font-serif); font-weight: 400; background: var(--highlight); color: var(--on-highlight); padding: 0 6px; }
+  section p, section li { color: var(--ink-80); }
+  section ul { padding-left: 20px; display: grid; gap: 8px; }
+  .note { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; background: var(--info); color: #fff; font-size: 14px; line-height: 21px; margin-bottom: var(--space-6); }
+  .note .ico { margin-top: 3px; }
+  @media (max-width: 760px) { .page { padding: var(--space-4) var(--space-4) var(--space-12); } section { padding: var(--space-6); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
+    <a href="index.html" class="btn">Back home</a>
+  </header>
+
+  <h1 class="mh"><span class="a">Privacy and terms,</span><span class="b">in plain words</span></h1>
+  <div class="tabs">
+    <a class="chip" href="#privacy">Privacy</a>
+    <a class="chip" href="#terms">Terms</a>
+  </div>
+
+  <div class="note" data-icon="sparkle"><span>This is a demo build. The final policy and terms will be written with a lawyer before StayOs launches. What follows describes how this demo actually behaves today.</span></div>
+
+  <section id="privacy">
+    <h2>Privacy <em>in this demo</em></h2>
+    <ul>
+      <li>Your account, saved places, listings, photos and messages are stored only in this browser's local storage. Nothing is sent to a StayOs server, because there isn't one yet.</li>
+      <li>Your password is never stored as typed. The demo keeps a one-way hash of it.</li>
+      <li>Anyone who uses this same browser can see listings and messages saved in it. Clearing your browser's site data deletes all of it.</li>
+      <li>Maps load tiles from OpenStreetMap, which sees the map area you're viewing. "Use my location" asks your browser first and is only used to centre the map.</li>
+    </ul>
+  </section>
+
+  <section id="terms">
+    <h2>Terms <em>in this demo</em></h2>
+    <ul>
+      <li>Listings marked as samples are examples, not real homes. Messages sent to them won't be answered.</li>
+      <li>Only list a place you own or are renting, and get your landlord's go-ahead before advertising a move-out.</li>
+      <li>StayOs doesn't charge brokerage, and isn't a party to any agreement between renters, landlords or outgoing tenants.</li>
+    </ul>
+  </section>
+</div>
+<script src="assets/shared.js?v=67"></script>
+<script>hydrateIcons();</script>
+</body>
+</html>
