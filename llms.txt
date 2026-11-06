@@ -6,34 +6,34 @@ StayOs helps people in Bengaluru find a home without a broker. Every listing is 
 
 ## Main pages
 
-- [StayOs home](https://stayos-rent.netlify.app/): What StayOs is, how it works for renters and for owners, the move-out handover, and answers to common questions.
-- [Explore homes on the map](https://stayos-rent.netlify.app/dashboard.html): Every live room, flat and move-out in Bengaluru on one map, with filters for budget, move-in date, furnishing and who listed it.
-- [Homes for rent in Bengaluru by neighbourhood](https://stayos-rent.netlify.app/rent/): Index of neighbourhood pages grouped by part of the city, with the pincodes each covers.
-- [Privacy and terms](https://stayos-rent.netlify.app/legal.html): What data StayOs stores, who can see what, and the rules for listing and reviewing homes.
+- [StayOs home](https://stayos.rent/): What StayOs is, how it works for renters and for owners, the move-out handover, and answers to common questions.
+- [Explore homes on the map](https://stayos.rent/dashboard.html): Every live room, flat and move-out in Bengaluru on one map, with filters for budget, move-in date, furnishing and who listed it.
+- [Homes for rent in Bengaluru by neighbourhood](https://stayos.rent/rent/): Index of neighbourhood pages grouped by part of the city, with the pincodes each covers.
+- [Privacy and terms](https://stayos.rent/legal.html): What data StayOs stores, who can see what, and the rules for listing and reviewing homes.
 
 ## Neighbourhoods
 
-- [Koramangala](https://stayos-rent.netlify.app/rent/koramangala.html): Rooms and flats for rent in Koramangala (560034, 560095), south-east Bengaluru, with live listings and renting FAQs.
-- [Indiranagar](https://stayos-rent.netlify.app/rent/indiranagar.html): Homes for rent in Indiranagar (560038), east Bengaluru, near 100 Feet Road and the Purple Line metro.
-- [HSR Layout](https://stayos-rent.netlify.app/rent/hsr-layout.html): Rooms, flats and move-outs in HSR Layout (560102), close to Silk Board and the Outer Ring Road tech parks.
-- [Whitefield](https://stayos-rent.netlify.app/rent/whitefield.html): Homes for rent in Whitefield (560066), the IT hub on Bengaluru's eastern edge.
-- [Bellandur](https://stayos-rent.netlify.app/rent/bellandur.html): Homes along the Outer Ring Road in Bellandur (560103), next to large tech parks.
-- [Sarjapura Road](https://stayos-rent.netlify.app/rent/sarjapura-road.html): Rooms and flats on the Sarjapur Road corridor (560035), south-east Bengaluru.
-- [MG Road](https://stayos-rent.netlify.app/rent/mg-road.html): Apartments for rent around MG Road (560001), Bengaluru's central business district.
-- [BTM Layout](https://stayos-rent.netlify.app/rent/btm-layout.html): Shared flats and rooms in BTM Layout (560076, 560029), south Bengaluru.
-- [Electronic City](https://stayos-rent.netlify.app/rent/electronic-city.html): Homes near the Electronic City IT hub (560100) on Hosur Road.
-- [Jayanagar](https://stayos-rent.netlify.app/rent/jayanagar.html): Family homes for rent in Jayanagar (560041, 560011, 560069), south Bengaluru.
-- [Marathahalli](https://stayos-rent.netlify.app/rent/marathahalli.html): Homes on the Outer Ring Road in Marathahalli (560037), east Bengaluru.
-- [Hebbal](https://stayos-rent.netlify.app/rent/hebbal.html): Homes for rent in Hebbal (560024), north Bengaluru, near Manyata Tech Park and the airport road.
+- [Koramangala](https://stayos.rent/rent/koramangala.html): Rooms and flats for rent in Koramangala (560034, 560095), south-east Bengaluru, with live listings and renting FAQs.
+- [Indiranagar](https://stayos.rent/rent/indiranagar.html): Homes for rent in Indiranagar (560038), east Bengaluru, near 100 Feet Road and the Purple Line metro.
+- [HSR Layout](https://stayos.rent/rent/hsr-layout.html): Rooms, flats and move-outs in HSR Layout (560102), close to Silk Board and the Outer Ring Road tech parks.
+- [Whitefield](https://stayos.rent/rent/whitefield.html): Homes for rent in Whitefield (560066), the IT hub on Bengaluru's eastern edge.
+- [Bellandur](https://stayos.rent/rent/bellandur.html): Homes along the Outer Ring Road in Bellandur (560103), next to large tech parks.
+- [Sarjapura Road](https://stayos.rent/rent/sarjapura-road.html): Rooms and flats on the Sarjapur Road corridor (560035), south-east Bengaluru.
+- [MG Road](https://stayos.rent/rent/mg-road.html): Apartments for rent around MG Road (560001), Bengaluru's central business district.
+- [BTM Layout](https://stayos.rent/rent/btm-layout.html): Shared flats and rooms in BTM Layout (560076, 560029), south Bengaluru.
+- [Electronic City](https://stayos.rent/rent/electronic-city.html): Homes near the Electronic City IT hub (560100) on Hosur Road.
+- [Jayanagar](https://stayos.rent/rent/jayanagar.html): Family homes for rent in Jayanagar (560041, 560011, 560069), south Bengaluru.
+- [Marathahalli](https://stayos.rent/rent/marathahalli.html): Homes on the Outer Ring Road in Marathahalli (560037), east Bengaluru.
+- [Hebbal](https://stayos.rent/rent/hebbal.html): Homes for rent in Hebbal (560024), north Bengaluru, near Manyata Tech Park and the airport road.
 
 ## Blog
 
-- [The StayOs blog](https://stayos-rent.netlify.app/blog/): Guides for renters, owners and tenants moving out in Bengaluru: what to check before renting, how move-out handovers work, and neighbourhood guides. Feed: https://stayos-rent.netlify.app/blog/rss.xml
+- [The StayOs blog](https://stayos.rent/blog/): Guides for renters, owners and tenants moving out in Bengaluru: what to check before renting, how move-out handovers work, and neighbourhood guides. Feed: https://stayos.rent/blog/rss.xml
 
 ## For owners and tenants moving out
 
-- [List a home](https://stayos-rent.netlify.app/dashboard.html?mode=list&new=1): Pin a room or flat on the map, add photos room by room, set rent, charges, house rules and visiting hours. Free.
-- [Join StayOs](https://stayos-rent.netlify.app/signup.html): Sign up with Google as a renter, an owner, or a tenant moving out.
+- [List a home](https://stayos.rent/dashboard.html?mode=list&new=1): Pin a room or flat on the map, add photos room by room, set rent, charges, house rules and visiting hours. Free.
+- [Join StayOs](https://stayos.rent/signup.html): Sign up with Google as a renter, an owner, or a tenant moving out.
 
 ## Key facts
 
@@ -49,4 +49,4 @@ StayOs helps people in Bengaluru find a home without a broker. Every listing is 
 
 ## Optional
 
-- [Full guide for AI systems](https://stayos-rent.netlify.app/llms-full.txt): Longer version of this file with how renting and listing work step by step, every FAQ answer and the data-visibility rules.
+- [Full guide for AI systems](https://stayos.rent/llms-full.txt): Longer version of this file with how renting and listing work step by step, every FAQ answer and the data-visibility rules.

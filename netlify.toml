@@ -25,3 +25,16 @@
   for = "/llms*.txt"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
+
+# stayos.rent is the address; the netlify.app names forward to it so search engines see one site
+[[redirects]]
+  from = "https://stayosrent.netlify.app/*"
+  to = "https://stayos.rent/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://stayos-rent.netlify.app/*"
+  to = "https://stayos.rent/:splat"
+  status = 301
+  force = true

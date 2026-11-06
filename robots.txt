@@ -42,4 +42,4 @@ Disallow: /blog/post.html
 Disallow: /consent.html
 Disallow: /api/
 
-Sitemap: https://stayos-rent.netlify.app/sitemap.xml
+Sitemap: https://stayos.rent/sitemap.xml

@@ -223,7 +223,7 @@ Data.ready.then(async () => {
       <div class="ed">
         <form class="ed-form" id="edForm" novalidate>
           <div class="field ed-title"><label for="eTitle">Title</label><div class="input"><input id="eTitle" maxlength="140" value="${esc(p.title)}" placeholder="e.g. Five things to check before you rent in HSR Layout"></div></div>
-          <div class="ed-slug">stayos-rent.netlify.app/blog/<span class="input"><input id="eSlug" maxlength="90" value="${esc(p.slug)}" placeholder="post-address"></span></div>
+          <div class="ed-slug">stayos.rent/blog/<span class="input"><input id="eSlug" maxlength="90" value="${esc(p.slug)}" placeholder="post-address"></span></div>
           <div class="field"><label for="eExcerpt">Summary <small>Shown on the blog list and in search results</small></label><div class="input"><textarea id="eExcerpt" maxlength="300" rows="2" placeholder="One or two sentences on what the reader will learn.">${esc(p.excerpt || '')}</textarea></div><div class="ed-count" data-count="eExcerpt" data-max="300"></div></div>
           <div class="field"><span class="field-label">Cover image <small>1200 × 630 works best; it’s also the share image</small></span>
             <div class="ed-cover">

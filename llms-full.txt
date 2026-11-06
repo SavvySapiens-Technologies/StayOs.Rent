@@ -2,7 +2,7 @@
 
 > StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, listed directly by owners and by tenants moving out. Zero brokerage.
 
-This is the long version of https://stayos-rent.netlify.app/llms.txt. It explains what StayOs is, how renting and listing work, what each listing shows, who can see what, and the neighbourhoods it covers. Everything here describes how the site works today.
+This is the long version of https://stayos.rent/llms.txt. It explains what StayOs is, how renting and listing work, what each listing shows, who can see what, and the neighbourhoods it covers. Everything here describes how the site works today.
 
 ## What StayOs is
 
@@ -11,7 +11,7 @@ This is the long version of https://stayos-rent.netlify.app/llms.txt. It explain
 - Every listing is pinned on a map at the building itself.
 - StayOs is free for everyone and charges no brokerage. It is not a party to any rental agreement.
 - Live in Bengaluru only (pincodes beginning 560). Other cities are planned but not live.
-- Website: https://stayos-rent.netlify.app/
+- Website: https://stayos.rent/
 
 ## How renting works on StayOs
 
@@ -104,7 +104,7 @@ Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting
 
 Koramangala is a residential and commercial neighbourhood in south-east Bengaluru, laid out in numbered blocks. It is known for its startup offices, cafés and restaurants, and sits close to HSR Layout, BTM Layout and the Sony World junction.
 
-Page: https://stayos-rent.netlify.app/rent/koramangala.html
+Page: https://stayos.rent/rent/koramangala.html
 
 - Is there brokerage on homes in Koramangala on StayOs? No. Every room, flat and move-out in Koramangala on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -112,7 +112,7 @@ Page: https://stayos-rent.netlify.app/rent/koramangala.html
 
 Indiranagar is an established neighbourhood in east Bengaluru, centred on 100 Feet Road and 12th Main. It has a station on the Purple Line of Namma Metro and a dense mix of homes, shops and restaurants.
 
-Page: https://stayos-rent.netlify.app/rent/indiranagar.html
+Page: https://stayos.rent/rent/indiranagar.html
 
 - Is there brokerage on homes in Indiranagar on StayOs? No. Every room, flat and move-out in Indiranagar on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -120,7 +120,7 @@ Page: https://stayos-rent.netlify.app/rent/indiranagar.html
 
 HSR Layout is a planned residential layout in south-east Bengaluru, divided into seven sectors. It lies between Koramangala and the Outer Ring Road, close to Silk Board junction and the tech parks along Sarjapur Road and Bellandur.
 
-Page: https://stayos-rent.netlify.app/rent/hsr-layout.html
+Page: https://stayos.rent/rent/hsr-layout.html
 
 - Is there brokerage on homes in HSR Layout on StayOs? No. Every room, flat and move-out in HSR Layout on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -128,7 +128,7 @@ Page: https://stayos-rent.netlify.app/rent/hsr-layout.html
 
 Whitefield is a large IT and residential hub on Bengaluru’s eastern edge, home to the ITPL tech park and many gated communities. The Purple Line of Namma Metro runs to Whitefield (Kadugodi).
 
-Page: https://stayos-rent.netlify.app/rent/whitefield.html
+Page: https://stayos.rent/rent/whitefield.html
 
 - Is there brokerage on homes in Whitefield on StayOs? No. Every room, flat and move-out in Whitefield on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -136,7 +136,7 @@ Page: https://stayos-rent.netlify.app/rent/whitefield.html
 
 Bellandur lies along the Outer Ring Road in south-east Bengaluru, next to some of the city’s largest tech parks. It is popular with people working on the ORR corridor and connects quickly to Sarjapur Road, Marathahalli and HSR Layout.
 
-Page: https://stayos-rent.netlify.app/rent/bellandur.html
+Page: https://stayos.rent/rent/bellandur.html
 
 - Is there brokerage on homes in Bellandur on StayOs? No. Every room, flat and move-out in Bellandur on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -144,7 +144,7 @@ Page: https://stayos-rent.netlify.app/rent/bellandur.html
 
 Sarjapura Road (Sarjapur Road) is a fast-growing corridor in south-east Bengaluru running from the Outer Ring Road towards Sarjapura, lined with tech campuses, gated communities and new apartment projects.
 
-Page: https://stayos-rent.netlify.app/rent/sarjapura-road.html
+Page: https://stayos.rent/rent/sarjapura-road.html
 
 - Is there brokerage on homes in Sarjapura Road on StayOs? No. Every room, flat and move-out in Sarjapura Road on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -152,7 +152,7 @@ Page: https://stayos-rent.netlify.app/rent/sarjapura-road.html
 
 MG Road is the centre of Bengaluru’s central business district, next to Brigade Road and Church Street, with a station on the Purple Line of Namma Metro. Homes nearby are mostly apartments in Richmond Town, Ulsoor and Shanthala Nagar.
 
-Page: https://stayos-rent.netlify.app/rent/mg-road.html
+Page: https://stayos.rent/rent/mg-road.html
 
 - Is there brokerage on homes in MG Road on StayOs? No. Every room, flat and move-out in MG Road on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -160,7 +160,7 @@ Page: https://stayos-rent.netlify.app/rent/mg-road.html
 
 BTM Layout is a large residential area in south Bengaluru, split into 1st and 2nd Stage, between Jayanagar, Koramangala and Silk Board junction. Its many paying-guest homes and shared flats make it a common first stop for people new to the city.
 
-Page: https://stayos-rent.netlify.app/rent/btm-layout.html
+Page: https://stayos.rent/rent/btm-layout.html
 
 - Is there brokerage on homes in BTM Layout on StayOs? No. Every room, flat and move-out in BTM Layout on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -168,7 +168,7 @@ Page: https://stayos-rent.netlify.app/rent/btm-layout.html
 
 Electronic City is one of India’s best-known IT hubs, on Hosur Road in south Bengaluru, with large tech campuses in Phase 1 and Phase 2. The Electronic City elevated expressway connects it to Silk Board.
 
-Page: https://stayos-rent.netlify.app/rent/electronic-city.html
+Page: https://stayos.rent/rent/electronic-city.html
 
 - Is there brokerage on homes in Electronic City on StayOs? No. Every room, flat and move-out in Electronic City on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -176,7 +176,7 @@ Page: https://stayos-rent.netlify.app/rent/electronic-city.html
 
 Jayanagar is one of Bengaluru’s oldest planned neighbourhoods, in the south of the city, known for its tree-lined blocks, the 4th Block shopping complex and its parks. It is mostly residential and family-oriented.
 
-Page: https://stayos-rent.netlify.app/rent/jayanagar.html
+Page: https://stayos.rent/rent/jayanagar.html
 
 - Is there brokerage on homes in Jayanagar on StayOs? No. Every room, flat and move-out in Jayanagar on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -184,7 +184,7 @@ Page: https://stayos-rent.netlify.app/rent/jayanagar.html
 
 Marathahalli sits on the Outer Ring Road in east Bengaluru, at the junction with Old Airport Road, between Whitefield, Bellandur and Indiranagar. It is a busy residential and shopping area close to many tech parks.
 
-Page: https://stayos-rent.netlify.app/rent/marathahalli.html
+Page: https://stayos.rent/rent/marathahalli.html
 
 - Is there brokerage on homes in Marathahalli on StayOs? No. Every room, flat and move-out in Marathahalli on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
@@ -192,16 +192,16 @@ Page: https://stayos-rent.netlify.app/rent/marathahalli.html
 
 Hebbal is in north Bengaluru around the Hebbal flyover and Hebbal Lake, on the main road to the airport. Manyata Tech Park is nearby, making it a common choice for people working in the north of the city.
 
-Page: https://stayos-rent.netlify.app/rent/hebbal.html
+Page: https://stayos.rent/rent/hebbal.html
 
 - Is there brokerage on homes in Hebbal on StayOs? No. Every room, flat and move-out in Hebbal on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
 
 ## Pages
 
-- Home: https://stayos-rent.netlify.app/
-- Map of every home: https://stayos-rent.netlify.app/dashboard.html
-- Neighbourhoods: https://stayos-rent.netlify.app/rent/
-- One home: https://stayos-rent.netlify.app/home.html?id=<listing id> (linked from the map and neighbourhood pages)
-- Sign up: https://stayos-rent.netlify.app/signup.html
-- Privacy and terms: https://stayos-rent.netlify.app/legal.html
-- Sitemap: https://stayos-rent.netlify.app/sitemap.xml
+- Home: https://stayos.rent/
+- Map of every home: https://stayos.rent/dashboard.html
+- Neighbourhoods: https://stayos.rent/rent/
+- One home: https://stayos.rent/home.html?id=<listing id> (linked from the map and neighbourhood pages)
+- Sign up: https://stayos.rent/signup.html
+- Privacy and terms: https://stayos.rent/legal.html
+- Sitemap: https://stayos.rent/sitemap.xml

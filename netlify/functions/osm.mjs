@@ -4,7 +4,7 @@
 // StayOs inside the free services' fair-use rules and fast when they're busy.
 // Only fixed request shapes are passed on; anything else is refused.
 
-const UA = 'StayOs/1.0 (+https://stayos-rent.netlify.app; rentals map for Bengaluru)';
+const UA = 'StayOs/1.0 (+https://stayos.rent; rentals map for Bengaluru)';
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const ROUTERS = {
   car: ['https://routing.openstreetmap.de/routed-car/%s/v1/driving/', 'https://router.project-osrm.org/%s/v1/driving/'],

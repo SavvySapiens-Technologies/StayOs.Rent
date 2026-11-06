@@ -24,14 +24,14 @@ single-browser demo: everyone is a guest and data stays in localStorage.
    Both are meant to be public; row-level security protects the data.
 3. **Google.** In Google Cloud Console → APIs & Services → Credentials, create an OAuth
    client ID of type *Web application*:
-   - Authorised JavaScript origins: `https://stayos-rent.netlify.app`, `http://localhost:5173`
+   - Authorised JavaScript origins: `https://stayos.rent`, `https://www.stayos.rent`, `http://localhost:5173`
    - Authorised redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
 
    Then in Supabase → Authentication → Sign In / Providers → Google, turn it on and paste the
    client ID and client secret.
 4. **Redirects.** In Supabase → Authentication → URL Configuration set the Site URL to
-   `https://stayos-rent.netlify.app` and add these redirect URLs:
-   `https://stayos-rent.netlify.app/**`, `https://*--stayos-rent.netlify.app/**`,
+   `https://stayos.rent` and add these redirect URLs:
+   `https://stayos.rent/**`, `https://www.stayos.rent/**`, `https://*--stayosrent.netlify.app/**`,
    `http://localhost:5173/**`.
 
 5. **Netlify environment variables.** In Netlify → Site configuration → Environment

@@ -27,7 +27,7 @@ Deno.serve(async req => {
   const to = account?.user?.email;
   if (!to || profile?.notify_email === false) return new Response('off');
 
-  const site = env('SITE_URL') || 'https://stayos-rent.netlify.app';
+  const site = env('SITE_URL') || 'https://stayos.rent';
   const link = /^(dashboard|home)\.html/.test(n.link ?? '') ? `${site}/${n.link}` : `${site}/dashboard.html`;
   const first = (profile?.name ?? '').split(' ')[0];
   const html = `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0d0d0d">
