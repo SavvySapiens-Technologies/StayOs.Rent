@@ -10,14 +10,17 @@ export default async (request, context) => {
   const page = await context.next();
   const id = (new URL(request.url).searchParams.get('id') || '').replace(/[^\w-]/g, '').slice(0, 40);
   const base = Netlify.env.get('SUPABASE_URL'), key = Netlify.env.get('SUPABASE_ANON_KEY');
-  if (!id || !base || !key) return page;
+  const note = msg => { const r = new Response(page.body, page); r.headers.set('x-stayos-meta', msg); return r; };
+  if (!id) return page;
+  if (!base || !key) return note(`missing:${base ? '' : 'url '}${key ? '' : 'key'}`.trim());
 
-  let l;
+  let l, status = 0;
   try {
-    const res = await fetch(`${base}/rest/v1/listings?id=eq.${id}&select=data`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    const res = await fetch(`${base}/rest/v1/listings?id=eq.${id}&select=data`, { headers: { apikey: key } });
+    status = res.status;
     l = (await res.json())?.[0]?.data;
-  } catch { return page; }
-  if (!l || l.status === 'removed') return page;
+  } catch (e) { return note('error:' + String(e.message || e).slice(0, 60)); }
+  if (!l || l.status === 'removed') return note(`not-found:${status}`);
 
   const kind = l.kind === 'Full flat' ? l.config || 'Full flat' : l.config ? `${l.kind} in a ${l.config}` : l.kind;
   const title = `${l.title}, ${l.area} · ${rupees(l.rent)}/month`;
@@ -56,6 +59,7 @@ export default async (request, context) => {
   const headers = new Headers(page.headers);
   headers.delete('content-length');
   headers.set('cache-control', 'public, max-age=300');
+  headers.set('x-stayos-meta', 'ok');
   return new Response(html, { status: page.status, headers });
 };
 
