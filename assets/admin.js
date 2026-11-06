@@ -1,0 +1,466 @@
+// Admin console: who's on StayOs, which homes and where, moderation, and the blog.
+// Moderators are the accounts in public.admins; the database enforces every permission,
+// this page only draws the controls.
+Data.ready.then(async () => {
+  hydrateIcons();
+  const sb = Auth.client, me = Auth.current();
+  const app = document.getElementById('app'), main = document.getElementById('main'), gate = document.getElementById('gate');
+  const showGate = (a, b, text, cta = '') => {
+    gate.hidden = false;
+    gate.innerHTML = `<h1 class="mh"><span class="a">${a}</span><span class="b">${b}</span></h1><p class="lead">${text}</p>${cta}`;
+    hydrateIcons(gate);
+  };
+  if (!sb) return showGate('Admin needs', 'the live site', 'The admin console runs on Supabase. Connect the project in assets/config.js.', '<a class="btn btn-primary" href="dashboard.html">Back to the map</a>');
+  if (Auth.isGuest()) {
+    showGate('Sign in to', 'manage StayOs', 'The admin console is for the StayOs team.', '<button class="btn btn-google btn-lg" id="signin">Sign in with Google</button>');
+    return document.getElementById('signin').addEventListener('click', () => Auth.promptSignIn());
+  }
+  const { data: isAdmin } = await sb.rpc('is_admin');
+  if (!isAdmin) return showGate('Admins', 'only', 'Your account isn’t on the StayOs team. Ask an admin to add you.', '<a class="btn btn-primary" href="dashboard.html">Back to the map</a>');
+  app.hidden = false;
+  document.getElementById('whoami').textContent = `Signed in as ${me.name}`;
+
+  const num = n => Number(n || 0).toLocaleString('en-IN');
+  const ago = t => (t ? fmtAgo(new Date(t).getTime(), '').trim() : '—');
+  const toast = (m, k) => showToast(m, k);
+  let stats = null, users = [], listings = [], flags = [], posts = [];
+
+  async function loadAll() {
+    const [s, u, l, f] = await Promise.all([
+      sb.rpc('admin_stats'),
+      sb.rpc('admin_users'),
+      sb.from('listings').select('id, owner_id, data, status, owner_verified, consent_status, removed_at, removed_reason, updated_at').order('updated_at', { ascending: false }).limit(2000),
+      sb.from('flags').select('listing_id, reason, data, at'),
+    ]);
+    [s, u, l, f].forEach(r => r.error && console.error(r.error));
+    stats = s.data || {};
+    users = u.data || [];
+    listings = (l.data || []).map(r => ({ ...cleanListing({ ...r.data, id: r.id }), owner: r.owner_id, state: r.removed_at ? 'removed' : r.status, verified: r.owner_verified, consent: r.consent_status, removedAt: r.removed_at, removedReason: r.removed_reason, updatedAt: r.updated_at }));
+    flags = f.data || [];
+    document.getElementById('nFlags').textContent = listings.filter(x => !x.removedAt && flagsOf(x.id).length).length || '';
+  }
+  async function loadPosts() {
+    const { data, error } = await sb.from('blog_posts').select('*').order('updated_at', { ascending: false });
+    if (error) toast('Couldn’t load posts: ' + error.message, 'error');
+    posts = data || [];
+  }
+  const flagsOf = id => flags.filter(f => f.listing_id === id);
+  const userOf = id => users.find(u => u.id === id);
+
+  // ---------- Hover tooltips for chart marks (data-tip) ----------
+  const tip = Object.assign(document.createElement('div'), { className: 'tip', hidden: true });
+  document.body.append(tip);
+  main.addEventListener('mousemove', e => {
+    const t = e.target.closest('[data-tip]');
+    if (!t) { tip.hidden = true; return; }
+    tip.textContent = t.dataset.tip;
+    tip.hidden = false;
+    tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px';
+    tip.style.top = (e.clientY - tip.offsetHeight - 10) + 'px';
+  });
+  main.addEventListener('mouseleave', () => { tip.hidden = true; });
+
+  const head = (a, b, sub = '', right = '') => `<div class="ad-head"><div><h1>${a} <em>${b}</em></h1>${sub ? `<p>${sub}</p>` : ''}</div>${right}</div>`;
+  const bars = (rows, unit = '') => {
+    const max = Math.max(1, ...rows.map(r => r.n));
+    return rows.length ? `<div class="bars">${rows.map(r => `<div class="bar"><span title="${esc(r.label)}">${esc(r.label)}</span><i style="width:${(r.n / max) * 100}%" data-tip="${esc(r.label)}: ${num(r.n)}${unit}${r.extra ? ' · ' + esc(r.extra) : ''}"></i><b>${num(r.n)}${r.note ? ` <small>${esc(r.note)}</small>` : ''}</b></div>`).join('')}</div>` : '<p class="ad-empty">Nothing yet.</p>';
+  };
+  const ROLE = { seeker: 'Renters', landlord: 'Owners', tenant: 'Tenants moving out' };
+  const STATUS = { live: 'Live', paused: 'Paused', rented: 'Rented', removed: 'Removed', expired: 'Expired' };
+
+  // ---------- Overview ----------
+  function overview() {
+    const s = stats;
+    const tiles = [
+      ['Users', s.users, `${num(s.users_by_role?.landlord || 0)} owners · ${num(s.users_by_role?.tenant || 0)} moving out`],
+      ['Live homes', s.listings_live, `${num(s.listings)} listed in all · ${num(s.move_outs)} move-outs`],
+      ['Visits', s.visits, `${num(s.visits_by_status?.accepted || 0)} accepted`],
+      ['Conversations', s.conversations, `${num(s.messages)} messages`],
+      ['Reviews', s.reviews, `${num(s.flags)} flags`],
+      ['Alerts', s.alerts, 'saved searches'],
+      ['Blog posts', s.posts_published, `${num(s.posts)} incl. drafts`],
+    ];
+    const signups = s.signups_30d || [];
+    const maxS = Math.max(1, ...signups.map(d => d.n));
+    const totalS = signups.reduce((t, d) => t + d.n, 0);
+    main.innerHTML = head('StayOs', 'at a glance', 'Live numbers from the database.') + `
+      <div class="ad-tiles">${tiles.map(([k, v, sub]) => `<div class="ad-tile"><small>${k}</small><b>${num(v)}</b><span>${sub}</span></div>`).join('')}</div>
+      <div class="ad-grid">
+        <section class="ad-card"><h2>Homes by locality</h2><p>All listings by neighbourhood, with how many are live and the average rent.</p>
+          ${bars((s.listings_by_area || []).map(a => ({ label: a.area, n: a.n, note: `${a.live} live`, extra: a.avg_rent ? `avg ₹${num(a.avg_rent)}/month` : '' })))}</section>
+        <section class="ad-card"><h2>Sign-ups, last 30 days</h2><p>${num(totalS)} new account${totalS === 1 ? '' : 's'}.</p>
+          <div class="cols">${signups.map(d => `<i style="height:${(d.n / maxS) * 100}%" data-tip="${new Date(d.day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: ${d.n} sign-up${d.n === 1 ? '' : 's'}"></i>`).join('')}</div>
+          <div class="cols-axis"><span>${signups[0] ? new Date(signups[0].day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}</span><span>Today</span></div></section>
+        <section class="ad-card"><h2>Users by role</h2><p>What people picked when they joined.</p>
+          ${bars(Object.entries(s.users_by_role || {}).map(([k, n]) => ({ label: ROLE[k] || k, n })).sort((a, b) => b.n - a.n))}</section>
+        <section class="ad-card"><h2>Homes by status</h2><p>Live, paused, rented and removed.</p>
+          ${bars(Object.entries(s.listings_by_status || {}).map(([k, n]) => ({ label: STATUS[k] || k, n })).sort((a, b) => b.n - a.n))}</section>
+        <section class="ad-card"><h2>Visits by status</h2><p>Requests renters made and what happened.</p>
+          ${bars(Object.entries(s.visits_by_status || {}).map(([k, n]) => ({ label: k[0].toUpperCase() + k.slice(1), n })).sort((a, b) => b.n - a.n))}</section>
+      </div>`;
+  }
+
+  // ---------- Users ----------
+  let userQ = '', userRole = 'all';
+  function usersTab() {
+    const q = userQ.toLowerCase();
+    const list = users.filter(u => (userRole === 'all' || u.role === userRole || (userRole === 'admin' && u.is_admin)) && (!q || [u.name, u.email, u.phone].some(v => (v || '').toLowerCase().includes(q))));
+    main.innerHTML = head('Users', `${num(users.length)}`, 'Everyone who has signed in. Verify owners and manage the admin team.') + `
+      <div class="ad-tools">
+        <label class="input grow" data-icon="search"><input id="uq" type="search" placeholder="Search name, email or phone" value="${esc(userQ)}"></label>
+        <div class="chips-row">${[['all', 'All'], ['seeker', 'Renters'], ['landlord', 'Owners'], ['tenant', 'Moving out'], ['admin', 'Admins']].map(([k, l]) => `<button class="chip${userRole === k ? ' on' : ''}" data-urole="${k}">${l}</button>`).join('')}</div>
+      </div>
+      <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Person</th><th>Role</th><th class="num">Listings</th><th class="num">Visits</th><th>Phone</th><th>Joined</th><th>Last seen</th><th></th></tr></thead><tbody>
+      ${list.map(u => `<tr data-uid="${esc(u.id)}">
+        <td class="who"><b>${esc(u.name || 'No name')} ${u.is_admin ? '<span class="pillx admin">Admin</span>' : ''} ${u.verified ? '<span class="pillx ok">Verified</span>' : ''}</b><small>${esc(u.email || '')}</small></td>
+        <td>${esc(ROLE[u.role] || u.role)}</td><td class="num">${num(u.listings)}</td><td class="num">${num(u.visits)}</td>
+        <td>${u.phone ? esc(u.phone) + (u.phone_verified ? ' ✓' : '') : '—'}</td><td>${ago(u.joined)}</td><td>${ago(u.last_seen)}</td>
+        <td class="acts">${u.verified ? '<button class="btn btn-sm" data-uact="unverify">Remove badge</button>' : '<button class="btn btn-sm btn-cyan" data-uact="verify">Verify owner</button>'}
+          ${u.id === me.id ? '' : u.is_admin ? '<button class="btn btn-sm" data-uact="unadmin">Remove admin</button>' : '<button class="btn btn-sm btn-brand" data-uact="admin">Make admin</button>'}</td>
+      </tr>`).join('') || '<tr><td colspan="8" class="ad-empty">No one matches.</td></tr>'}
+      </tbody></table></div>`;
+    hydrateIcons(main);
+    const box = document.getElementById('uq');
+    box.addEventListener('input', () => { userQ = box.value; const pos = box.selectionStart; usersTab(); const b = document.getElementById('uq'); b.focus(); b.setSelectionRange(pos, pos); });
+  }
+
+  // ---------- Properties ----------
+  let propQ = '', propArea = 'all', propState = 'all';
+  function propertiesTab() {
+    const areas = [...new Set(listings.map(l => l.area).filter(Boolean))].sort();
+    const q = propQ.toLowerCase();
+    const list = listings.filter(l => (propArea === 'all' || l.area === propArea) && (propState === 'all' || l.state === propState) && (!q || [l.title, l.area, l.society, userOf(l.owner)?.name, userOf(l.owner)?.email].some(v => (v || '').toLowerCase().includes(q))));
+    main.innerHTML = head('Properties', `${num(listings.length)}`, 'Every home on StayOs, by locality and status.') + `
+      <div class="ad-tools">
+        <label class="input grow" data-icon="search"><input id="pq" type="search" placeholder="Search title, society or owner" value="${esc(propQ)}"></label>
+        <span class="input"><select id="parea" aria-label="Locality"><option value="all">All localities</option>${areas.map(a => `<option ${a === propArea ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></span>
+        <span class="input"><select id="pstate" aria-label="Status">${[['all', 'Any status'], ['live', 'Live'], ['paused', 'Paused'], ['rented', 'Rented'], ['removed', 'Removed']].map(([k, l]) => `<option value="${k}" ${k === propState ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
+      </div>
+      <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Home</th><th>Locality</th><th class="num">Rent</th><th>Owner</th><th>Status</th><th class="num">Flags</th><th>Updated</th><th></th></tr></thead><tbody>
+      ${list.map(l => { const o = userOf(l.owner), fs = flagsOf(l.id).length; return `<tr data-id="${l.id}">
+        <td class="who"><b>${esc(l.title)}</b><small>${esc(kindLabel(l))}${l.moveOut ? ' · Move-out' + (l.consent ? ` (${l.consent})` : '') : ''}</small></td>
+        <td>${esc(l.area)}</td><td class="num">${fmtRent(l.rent)}</td>
+        <td class="who"><b>${esc(o?.name || '—')}${l.verified ? ' <span class="pillx ok">Verified</span>' : ''}</b><small>${esc(o?.email || '')}</small></td>
+        <td><span class="pillx ${l.state}">${STATUS[l.state] || l.state}</span></td><td class="num">${fs || '—'}</td><td>${ago(l.updatedAt)}</td>
+        <td class="acts"><a class="btn btn-sm" href="home.html?id=${l.id}" target="_blank" rel="noopener">View</a>${l.removedAt ? '<button class="btn btn-sm btn-green" data-pact="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-pact="remove">Remove</button>'}</td>
+      </tr>`; }).join('') || '<tr><td colspan="8" class="ad-empty">No homes match.</td></tr>'}
+      </tbody></table></div>`;
+    hydrateIcons(main);
+    enhanceSelects(main);
+    const box = document.getElementById('pq');
+    box.addEventListener('input', () => { propQ = box.value; const pos = box.selectionStart; propertiesTab(); const b = document.getElementById('pq'); b.focus(); b.setSelectionRange(pos, pos); });
+    document.getElementById('parea').addEventListener('change', e => { propArea = e.target.value; propertiesTab(); });
+    document.getElementById('pstate').addEventListener('change', e => { propState = e.target.value; propertiesTab(); });
+  }
+
+  // ---------- Moderation ----------
+  function moderationTab() {
+    const flagged = listings.filter(l => !l.removedAt && flagsOf(l.id).length).sort((a, b) => flagsOf(b.id).length - flagsOf(a.id).length);
+    const removed = listings.filter(l => l.removedAt);
+    const item = (l, isRemoved) => { const o = userOf(l.owner), fs = flagsOf(l.id); return `<article class="ad-item" data-id="${l.id}">
+      <div><div class="ad-where muted">${esc(l.area)}, ${esc(l.city)}</div><h3>${esc(l.title)}</h3>
+        <div class="meta"><span>${fmtRent(l.rent)}/month</span><span>${esc(o?.name || 'Owner')} · ${esc(o?.email || '')}</span>${isRemoved ? `<span>Removed ${ago(l.removedAt)}${l.removedReason ? ': ' + esc(l.removedReason) : ''}</span>` : ''}</div></div>
+      <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-sm" href="home.html?id=${l.id}" target="_blank" rel="noopener">View</a>
+        ${isRemoved ? '<button class="btn btn-sm btn-green" data-pact="restore">Restore</button>' : `<button class="btn btn-sm btn-red" data-pact="remove">Remove</button><button class="btn btn-sm" data-pact="dismiss">Dismiss flags</button>`}</div>
+      ${fs.length ? `<ul class="ad-flags">${fs.map(f => `<li><b>${esc(Data.FLAG_REASONS[f.reason] || f.reason)}</b> · ${esc(f.data?.note || 'No details given')} <span class="muted">· ${ago(f.at)}</span></li>`).join('')}</ul>` : ''}
+    </article>`; };
+    main.innerHTML = head('Keep it', 'honest', 'Homes visitors flagged, and homes you removed.') + `
+      <h2 class="ad-sub">Flagged homes (${flagged.length})</h2><div class="ad-list">${flagged.map(l => item(l)).join('') || '<p class="ad-empty">No flagged homes.</p>'}</div>
+      <h2 class="ad-sub" style="margin-top:28px">Removed (${removed.length})</h2><div class="ad-list">${removed.map(l => item(l, true)).join('') || '<p class="ad-empty">Nothing removed.</p>'}</div>`;
+  }
+
+  // ---------- Blog: list ----------
+  function blogList() {
+    main.innerHTML = head('Blog', `${num(posts.length)}`, 'Guides and news for renters and owners. Published posts appear on /blog and in search.', '<a class="btn btn-primary" href="#blog/new" data-icon="plus">New post</a>') + `
+      <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Post</th><th>Status</th><th>Published</th><th>Updated</th><th></th></tr></thead><tbody>
+      ${posts.map(p => `<tr><td class="who"><b>${esc(p.title)}</b><small>/blog/${esc(p.slug)}</small></td><td><span class="pillx ${p.status}">${p.status === 'published' ? 'Published' : 'Draft'}</span></td>
+        <td>${p.published_at ? new Date(p.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}</td><td>${ago(p.updated_at)}</td>
+        <td class="acts">${p.status === 'published' ? `<a class="btn btn-sm" href="blog/${esc(p.slug)}" target="_blank" rel="noopener">View</a>` : ''}<a class="btn btn-sm btn-brand" href="#blog/${p.id}">Edit</a></td></tr>`).join('') || '<tr><td colspan="5" class="ad-empty">No posts yet. Write the first one.</td></tr>'}
+      </tbody></table></div>`;
+    hydrateIcons(main);
+  }
+
+  // ---------- Images: resized in the browser, uploaded to the blog-images bucket ----------
+  async function resize(file, max = 1800) {
+    if (file.type === 'image/gif') return file;
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * s), height: Math.round(img.height * s) });
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/webp', 0.84));
+      return blob && blob.type === 'image/webp' ? blob : await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85));
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function uploadImage(file) {
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error('Use a JPG, PNG, WebP or GIF image.');
+    if (file.size > 20e6) throw new Error('That image is over 20 MB.');
+    const blob = await resize(file);
+    if (blob.size > 5e6) throw new Error('Even after resizing, the image is over 5 MB.');
+    const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/gif' ? 'gif' : 'jpg';
+    const d = new Date(), path = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await sb.storage.from('blog-images').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
+    if (error) throw error;
+    return sb.storage.from('blog-images').getPublicUrl(path).data.publicUrl;
+  }
+  const pickImage = () => new Promise(ok => {
+    const input = document.getElementById('imgPick');
+    input.value = '';
+    input.onchange = () => ok(input.files[0] || null);
+    input.click();
+  });
+
+  // ---------- Blog: editor ----------
+  let dirty = false;
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  function blogEditor(id) {
+    const p = id === 'new' ? { id: null, title: '', slug: '', excerpt: '', body: '', cover_url: '', cover_alt: '', tags: [], seo_title: '', seo_description: '', status: 'draft' } : posts.find(x => x.id === id);
+    if (!p) { location.hash = '#blog'; return; }
+    let slugTouched = !!p.slug, view = 'write';
+    dirty = false;
+    main.innerHTML = head(p.id ? 'Edit' : 'New', 'post', p.id ? `Last saved ${ago(p.updated_at)}` : 'Write in Markdown: ## for headings, **bold**, *italic*, - for lists, > for quotes.', '<a class="text-link" href="#blog">← All posts</a>') + `
+      <div class="ed">
+        <form class="ed-form" id="edForm" novalidate>
+          <div class="field ed-title"><label for="eTitle">Title</label><div class="input"><input id="eTitle" maxlength="140" value="${esc(p.title)}" placeholder="e.g. Five things to check before you rent in HSR Layout"></div></div>
+          <div class="ed-slug">stayos-rent.netlify.app/blog/<span class="input"><input id="eSlug" maxlength="90" value="${esc(p.slug)}" placeholder="post-address"></span></div>
+          <div class="field"><label for="eExcerpt">Summary <small>Shown on the blog list and in search results</small></label><div class="input"><textarea id="eExcerpt" maxlength="300" rows="2" placeholder="One or two sentences on what the reader will learn.">${esc(p.excerpt || '')}</textarea></div><div class="ed-count" data-count="eExcerpt" data-max="300"></div></div>
+          <div class="field"><span class="field-label">Cover image <small>1200 × 630 works best; it’s also the share image</small></span>
+            <div class="ed-cover">
+              <div class="ed-cover-img" id="eCoverBox" tabindex="0" role="button" aria-label="Upload a cover image">${p.cover_url ? `<img src="${esc(p.cover_url)}" alt="">` : 'Click or drop an image here'}</div>
+              <div class="ed-cover-row"><button type="button" class="btn btn-sm" id="eCoverUp" data-icon="download">Upload image</button>${p.cover_url ? '<button type="button" class="btn btn-sm" id="eCoverRm">Remove</button>' : ''}</div>
+              <div class="input"><input id="eCoverAlt" maxlength="200" value="${esc(p.cover_alt || '')}" placeholder="Describe the image for screen readers and search"></div>
+            </div></div>
+          <div class="field"><span class="field-label">Article</span>
+            <div class="ed-body">
+              <div class="ed-bar" role="toolbar" aria-label="Formatting">
+                <button type="button" data-md="h2" title="Heading">H2</button><button type="button" data-md="h3" title="Subheading">H3</button>
+                <span class="sep"></span><button type="button" data-md="bold" title="Bold"><b>B</b></button><button type="button" data-md="italic" title="Italic"><i>I</i></button>
+                <button type="button" data-md="link" title="Link">Link</button><span class="sep"></span>
+                <button type="button" data-md="ul" title="Bulleted list">• List</button><button type="button" data-md="ol" title="Numbered list">1. List</button><button type="button" data-md="quote" title="Quote">“ ”</button>
+                <span class="sep"></span><button type="button" data-md="image" title="Upload and insert an image">Image</button>
+                <div class="tabs" role="tablist"><button type="button" role="tab" data-view="write" aria-selected="true">Write</button><button type="button" role="tab" data-view="preview" aria-selected="false">Preview</button></div>
+              </div>
+              <textarea class="ed-text" id="eBody" placeholder="Start writing. Paste or drop images straight in.">${esc(p.body || '')}</textarea>
+              <div class="ed-preview prose" id="ePreview" hidden></div>
+            </div><div class="ed-count" id="eWords"></div></div>
+          <div class="field"><label for="eTags">Tags <small>Comma separated</small></label><div class="input"><input id="eTags" value="${esc((p.tags || []).join(', '))}" placeholder="renting tips, HSR Layout"></div></div>
+          <details class="ed-seo"${p.seo_title || p.seo_description ? ' open' : ''}><summary>Search engine title and description (optional)</summary>
+            <div class="field"><label for="eSeoT">Title for Google</label><div class="input"><input id="eSeoT" maxlength="70" value="${esc(p.seo_title || '')}" placeholder="Defaults to the post title"></div><div class="ed-count" data-count="eSeoT" data-max="60"></div></div>
+            <div class="field" style="margin-top:10px"><label for="eSeoD">Description for Google</label><div class="input"><textarea id="eSeoD" maxlength="170" rows="2" placeholder="Defaults to the summary">${esc(p.seo_description || '')}</textarea></div><div class="ed-count" data-count="eSeoD" data-max="155"></div></div>
+          </details>
+        </form>
+        <aside class="ed-side">
+          <div class="ad-card">
+            <div><span class="pillx ${p.status}" id="eStatus">${p.status === 'published' ? 'Published' : 'Draft'}</span></div>
+            <span class="ed-saved" id="eSaved">${p.id ? 'Saved' : 'Not saved yet'}</span>
+            <button type="button" class="btn btn-primary" id="eSave" data-icon="check">Save draft</button>
+            <button type="button" class="btn ${p.status === 'published' ? '' : 'btn-green'}" id="ePublish">${p.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+            <a class="btn" id="eView" href="blog/${esc(p.slug)}" target="_blank" rel="noopener"${p.status === 'published' ? '' : ' hidden'}>View live post</a>
+            ${p.id ? '<button type="button" class="btn btn-red" id="eDelete" data-icon="trash">Delete post</button>' : ''}
+          </div>
+          <p class="muted" style="font-size:12px;line-height:1.5">Drafts are only visible here. Publishing puts the post on the blog, in the sitemap and in share previews.</p>
+        </aside>
+      </div>`;
+    hydrateIcons(main);
+    const $ = s => document.getElementById(s);
+    const body = $('eBody');
+    const markDirty = () => { dirty = true; $('eSaved').textContent = 'Unsaved changes'; };
+    main.querySelectorAll('input, textarea').forEach(i => i.addEventListener('input', markDirty));
+    const counts = () => {
+      main.querySelectorAll('[data-count]').forEach(c => { const n = $(c.dataset.count).value.length, max = +c.dataset.max; c.textContent = `${n} / ${max}`; c.classList.toggle('over', n > max); });
+      const words = Markdown.text(body.value).split(' ').filter(Boolean).length;
+      $('eWords').textContent = `${words} words · about ${Markdown.readingMins(body.value)} min read`;
+    };
+    main.addEventListener('input', counts);
+    counts();
+    $('eTitle').addEventListener('input', () => { if (!slugTouched) $('eSlug').value = Markdown.slugify($('eTitle').value); });
+    $('eSlug').addEventListener('input', () => { slugTouched = true; });
+    $('eSlug').addEventListener('blur', () => { $('eSlug').value = Markdown.slugify($('eSlug').value); });
+
+    // Cover image
+    const setCover = url => {
+      p.cover_url = url;
+      $('eCoverBox').innerHTML = url ? `<img src="${esc(url)}" alt="">` : 'Click or drop an image here';
+      markDirty();
+    };
+    const coverFrom = async file => {
+      if (!file) return;
+      $('eCoverBox').textContent = 'Uploading…';
+      try { setCover(await uploadImage(file)); toast('Cover image uploaded.'); }
+      catch (ex) { setCover(p.cover_url); toast(ex.message || 'Upload failed.', 'error'); }
+    };
+    $('eCoverUp').addEventListener('click', async () => coverFrom(await pickImage()));
+    $('eCoverBox').addEventListener('click', async () => coverFrom(await pickImage()));
+    $('eCoverBox').addEventListener('keydown', async e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); coverFrom(await pickImage()); } });
+    $('eCoverRm')?.addEventListener('click', () => setCover(''));
+    ['dragover', 'dragleave', 'drop'].forEach(ev => $('eCoverBox').addEventListener(ev, e => {
+      e.preventDefault();
+      $('eCoverBox').classList.toggle('drag', ev === 'dragover');
+      if (ev === 'drop') coverFrom(e.dataTransfer.files[0]);
+    }));
+
+    // Toolbar and inline images
+    const wrap = (before, after = '', placeholder = '') => {
+      const s = body.selectionStart, e = body.selectionEnd, sel = body.value.slice(s, e) || placeholder;
+      body.setRangeText(before + sel + after, s, e, 'select');
+      body.setSelectionRange(s + before.length, s + before.length + sel.length);
+      body.focus(); markDirty(); counts();
+    };
+    const linePrefix = prefix => {
+      const s = body.selectionStart, e = body.selectionEnd;
+      const start = body.value.lastIndexOf('\n', s - 1) + 1;
+      const block = body.value.slice(start, e);
+      const out = block.split('\n').map((l, i) => (typeof prefix === 'function' ? prefix(i) : prefix) + l.replace(/^(#{1,4}\s|>\s|[-*]\s|\d+\.\s)/, '')).join('\n');
+      body.setRangeText(out, start, e, 'end');
+      body.focus(); markDirty(); counts();
+    };
+    const insertImage = async file => {
+      if (!file) return;
+      const at = body.selectionStart;
+      const marker = `![Uploading ${file.name}…]()`;
+      body.setRangeText(`\n${marker}\n`, at, body.selectionEnd, 'end');
+      try {
+        const url = await uploadImage(file);
+        const alt = (prompt('Describe this image (for screen readers and search):', '') || '').replace(/[\[\]]/g, '');
+        body.value = body.value.replace(marker, `![${alt}](${url})`);
+        toast('Image added.');
+      } catch (ex) { body.value = body.value.replace(`\n${marker}\n`, '\n'); toast(ex.message || 'Upload failed.', 'error'); }
+      markDirty(); counts();
+    };
+    main.querySelector('.ed-bar').addEventListener('click', async e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.view) {
+        view = b.dataset.view;
+        main.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+        body.hidden = view === 'preview';
+        $('ePreview').hidden = view !== 'preview';
+        if (view === 'preview') $('ePreview').innerHTML = (p.cover_url ? `<img src="${esc(p.cover_url)}" alt="${esc($('eCoverAlt').value)}">` : '') + `<h1 style="font:400 38px/1.15 var(--font-serif)">${esc($('eTitle').value || 'Untitled')}</h1>` + Markdown.render(body.value);
+        return;
+      }
+      const md = b.dataset.md;
+      if (md === 'h2') linePrefix('## ');
+      else if (md === 'h3') linePrefix('### ');
+      else if (md === 'bold') wrap('**', '**', 'bold text');
+      else if (md === 'italic') wrap('*', '*', 'italic text');
+      else if (md === 'quote') linePrefix('> ');
+      else if (md === 'ul') linePrefix('- ');
+      else if (md === 'ol') linePrefix(i => `${i + 1}. `);
+      else if (md === 'link') { const url = prompt('Link address (https://…):', 'https://'); if (url && /^https?:\/\//.test(url)) wrap('[', `](${url})`, 'link text'); }
+      else if (md === 'image') insertImage(await pickImage());
+    });
+    body.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith('image/')); if (f) { e.preventDefault(); insertImage(f); } });
+    ['dragover', 'dragleave', 'drop'].forEach(ev => body.addEventListener(ev, e => {
+      if (![...(e.dataTransfer?.types || [])].includes('Files')) return;
+      e.preventDefault();
+      body.classList.toggle('drag', ev === 'dragover');
+      if (ev === 'drop') insertImage([...e.dataTransfer.files].find(x => x.type.startsWith('image/')));
+    }));
+    body.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
+
+    // Save, publish, delete
+    const collect = status => ({
+      title: $('eTitle').value.trim(),
+      slug: Markdown.slugify($('eSlug').value || $('eTitle').value),
+      excerpt: $('eExcerpt').value.trim() || null,
+      body: body.value,
+      cover_url: p.cover_url || null,
+      cover_alt: $('eCoverAlt').value.trim() || null,
+      tags: $('eTags').value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 10),
+      seo_title: $('eSeoT').value.trim() || null,
+      seo_description: $('eSeoD').value.trim() || null,
+      status,
+      author_name: me.name,
+    });
+    async function save(status = p.status) {
+      const row = collect(status);
+      if (row.title.length < 3) { toast('Give the post a title.', 'warning'); $('eTitle').focus(); return false; }
+      if (!row.slug) { toast('Add a web address for the post.', 'warning'); $('eSlug').focus(); return false; }
+      if (status === 'published' && Markdown.text(row.body).length < 80) { toast('Write a little more before publishing.', 'warning'); return false; }
+      main.querySelector('.ed').classList.add('ed-busy');
+      const q = p.id ? sb.from('blog_posts').update(row).eq('id', p.id).select().single() : sb.from('blog_posts').insert(row).select().single();
+      const { data, error } = await q;
+      main.querySelector('.ed').classList.remove('ed-busy');
+      if (error) { toast(error.code === '23505' ? 'Another post already uses that web address. Change it and save again.' : 'Couldn’t save: ' + error.message, 'error'); return false; }
+      Object.assign(p, data);
+      const i = posts.findIndex(x => x.id === data.id);
+      if (i >= 0) posts[i] = data; else posts.unshift(data);
+      dirty = false;
+      if (location.hash !== `#blog/${data.id}`) history.replaceState(null, '', `#blog/${data.id}`);
+      blogEditor(data.id);
+      return true;
+    }
+    $('eSave').addEventListener('click', async () => { if (await save()) toast(p.status === 'published' ? 'Saved. The live post is updated.' : 'Draft saved.'); });
+    $('ePublish').addEventListener('click', async () => {
+      const going = p.status === 'published' ? 'draft' : 'published';
+      if (going === 'draft' && !confirm('Unpublish this post? It leaves the blog until you publish it again.')) return;
+      if (await save(going)) toast(going === 'published' ? 'Published. It’s live on the blog.' : 'Unpublished. It’s a draft again.');
+    });
+    $('eDelete')?.addEventListener('click', async () => {
+      if (!confirm('Delete this post for good? This can’t be undone.')) return;
+      const { error } = await sb.from('blog_posts').delete().eq('id', p.id);
+      if (error) return toast('Couldn’t delete: ' + error.message, 'error');
+      posts = posts.filter(x => x.id !== p.id);
+      dirty = false;
+      toast('Post deleted.');
+      location.hash = '#blog';
+    });
+  }
+
+  // ---------- Actions on users and homes ----------
+  main.addEventListener('click', async e => {
+    const role = e.target.closest('[data-urole]');
+    if (role) { userRole = role.dataset.urole; return usersTab(); }
+    const ua = e.target.closest('[data-uact]'), pa = e.target.closest('[data-pact]');
+    if (ua) {
+      const uid = ua.closest('[data-uid]').dataset.uid, act = ua.dataset.uact;
+      if (act === 'admin' && !confirm('Give this person full admin access, including the blog and every account?')) return;
+      const r = act === 'verify' ? await sb.from('profiles').update({ verified: true }).eq('id', uid)
+        : act === 'unverify' ? await sb.from('profiles').update({ verified: false }).eq('id', uid)
+        : act === 'admin' ? await sb.from('admins').insert({ user_id: uid })
+        : await sb.from('admins').delete().eq('user_id', uid);
+      if (r.error) return toast('That didn’t work: ' + r.error.message, 'error');
+      toast({ verify: 'Owner verified. Their listings show the badge.', unverify: 'Badge removed.', admin: 'Added to the admin team.', unadmin: 'Removed from the admin team.' }[act]);
+      await loadAll(); return route();
+    }
+    if (pa) {
+      const id = pa.closest('[data-id]').dataset.id, act = pa.dataset.pact;
+      let r;
+      if (act === 'remove') {
+        const reason = prompt('Why is this home being removed? The owner sees this.', 'Reported as fake by visitors');
+        if (reason === null) return;
+        r = await sb.from('listings').update({ removed_at: new Date().toISOString(), removed_reason: reason.slice(0, 200) }).eq('id', id);
+      } else if (act === 'restore') r = await sb.from('listings').update({ removed_at: null, removed_reason: null }).eq('id', id);
+      else r = await sb.from('flags').delete().eq('listing_id', id);
+      if (r.error) return toast('That didn’t work: ' + r.error.message, 'error');
+      toast({ remove: 'Removed from StayOs.', restore: 'Restored.', dismiss: 'Flags dismissed.' }[act]);
+      await loadAll(); return route();
+    }
+  });
+
+  // ---------- Routing by hash: #overview, #users, #properties, #moderation, #blog, #blog/<id> ----------
+  let here = '', skip = false;
+  async function route() {
+    if (skip) { skip = false; return; }
+    const [tab, sub] = (location.hash.slice(1) || 'overview').split('/');
+    // Leaving an editor with unsaved changes: ask, and stay put (edits intact) if they cancel
+    if (dirty && location.hash !== here) {
+      if (!confirm('Leave without saving your changes?')) { skip = true; location.hash = here; return; }
+      dirty = false;
+    }
+    here = location.hash;
+    document.querySelectorAll('.ad-nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    window.scrollTo(0, 0);
+    if (tab === 'users') usersTab();
+    else if (tab === 'properties') propertiesTab();
+    else if (tab === 'moderation') moderationTab();
+    else if (tab === 'blog') { if (!posts.length) await loadPosts(); sub ? blogEditor(sub) : blogList(); }
+    else overview();
+  }
+  document.querySelector('.ad-nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = '#' + b.dataset.tab; });
+  addEventListener('hashchange', route);
+  main.innerHTML = '<p class="ad-empty">Loading…</p>';
+  await Promise.all([loadAll(), loadPosts()]);
+  route();
+});

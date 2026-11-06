@@ -16,8 +16,10 @@ single-browser demo: everyone is a guest and data stays in localStorage.
 ## Connect Supabase and Google sign-in
 
 1. **Database.** In the Supabase project, open SQL Editor and run
-   `supabase/migrations/20261031120000_stayos_init.sql`. It creates the tables, row-level
-   security, live updates and the `listing-photos` storage bucket.
+   `supabase/migrations/20261031120000_stayos_init.sql`, then the later files in
+   `supabase/migrations/` in date order. They create the tables, row-level security, live
+   updates, the `listing-photos` and `blog-images` storage buckets, the blog and the admin
+   statistics.
 2. **Keys.** Put the project URL and the publishable (anon) key in `assets/config.js`.
    Both are meant to be public; row-level security protects the data.
 3. **Google.** In Google Cloud Console → APIs & Services → Credentials, create an OAuth
@@ -38,7 +40,8 @@ single-browser demo: everyone is a guest and data stays in localStorage.
    (`netlify/functions/sitemap.mjs`) use them to read public listings.
 6. **Moderators.** Add a moderator by inserting their account id into `public.admins`
    (SQL Editor: `insert into public.admins values ('<user id from Authentication → Users>');`).
-   They then use `/admin.html` to remove fake listings, dismiss flags and verify owners.
+   They then use `/admin.html`. After the first one, admins can make others admins from the
+   console's Users tab.
 
 ## Optional services
 
@@ -61,8 +64,11 @@ once per area rather than once per visitor.
 | `dashboard.html` | The map: explore, list, visits, messages, saved, alerts, account |
 | `home.html?id=…` | One home on its own page, for sharing and search engines |
 | `consent.html?t=…` | A landlord approves or declines a tenant's move-out (private link) |
-| `admin.html` | Moderation (moderators only) |
-| `login.html`, `signup.html` | Google sign-in |
+| `tenant.html` | The renter's overview: visits, alert matches, saved homes, messages |
+| `landlord.html` | The lister's overview: visit requests to accept, each home's state, renew / pause / mark rented, move-out approval, messages |
+| `admin.html` | The StayOs team's console: users, properties by locality, moderation, statistics, and the blog editor with image uploads |
+| `/blog/`, `/blog/<slug>` | The public blog (the edge function adds the article, metadata and feed at `/blog/rss.xml`) |
+| `login.html`, `signup.html` | Google sign-in. Renters land on `tenant.html`, owners and outgoing tenants on `landlord.html` |
 | `legal.html` | Privacy and terms |
 
 ## Search engines and AI assistants

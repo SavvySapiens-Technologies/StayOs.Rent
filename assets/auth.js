@@ -40,7 +40,10 @@ const Auth = (() => {
     if (!session) return user;
     const u = session.user, meta = u.user_metadata || {};
     const email = (u.email || '').toLowerCase();
-    let { data: p } = await client.from('profiles').select('name, role, city, avatar_url, phone, phone_verified, verified, notify_email').eq('id', u.id).maybeSingle();
+    let [{ data: p }, { data: adm }] = await Promise.all([
+      client.from('profiles').select('name, role, city, avatar_url, phone, phone_verified, verified, notify_email').eq('id', u.id).maybeSingle(),
+      client.from('admins').select('user_id').eq('user_id', u.id).maybeSingle(),
+    ]);
     const pending = Store.get(PENDING, null);
     if (pending) {
       Store.remove(PENDING);
@@ -60,6 +63,7 @@ const Auth = (() => {
       phoneVerified: !!p?.phone_verified,
       verified: !!p?.verified,
       notifyEmail: p?.notify_email !== false,
+      isAdmin: !!adm,
     };
     return user;
   })().catch(e => { console.error('Sign-in check failed', e); return user; });
@@ -69,13 +73,17 @@ const Auth = (() => {
 
   // Only allow redirects back to our own pages.
   function safeNext(next) {
-    return next && /^(dashboard|index)\.html(\?[\w=&%.+-]*)?$/.test(next) ? next : null;
+    return next && /^(dashboard|index|tenant|landlord|admin|home)\.html(\?[\w=&%.+-]*)?$/.test(next) ? next : null;
   }
+
+  // Each person's own overview: renters get the tenant view, owners and people moving out
+  // get the landlord view
+  const homeFor = (u = user) => (u.role === 'landlord' || u.role === 'tenant' ? 'landlord.html' : 'tenant.html');
 
   async function signInWithGoogle(next, profile) {
     if (!client) throw new Error('Sign-in isn’t switched on yet: add the Supabase project to assets/config.js.');
     if (profile) Store.set(PENDING, profile);
-    const redirectTo = new URL(safeNext(next) || 'dashboard.html', location.href).href;
+    const redirectTo = new URL(safeNext(next) || (profile ? homeFor(profile) : 'tenant.html'), location.href).href;
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } } });
     if (error) { Store.remove(PENDING); throw error; }
   }
@@ -140,5 +148,5 @@ const Auth = (() => {
     user = { ...GUEST };
   }
 
-  return { client, configured: !!client, ready, current, isGuest, safeNext, signInWithGoogle, logout, promptSignIn, updateProfile, sendPhoneCode, verifyPhone, deleteAccount };
+  return { client, configured: !!client, ready, current, isGuest, safeNext, homeFor, signInWithGoogle, logout, promptSignIn, updateProfile, sendPhoneCode, verifyPhone, deleteAccount };
 })();

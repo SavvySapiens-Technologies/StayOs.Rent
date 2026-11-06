@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=72">
+<link rel="stylesheet" href="assets/common.css?v=73">
 <style>
   /* Floating nav: elevated square keys */
   .fnav { position: fixed; top: 16px; left: 16px; right: 16px; z-index: 1200; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -703,6 +703,7 @@
         <a href="#how">How it works</a>
         <a href="#moveout">Moving out</a>
         <a href="#faq">FAQ</a>
+        <a href="/blog/">Blog</a>
         <a href="login.html" id="navLogin">Log in</a>
       </div>
     </nav>
@@ -1081,7 +1082,7 @@
       <nav class="fb-cols" aria-label="Footer">
         <div><span class="fb-h">For renters</span><a href="dashboard.html?mode=search">Explore homes</a><a href="dashboard.html?mode=search&amp;view=visits">My visits</a><a href="dashboard.html?mode=search&amp;view=saved">Saved &amp; alerts</a><a href="#hoods">Neighbourhoods</a></div>
         <div><span class="fb-h">For owners &amp; movers</span><a href="dashboard.html?mode=list&amp;new=1" id="footList">List a property</a><a href="dashboard.html?mode=list&amp;view=visits">Visit requests</a><a href="#moveout">Hand over a lease</a></div>
-        <div><span class="fb-h">StayOs</span><a href="#tools">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="login.html">Log in</a></div>
+        <div><span class="fb-h">StayOs</span><a href="#tools">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/blog/">Blog</a><a href="login.html">Log in</a></div>
       </nav>
     </div>
     <nav class="fb-areas" aria-label="Homes for rent by neighbourhood"><span class="fb-h">Homes for rent in Bengaluru</span><a href="rent/koramangala.html">Koramangala</a><a href="rent/indiranagar.html">Indiranagar</a><a href="rent/hsr-layout.html">HSR Layout</a><a href="rent/whitefield.html">Whitefield</a><a href="rent/bellandur.html">Bellandur</a><a href="rent/sarjapura-road.html">Sarjapura Road</a><a href="rent/mg-road.html">MG Road</a><a href="rent/btm-layout.html">BTM Layout</a><a href="rent/electronic-city.html">Electronic City</a><a href="rent/jayanagar.html">Jayanagar</a><a href="rent/marathahalli.html">Marathahalli</a><a href="rent/hebbal.html">Hebbal</a><a href="rent/">All neighbourhoods →</a></nav>
@@ -1092,12 +1093,12 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=72"></script>
-<script src="assets/analytics.js?v=72"></script>
-<script src="assets/auth.js?v=72"></script>
-<script src="assets/shared.js?v=72"></script>
-<script src="assets/data.js?v=72"></script>
-<script src="assets/nearby.js?v=72"></script>
+<script src="assets/config.js?v=73"></script>
+<script src="assets/analytics.js?v=73"></script>
+<script src="assets/auth.js?v=73"></script>
+<script src="assets/shared.js?v=73"></script>
+<script src="assets/data.js?v=73"></script>
+<script src="assets/nearby.js?v=73"></script>
 <script>
 // Start once we know who's signed in and the listings have loaded
 Data.ready.then(() => {
@@ -1144,7 +1145,7 @@ Data.ready.then(() => {
   // Signed-in visitors go straight to their dashboard
   if (!user.guest) {
     Object.assign(document.getElementById('navPrimary'), { textContent: 'Dashboard', href: 'dashboard.html' });
-    Object.assign(document.getElementById('navLogin'), { textContent: 'Dashboard', href: 'dashboard.html' });
+    Object.assign(document.getElementById('navLogin'), { textContent: 'My overview', href: Auth.homeFor(user) });
     document.getElementById('listLink').href = 'dashboard.html?mode=list&new=1&as=landlord';
     document.getElementById('listLink2').href = 'dashboard.html?mode=list&new=1&as=landlord';
     document.getElementById('moveLink').href = 'dashboard.html?mode=list&new=1&as=tenant';

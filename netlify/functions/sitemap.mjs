@@ -9,6 +9,7 @@ const PAGES = [
   { loc: '/', priority: '1.0', changefreq: 'daily' },
   { loc: '/dashboard.html', priority: '0.9', changefreq: 'hourly' },
   { loc: '/rent/', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/blog/', priority: '0.7', changefreq: 'weekly' },
   ...areas.map(a => ({ loc: `/rent/${a.slug}.html`, priority: '0.8', changefreq: 'daily' })),
   { loc: '/legal.html', priority: '0.3', changefreq: 'monthly' },
 ];
@@ -29,6 +30,12 @@ export default async request => {
         if (!r.status || r.status === 'live') urls.push({ loc: `${origin}/home.html?id=${encodeURIComponent(r.id)}`, lastmod: r.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'weekly' });
       }
     } catch (e) { db = 'error:' + String(e.message || e).slice(0, 60); }
+    // Published blog posts
+    try {
+      const res = await fetch(`${base}/rest/v1/blog_posts?select=slug,updated_at&status=eq.published&order=published_at.desc&limit=1000`, { headers: { apikey: key } });
+      const posts = await res.json();
+      if (Array.isArray(posts)) for (const p of posts) urls.push({ loc: `${origin}/blog/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'monthly' });
+    } catch {}
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map(u => `  <url><loc>${u.loc.replace(/&/g, '&amp;')}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${u.changefreq ? `<changefreq>${u.changefreq}</changefreq>` : ''}${u.priority ? `<priority>${u.priority}</priority>` : ''}</url>`)

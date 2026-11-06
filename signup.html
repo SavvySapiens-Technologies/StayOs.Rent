@@ -23,13 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/common.css?v=72">
+<link rel="stylesheet" href="assets/common.css?v=73">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=72"></script>
-<script src="assets/analytics.js?v=72"></script>
-<script src="assets/auth.js?v=72"></script>
+<script src="assets/config.js?v=73"></script>
+<script src="assets/analytics.js?v=73"></script>
+<script src="assets/auth.js?v=73"></script>
 <script>
-  Auth.ready.then(u => { if (!u.guest && !u.demo) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || 'dashboard.html'); });
+  Auth.ready.then(u => { if (!u.guest && !u.demo) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || Auth.homeFor(u)); });
 </script>
 <style>
   .choice { grid-template-columns: repeat(3, 1fr); }
@@ -98,7 +98,7 @@
   </aside>
 </div>
 
-<script src="assets/shared.js?v=72"></script>
+<script src="assets/shared.js?v=73"></script>
 <script>
   enhanceSelects(document);
   const params = new URLSearchParams(location.search);
@@ -118,7 +118,7 @@
     google.disabled = true;
     err.hidden = true;
     // Listers land straight in the pin-your-place flow once Google sends them back
-    const dest = next || (f.role.value === 'seeker' ? 'dashboard.html' : `dashboard.html?new=1&as=${f.role.value}`);
+    const dest = next || (f.role.value === 'seeker' ? 'tenant.html' : `dashboard.html?new=1&as=${f.role.value}`);
     try { await Auth.signInWithGoogle(dest, { role: f.role.value, city: f.city.value }); }
     catch (ex) { err.textContent = ex.message || 'Couldn’t reach Google. Try again.'; err.hidden = false; google.disabled = false; }
   });

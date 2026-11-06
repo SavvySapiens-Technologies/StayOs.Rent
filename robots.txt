@@ -7,6 +7,9 @@ Allow: /
 Disallow: /login.html
 Disallow: /signup.html
 Disallow: /admin.html
+Disallow: /tenant.html
+Disallow: /landlord.html
+Disallow: /blog/post.html
 Disallow: /consent.html
 Disallow: /api/
 Disallow: /supabase/
@@ -33,6 +36,9 @@ Allow: /
 Disallow: /login.html
 Disallow: /signup.html
 Disallow: /admin.html
+Disallow: /tenant.html
+Disallow: /landlord.html
+Disallow: /blog/post.html
 Disallow: /consent.html
 Disallow: /api/
 

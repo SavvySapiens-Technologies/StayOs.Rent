@@ -23,11 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=72">
+<link rel="stylesheet" href="assets/common.css?v=73">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=72"></script>
-<script src="assets/analytics.js?v=72"></script>
-<script src="assets/auth.js?v=72"></script>
+<script src="assets/config.js?v=73"></script>
+<script src="assets/analytics.js?v=73"></script>
+<script src="assets/auth.js?v=73"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -856,6 +856,8 @@
           <strong id="uName"></strong>
           <div class="muted" id="uEmail"></div>
           <hr>
+          <a href="tenant.html" id="overviewLink" data-icon="columns" hidden>My overview</a>
+          <a href="admin.html" id="adminLink" data-icon="shield" hidden>Admin console</a>
           <button data-goto="messages" data-icon="message">Messages</button>
           <button data-goto="mine" data-icon="key">My listings</button>
           <button id="openAccount" data-icon="user">Your account</button>
@@ -1356,9 +1358,9 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=72"></script>
-<script src="assets/data.js?v=72"></script>
-<script src="assets/nearby.js?v=72"></script>
+<script src="assets/shared.js?v=73"></script>
+<script src="assets/data.js?v=73"></script>
+<script src="assets/nearby.js?v=73"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -1424,6 +1426,8 @@
     avatarBtn.textContent = (user.name.trim()[0] || 'G').toUpperCase();
     if (user.avatar) { avatarBtn.textContent = ''; avatarBtn.style.backgroundImage = `url("${user.avatar.replace(/"/g, '')}")`; avatarBtn.classList.add('has-photo'); }
     $('uName').textContent = user.guest ? 'Browsing as a guest' : user.name;
+    if (!user.guest && !user.demo) { $('overviewLink').hidden = false; $('overviewLink').href = Auth.homeFor(user); }
+    $('adminLink').hidden = !user.isAdmin;
     $('uEmail').textContent = user.guest ? 'Sign in to save homes, message owners and list your place.' : user.email;
     function setMenu(open) {
       menuPop.classList.toggle('open', open);
@@ -3976,6 +3980,10 @@
     // From a message notification: open that conversation
     if (params.get('thread') && Data.thread(cleanId(params.get('thread')))) setTimeout(() => openChat({ threadId: cleanId(params.get('thread')) }), 400);
     if (params.get('new')) openDrawer({ as: params.get('as') });
+    // From the overview pages: edit one of your homes, or open your account
+    const editL = params.get('edit') && Data.listings(user.key).find(l => l.id === cleanId(params.get('edit')) && l.mine);
+    if (editL) setTimeout(() => openDrawer({ edit: editL }), 300);
+    if (params.get('account')) setTimeout(openAccount, 300);
     renderTray();
     setTimeout(() => checkAlerts(true), 900);
     if (params.get('near')) setTimeout(() => { $('near').scrollIntoView({ block: 'center' }); nearInput.focus(); }, 400);

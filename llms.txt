@@ -26,6 +26,10 @@ StayOs helps people in Bengaluru find a home without a broker. Every listing is 
 - [Marathahalli](https://stayos-rent.netlify.app/rent/marathahalli.html): Homes on the Outer Ring Road in Marathahalli (560037), east Bengaluru.
 - [Hebbal](https://stayos-rent.netlify.app/rent/hebbal.html): Homes for rent in Hebbal (560024), north Bengaluru, near Manyata Tech Park and the airport road.
 
+## Blog
+
+- [The StayOs blog](https://stayos-rent.netlify.app/blog/): Guides for renters, owners and tenants moving out in Bengaluru: what to check before renting, how move-out handovers work, and neighbourhood guides. Feed: https://stayos-rent.netlify.app/blog/rss.xml
+
 ## For owners and tenants moving out
 
 - [List a home](https://stayos-rent.netlify.app/dashboard.html?mode=list&new=1): Pin a room or flat on the map, add photos room by room, set rent, charges, house rules and visiting hours. Free.
