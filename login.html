@@ -4,13 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in — StayOs</title>
+<meta name="description" content="Sign in to StayOs with Google to see your saved homes, listings, visits and messages.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://stayos-rent.netlify.app/login.html">
+<meta property="og:site_name" content="StayOs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sign in — StayOs">
+<meta property="og:description" content="Sign in to StayOs with Google to see your saved homes, listings, visits and messages.">
+<meta property="og:url" content="https://stayos-rent.netlify.app/login.html">
+<meta property="og:image" content="https://stayos-rent.netlify.app/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StayOs: your next home is someone’s move-out. Bengaluru, zero brokerage.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/common.css?v=69">
+<link rel="stylesheet" href="assets/common.css?v=70">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=69"></script>
-<script src="assets/auth.js?v=69"></script>
+<script src="assets/config.js?v=70"></script>
+<script src="assets/analytics.js?v=70"></script>
+<script src="assets/auth.js?v=70"></script>
 <script>
   // Already signed in? Skip straight to where they were going.
   Auth.ready.then(u => { if (!u.guest && !u.demo) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || 'dashboard.html'); });
@@ -62,7 +78,7 @@
   </aside>
 </div>
 
-<script src="assets/shared.js?v=69"></script>
+<script src="assets/shared.js?v=70"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const next = Auth.safeNext(params.get('next'));

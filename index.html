@@ -5,11 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StayOs — Rooms, flats and move-outs, straight from the person with the keys</title>
 <meta name="description" content="Live in Bengaluru. Find a room, flat or move-out on a map. See the full monthly cost, the house rules and how far the nearest hospital and grocery store are, then talk to the owner or outgoing tenant directly. Zero brokerage.">
+<meta name="theme-color" content="#F6F5EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://stayos-rent.netlify.app/">
+<meta property="og:site_name" content="StayOs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StayOs — Rooms, flats and move-outs in Bengaluru, zero brokerage">
+<meta property="og:description" content="Live in Bengaluru. Find a room, flat or move-out on a map. See the full monthly cost, the house rules and how far the nearest hospital and grocery store are, then talk to the owner or outgoing tenant directly. Zero brokerage.">
+<meta property="og:url" content="https://stayos-rent.netlify.app/">
+<meta property="og:image" content="https://stayos-rent.netlify.app/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StayOs: your next home is someone’s move-out. Bengaluru, zero brokerage.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"StayOs","url":"https://stayos-rent.netlify.app/","description":"Rooms, flats and move-outs across Bengaluru on one map, straight from the person with the keys. Zero brokerage.","potentialAction":{"@type":"SearchAction","target":"https://stayos-rent.netlify.app/dashboard.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=69">
+<link rel="stylesheet" href="assets/common.css?v=70">
 <style>
   /* Floating nav: elevated square keys */
   .fnav { position: fixed; top: 16px; left: 16px; right: 16px; z-index: 1200; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -432,6 +446,7 @@
 
   .hcarousel { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 32px var(--space-12) 30px 0; scrollbar-width: none; }
   .hcarousel::-webkit-scrollbar { display: none; }
+  .hc-sample { position: absolute; top: 16px; left: 14px; }
   .hc { position: relative; flex: none; width: 380px; scroll-snap-align: start; display: flex; flex-direction: column; background: #fcfbf7; color: #15102e; border-radius: 16px; overflow: hidden; cursor: pointer; box-shadow: 0 6px 18px rgba(21,16,46,.18); transition: transform .45s var(--ease-out-expo), box-shadow .45s var(--ease-out-expo); }
   .hc:hover { transform: translateY(-6px); box-shadow: 0 26px 44px -14px rgba(40, 30, 90, 0.14); }
   .hc:focus-visible { outline: 2px solid #fbf8eb; outline-offset: 3px; }
@@ -1068,18 +1083,19 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=69"></script>
-<script src="assets/auth.js?v=69"></script>
-<script src="assets/shared.js?v=69"></script>
-<script src="assets/data.js?v=69"></script>
-<script src="assets/nearby.js?v=69"></script>
+<script src="assets/config.js?v=70"></script>
+<script src="assets/analytics.js?v=70"></script>
+<script src="assets/auth.js?v=70"></script>
+<script src="assets/shared.js?v=70"></script>
+<script src="assets/data.js?v=70"></script>
+<script src="assets/nearby.js?v=70"></script>
 <script>
 // Start once we know who's signed in and the listings have loaded
 Data.ready.then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const user = Auth.current();
-  const LISTINGS = Data.listings(user?.email);
+  const LISTINGS = Data.listings(user?.key);
 
   // Announcement bar: shown until dismissed; the nav floats below it while it's on screen
   (() => {
@@ -1108,7 +1124,7 @@ Data.ready.then(() => {
       const area = f.area.value.trim(), size = f.size.value, maxRent = +f.maxRent.value > 0 ? Math.round(+f.maxRent.value) : null;
       if (!area && size === 'any' && !maxRent) { err.textContent = 'Add an area, a home size or a budget.'; err.hidden = false; return; }
       if (Auth.isGuest()) return Auth.promptSignIn();
-      const a = Data.addAlert(user.email, { area, size, maxRent, notify: false });
+      const a = Data.addAlert(user.key, { area, size, maxRent, notify: false });
       if (!a) { err.textContent = 'Couldn’t save the alert. Your browser is blocking storage.'; err.hidden = false; return; }
       const n = LISTINGS.filter(l => Data.alertMatches(a, l)).length;
       const what = [size === 'any' ? 'Homes' : size === 'room' ? 'Rooms' : size, area && `in ${area}`, maxRent && `under ₹${maxRent.toLocaleString('en-IN')}`].filter(Boolean).join(' ');
@@ -1312,6 +1328,7 @@ Data.ready.then(() => {
     next.focus();
   });
   document.getElementById('heroSearch').addEventListener('submit', e => {
+    Analytics.track('hero_search');
     e.preventDefault();
     const q = document.getElementById('loc').value.trim();
     location.href = 'dashboard.html' + (q ? '?q=' + encodeURIComponent(q) : '');
@@ -1373,8 +1390,8 @@ Data.ready.then(() => {
       l.extra ? ['sparkle', l.extra] : null,
     ].filter(Boolean);
     return `<article class="hc" data-id="${l.id}" tabindex="0" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month">
-      <div class="hc-media" data-i="0">${photos ? `<img src="${photos[0]}" alt="">` : roomArt(l)}
-        <span class="hc-loc">${icon('pin')}${esc(l.area)}</span>
+      <div class="hc-media" data-i="0">${photos ? `<img src="${esc(photos[0])}" alt="">` : roomArt(l)}
+        <span class="hc-loc">${icon('pin')}${esc(l.area)}</span>${l.sample ? '<span class="sample-tag hc-sample">Sample</span>' : ''}
         ${photos && photos.length > 1 ? `<button class="hc-next" data-next aria-label="Next photo">${icon('arrowRight')}</button><div class="hc-dots" aria-hidden="true">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
       </div>
       <div class="hc-strip"><em>${l.moveOut ? 'Move-out' : 'Direct'}</em> · ${l.moveOut ? 'Take over the lease' : 'Zero brokerage'} →</div>
@@ -1497,7 +1514,7 @@ Data.ready.then(() => {
     const n = LISTINGS.filter(l => l.city === 'Bengaluru' && l.area.toLowerCase().includes(h.name.toLowerCase())).length;
     const homes = n ? `${n} home${n === 1 ? '' : 's'}` : 'no homes yet';
     return `<a class="hoodcard" href="dashboard.html?q=${encodeURIComponent(h.name)}&city=Bengaluru" aria-label="${esc(h.name)}, Bengaluru: ${homes}">
-      <span class="hoodcard-art"><img src="assets/hoods/${h.img}.png" alt="" width="560" height="785" loading="lazy" decoding="async"><span class="hoodcard-fallback" aria-hidden="true"><small>Neighbourhood</small>${esc(h.name)}</span></span>
+      <span class="hoodcard-art"><img src="assets/hoods/${h.img}.webp" alt="" width="560" height="785" loading="lazy" decoding="async"><span class="hoodcard-fallback" aria-hidden="true"><small>Neighbourhood</small>${esc(h.name)}</span></span>
       <span class="hoodcard-count">${n ? `<b>${n}</b> home${n === 1 ? '' : 's'} on StayOs` : 'No homes yet'}</span>
     </a>`;
   }).join('');
@@ -1529,7 +1546,8 @@ Data.ready.then(() => {
 
   // Neighbourhood numbers, worked out from the live listings
   (() => {
-    const live = LISTINGS.filter(l => Data.isLive(l));
+    const real = LISTINGS.filter(l => !l.sample && Data.isLive(l));
+    const live = real.length ? real : LISTINGS.filter(l => Data.isLive(l));
     if (!live.length) return;
     const areas = new Set(live.map(l => l.area.toLowerCase())).size;
     const low = Math.min(...live.map(l => l.rent));
@@ -1602,13 +1620,16 @@ Data.ready.then(() => {
   const fine = matchMedia('(pointer: fine)').matches;
 
   // Live facts under the hero search, from the listings themselves
-  const moveOuts = LISTINGS.filter(l => l.moveOut).length;
+  // Counts come from real homes; until there are any, they say they're samples
+  const REAL = LISTINGS.filter(l => !l.sample && Data.isLive(l));
+  const COUNTED = REAL.length ? REAL : LISTINGS;
+  const moveOuts = COUNTED.filter(l => l.moveOut).length;
   document.getElementById('heroStats').innerHTML = [
-    [LISTINGS.length, 'homes pinned'],
-    [new Set(LISTINGS.map(l => l.area)).size, 'neighbourhoods'],
-    [moveOuts, 'move-outs'],
-    ['₹0', 'brokerage'],
-  ].map(([n, label]) => `<span><b>${n}</b>${label}</span>`).join('');
+    [REAL.length ? Math.max(REAL.length, Data.liveCount()) : LISTINGS.length, ...(REAL.length ? ['home pinned', 'homes pinned'] : ['sample home', 'sample homes'])],
+    [new Set(COUNTED.map(l => l.area)).size, 'neighbourhood', 'neighbourhoods'],
+    [moveOuts, 'move-out', 'move-outs'],
+    ['₹0', 'brokerage', 'brokerage'],
+  ].map(([n, one, many]) => `<span><b>${n}</b>${n === 1 ? one : many}</span>`).join('');
   setTimeout(() => document.querySelectorAll('#heroStats b').forEach(b => countUp(b, 1400)), 650);
 
   // Soft light that follows the pointer across the hero

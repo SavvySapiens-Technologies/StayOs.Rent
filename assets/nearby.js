@@ -44,6 +44,18 @@ const Nearby = (() => {
   // About 80 metres a minute on foot, on a straight line; an estimate, not a route
   const walkMins = m => Math.max(1, Math.round(m / 80));
 
+  // ---- Cached proxy (/api/osm on Netlify) ----
+  // On the live site every lookup goes through StayOs's own function first: answers are
+  // cached on the CDN, so an area is fetched once for everyone. Locally, or if the proxy
+  // fails, the public services are called directly as before.
+  const PROXY = (window.STAYOS_CONFIG || {}).mapProxy !== false && !/^(localhost|127\.|\[::1\]$)/.test(location.hostname) && location.protocol === 'https:';
+  async function viaProxy(params, ms = 10000) {
+    if (!PROXY) throw new Error('No proxy');
+    const res = await fetchWithin('/api/osm?' + new URLSearchParams(params), {}, ms);
+    if (!res.ok) throw new Error('Proxy ' + res.status);
+    return res.json();
+  }
+
   // ---- Overpass (complete data, but the public servers are often busy) ----
   const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   const OVERPASS_TIMEOUT = 7000;
@@ -186,7 +198,8 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
     const cached = Store.get(key, null);
     if (!fresh && cached && Date.now() - cached.at < (cached.data.approx ? 36e5 : 7 * 864e5)) return Promise.resolve(cached.data);
     if (inflight.has(key)) return inflight.get(key);
-    const job = overpass(query(lat.toFixed(5), lng.toFixed(5)))
+    const job = viaProxy({ svc: 'places', lat: lat.toFixed(3), lng: lng.toFixed(3) })
+      .catch(() => overpass(query(lat.toFixed(5), lng.toFixed(5))))
       .then(json => ({ ...group(lat, lng, (json.elements || []).map(el => ({ tags: el.tags || {}, lat: el.lat ?? el.center?.lat, lng: el.lon ?? el.center?.lon }))), approx: false }))
       .catch(async () => ({ ...group(lat, lng, await nominatimPlaces(lat, lng)), approx: true }))
       .catch(async () => ({ ...group(lat, lng, await photon(lat, lng)), approx: true }))
@@ -199,6 +212,7 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
   // ---- Nominatim ----
   let lastNominatim = 0;
   async function nominatim(path) {
+    try { return await viaProxy({ svc: 'nominatim', path }, 9000); } catch { /* straight to Nominatim below */ }
     const gap = 1100 - (Date.now() - lastNominatim);
     if (gap > 0) await wait(gap);
     lastNominatim = Date.now();
@@ -330,6 +344,10 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
   const pt = p => `${(+p.lng).toFixed(5)},${(+p.lat).toFixed(5)}`;
   async function osrm(mode, service, points, qs) {
     let err;
+    try {
+      const json = await viaProxy({ svc: 'route', mode, service, points: points.map(pt).join(';'), qs }, 10000);
+      if (json.code === 'Ok') return json;
+    } catch (e) { err = e; }
     for (const base of ROUTERS[mode]) {
       try {
         const res = await fetchWithin(base.replace('%s', service) + points.map(pt).join(';') + '?' + qs, {}, 8000);

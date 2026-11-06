@@ -4,4 +4,12 @@
 window.STAYOS_CONFIG = {
   supabaseUrl: '',
   supabaseKey: '',
+  // Usage counts (Plausible or a compatible host): the site name as registered there
+  analyticsDomain: '',
+  analyticsHost: 'https://plausible.io',
+  // Map images: leave empty for OpenStreetMap's free servers (fine for testing only).
+  // For launch use a provider URL with your key, e.g. MapTiler:
+  // 'https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=YOUR_KEY'
+  tilesUrl: '',
+  tilesAttribution: '',
 };

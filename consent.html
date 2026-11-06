@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a move-out — StayOs</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F5EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=70">
+<style>
+  .cs { max-width: 600px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
+  .cs-top { margin-bottom: var(--space-12); }
+  .cs .mh { text-align: left; }
+  .cs .lead { text-align: left; margin: var(--space-4) 0 var(--space-6); }
+  .cs-home { margin: 0 4px 4px 0; padding: var(--space-6); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg); }
+  .cs-home h2 { margin: 6px 0 8px; font: 400 26px/1.2 var(--font-serif); }
+  .cs-where { font: 700 10px/1.3 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); }
+  .cs-points { margin: var(--space-6) 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .cs-points li { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-70); }
+  .cs-points li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; background: var(--fg); }
+  .cs-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: var(--space-4); }
+  .cs-done { margin-top: var(--space-6); padding: var(--space-6); box-shadow: inset 0 0 0 1.5px var(--fg); background: var(--neon-green); font: 600 15px/1.5 var(--font-sans); }
+  .cs-done.no { background: var(--neon-yellow); }
+  @media (max-width: 480px) { .cs-acts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="cs">
+  <header class="cs-top"><a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a></header>
+  <main id="consent" aria-live="polite"></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js?v=70"></script>
+<script src="assets/auth.js?v=70"></script>
+<script src="assets/shared.js?v=70"></script>
+<script src="assets/data.js?v=70"></script>
+<script>
+// The landlord's side of a move-out: approve or decline the tenant listing the home.
+// The private link is the only key; nobody needs an account.
+Data.ready.then(async () => {
+  hydrateIcons();
+  const box = document.getElementById('consent');
+  const token = (new URLSearchParams(location.search).get('t') || '').replace(/[^\w-]/g, '');
+  let info = null;
+  try { info = token && await Data.consentInfo(token); } catch {}
+  if (!info) {
+    box.innerHTML = `<h1 class="mh"><span class="a">This link</span><span class="b">doesn’t work</span></h1><p class="lead">It may have been mistyped, or the listing was taken down. Ask your tenant to send it again.</p>`;
+    return;
+  }
+  const answered = s => s === 'approved'
+    ? `<p class="cs-done">Thanks. You approved the handover, so renters will see a “Landlord approved” badge. You can still change your answer below.</p>`
+    : s === 'declined' ? `<p class="cs-done no">You declined, so the move-out is hidden from search. You can still change your answer below.</p>` : '';
+  function render(status) {
+    box.innerHTML = `
+      <h1 class="mh"><span class="a">${esc(info.tenant)} is moving out</span><span class="b">and asked for your okay</span></h1>
+      <p class="lead">${esc(info.tenant)} listed your property on StayOs to find someone to take over the lease. Nothing changes without your say.</p>
+      <div class="cs-home">
+        <div class="cs-where">${esc(info.area)}, Bengaluru</div>
+        <h2>${esc(info.title)}</h2>
+        <div class="muted">${fmtRent(info.rent)} a month · ${esc(fmtAvail(info.from))}</div>
+      </div>
+      <ul class="cs-points">
+        <li>Approving only lets the listing show as “Landlord approved”. You still meet and choose the new tenant, and the rent agreement stays between you.</li>
+        <li>Declining hides the listing from search straight away.</li>
+        <li>StayOs charges no brokerage to you or anyone else.</li>
+      </ul>
+      ${answered(status)}
+      <div class="field"><label for="note">A note for ${esc(info.tenant)} <small>Optional</small></label><div class="input"><textarea id="note" maxlength="500" rows="2" placeholder="e.g. Fine by me, but the new tenant must sign a fresh agreement."></textarea></div></div>
+      <div class="cs-acts">
+        <button class="btn btn-green btn-lg" data-answer="approved" data-icon="check">Approve</button>
+        <button class="btn btn-red btn-lg" data-answer="declined" data-icon="x">Decline</button>
+      </div>`;
+    hydrateIcons(box);
+  }
+  render(info.status);
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-answer]');
+    if (!b) return;
+    box.querySelectorAll('[data-answer]').forEach(x => { x.disabled = true; });
+    try {
+      const status = await Data.respondConsent(token, b.dataset.answer, document.getElementById('note').value.trim());
+      render(status);
+      showToast(status === 'approved' ? 'Approved. Thank you.' : 'Declined. The listing is hidden from search.');
+    } catch (ex) {
+      showToast(ex.message || 'That didn’t work. Try again.', 'error');
+      box.querySelectorAll('[data-answer]').forEach(x => { x.disabled = false; });
+    }
+  });
+});
+</script>
+</body>
+</html>

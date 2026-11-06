@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /admin.html
+
+Sitemap: https://stayos-rent.netlify.app/sitemap.xml

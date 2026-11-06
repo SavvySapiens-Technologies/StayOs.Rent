@@ -23,13 +23,16 @@ const Auth = (() => {
     : null;
 
   // Signed out on the live site: browse freely, sign in to save, message, book or list
-  const GUEST = { name: 'Guest', email: '', role: 'seeker', city: 'Bengaluru', guest: true };
+  // `key` is how the app tells people apart: the account id on Supabase, the email in the demo
+  const GUEST = { name: 'Guest', key: '', email: '', role: 'seeker', city: 'Bengaluru', guest: true };
   // Demo build (no Supabase project): one shared guest account in this browser
-  const DEMO = { name: 'Guest', email: 'guest@stayos.local', role: 'seeker', city: 'Bengaluru', demo: true };
+  const DEMO = { name: 'Guest', key: 'guest@stayos.local', email: 'guest@stayos.local', role: 'seeker', city: 'Bengaluru', demo: true };
   // Role and city picked on the signup page, applied once Google sends the person back
   const PENDING = 'stayos.pendingProfile';
 
-  let user = client ? { ...GUEST } : { ...DEMO };
+  // The demo keeps profile edits in this browser
+  const DEMO_PROFILE = 'stayos.demoProfile';
+  let user = client ? { ...GUEST } : { ...DEMO, ...Store.get(DEMO_PROFILE, {}) };
 
   const ready = (async () => {
     if (!client) return user;
@@ -37,7 +40,7 @@ const Auth = (() => {
     if (!session) return user;
     const u = session.user, meta = u.user_metadata || {};
     const email = (u.email || '').toLowerCase();
-    let { data: p } = await client.from('profiles').select('name, role, city, avatar_url').eq('id', u.id).maybeSingle();
+    let { data: p } = await client.from('profiles').select('name, role, city, avatar_url, phone, phone_verified, verified, notify_email').eq('id', u.id).maybeSingle();
     const pending = Store.get(PENDING, null);
     if (pending) {
       Store.remove(PENDING);
@@ -47,11 +50,16 @@ const Auth = (() => {
     }
     user = {
       id: u.id,
+      key: u.id,
       email,
       name: p?.name || meta.full_name || meta.name || email.split('@')[0],
       role: p?.role || 'seeker',
       city: p?.city || 'Bengaluru',
       avatar: p?.avatar_url || meta.avatar_url || '',
+      phone: p?.phone || '',
+      phoneVerified: !!p?.phone_verified,
+      verified: !!p?.verified,
+      notifyEmail: p?.notify_email !== false,
     };
     return user;
   })().catch(e => { console.error('Sign-in check failed', e); return user; });
@@ -83,5 +91,54 @@ const Auth = (() => {
     location.href = 'login.html' + (safeNext(here) ? '?next=' + encodeURIComponent(here) : '');
   }
 
-  return { client, configured: !!client, ready, current, isGuest, safeNext, signInWithGoogle, logout, promptSignIn };
+  // ---- Account controls ----
+  // Name, role, city and notification choices
+  async function updateProfile(patch) {
+    const clean = {
+      name: String(patch.name ?? user.name).trim().slice(0, 80) || user.name,
+      role: ['seeker', 'landlord', 'tenant'].includes(patch.role) ? patch.role : user.role,
+      city: patch.city || user.city,
+      notifyEmail: patch.notifyEmail ?? user.notifyEmail,
+    };
+    if (client) {
+      const { error } = await client.from('profiles').update({ name: clean.name, role: clean.role, city: clean.city, notify_email: clean.notifyEmail !== false }).eq('id', user.id);
+      if (error) throw error;
+    } else Store.set(DEMO_PROFILE, clean);
+    Object.assign(user, clean);
+    return user;
+  }
+
+  // Indian mobile numbers, verified with a 6-digit SMS code through Supabase Auth
+  const e164 = phone => '+91' + String(phone).replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  async function sendPhoneCode(phone) {
+    if (!client) throw new Error('Phone verification needs the live site.');
+    const { error } = await client.auth.updateUser({ phone: e164(phone) });
+    if (error) throw new Error(/provider|sms|phone.*(disabled|not enabled)/i.test(error.message) ? 'Phone verification isn’t switched on yet. Try again after launch.' : error.message);
+  }
+  async function verifyPhone(phone, code) {
+    const { error } = await client.auth.verifyOtp({ phone: e164(phone), token: String(code).trim(), type: 'phone_change' });
+    if (error) throw new Error(/expired|invalid/i.test(error.message) ? 'That code didn’t work. Check it, or send a new one.' : error.message);
+    Object.assign(user, { phone: e164(phone), phoneVerified: true });
+  }
+
+  // Everything goes: photos, listings, visits, messages, reviews, alerts, then the account itself
+  async function deleteAccount() {
+    if (!client) {
+      Object.keys(localStorage).filter(k => k.startsWith('stayos.')).forEach(k => Store.remove(k));
+      user = { ...DEMO };
+      return;
+    }
+    const bucket = client.storage.from('listing-photos');
+    const { data: folders } = await bucket.list(user.id, { limit: 1000 });
+    for (const f of folders || []) {
+      const { data: files } = await bucket.list(`${user.id}/${f.name}`, { limit: 1000 });
+      if (files?.length) await bucket.remove(files.map(x => `${user.id}/${f.name}/${x.name}`));
+    }
+    const { error } = await client.rpc('delete_my_account');
+    if (error) throw error;
+    await client.auth.signOut();
+    user = { ...GUEST };
+  }
+
+  return { client, configured: !!client, ready, current, isGuest, safeNext, signInWithGoogle, logout, promptSignIn, updateProfile, sendPhoneCode, verifyPhone, deleteAccount };
 })();

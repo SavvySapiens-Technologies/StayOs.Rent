@@ -35,7 +35,9 @@ const SAMPLE_LISTINGS = [
 ];
 
 // Sample homes were last updated a few days ago, so they show as live and fresh
-SAMPLE_LISTINGS.forEach((l, i) => { l.updated = Date.now() - ((i * 5) % 13 + 1) * 864e5; l.created = l.updated; });
+// They're marked as samples everywhere they show, so nobody mistakes them for real homes
+SAMPLE_LISTINGS.forEach((l, i) => { l.updated = Date.now() - ((i * 5) % 13 + 1) * 864e5; l.created = l.updated; l.sample = true; });
+const sampleTag = l => (l.sample ? '<span class="sample-tag" title="An example home that shows how StayOs works. It isn’t for rent.">Sample</span>' : '');
 
 // A few sample reviews so ratings show up before real visits happen
 const SAMPLE_REVIEWS = [
@@ -88,6 +90,10 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  bellRing: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
   camera: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
   locate: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
   message: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
@@ -214,6 +220,43 @@ const photoCat = (l, i) => l.photoCats?.[i] || 'property';
 // Older listings said "Furnished"
 const normalizeListing = l => (l.furnishing === 'Furnished' ? { ...l, furnishing: 'Fully furnished' } : l);
 
+// ---- Data written by other people (listings, visits, threads from the database) ----
+// Text is escaped wherever it's shown; these keep IDs, links and numbers well-formed,
+// because those go into attributes and maths unescaped.
+const cleanId = v => String(v ?? '').replace(/[^\w-]/g, '').slice(0, 40);
+const SAFE_PHOTO = /^(https:\/\/[^\s"'<>()\\]+|data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+)$/;
+function cleanListing(raw) {
+  const l = raw && typeof raw === 'object' ? raw : {};
+  const str = (v, max = 200) => (v == null ? '' : String(v).slice(0, max));
+  const num = v => (Number.isFinite(+v) ? +v : 0);
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const photos = (Array.isArray(l.photos) ? l.photos : []).filter(p => typeof p === 'string' && SAFE_PHOTO.test(p)).slice(0, 12);
+  const vh = l.visitHours && typeof l.visitHours === 'object' ? l.visitHours : null;
+  const charges = {};
+  if (l.charges && typeof l.charges === 'object') Object.entries(l.charges).slice(0, 20).forEach(([k, v]) => { if (/^\w{1,30}$/.test(k)) charges[k] = typeof v === 'number' ? v : str(v, 60); });
+  return {
+    ...l,
+    id: cleanId(l.id),
+    title: str(l.title, 120), area: str(l.area, 80), city: str(l.city, 40), society: str(l.society, 120),
+    extra: str(l.extra, 160), description: str(l.description, 3000), ownerName: str(l.ownerName, 80),
+    rent: num(l.rent), deposit: num(l.deposit), lat: num(l.lat), lng: num(l.lng),
+    created: num(l.created), updated: num(l.updated), liveSince: num(l.liveSince) || undefined, rentedAt: num(l.rentedAt) || undefined,
+    p: Math.abs(Math.trunc(num(l.p))) % PALETTES.length,
+    status: ['live', 'paused', 'rented', 'removed'].includes(l.status) ? l.status : 'live',
+    moveOut: !!l.moveOut, verified: !!l.verified,
+    consent: ['pending', 'approved', 'declined'].includes(l.consent?.status) ? { status: l.consent.status } : undefined,
+    removedReason: l.removedReason ? str(l.removedReason, 200) : undefined,
+    photos,
+    photoCats: (Array.isArray(l.photoCats) ? l.photoCats : []).slice(0, photos.length).map(c => str(c, 20).replace(/[^a-z]/g, '')),
+    tenants: (Array.isArray(l.tenants) ? l.tenants : []).slice(0, 10).map(t => str(t, 30)),
+    phone: str(l.phone, 20).replace(/\D/g, ''),
+    pincode: str(l.pincode, 6).replace(/\D/g, ''),
+    from: /^\d{4}-\d{2}-\d{2}$/.test(l.from) ? l.from : '',
+    visitHours: vh ? { on: !!vh.on, days: (Array.isArray(vh.days) ? vh.days : []).map(Number).filter(d => d >= 0 && d <= 6), from: time.test(vh.from) ? vh.from : '10:00', to: time.test(vh.to) ? vh.to : '18:00', mins: Math.min(240, Math.max(10, num(vh.mins) || 30)) } : undefined,
+    charges,
+  };
+}
+
 function matchesFilter(l, filter) {
   if (filter === 'move') return l.moveOut;
   return filter === 'all' || typeOf(l) === filter;
@@ -262,7 +305,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const roomArt = l => `<svg style="${PALETTES[l.p % PALETTES.length]}" aria-hidden="true"><use href="#room"/></svg>`;
 
 // Cover image: the first uploaded photo, or the drawn room when there are none.
-const listingArt = l => (l.photos?.length ? `<img src="${l.photos[0]}" alt="">` : roomArt(l));
+const listingArt = l => (l.photos?.length ? `<img src="${esc(l.photos[0])}" alt="">` : roomArt(l));
 
 const locPill = (area, cls = '') => `<span class="pill ${cls}">${icon('pin')}${esc(area)}</span>`;
 
@@ -356,11 +399,13 @@ function wirePopups(map) {
   });
 }
 
-// OpenStreetMap's public tiles are fine for development; switch to a paid
-// tile provider (MapTiler, Stadia, Mapbox) before real traffic.
+// OpenStreetMap's public tiles are fine for development; for real traffic set a paid
+// provider (MapTiler, Stadia, Mapbox) as tilesUrl in assets/config.js.
 function addTiles(map) {
-  const layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  const cfg = window.STAYOS_CONFIG || {};
+  const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  const layer = L.tileLayer(cfg.tilesUrl || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: cfg.tilesUrl && cfg.tilesAttribution ? `${cfg.tilesAttribution} ${osm}` : osm,
     className: 'base-tiles',
     maxZoom: 19,
   }).addTo(map);

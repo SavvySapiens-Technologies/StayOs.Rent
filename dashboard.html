@@ -4,14 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard — StayOs</title>
+<meta name="description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Zero brokerage.">
+<meta name="theme-color" content="#F6F5EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://stayos-rent.netlify.app/dashboard.html">
+<meta property="og:site_name" content="StayOs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Explore homes on the map — StayOs">
+<meta property="og:description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Zero brokerage.">
+<meta property="og:url" content="https://stayos-rent.netlify.app/dashboard.html">
+<meta property="og:image" content="https://stayos-rent.netlify.app/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StayOs: your next home is someone’s move-out. Bengaluru, zero brokerage.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=69">
+<link rel="stylesheet" href="assets/common.css?v=70">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=69"></script>
-<script src="assets/auth.js?v=69"></script>
+<script src="assets/config.js?v=70"></script>
+<script src="assets/analytics.js?v=70"></script>
+<script src="assets/auth.js?v=70"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -44,6 +59,17 @@
   .top-actions { margin-left: auto; display: flex; gap: var(--space-4); align-items: center; }
   .avatar { width: 42px; height: 42px; font: 800 18px/1 var(--font-sans); }
   .avatar.has-photo { background-size: cover; background-position: center; }
+  .notif { position: relative; }
+  .notif-dot { position: absolute; top: -4px; right: -1px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 9px; background: var(--neon-pink); box-shadow: 0 0 0 2px var(--surface); font: 800 10px/1 var(--font-sans); font-style: normal; color: var(--fg); pointer-events: none; }
+  .notif-pop { width: 340px; max-height: 70vh; overflow-y: auto; }
+  .notif-list { display: grid; margin-top: 10px; }
+  .notif-list a { display: grid; gap: 2px; padding: 10px 8px; border-top: 1px solid var(--stroke); color: var(--ink); }
+  .notif-list a:hover { background: color-mix(in srgb, var(--neon-yellow) 35%, var(--surface)); }
+  .notif-list a.new { box-shadow: inset 3px 0 0 0 var(--neon-pink); }
+  .notif-list b { font: 700 13px/1.3 var(--font-sans); }
+  .notif-list span { font-size: 12.5px; line-height: 1.4; color: var(--ink-70); }
+  .notif-list time { font-size: 11px; color: var(--ink-muted); }
+  .notif-empty { margin: 10px 0 0; font-size: 13px; color: var(--ink-muted); }
   .menu { position: relative; }
   .menu-pop { position: absolute; right: 3px; top: 56px; width: 260px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke), 3px 3px 0 0 var(--fg); padding: var(--space-4); opacity: 0; transform: translateY(-6px); visibility: hidden; transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease), visibility 0s var(--duration-base); }
   .menu-pop.open { opacity: 1; transform: none; visibility: visible; transition: opacity var(--duration-base) var(--ease), transform var(--duration-base) var(--ease); }
@@ -571,6 +597,21 @@
   .modal-card .mh .a { color: var(--black); font-size: 24px; }
   .modal-card .mh .b { color: var(--poli-purple-500); font-size: 24px; }
   .modal-card p { text-align: center; color: rgba(13,13,13,.7); margin: 10px 0 22px; }
+  /* Your account */
+  .acct { max-height: 92dvh; overflow-y: auto; text-align: left; }
+  .acct .mh { text-align: center; }
+  .acct-sec { display: grid; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--stroke); }
+  .acct-sec h4 { margin: 0; font: 800 15px/1.3 var(--font-sans); display: flex; align-items: center; gap: 8px; }
+  .acct-sec h4 small { padding: 3px 7px 2px; font: 800 9px/1.2 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; background: var(--surface-2); }
+  .acct-sec h4 small.ok { background: var(--neon-green); }
+  .acct .acct-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-70); text-align: left; }
+  .acct-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+  .acct-cc { font: 700 15px/1 var(--font-sans); color: var(--ink-muted); }
+  .acct-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .acct-roles label { padding: 10px 12px; }
+  .acct .btn { justify-self: start; }
+  .acct-danger h4 { color: var(--ink-red); }
+  @media (max-width: 440px) { .acct-roles { grid-template-columns: minmax(0, 1fr); } }
   .modal-btns { display: grid; gap: 16px; justify-items: center; }
   .modal-btns .btn { width: calc(100% - var(--plunk)); }
   .modal-btns .link-btn { color: var(--black); }
@@ -621,6 +662,15 @@
   .st-tag.st-rented { background: var(--green); }
   .st-tag.st-paused { background: var(--lavender); }
   .st-tag.st-expired { background: var(--orange, #FF8744); }
+  .st-tag.st-removed { background: var(--neon-red); }
+  .life.st-removed { --lc: var(--neon-red); }
+  .st-tag.st-declined { background: var(--neon-red); } .life.st-declined { --lc: var(--neon-red); }
+  .consent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px; padding: 9px 10px; background: rgba(13, 13, 13, 0.04); box-shadow: inset 3px 0 0 0 var(--cc, var(--neon-yellow)); }
+  .consent.st-approved { --cc: var(--neon-green); } .consent.st-declined { --cc: var(--neon-red); }
+  .consent .life-st i { background: var(--cc, var(--neon-yellow)); }
+  .vchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px 1px; background: var(--neon-cyan); color: var(--fg); font: 800 9.5px/1.4 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; }
+  .vchip.ok { background: var(--neon-green); }
+  .vchip .ico { width: 11px; height: 11px; stroke-width: 2.4; }
   .st-tag.st-new { background: var(--neo-paccha-500); animation: bubble-in .4s var(--ease-spring) backwards; }
   .lcard.off .ph > :not(.st-tag) { filter: grayscale(1) brightness(.7); }
   .lcard.off h3, .lcard.off .price { opacity: .65; }
@@ -791,6 +841,14 @@
     </label>
     <div class="top-actions">
       <button class="btn btn-pink" id="newBtn" data-icon="plus"><span>List a property</span></button>
+      <div class="menu notif" id="notif" hidden>
+        <button class="round" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-controls="notifPop" aria-label="Notifications" data-icon="bell"></button>
+        <i class="notif-dot" id="notifDot" hidden></i>
+        <div class="menu-pop notif-pop" id="notifPop" role="region" aria-label="Notifications">
+          <strong>Notifications</strong>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
       <div class="menu">
         <button class="round avatar" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop" aria-label="Account menu"></button>
         <div class="menu-pop" id="menuPop">
@@ -799,6 +857,7 @@
           <hr>
           <button data-goto="messages" data-icon="message">Messages</button>
           <button data-goto="mine" data-icon="key">My listings</button>
+          <button id="openAccount" data-icon="user">Your account</button>
           <a href="index.html" data-icon="home">Back to homepage</a>
           <button id="login" data-icon="key" hidden>Sign in with Google</button>
           <button id="logout" data-icon="logout">Log out</button>
@@ -951,6 +1010,14 @@
         <label><input type="radio" name="as" value="landlord" checked><strong>The landlord</strong><small>I own this place</small></label>
         <label><input type="radio" name="as" value="tenant"><strong>Moving out</strong><small>Looking for a replacement</small></label>
       </div>
+    </div>
+    <div class="field consent-field" id="consentField" hidden>
+      <span class="field-label">Your landlord’s okay <small>Needed for move-outs</small></span>
+      <div class="two">
+        <div class="field"><label for="nLlName">Landlord’s name</label><div class="input"><input id="nLlName" name="llName" maxlength="80" autocomplete="off" placeholder="e.g. Ramesh K"></div></div>
+        <div class="field"><label for="nLlContact">Their phone or email</label><div class="input"><input id="nLlContact" name="llContact" maxlength="120" autocomplete="off" placeholder="98450 12345"></div></div>
+      </div>
+      <p class="field-help">Once you publish, you get a private link to send your landlord. They approve or decline in one tap, without signing up. Approved move-outs get a “Landlord approved” badge; if they say no, the listing leaves search.</p>
     </div>
     <div class="two">
       <div class="field">
@@ -1201,6 +1268,43 @@
   </div>
 </div>
 
+<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+  <div class="modal-card flag-card acct"><span class="notch" aria-hidden="true"></span>
+    <h3 class="mh" id="accountTitle"><span class="a">Your</span><span class="b">account</span></h3>
+    <form id="profileForm" class="acct-sec" novalidate>
+      <h4>Profile</h4>
+      <div class="field"><label for="aName">Name</label><div class="input"><input id="aName" name="name" maxlength="80" autocomplete="name"></div></div>
+      <div class="field"><span class="field-label">I'm here to</span>
+        <div class="choice acct-roles">
+          <label><input type="radio" name="role" value="seeker"><strong>Find a place</strong></label>
+          <label><input type="radio" name="role" value="landlord"><strong>Rent mine out</strong></label>
+          <label><input type="radio" name="role" value="tenant"><strong>Move out</strong></label>
+        </div>
+      </div>
+      <label class="np-check"><input type="checkbox" name="notifyEmail"><span class="box"></span>Email me about visit requests, messages and homes matching my alerts</label>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+    <div class="acct-sec" id="phoneSec">
+      <h4>Phone number <small id="phoneState"></small></h4>
+      <p class="acct-note">A verified number gets a badge on your listings and lets confirmed visitors call you.</p>
+      <div class="acct-row"><div class="input"><span class="acct-cc">+91</span><input id="aPhone" type="tel" inputmode="numeric" maxlength="12" placeholder="98xxxxxx45" autocomplete="tel-national"></div><button class="btn" type="button" id="sendCode">Send code</button></div>
+      <div class="acct-row" id="codeRow" hidden><div class="input"><input id="aCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"></div><button class="btn btn-green" type="button" id="verifyCode">Verify</button></div>
+    </div>
+    <div class="acct-sec">
+      <h4>Your data</h4>
+      <p class="acct-note">Everything StayOs holds that's yours, as one file: listings, visits, messages, reviews and alerts.</p>
+      <button class="btn" type="button" id="exportData" data-icon="download">Download my data</button>
+    </div>
+    <div class="acct-sec acct-danger">
+      <h4>Delete account</h4>
+      <p class="acct-note">Removes your listings and photos, visits, messages, reviews, alerts and your sign-in. This can't be undone.</p>
+      <button class="btn btn-red" type="button" id="deleteAccount" data-icon="trash">Delete my account</button>
+    </div>
+    <p class="flag-err" id="acctErr" role="alert" hidden></p>
+    <div class="modal-btns"><button type="button" class="link-btn" data-account-close>Close</button></div>
+  </div>
+</div>
+
 <div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
   <div class="modal-card flag-card"><span class="notch" aria-hidden="true"></span>
     <h3 class="mh" id="reviewTitle"><span class="a">Rate your</span><span class="b">visit</span></h3>
@@ -1251,9 +1355,9 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=69"></script>
-<script src="assets/data.js?v=69"></script>
-<script src="assets/nearby.js?v=69"></script>
+<script src="assets/shared.js?v=70"></script>
+<script src="assets/data.js?v=70"></script>
+<script src="assets/nearby.js?v=70"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -1264,8 +1368,8 @@
     hydrateIcons();
     const params = new URLSearchParams(location.search);
     const saved = new Set(Data.saved());
-    let pool = Data.listings(user.email);
-    const refreshPool = () => { pool = Data.listings(user.email); };
+    let pool = Data.listings(user.key);
+    const refreshPool = () => { pool = Data.listings(user.key); };
     const all = () => pool;
     const mine = () => pool.filter(l => l.mine);
     const byId = id => pool.find(l => l.id === id);
@@ -1279,7 +1383,7 @@
     };
     const state = { view: 'explore', filter: 'all', q: params.get('q') || '', active: null };
     // The office or college the renter searches around, remembered per account
-    const ANCHOR_KEY = 'stayos.anchor.' + user.email;
+    const ANCHOR_KEY = 'stayos.anchor.' + user.key;
     let anchor = Store.get(ANCHOR_KEY, null);
     const distTo = l => (anchor ? Nearby.distance(anchor.lat, anchor.lng, l.lat, l.lng) : 0);
 
@@ -1333,6 +1437,94 @@
     $('logout').hidden = !!(user.guest || user.demo);
     $('login').hidden = !user.guest;
 
+
+
+    // ---- Notifications: visit requests and answers, messages, matching homes, landlord answers ----
+    const notifPop = $('notifPop'), notifBtn = $('notifBtn');
+    $('notif').hidden = !Auth.configured || !!user.guest;
+    function renderNotifs() {
+      const n = Data.unreadNotifications(), list = Data.notifications();
+      $('notifDot').hidden = !n;
+      $('notifDot').textContent = n > 9 ? '9+' : n;
+      notifBtn.setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications');
+      $('notifList').innerHTML = list.length
+        ? list.map(x => `<a href="${esc(/^(dashboard|home)\.html/.test(x.link || '') ? x.link : 'dashboard.html')}" class="${x.read ? '' : 'new'}"><b>${esc(x.title)}</b>${x.body ? `<span>${esc(x.body)}</span>` : ''}<time>${fmtAgo(x.at, '').trim()}</time></a>`).join('')
+        : '<p class="notif-empty">Nothing yet. Visit requests, messages and homes matching your alerts show up here.</p>';
+    }
+    notifBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !notifPop.classList.contains('open');
+      notifPop.classList.toggle('open', open);
+      notifBtn.setAttribute('aria-expanded', open);
+      if (open) { renderNotifs(); Data.markNotificationsRead(); setTimeout(renderNotifs, 1500); }
+    });
+    document.addEventListener('click', e => { if (!notifPop.contains(e.target)) notifPop.classList.remove('open'); });
+    addEventListener('stayos:data', renderNotifs);
+    renderNotifs();
+
+    // ---- Your account: profile, phone, notifications, your data, delete ----
+    const acctModal = $('accountModal'), acctErr = $('acctErr'), profileForm = $('profileForm');
+    const acctFail = msg => { acctErr.textContent = msg; acctErr.hidden = false; };
+    function renderPhone() {
+      $('phoneState').textContent = user.phoneVerified ? 'Verified' : user.phone ? 'Not verified' : '';
+      $('phoneState').className = user.phoneVerified ? 'ok' : '';
+      $('aPhone').value = (user.phone || '').replace(/^\+91/, '');
+      $('phoneSec').hidden = !!user.demo;
+    }
+    function openAccount() {
+      if (Auth.isGuest()) return Auth.promptSignIn();
+      setMenu(false);
+      acctErr.hidden = true;
+      profileForm.elements.name.value = user.name;
+      profileForm.elements.role.value = user.role;
+      profileForm.elements.notifyEmail.checked = user.notifyEmail !== false;
+      profileForm.elements.notifyEmail.closest('label').hidden = !!user.demo;
+      $('codeRow').hidden = true;
+      renderPhone();
+      acctModal.classList.add('open');
+      profileForm.elements.name.focus();
+    }
+    const closeAccount = () => acctModal.classList.remove('open');
+    $('openAccount').addEventListener('click', openAccount);
+    acctModal.addEventListener('click', e => { if (e.target === acctModal || e.target.closest('[data-account-close]')) closeAccount(); });
+    acctModal.addEventListener('keydown', e => { if (e.key === 'Escape') closeAccount(); });
+    profileForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = profileForm.elements;
+      if (!f.name.value.trim()) return acctFail('Add your name.');
+      try {
+        await Auth.updateProfile({ name: f.name.value, role: f.role.value, notifyEmail: f.notifyEmail.checked });
+        $('uName').textContent = user.name;
+        if (!user.avatar) avatarBtn.textContent = user.name.trim()[0].toUpperCase();
+        acctErr.hidden = true;
+        showToast('Profile saved.');
+      } catch (ex) { acctFail('Couldn’t save your profile. ' + (ex.message || '')); }
+    });
+    $('sendCode').addEventListener('click', async () => {
+      const n = $('aPhone').value.replace(/\D/g, '');
+      if (!/^[6-9]\d{9}$/.test(n.slice(-10))) return acctFail('Enter a 10-digit Indian mobile number.');
+      $('sendCode').disabled = true;
+      try { await Auth.sendPhoneCode(n); $('codeRow').hidden = false; $('aCode').focus(); acctErr.hidden = true; showToast('Code sent by SMS.', 'info'); }
+      catch (ex) { acctFail(ex.message); }
+      finally { $('sendCode').disabled = false; }
+    });
+    $('verifyCode').addEventListener('click', async () => {
+      try { await Auth.verifyPhone($('aPhone').value, $('aCode').value); $('codeRow').hidden = true; renderPhone(); acctErr.hidden = true; showToast('Phone number verified.'); }
+      catch (ex) { acctFail(ex.message); }
+    });
+    $('exportData').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(Data.exportMine(), null, 2)], { type: 'application/json' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'stayos-my-data.json' });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    $('deleteAccount').addEventListener('click', async () => {
+      closeAccount();
+      if (!await ask('Your listings and photos, visits, messages, reviews and alerts go with it. This can’t be undone.', { a: 'Delete your', b: 'account?', yes: 'Delete everything', no: 'Keep my account' })) return;
+      try { await Auth.deleteAccount(); location.href = 'index.html'; }
+      catch (ex) { showToast('Couldn’t delete your account. ' + (ex.message || 'Try again.'), 'error'); }
+    });
+
     // ---- Main map ----
     const map = L.map('map', MAP_OPTS);
     addTiles(map);
@@ -1349,7 +1541,7 @@
     function items() {
       let src;
       if (state.view === 'saved' && state.stab === 'alerts') {
-        const a = state.alertId && Data.alerts(user.email).find(x => x.id === state.alertId);
+        const a = state.alertId && Data.alerts(user.key).find(x => x.id === state.alertId);
         return a ? all().filter(l => !l.mine && Data.alertMatches(a, l)).sort((x, y) => Data.liveSince(y) - Data.liveSince(x)) : [];
       }
       if (state.view === 'saved') src = all().filter(l => saved.has(l.id));
@@ -1408,7 +1600,7 @@
 
     function popupFor(l) {
       const more = `<button class="pop-more" data-detail="${l.id}">View all details ${icon('arrowRight')}</button>`;
-      const meta = `<div class="pop-meta">${ratingChip(l.rating)}${agoHTML(l)}${l.mine ? '' : cmpBtn(l)}</div>`;
+      const meta = `<div class="pop-meta">${sampleTag(l)}${ratingChip(l.rating)}${agoHTML(l)}${l.mine ? '' : cmpBtn(l)}</div>`;
       return popupHTML(l, l.mine ? '<span class="mini-tag" style="background:var(--lavender)">Yours</span>' : saveBtn(l), meta + visitLine(l) + more);
     }
 
@@ -1441,7 +1633,7 @@
         <div>
           <div class="lcard-where">${icon('pin')}${esc(l.area)}, ${esc(l.city)}</div>
           <h3>${esc(l.title)}</h3>
-          <div class="lmeta">${ratingChip(l.rating)}${agoHTML(l)}</div>
+          <div class="lmeta">${sampleTag(l)}${ratingChip(l.rating)}${agoHTML(l)}${l.verified ? `<span class="vchip" title="A StayOs moderator checked this owner">${icon('shield', 12)}Verified</span>` : ''}${l.moveOut && l.consent?.status === 'approved' ? `<span class="vchip ok">${icon('check', 12)}Landlord approved</span>` : ''}</div>
           ${flagNote(l)}
           ${visitLine(l)}
           ${anchor ? `<div class="dist">${icon('briefcase')}${Nearby.fmtDist(distTo(l))} from ${esc(anchorShort())}</div>` : ''}
@@ -1455,16 +1647,16 @@
     }
 
     function threadHTML(t) {
-      const iAmRenter = t.renter === user.email;
+      const iAmRenter = t.renter === user.key;
       const other = iAmRenter ? t.ownerName : t.renterName;
       const last = t.messages[t.messages.length - 1];
-      const unread = Data.isUnread(t, user.email);
+      const unread = Data.isUnread(t, user.key);
       return `<button class="thread${unread ? ' unread' : ''}" data-thread="${t.id}">
         <span class="t-av" aria-hidden="true">${esc((firstName(other)[0] || '?').toUpperCase())}</span>
         <span class="t-main">
           <span class="t-top"><b>${esc(other)}</b><time>${fmtTime(t.updated)}</time></span>
           <span class="t-sub">${esc(t.listingTitle)} · ${esc(t.area)}</span>
-          <span class="t-last">${last.from === user.email ? 'You: ' : ''}${esc(last.text)}</span>
+          <span class="t-last">${last.from === user.key ? 'You: ' : ''}${esc(last.text)}</span>
         </span>
         ${unread ? '<span class="t-dot" aria-label="Unread"></span>' : ''}
       </button>`;
@@ -1475,11 +1667,11 @@
       $('nSaved').textContent = nNew || saved.size || '';
       $('nSaved').classList.toggle('alert', nNew > 0);
       $('nMine').textContent = mine().length || '';
-      const unreadIn = mode => Data.threads(user.email).filter(t => (mode === 'list' ? t.owner === user.email : t.renter === user.email) && Data.isUnread(t, user.email)).length;
-      const confirmedSoon = Data.visits(user.email).filter(v => v.visitor === user.email && v.status === 'accepted' && v.start + v.mins * 60e3 > Date.now()).length;
-      const waiting = { list: unreadIn('list') + Data.pendingVisits(user.email), search: unreadIn('search') + nNew };
+      const unreadIn = mode => Data.threads(user.key).filter(t => (mode === 'list' ? t.owner === user.key : t.renter === user.key) && Data.isUnread(t, user.key)).length;
+      const confirmedSoon = Data.visits(user.key).filter(v => v.visitor === user.key && v.status === 'accepted' && v.start + v.mins * 60e3 > Date.now()).length;
+      const waiting = { list: unreadIn('list') + Data.pendingVisits(user.key), search: unreadIn('search') + nNew };
       $('nMsgs').textContent = unreadIn(state.mode) || '';
-      $('nVisits').textContent = (state.mode === 'list' ? Data.pendingVisits(user.email) : confirmedSoon) || '';
+      $('nVisits').textContent = (state.mode === 'list' ? Data.pendingVisits(user.key) : confirmedSoon) || '';
       document.querySelectorAll('#modeSwitch [data-mode]').forEach(b => { b.querySelector('.msw-dot').hidden = b.dataset.mode === state.mode || !waiting[b.dataset.mode]; });
     }
 
@@ -1506,7 +1698,7 @@
         const b = map.getBounds();
         // Near an office: everything in the radius, nearest first; otherwise what's on the map
         const shown = sortList(state.view === 'explore' ? (anchor ? [...list].sort((x, y) => distTo(x) - distTo(y)) : list.filter(l => b.contains([l.lat, l.lng]))) : list);
-        const a = state.view === 'saved' && state.stab === 'alerts' && Data.alerts(user.email).find(x => x.id === state.alertId);
+        const a = state.view === 'saved' && state.stab === 'alerts' && Data.alerts(user.key).find(x => x.id === state.alertId);
         listEl.innerHTML = (state.view === 'saved' ? savedTabs() : '') +
           (a ? `<div class="abar"><button type="button" class="link-btn" data-aback>${icon('arrowLeft')}All alerts</button><b>${esc(alertLabel(a))}</b></div>${shown.length ? '' : '<p class="v-empty">Nothing matches right now. We’ll tell you as soon as a home like this goes live.</p>'}` : '') +
           shown.map(lcard).join('');
@@ -1596,6 +1788,15 @@
     });
     map.on('dragstart', () => { returnView = null; });
     map.on('moveend', () => { if (state.view === 'explore' && !returnView && !flying && !anchor) renderList(); });
+    // With thousands of homes only the newest load at first; panning fetches the rest of the area
+    let areaTimer = 0;
+    map.on('moveend', () => {
+      clearTimeout(areaTimer);
+      areaTimer = setTimeout(async () => {
+        const b = map.getBounds();
+        if (await Data.loadArea({ south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() })) { refreshPool(); render(); }
+      }, 450);
+    });
 
     async function toggleSave(id) {
       if (Auth.isGuest()) return Auth.promptSignIn();
@@ -1621,12 +1822,12 @@
 
     // ---- Two flows: Search properties (renter) and List property (owner or tenant moving out).
     // Each has its own sections; Visits and Messages only show that side's conversations.
-    const MODE_KEY = 'stayos.mode.' + user.email;
+    const MODE_KEY = 'stayos.mode.' + user.key;
     const MODE_OF = { explore: 'search', saved: 'search', mine: 'list' };
     state.mode = ['search', 'list'].includes(params.get('mode')) ? params.get('mode') : Store.get(MODE_KEY) === 'list' ? 'list' : 'search';
     // Threads and visits for the side you're on
-    const modeThreads = () => Data.threads(user.email).filter(t => (state.mode === 'list' ? t.owner === user.email : t.renter === user.email));
-    const modeVisits = () => Data.visits(user.email).filter(v => (state.mode === 'list' ? asOwnerOf(v) : v.visitor === user.email));
+    const modeThreads = () => Data.threads(user.key).filter(t => (state.mode === 'list' ? t.owner === user.key : t.renter === user.key));
+    const modeVisits = () => Data.visits(user.key).filter(v => (state.mode === 'list' ? asOwnerOf(v) : v.visitor === user.key));
     function setMode(m, view) {
       state.mode = m;
       Store.set(MODE_KEY, m);
@@ -2299,7 +2500,9 @@
       f.visitMins.value = String(h.mins);
       syncVisitFields();
     }
-    form.addEventListener('change', e => { if (/^visit/.test(e.target.name)) syncVisitFields(); });
+    form.addEventListener('change', e => { if (/^visit/.test(e.target.name)) syncVisitFields(); if (e.target.name === 'as') syncConsentField(); });
+    // Move-outs ask for the landlord's details
+    const syncConsentField = () => { $('consentField').hidden = form.elements.as.value !== 'tenant'; };
     syncVisitFields();
 
     // ---- Home details: the size list, the balcony question and the charges follow the kind of home ----
@@ -2357,6 +2560,10 @@
     function fillForm(l) {
       const f = form.elements;
       f.as.value = l.moveOut ? 'tenant' : 'landlord';
+      const c = Data.consentFor(l.id);
+      f.llName.value = c?.name || '';
+      f.llContact.value = c?.contact || '';
+      syncConsentField();
       f.city.value = l.city;
       f.area.value = l.area;
       f.kind.value = l.kind;
@@ -2404,6 +2611,7 @@
       $('submitNew').textContent = edit ? 'Save changes' : 'Publish listing';
       if (edit) fillForm(edit);
       if (as === 'landlord' || as === 'tenant') form.elements.as.value = as;
+      syncConsentField();
       closeDetail(false);
       closeChat();
       setStagger(form);
@@ -2558,6 +2766,8 @@
         [f.from, !f.from.value],
         [f.phone, !isPhone(f.phone.value)],
         [f.visitFrom, f.visitsOn.value === 'yes' && !syncVisitFields()],
+        [f.llName, f.as.value === 'tenant' && !f.llName.value.trim()],
+        [f.llContact, f.as.value === 'tenant' && f.llContact.value.trim().length < 6],
       ];
       checks.forEach(([input, bad]) => input.closest('.field').classList.toggle('invalid', bad));
       pinField.classList.toggle('invalid', !pinMarker || pinCheck.state === 'bad');
@@ -2579,7 +2789,7 @@
         return;
       }
       const { lat, lng } = pinMarker.getLatLng();
-      const base = editingId ? byId(editingId) : { id: 'u' + Date.now().toString(36), owner: user.email, ownerName: user.name, p: mine().length % PALETTES.length, created: Date.now(), status: 'live' };
+      const base = editingId ? byId(editingId) : { id: 'u' + Date.now().toString(36), owner: user.key, ownerName: user.name, p: mine().length % PALETTES.length, created: Date.now(), status: 'live' };
       const listing = {
         ...base,
         updated: Date.now(),
@@ -2623,6 +2833,7 @@
         newErr.hidden = false;
         return;
       }
+      if (listing.moveOut) Data.saveConsent(listing.id, { name: f.llName.value, contact: f.llContact.value });
       const wasEdit = !!editingId;
       refreshPool();
       closeDrawer();
@@ -2655,7 +2866,7 @@
       return over && v.status === 'accepted' ? 'done' : over && v.status === 'pending' ? 'expired' : v.status;
     }
     const isUpcoming = v => v.start + v.mins * 60e3 > Date.now();
-    const asOwnerOf = v => v.owner === user.email && v.visitor !== user.email;
+    const asOwnerOf = v => v.owner === user.key && v.visitor !== user.key;
     const stamp = ts => { const d = new Date(ts); return `${d.getDate()} ${monthOf(d)}, ${fmtClock(d.getHours() * 60 + d.getMinutes())}`; };
     // "Today", "Tomorrow", "In 3 days"
     function whenTag(ts) {
@@ -2691,11 +2902,11 @@
         : (status === 'pending' || status === 'accepted') && !asOwner
           ? `<button type="button" class="link-btn" data-vcancel="${v.id}">Cancel visit</button>`
           : !asOwner && over && v.status !== 'cancelled'
-            ? (status === 'done' ? (Data.myReview(v.listingId, user.email)
-              ? `<button type="button" class="link-btn" data-vreview="${v.listingId}">${icon('star')}You rated it ${Data.myReview(v.listingId, user.email).home}★ (edit)</button>`
+            ? (status === 'done' ? (Data.myReview(v.listingId, user.key)
+              ? `<button type="button" class="link-btn" data-vreview="${v.listingId}">${icon('star')}You rated it ${Data.myReview(v.listingId, user.key).home}★ (edit)</button>`
               : `<button type="button" class="btn btn-orange btn-sm" data-vreview="${v.listingId}">${icon('star')}Rate your visit</button>`) : '') +
-              (Data.myFlag(v.listingId, user.email)
-              ? `<button type="button" class="link-btn" data-vflag="${v.listingId}">Flagged · ${esc(Data.FLAG_REASONS[Data.myFlag(v.listingId, user.email).reason])} (change)</button>`
+              (Data.myFlag(v.listingId, user.key)
+              ? `<button type="button" class="link-btn" data-vflag="${v.listingId}">Flagged · ${esc(Data.FLAG_REASONS[Data.myFlag(v.listingId, user.key).reason])} (change)</button>`
               : `<button type="button" class="btn btn-sm" data-vflag="${v.listingId}">${icon('alert')}Flag this listing</button>`)
             : '';
       return `<article class="vcard s-${status}" data-vopen="${v.listingId}" tabindex="0">
@@ -2800,7 +3011,7 @@
         if (!req && !sch) return '';
         return `<div class="vline${req ? ' s-pending' : ' s-accepted'}">${icon('calendar')}<span>${[req && `${req} request${req === 1 ? '' : 's'}`, sch && `${sch} scheduled`].filter(Boolean).join(' · ')}</span></div>`;
       }
-      const v = Data.openVisit(l.id, user.email);
+      const v = Data.openVisit(l.id, user.key);
       if (!v) return '';
       return `<div class="vline s-${v.status}">${icon('calendar')}<span>Your visit: ${esc(fmtSlot(v.start))} · ${v.status === 'accepted' ? 'Confirmed' : 'Waiting for a reply'}</span></div>`;
     }
@@ -2822,7 +3033,7 @@
       }
       const head = '<h3>Book a <em>visit</em></h3>' + flagCta(l);
       if (!Data.isLive(l)) {
-        const mineV = Data.openVisit(l.id, user.email);
+        const mineV = Data.openVisit(l.id, user.key);
         box.innerHTML = head + (mineV ? visitCard(mineV, true, true) : '') + `<p class="v-empty">${{ rented: 'This home has been rented, so it isn’t taking visits.', paused: `The ${visitWho(l)} has paused this listing, so it isn’t taking visits right now.`, expired: `This listing hasn’t been updated in ${Data.EXPIRE_DAYS} days. Message the ${visitWho(l)} to check it’s still available.` }[Data.listingState(l)]}</p>`;
         return;
       }
@@ -2830,7 +3041,7 @@
         box.innerHTML = head + `<p class="v-empty">The ${visitWho(l)} hasn’t shared visiting hours yet. Message them to arrange a time.</p>`;
         return;
       }
-      const mineV = Data.openVisit(l.id, user.email);
+      const mineV = Data.openVisit(l.id, user.key);
       if (mineV) {
         box.innerHTML = head + visitCard(mineV, true, true);
         return;
@@ -2860,16 +3071,16 @@
     // ---- Flags: once a visit's time has passed, the visitor can flag the listing ----
     // Flags show on the map pin, the popup, list cards and the listing details.
     function flagCta(l) {
-      if (l.mine || !Data.canFlag(l.id, user.email)) return '';
-      const mineF = Data.myFlag(l.id, user.email);
+      if (l.mine || !Data.canFlag(l.id, user.key)) return '';
+      const mineF = Data.myFlag(l.id, user.key);
       return mineF
         ? `<div class="flag-cta"><span>You flagged this listing: <b>${esc(Data.FLAG_REASONS[mineF.reason])}</b>.</span><button type="button" class="link-btn" data-vflag="${l.id}">Change</button></div>`
         : `<div class="flag-cta"><span>Your visit time has passed. <b>Did anything seem off?</b></span><button type="button" class="btn btn-sm" data-vflag="${l.id}">${icon('alert')}Flag this listing</button></div>`;
     }
     function openFlag(listingId) {
       const l = byId(listingId);
-      if (!l || !Data.canFlag(listingId, user.email)) return;
-      const modal = $('flagModal'), form = $('flagForm'), mineF = Data.myFlag(listingId, user.email);
+      if (!l || !Data.canFlag(listingId, user.key)) return;
+      const modal = $('flagModal'), form = $('flagForm'), mineF = Data.myFlag(listingId, user.key);
       form.reset();
       if (mineF) { form.elements.reason.value = mineF.reason; form.elements.note.value = mineF.note; }
       modal.querySelector('[data-flag-remove]').hidden = !mineF;
@@ -2927,8 +3138,8 @@
       const l = byId(v.listingId);
       if (l) {
         const text = { accepted: `Visit confirmed for ${fmtSlot(v.start)}.${l.phone ? ' My number is now visible on the listing.' : ''}`, declined: `Visit on ${fmtSlot(v.start)} declined. Please pick another time.`, cancelled: `Visit on ${fmtSlot(v.start)} cancelled.` }[status];
-        Data.send(Data.threadFor(l, { email: v.visitor, name: v.visitorName }), user, text);
-        bumped.forEach(b => Data.send(Data.threadFor(l, { email: b.visitor, name: b.visitorName }), user, `Visit on ${fmtSlot(b.start)} declined: another visit was booked for that time. Please pick another time.`));
+        Data.send(Data.threadFor(l, { key: v.visitor, name: v.visitorName }), user, text);
+        bumped.forEach(b => Data.send(Data.threadFor(l, { key: b.visitor, name: b.visitorName }), user, `Visit on ${fmtSlot(b.start)} declined: another visit was booked for that time. Please pick another time.`));
       }
       afterVisitChange();
       showToast(status === 'accepted' ? `Visit confirmed with ${firstName(v.visitorName)} for ${fmtSlot(v.start)}.${bumped.length ? ` ${bumped.length} other request${bumped.length === 1 ? ' for that time was' : 's for that time were'} declined.` : ''}`
@@ -2986,7 +3197,7 @@
 
     // ---- Listing lifecycle: live, paused, rented, or expired after 30 days without an update ----
     const agoHTML = l => (l.updated || l.created ? `<span>${fmtAgo(l.updated || l.created)}</span>` : '');
-    const ST_LABEL = { live: 'Live', paused: 'Paused', rented: 'Rented', expired: 'Expired' };
+    const ST_LABEL = { live: 'Live', paused: 'Paused', rented: 'Rented', expired: 'Expired', removed: 'Removed', declined: 'Landlord said no' };
     // Status and actions for one of your listings, on its card or in its details
     function lifeHTML(l, big) {
       const st = Data.listingState(l), left = Data.expiresIn(l);
@@ -2995,6 +3206,8 @@
         paused: 'Paused · hidden from search and alerts',
         rented: `Rented${l.rentedAt ? ' ' + fmtAgo(l.rentedAt, '').trim() : ''} · hidden from search`,
         expired: `Expired · not updated in ${Data.EXPIRE_DAYS} days, hidden from search`,
+        removed: `Removed by StayOs${l.removedReason ? ': ' + l.removedReason : ''} · hidden from everyone but you`,
+        declined: 'Your landlord declined the handover, so this move-out is hidden from search',
       }[st];
       const b = (status, label, ic, cls = 'btn btn-sm') => `<button type="button" class="${cls}" data-life="${l.id}" data-to="${status}">${icon(ic)}${label}</button>`;
       const acts = {
@@ -3002,8 +3215,20 @@
         paused: b('live', 'Resume', 'play', 'btn btn-soft btn-sm') + b('rented', 'Mark rented', 'check'),
         rented: b('live', 'Relist', 'refresh', 'btn btn-soft btn-sm'),
         expired: b('renew', 'Renew', 'refresh', 'btn btn-soft btn-sm') + b('rented', 'Mark rented', 'check'),
+        removed: '',
+        declined: '',
       }[st];
-      return `<div class="life${big ? ' big' : ''} st-${st}${st === 'live' && left <= 7 ? ' warn' : ''}"><span class="life-st"><i></i><b>${ST_LABEL[st]}</b><small>${note}</small></span><div class="life-acts">${acts}</div></div>`;
+      return `<div class="life${big ? ' big' : ''} st-${st}${st === 'live' && left <= 7 ? ' warn' : ''}"><span class="life-st"><i></i><b>${ST_LABEL[st]}</b><small>${note}</small></span><div class="life-acts">${acts}</div></div>${l.moveOut ? consentHTML(l) : ''}`;
+    }
+    // The landlord's okay on a move-out, with the private link to send them
+    function consentHTML(l) {
+      const c = Data.consentFor(l.id), st = l.consent?.status || c?.status || 'pending', link = Data.consentLink(l.id);
+      const label = { pending: 'Waiting for your landlord’s okay', approved: 'Your landlord approved', declined: 'Your landlord declined' }[st];
+      const who = c?.name ? esc(c.name) : 'your landlord';
+      const help = st === 'pending'
+        ? (link ? `Send ${who} this link. They approve or decline in one tap.` : 'Preparing the link for your landlord…')
+        : st === 'approved' ? 'Renters see a “Landlord approved” badge on this move-out.' : `${c?.note ? '“' + esc(c.note) + '” · ' : ''}If they change their mind, they can open the same link again.`;
+      return `<div class="consent st-${st}"><span class="life-st"><i></i><b>${label}</b><small>${help}</small></span>${link && st !== 'approved' ? `<div class="life-acts"><button type="button" class="btn btn-sm" data-consent-copy="${l.id}">${icon('link')}Copy link</button><a class="btn btn-sm btn-green" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Hi${c?.name ? ' ' + c.name.split(' ')[0] : ''}, I’m moving out and have listed the flat on StayOs to find someone to take over the lease. Could you approve or decline here? ${link}`)}">${icon('message')}WhatsApp it</a></div>` : ''}</div>`;
     }
     function renderLife(l) {
       const box = $('detailLife');
@@ -3017,7 +3242,7 @@
         const open = Data.visitsFor(id).filter(v => (v.status === 'pending' || v.status === 'accepted') && v.start > Date.now()).length;
         if (!await ask(`It leaves search and stops taking visits.${open ? ` ${open} upcoming visit${open === 1 ? ' is' : 's are'} declined and the visitor${open === 1 ? ' is' : 's are'} told.` : ''} You can relist it later.`, { a: 'Mark as', b: 'rented?', yes: 'Mark rented', no: 'Not yet' })) return;
         Data.visitsFor(id).filter(v => (v.status === 'pending' || v.status === 'accepted') && v.start > Date.now())
-          .forEach(v => Data.send(Data.threadFor(l, { email: v.visitor, name: v.visitorName }), user, `Sorry, this home has been rented, so your visit on ${fmtSlot(v.start)} is off.`));
+          .forEach(v => Data.send(Data.threadFor(l, { key: v.visitor, name: v.visitorName }), user, `Sorry, this home has been rented, so your visit on ${fmtSlot(v.start)} is off.`));
       }
       Data.setListingStatus(id, to === 'renew' ? 'live' : to);
       refreshPool();
@@ -3044,7 +3269,7 @@
           : `<div class="contact"><p>You haven’t added a number. Renters can still message you.</p><button type="button" class="link-btn" data-edit="${l.id}">Add a number</button></div>`);
         return;
       }
-      const open = Data.canSeeContact(l.id, user.email), pend = Data.openVisit(l.id, user.email);
+      const open = Data.canSeeContact(l.id, user.key), pend = Data.openVisit(l.id, user.key);
       const sample = !l.owner;
       if (!l.phone && !sample) { box.innerHTML = `<h3>Contact</h3><div class="contact"><p>The ${who} hasn’t added a number. Message them from the button below.</p></div>`; return; }
       if (open) {
@@ -3062,9 +3287,9 @@
     // ---- Ratings and reviews: visitors rate the home and the lister after a confirmed visit ----
     let rvAll = false;
     function renderReviews(l) {
-      const box = $('detailReviews'), rs = Data.reviewsFor(l.id), sum = l.rating, mineR = Data.myReview(l.id, user.email);
+      const box = $('detailReviews'), rs = Data.reviewsFor(l.id), sum = l.rating, mineR = Data.myReview(l.id, user.key);
       const lr = l.listerRating, who = l.ownerName ? firstName(l.ownerName) : l.moveOut ? 'The tenant' : 'The owner';
-      const cta = !l.mine && Data.canReview(l.id, user.email)
+      const cta = !l.mine && Data.canReview(l.id, user.key)
         ? `<div class="rv-cta"><span>${mineR ? `You rated this home <b>${mineR.home}★</b> and the ${visitWho(l)} <b>${mineR.lister}★</b>.` : 'You visited this home. <b>How was it?</b>'}</span><button type="button" class="${mineR ? 'link-btn' : 'btn btn-orange btn-sm'}" data-vreview="${l.id}">${mineR ? 'Edit' : `${icon('star')}Rate your visit`}</button></div>` : '';
       const head = `<h3>Ratings &amp; <em>reviews</em></h3>`;
       if (!sum) { box.innerHTML = head + cta + `<p class="v-empty">No reviews yet. Renters can review a home after a confirmed visit, so every rating comes from someone who’s been there.</p>`; return; }
@@ -3073,7 +3298,7 @@
           <div class="rv-big"><strong>${sum.home.toFixed(1)}</strong>${starsHTML(sum.home, 14)}<small>${sum.count} review${sum.count === 1 ? '' : 's'} of the home</small></div>
           <div class="rv-side"><span>${esc(who)}${l.moveOut ? ', moving out' : ''}</span>${lr ? `<b>${lr.avg.toFixed(1)}★</b><small>as a lister · ${lr.count} review${lr.count === 1 ? '' : 's'}</small>` : ''}</div>
         </div>` + cta +
-        list.map(r => `<article class="rv"><div class="rv-top"><b>${esc(r.by === user.email ? 'You' : firstName(r.byName))}</b>${starsHTML(r.home)}<time>${fmtAgo(r.at, '').trim()}</time>${r.sample ? '<span class="mini-tag rv-s">Sample</span>' : ''}</div>${r.text ? `<p>${esc(r.text)}</p>` : ''}<small class="rv-l">${l.moveOut ? 'Tenant' : 'Owner'} ${r.lister}★</small></article>`).join('') +
+        list.map(r => `<article class="rv"><div class="rv-top"><b>${esc(r.by === user.key ? 'You' : firstName(r.byName))}</b>${starsHTML(r.home)}<time>${fmtAgo(r.at, '').trim()}</time>${r.sample ? '<span class="mini-tag rv-s">Sample</span>' : ''}</div>${r.text ? `<p>${esc(r.text)}</p>` : ''}<small class="rv-l">${l.moveOut ? 'Tenant' : 'Owner'} ${r.lister}★</small></article>`).join('') +
         (rs.length > 3 && !rvAll ? `<button type="button" class="link-btn vall" data-rv-more>Show all ${rs.length} reviews</button>` : '');
     }
     const rv = { home: 0, lister: 0 };
@@ -3085,8 +3310,8 @@
     }
     function openReview(listingId) {
       const l = byId(listingId);
-      if (!l || !Data.canReview(listingId, user.email)) return;
-      const m = $('reviewModal'), form = $('reviewForm'), mineR = Data.myReview(listingId, user.email);
+      if (!l || !Data.canReview(listingId, user.key)) return;
+      const m = $('reviewModal'), form = $('reviewForm'), mineR = Data.myReview(listingId, user.key);
       form.reset();
       rv.home = mineR?.home || 0;
       rv.lister = mineR?.lister || 0;
@@ -3132,13 +3357,13 @@
     }
     const alertAll = a => all().filter(l => !l.mine && Data.alertMatches(a, l));
     const alertNew = a => alertAll(a).filter(l => Data.liveSince(l) >= a.seen);
-    const newAlertCount = () => new Set(Data.alerts(user.email).filter(a => a.on).flatMap(a => alertNew(a).map(l => l.id))).size;
+    const newAlertCount = () => new Set(Data.alerts(user.key).filter(a => a.on).flatMap(a => alertNew(a).map(l => l.id))).size;
     const savedTabs = () => {
       const nNew = newAlertCount();
-      return `<div class="vtabs" role="tablist" aria-label="Saved"><button type="button" role="tab" class="vtab" data-stab="homes" aria-selected="${state.stab !== 'alerts'}">${icon('heart')}Homes<i>${saved.size}</i></button><button type="button" role="tab" class="vtab" data-stab="alerts" aria-selected="${state.stab === 'alerts'}">${icon('bell')}Alerts<i class="${nNew ? 'hot' : ''}">${nNew ? nNew + ' new' : Data.alerts(user.email).length}</i></button></div>`;
+      return `<div class="vtabs" role="tablist" aria-label="Saved"><button type="button" role="tab" class="vtab" data-stab="homes" aria-selected="${state.stab !== 'alerts'}">${icon('heart')}Homes<i>${saved.size}</i></button><button type="button" role="tab" class="vtab" data-stab="alerts" aria-selected="${state.stab === 'alerts'}">${icon('bell')}Alerts<i class="${nNew ? 'hot' : ''}">${nNew ? nNew + ' new' : Data.alerts(user.key).length}</i></button></div>`;
     };
     function alertsHTML() {
-      const as = Data.alerts(user.email);
+      const as = Data.alerts(user.key);
       const add = `<button type="button" class="btn btn-orange btn-sm a-new" data-anew>${icon('plus')}New alert</button>`;
       if (!as.length) return { n: 0, html: `<div class="a-empty">${icon('bell', 26)}<h3 class="mh"><span class="a">No alerts</span><span class="b">yet</span></h3><p>Tell us what you’re after, like a 1 BHK under ₹25K in HSR Layout. When a home like that goes live, it shows up here with a “New” tag.</p>${add}</div>` };
       return { n: as.length, html: `<div class="a-head"><p>Homes that went live after you set an alert count as new.</p>${add}</div>` + as.map(a => {
@@ -3151,11 +3376,11 @@
       }).join('') };
     }
     function openAlertMatches(id) {
-      const a = Data.alerts(user.email).find(x => x.id === id);
+      const a = Data.alerts(user.key).find(x => x.id === id);
       if (!a) return;
       state.alertNew = new Set(alertNew(a).map(l => l.id));
       state.alertId = id;
-      Data.updateAlert(user.email, id, { seen: Date.now() });
+      Data.updateAlert(user.key, id, { seen: Date.now() });
       $('listPane').scrollTop = 0;
       render(true);
       fitTo(items());
@@ -3163,11 +3388,11 @@
     // Tell the renter about homes that went live since they last looked
     function checkAlerts(announce) {
       const fresh = [];
-      Data.alerts(user.email).filter(a => a.on).forEach(a => {
+      Data.alerts(user.key).filter(a => a.on).forEach(a => {
         const ls = alertNew(a).filter(l => !(a.told || []).includes(l.id));
         if (!ls.length) return;
         fresh.push([a, ls]);
-        Data.updateAlert(user.email, a.id, { told: [...(a.told || []), ...ls.map(l => l.id)] });
+        Data.updateAlert(user.key, a.id, { told: [...(a.told || []), ...ls.map(l => l.id)] });
       });
       updateCounts();
       if (!announce || !fresh.length) return;
@@ -3201,7 +3426,7 @@
       let notify = f.notify.checked;
       if (notify && 'Notification' in window && Notification.permission === 'default') notify = (await Notification.requestPermission()) === 'granted';
       if (notify && (!('Notification' in window) || Notification.permission !== 'granted')) { notify = false; showToast('Browser notifications are blocked, so alerts show inside StayOs only.', 'warning'); }
-      const a = Data.addAlert(user.email, { area, size, maxRent, notify });
+      const a = Data.addAlert(user.key, { area, size, maxRent, notify });
       if (!a) return showToast('Couldn’t save the alert. Your browser is blocking storage.', 'error');
       closeAlert();
       const n = alertAll(a).length;
@@ -3211,13 +3436,13 @@
     });
 
     // ---- Compare: up to three homes side by side ----
-    let cmp = Data.compareIds(user.email).filter(id => byId(id));
+    let cmp = Data.compareIds(user.key).filter(id => byId(id));
     const cmpBtn = l => { const on = cmp.includes(l.id); return `<button type="button" class="cmp-btn${on ? ' on' : ''}" data-cmp="${l.id}" aria-pressed="${on}">${icon(on ? 'check' : 'columns', 12)}${on ? 'Comparing' : 'Compare'}</button>`; };
     function toggleCompare(id) {
       const on = cmp.includes(id);
       if (!on && cmp.length >= 3) return showToast('You can compare up to 3 homes. Remove one from the tray first.', 'warning');
       cmp = on ? cmp.filter(x => x !== id) : [...cmp, id];
-      Data.setCompare(user.email, cmp);
+      Data.setCompare(user.key, cmp);
       if (popupId === id && popup?.isOpen()) popup.setContent(popupFor(byId(id)));
       if (detailId === id) renderDetailFoot(byId(id));
       if (state.view !== 'visits' && state.view !== 'messages') renderList();
@@ -3238,7 +3463,7 @@
       const rm = e.target.closest('[data-cmp]');
       if (rm) toggleCompare(rm.dataset.cmp);
       else if (e.target.closest('[data-cmp-open]')) openCompare();
-      else if (e.target.closest('[data-cmp-clear]')) { cmp = []; Data.setCompare(user.email, cmp); renderTray(); render(); if (detailId) renderDetailFoot(byId(detailId)); }
+      else if (e.target.closest('[data-cmp-clear]')) { cmp = []; Data.setCompare(user.key, cmp); renderTray(); render(); if (detailId) renderDetailFoot(byId(detailId)); }
     });
     const ESS_ROWS = [['hospital', 'Nearest hospital'], ['pharmacy', 'Nearest medical store'], ['grocery', 'Nearest grocery'], ['food', 'Nearest food']];
     function openCompare() {
@@ -3331,9 +3556,10 @@
       else if (t('[data-anew]')) openAlert();
       else if (t('[data-aopen]')) openAlertMatches(t('[data-aopen]').dataset.aopen);
       else if (t('[data-aback]')) { state.alertId = null; state.alertNew = null; render(true); }
-      else if (t('[data-atoggle]')) { const id = t('[data-atoggle]').dataset.atoggle, a = Data.alerts(user.email).find(x => x.id === id); Data.updateAlert(user.email, id, { on: !a.on, seen: a.on ? a.seen : Date.now() }); renderList(); showToast(a.on ? 'Alert paused.' : 'Alert back on.', 'info'); }
-      else if (t('[data-adel]')) { Data.removeAlert(user.email, t('[data-adel]').dataset.adel); renderList(true); showToast('Alert deleted.', 'info'); }
+      else if (t('[data-atoggle]')) { const id = t('[data-atoggle]').dataset.atoggle, a = Data.alerts(user.key).find(x => x.id === id); Data.updateAlert(user.key, id, { on: !a.on, seen: a.on ? a.seen : Date.now() }); renderList(); showToast(a.on ? 'Alert paused.' : 'Alert back on.', 'info'); }
+      else if (t('[data-adel]')) { Data.removeAlert(user.key, t('[data-adel]').dataset.adel); renderList(true); showToast('Alert deleted.', 'info'); }
       else if (t('[data-rv-more]')) { rvAll = true; renderReviews(byId(detailId)); }
+      else if (t('[data-consent-copy]')) copyText(Data.consentLink(t('[data-consent-copy]').dataset.consentCopy)).then(() => showToast('Link copied. Send it to your landlord.', 'info'), () => showToast('Couldn’t copy the link.', 'warning'));
       else if (t('[data-book]')) $('detailVisit').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'start' });
       else return false;
       return true;
@@ -3373,7 +3599,7 @@
       const photos = l.photos || [];
       const catOf = i => photoCat(l, i);
       const catLabel = k => PHOTO_CATS.find(c => c.key === k)?.label || 'Property';
-      const main = photos.length ? `<img src="${photos[photoIdx]}" alt="${catLabel(catOf(photoIdx))} photo of ${esc(l.title)}"><span class="gtag">${catLabel(catOf(photoIdx))} · ${photoIdx + 1} / ${photos.length}</span>` : roomArt(l);
+      const main = photos.length ? `<img src="${esc(photos[photoIdx])}" alt="${catLabel(catOf(photoIdx))} photo of ${esc(l.title)}"><span class="gtag">${catLabel(catOf(photoIdx))} · ${photoIdx + 1} / ${photos.length}</span>` : roomArt(l);
       // Section tabs only when the photos span more than one section
       const used = PHOTO_CATS.filter(c => photos.some((_, i) => catOf(i) === c.key));
       const gcats = used.length > 1 ? `<div class="gcats" role="tablist" aria-label="Photo sections">${[{ key: 'all', label: 'All images' }, ...used].map(c => `<button type="button" role="tab" class="ptab" data-gcat="${c.key}" aria-selected="${c.key === gcat}">${c.label}<i>${c.key === 'all' ? photos.length : photos.filter((_, i) => catOf(i) === c.key).length}</i></button>`).join('')}</div>` : '';
@@ -3419,6 +3645,7 @@
     }
 
     function openDetail(id) {
+      Analytics.track('listing_opened');
       const l = byId(id);
       if (!l) return;
       detailId = id;
@@ -3466,9 +3693,10 @@
 
     $('closeDetail').addEventListener('click', () => closeDetail());
     $('shareListing').addEventListener('click', () => {
-      const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'dashboard.html?listing=' + encodeURIComponent(detailId);
+      // Its own page: shows a proper preview in WhatsApp and can be found by search engines
+      const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'home.html?id=' + encodeURIComponent(detailId);
       copyText(url)
-        .then(() => showToast('Link copied. Anyone with it can open this listing.', 'info'))
+        .then(() => { showToast('Link copied. Anyone with it can open this home.', 'info'); Analytics.track('home_shared'); })
         .catch(() => showToast('Couldn’t copy the link. Copy it from the address bar instead.', 'warning'));
     });
     detail.addEventListener('click', e => {
@@ -3514,7 +3742,7 @@
       if (!chatThread) return;
       closeDetail(false);
       closeDrawer();
-      if (chatThread.messages.length) Data.markRead(chatThread.id, user.email);
+      if (chatThread.messages.length) Data.markRead(chatThread.id, user.key);
       renderChat(false);
       chat.classList.add('open');
       syncScrim();
@@ -3532,7 +3760,7 @@
     function renderChat(animateLast) {
       const t = chatThread;
       const l = byId(t.listingId);
-      const iAmRenter = t.renter === user.email;
+      const iAmRenter = t.renter === user.key;
       const other = iAmRenter ? t.ownerName : t.renterName;
       $('chatListing').innerHTML = `<div class="ph chat-thumb">${l ? listingArt(l) : roomArt(t)}</div>
         <div style="min-width:0">
@@ -3540,7 +3768,7 @@
           <strong>${esc(t.listingTitle)}</strong>
           <div class="muted">${esc(t.area)} · ${fmtRent(t.rent)} / month</div>
           ${l ? `<button class="link-btn" data-open-listing="${l.id}">View listing</button>` : '<span class="muted">This listing was removed</span>'}
-          ${l && iAmRenter && l.phone && Data.canSeeContact(l.id, user.email) ? `<a class="link-btn chat-call" href="tel:+91${phoneDigits(l.phone)}">${icon('phone')}${esc(fmtPhone(l.phone))}</a>` : ''}
+          ${l && iAmRenter && l.phone && Data.canSeeContact(l.id, user.key) ? `<a class="link-btn chat-call" href="tel:+91${phoneDigits(l.phone)}">${icon('phone')}${esc(fmtPhone(l.phone))}</a>` : ''}
         </div>`;
       const note = !t.owner && iAmRenter
         ? `<div class="chat-note">${icon('sparkle')}<span>This is a sample listing, so nobody will reply. Messages to listings from real StayOs accounts arrive in that person's Messages tab.</span></div>` : '';
@@ -3549,7 +3777,7 @@
       const open = Data.canSeeContact(t.listingId, t.renter);
       const shown = m => (open ? m.text : maskPhonesIn(m.text));
       const masked = !open && t.messages.some(m => shown(m) !== m.text);
-      const bubbles = t.messages.map(m => `<div class="bubble${m.from === user.email ? ' me' : ''}"><p>${esc(shown(m))}</p><time>${fmtTime(m.at)}</time></div>`).join('');
+      const bubbles = t.messages.map(m => `<div class="bubble${m.from === user.key ? ' me' : ''}"><p>${esc(shown(m))}</p><time>${fmtTime(m.at)}</time></div>`).join('');
       const body = $('chatBody');
       body.innerHTML = note + empty + bubbles + (masked ? `<div class="chat-note">${icon('lock')}<span>Phone numbers stay hidden until a visit is confirmed. Book a visit from the listing to swap numbers.</span></div>` : '');
       if (animateLast && MOTION) body.lastElementChild?.classList.add('new');
@@ -3744,6 +3972,8 @@
     if (deep) setTimeout(() => { focusListing(deep); if (params.get('listing')) openDetail(deep); }, 350);
     setMode(params.get('new') ? 'list' : state.mode, params.get('view') || undefined);
     if (state.view === 'saved' && params.get('stab') === 'alerts') { state.stab = 'alerts'; render(true); }
+    // From a message notification: open that conversation
+    if (params.get('thread') && Data.thread(cleanId(params.get('thread')))) setTimeout(() => openChat({ threadId: cleanId(params.get('thread')) }), 400);
     if (params.get('new')) openDrawer({ as: params.get('as') });
     renderTray();
     setTimeout(() => checkAlerts(true), 900);
