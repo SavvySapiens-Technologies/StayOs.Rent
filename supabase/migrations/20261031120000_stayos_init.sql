@@ -70,7 +70,7 @@ end $$;
 create trigger on_auth_user_phone after update on auth.users for each row execute function public.sync_verified_phone();
 
 -- ---------- Listings: public to read, only the owner writes ----------
--- `data` holds the listing as the app uses it, minus the phone number (see listing_contacts).
+-- "data" holds the listing as the app uses it, minus the phone number (see listing_contacts).
 create table public.listings (
   id text primary key check (id ~ '^[A-Za-z0-9_-]{1,40}$'),
   owner_id uuid not null default auth.uid() references auth.users on delete cascade,
@@ -95,7 +95,7 @@ create policy "listings: owner or admin updates" on public.listings for update t
   using (owner_id = (select auth.uid()) or public.is_admin()) with check (owner_id = (select auth.uid()) or public.is_admin());
 create policy "listings: owner or admin deletes" on public.listings for delete to authenticated using (owner_id = (select auth.uid()) or public.is_admin());
 
--- Columns the app filters on come from `data`; verification, consent and removal are
+-- Columns the app filters on come from "data"; verification, consent and removal are
 -- set by moderators and landlords only
 create or replace function public.prepare_listing() returns trigger
 language plpgsql security definer set search_path = '' as $$

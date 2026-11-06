@@ -8,7 +8,7 @@ Run from the repo root:  python3 tools/build_areas.py
 import html, json, os
 
 SITE = 'https://stayos-rent.netlify.app'
-V = '70'
+V = '71'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [

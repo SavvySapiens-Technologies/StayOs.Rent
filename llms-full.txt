@@ -51,7 +51,7 @@ This is the long version of https://stayos-rent.netlify.app/llms.txt. It explain
 ## Trust and privacy rules
 
 - Signing in uses Google; StayOs receives your name, email and photo and never stores a password.
-- Data is stored with Supabase in its Mumbai (India) region.
+- Data is stored with Supabase in its Singapore region.
 - Listings, reviews and flags are public, shown with first names only. Email addresses are never shown to other people.
 - An owner's phone number is visible only to renters whose visit the owner accepted.
 - Messages are visible only to the two people in the conversation.
