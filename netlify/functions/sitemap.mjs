@@ -1,8 +1,8 @@
 // sitemap.xml: the main pages, every neighbourhood page, and one page per live home read from Supabase.
-// Needs SUPABASE_URL and SUPABASE_ANON_KEY in Netlify's environment variables;
-// without them it lists the main pages only.
+// The Supabase URL and publishable key come from assets/config.js (or Netlify env vars).
 
 import areas from '../lib/areas.mjs';
+import { supabasePublic } from '../lib/supabase-public.mjs';
 
 // Main pages, the Bengaluru overview and one page per neighbourhood
 const PAGES = [
@@ -16,13 +16,13 @@ const PAGES = [
 export default async request => {
   const origin = new URL(request.url).origin;
   const urls = PAGES.map(p => ({ ...p, loc: origin + p.loc }));
-  const base = Netlify.env.get('SUPABASE_URL'), key = Netlify.env.get('SUPABASE_ANON_KEY');
+  const { url: base, key, from } = await supabasePublic(origin);
   // x-stayos-db says whether the homes came from Supabase (no secrets in it)
-  let db = base && key ? 'pending' : `missing:${base ? '' : 'url'}${base || key ? '' : '+'}${key ? '' : 'key'}`;
+  let db = base && key ? `pending,from:${from}` : 'missing';
   if (base && key) {
     try {
       const res = await fetch(`${base}/rest/v1/listings?select=id,updated_at,data->>status&limit=5000`, { headers: { apikey: key } });
-      db = `status:${res.status}`;
+      db = `status:${res.status},from:${from}`;
       const rows = await res.json();
       if (Array.isArray(rows)) db += `,rows:${rows.length}`;
       for (const r of Array.isArray(rows) ? rows : []) {

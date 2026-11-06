@@ -1,7 +1,9 @@
 // Share previews for home pages. WhatsApp, Google and social sites read a page's meta tags
 // without running its JavaScript, so this fills in home.html's title, description and
-// photo from the listing before the page is sent. Needs SUPABASE_URL and SUPABASE_ANON_KEY
-// set in Netlify's environment variables; without them the page goes out unchanged.
+// photo from the listing before the page is sent. The Supabase URL and publishable key come
+// from assets/config.js (or Netlify env vars); without them the page goes out unchanged.
+
+import { supabasePublic } from '../lib/supabase-public.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rupees = n => '₹' + Number(n || 0).toLocaleString('en-IN');
@@ -9,7 +11,7 @@ const rupees = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 export default async (request, context) => {
   const page = await context.next();
   const id = (new URL(request.url).searchParams.get('id') || '').replace(/[^\w-]/g, '').slice(0, 40);
-  const base = Netlify.env.get('SUPABASE_URL'), key = Netlify.env.get('SUPABASE_ANON_KEY');
+  const { url: base, key } = await supabasePublic(new URL(request.url).origin);
   const note = msg => { const r = new Response(page.body, page); r.headers.set('x-stayos-meta', msg); return r; };
   if (!id) return page;
   if (!base || !key) return note(`missing:${base ? '' : 'url '}${key ? '' : 'key'}`.trim());
