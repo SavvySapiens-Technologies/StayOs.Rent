@@ -28,7 +28,10 @@ single-browser demo: everyone is a guest and data stays in localStorage.
    - Authorised redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
 
    Then in Supabase → Authentication → Sign In / Providers → Google, turn it on and paste the
-   client ID and client secret.
+   client ID and client secret. Also put the client ID in `googleClientId` in `assets/config.js`:
+   the login and signup pages then show Google's own button, so Google's sign-in says
+   stayos.rent rather than the Supabase project's address (the redirect sign-in stays as a
+   fallback).
 4. **Redirects.** In Supabase → Authentication → URL Configuration set the Site URL to
    `https://stayos.rent` and add these redirect URLs:
    `https://stayos.rent/**`, `https://www.stayos.rent/**`, `https://*--stayosrent.netlify.app/**`,

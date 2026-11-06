@@ -207,6 +207,9 @@ h1, h2, h3, h4 { margin: 0; }
 /* Continue with Google: white face, ink outline, Google's mark on the left */
 .btn-google { gap: 12px; background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
 .btn-google .g-logo { width: 20px; height: 20px; flex: none; }
+/* Google's own sign-in button, drawn by Google inside this box */
+.gbtn { display: flex; justify-content: center; min-height: 44px; width: 100%; }
+.gbtn.busy { opacity: .5; pointer-events: none; }
 .btn-lg { height: var(--control-lg); padding: 0 30px; font-size: 14px; }
 .btn-sm { height: var(--control-sm); padding: 0 25px; font-size: 11px; letter-spacing: .4px; }
 .btn-block { width: calc(100% - var(--plunk)); }

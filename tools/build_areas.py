@@ -8,7 +8,7 @@ Run from the repo root:  python3 tools/build_areas.py
 import html, json, os
 
 SITE = 'https://stayos.rent'
-V = '73'
+V = '74'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [

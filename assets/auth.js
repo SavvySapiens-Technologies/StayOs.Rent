@@ -88,7 +88,55 @@ const Auth = (() => {
     if (error) { Store.remove(PENDING); throw error; }
   }
 
+  // ---- Google's own sign-in button, drawn on our page ----
+  // Signing in through Supabase's redirect makes Google say "to continue to <project>.supabase.co".
+  // Google's button signs the person in on stayos.rent itself and hands us a signed ID token,
+  // which Supabase turns into the same account (same id, same data) as before.
+  let gsi;
+  const loadGsi = () => (gsi ||= new Promise((ok, fail) => {
+    if (window.google?.accounts?.id) return ok();
+    const s = Object.assign(document.createElement('script'), { src: 'https://accounts.google.com/gsi/client', async: true });
+    s.onload = () => (window.google?.accounts?.id ? ok() : fail(new Error('Google sign-in didn’t start.')));
+    s.onerror = () => fail(new Error('Couldn’t load Google sign-in.'));
+    setTimeout(() => fail(new Error('Google sign-in took too long to load.')), 10000);
+    document.head.append(s);
+  }));
+  // A one-time value Google signs into the token, so a stolen token can't be replayed
+  async function makeNonce() {
+    const raw = [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join('');
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+    return { raw, hashed: [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('') };
+  }
+  // Draws the button into `el`. `destination()` and `profile()` are read when the person picks
+  // their account, so the signup page's role choice at that moment is the one used.
+  async function mountGoogleButton(el, { destination, profile, onStart, onError } = {}) {
+    if (!client || !cfg.googleClientId) throw new Error('Google button isn’t configured.');
+    await loadGsi();
+    const { raw, hashed } = await makeNonce();
+    google.accounts.id.initialize({
+      client_id: cfg.googleClientId,
+      nonce: hashed,
+      ux_mode: 'popup',
+      context: 'signin',
+      itp_support: true,
+      use_fedcm_for_prompt: true,
+      callback: async ({ credential }) => {
+        onStart?.();
+        const p = profile?.() || null;
+        if (p) Store.set(PENDING, p);
+        const { error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: raw });
+        if (error) { Store.remove(PENDING); onError?.(error); return; }
+        const dest = safeNext(destination?.()) || (p ? homeFor(p) : 'tenant.html?auto=1');
+        location.href = new URL(dest, location.href).href;
+      },
+    });
+    google.accounts.id.renderButton(el, { type: 'standard', theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', logo_alignment: 'center', width: Math.max(240, Math.min(400, Math.round(el.getBoundingClientRect().width) || 320)) });
+    // One Tap: offers the Google account already signed in on this browser
+    google.accounts.id.prompt();
+  }
+
   async function logout() {
+    window.google?.accounts?.id?.disableAutoSelect();
     if (client) await client.auth.signOut();
     user = client ? { ...GUEST } : { ...DEMO };
   }
@@ -148,5 +196,5 @@ const Auth = (() => {
     user = { ...GUEST };
   }
 
-  return { client, configured: !!client, ready, current, isGuest, safeNext, homeFor, signInWithGoogle, logout, promptSignIn, updateProfile, sendPhoneCode, verifyPhone, deleteAccount };
+  return { client, configured: !!client, ready, current, isGuest, safeNext, homeFor, signInWithGoogle, mountGoogleButton, logout, promptSignIn, updateProfile, sendPhoneCode, verifyPhone, deleteAccount };
 })();
