@@ -24,6 +24,8 @@ const respond = (html, page, status = 200, ttl = 300) => {
 
 export default async (request, context) => {
   const url = new URL(request.url), origin = url.origin, path = url.pathname.replace(/\/+$/, '');
+  // Edge functions run before netlify.toml redirects, so forward the netlify.app names here too
+  if (url.hostname === 'stayosrent.netlify.app' || url.hostname === 'stayos-rent.netlify.app') return Response.redirect('https://stayos.rent' + url.pathname + url.search, 301);
   if (path === '/blog/post.html') return context.next();
 
   // RSS feed
