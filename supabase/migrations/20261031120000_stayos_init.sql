@@ -512,6 +512,9 @@ alter publication supabase_realtime add table public.messages, public.visits, pu
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('listing-photos', 'listing-photos', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
+-- Seeing your own files is needed to replace a photo (upload with upsert) and to delete your account
+create policy "photos: see own" on storage.objects for select to authenticated
+  using (bucket_id = 'listing-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "photos: upload to own folder" on storage.objects for insert to authenticated
   with check (bucket_id = 'listing-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "photos: replace own" on storage.objects for update to authenticated
