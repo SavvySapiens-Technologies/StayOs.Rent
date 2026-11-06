@@ -3,7 +3,7 @@
 // Leave both empty to run StayOs as a single-browser demo with a guest account.
 window.STAYOS_CONFIG = {
   supabaseUrl: 'https://qkunwaftkfzllhcbtptq.supabase.co',
-  supabaseKey: 'sb_publishable_X5nxhKgkS2kf1lMR8NQXWg_FFRUOgEi',
+  supabaseKey: 'sb_publishable_05Ve7wzogmORYLf3c81tdg_3xfR9UhO',
   // Usage counts (Plausible or a compatible host): the site name as registered there
   analyticsDomain: '',
   analyticsHost: 'https://plausible.io',
