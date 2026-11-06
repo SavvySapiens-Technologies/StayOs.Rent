@@ -322,9 +322,11 @@ Data.ready.then(async () => {
       body.setRangeText(`\n${marker}\n`, at, body.selectionEnd, 'end');
       try {
         const url = await uploadImage(file);
-        const alt = (prompt('Describe this image (for screen readers and search):', '') || '').replace(/[\[\]]/g, '');
-        body.value = body.value.replace(marker, `![${alt}](${url})`);
-        toast('Image added.');
+        // The alt text is selected so the writer can type over it straight away
+        const ALT = 'Describe this image', start = body.value.indexOf(marker);
+        body.value = body.value.replace(marker, `![${ALT}](${url})`);
+        if (start >= 0) { body.focus(); body.setSelectionRange(start + 2, start + 2 + ALT.length); }
+        toast('Image added. Type a short description over the highlighted text.');
       } catch (ex) { body.value = body.value.replace(`\n${marker}\n`, '\n'); toast(ex.message || 'Upload failed.', 'error'); }
       markDirty(); counts();
     };
@@ -347,7 +349,12 @@ Data.ready.then(async () => {
       else if (md === 'quote') linePrefix('> ');
       else if (md === 'ul') linePrefix('- ');
       else if (md === 'ol') linePrefix(i => `${i + 1}. `);
-      else if (md === 'link') { const url = prompt('Link address (https://…):', 'https://'); if (url && /^https?:\/\//.test(url)) wrap('[', `](${url})`, 'link text'); }
+      else if (md === 'link') {
+        // [text](https://) with the address selected, ready to paste over
+        wrap('[', '](https://)', 'link text');
+        const end = body.selectionEnd + 2;
+        body.setSelectionRange(end, end + 8);
+      }
       else if (md === 'image') insertImage(await pickImage());
     });
     body.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith('image/')); if (f) { e.preventDefault(); insertImage(f); } });
