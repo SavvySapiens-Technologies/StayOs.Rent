@@ -1,0 +1,207 @@
+# StayOs — full guide
+
+> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, listed directly by owners and by tenants moving out. Zero brokerage.
+
+This is the long version of https://stayos-rent.netlify.app/llms.txt. It explains what StayOs is, how renting and listing work, what each listing shows, who can see what, and the neighbourhoods it covers. Everything here describes how the site works today.
+
+## What StayOs is
+
+- A website for finding a room, a flat or a lease takeover ("move-out") in Bengaluru, India, without a broker.
+- Listings come from two kinds of people: property owners, and tenants who are leaving before their lease ends and want someone to take it over.
+- Every listing is pinned on a map at the building itself.
+- StayOs is free for everyone and charges no brokerage. It is not a party to any rental agreement.
+- Live in Bengaluru only (pincodes beginning 560). Other cities are planned but not live.
+- Website: https://stayos-rent.netlify.app/
+
+## How renting works on StayOs
+
+1. Search by area, society, landmark or pincode, or start from your office or college to see homes sorted by distance with the commute drawn on the map.
+2. Filter by budget, move-in date, furnishing, home type (room, flat, move-out) and who listed it; open any home for its full details.
+3. Compare up to three homes side by side: rent, monthly total, deposit, rules, ratings and distance to the nearest hospital.
+4. Save homes, or set an alert (for example "1 BHK under ₹25,000 in HSR Layout") to be told when a matching home goes live.
+5. Book a visit from the owner's visiting hours. When the owner accepts, their phone number is shown to you.
+6. After the visit you can review the home and the lister, or flag the listing if something was wrong.
+
+## How listing works
+
+1. Sign in with Google and choose "Rent mine out" (owner) or "Move out" (tenant leaving early).
+2. Drop a pin on your building, pick the home type (from a 1 RK to a penthouse, or a room in a shared flat), and add photos sorted by room.
+3. Set the rent, deposit, maintenance and other charges, notice period, lock-in, who can stay and the house rules.
+4. Open visiting hours; renters request a slot and you accept or decline. Clashing requests are declined automatically.
+5. Your phone number stays masked until you accept a visit.
+6. Pause a listing, mark it rented, or renew it. Listings that are not updated for 30 days expire and leave search.
+
+## Move-out handovers
+
+- A tenant moving out lists the home as a move-out and enters their landlord's name and phone or email.
+- StayOs gives the tenant a private link to send the landlord. The landlord approves or declines on that page without signing up, and can add a note.
+- Approved move-outs show a "Landlord approved" badge. Declined move-outs are hidden from search.
+- The new tenant still agrees terms with the landlord directly.
+
+## What every listing shows
+
+- Rent, deposit, and every charge the lister fills in (maintenance, cook and cleaning share, parking, club and amenities, electricity, water, gas, Wi-Fi, power backup, move-in fee, painting on move-out), with monthly charges added into a monthly total.
+- Home type and size, furnishing, bathroom, balcony, building type (standalone or gated, with the society name).
+- Who can stay: family, bachelors, women only, men only; whether non-veg food, smoking and pets are allowed.
+- Available-from date, notice period and lock-in.
+- Photos grouped by room: property, bedroom, kitchen, bathroom, balcony.
+- Road distance to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km, with the route drawn on the map (OpenStreetMap data).
+- Ratings from visitors, and warnings if visitors flagged the listing.
+
+## Trust and privacy rules
+
+- Signing in uses Google; StayOs receives your name, email and photo and never stores a password.
+- Data is stored with Supabase in its Mumbai (India) region.
+- Listings, reviews and flags are public, shown with first names only. Email addresses are never shown to other people.
+- An owner's phone number is visible only to renters whose visit the owner accepted.
+- Messages are visible only to the two people in the conversation.
+- Only renters whose visit actually happened can review a home; only renters whose visit time has passed can flag one as fake or suspicious.
+- Moderators review flagged listings, remove fake ones and can mark owners as verified ("Verified owner" badge).
+- People can download all their data and delete their account from Your account.
+- Listings marked "Sample" are examples that show how StayOs works and are not for rent.
+
+## Frequently asked questions
+
+### Can I list my room if I'm a tenant, not the owner?
+
+Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.
+
+### What does the monthly total include?
+
+The rent plus every monthly charge the lister adds, such as maintenance, a cook’s share or club fees. One-time costs like the deposit or a society move-in fee are shown separately, along with the notice period and lock-in.
+
+### How are distances to hospitals and shops worked out?
+
+We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.
+
+### When do I see the owner’s phone number?
+
+Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.
+
+### Who can leave a review?
+
+Only renters whose visit was confirmed and has already happened. They rate the home and the lister separately, so every rating comes from someone who’s been inside.
+
+### Can StayOs tell me when a new home comes up?
+
+Yes. Set an alert with an area, a home size and your budget, like a 1 BHK under ₹25K in HSR. Homes that match show up in Saved → Alerts with a New tag, and you can turn on browser notifications.
+
+### What happens when my home is rented?
+
+Mark it rented and it leaves search straight away; anyone with an upcoming visit is told. You can relist it later. Listings you don’t update for 30 days expire, so renters only see homes that are really free.
+
+### How do I know where the home is?
+
+The owner or tenant pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.
+
+### Which cities are you in?
+
+Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting with 560, and listings outside it can’t be published yet. More cities are coming soon.
+
+## Neighbourhoods
+
+### Koramangala (South-east Bengaluru; pincodes 560034, 560095)
+
+Koramangala is a residential and commercial neighbourhood in south-east Bengaluru, laid out in numbered blocks. It is known for its startup offices, cafés and restaurants, and sits close to HSR Layout, BTM Layout and the Sony World junction.
+
+Page: https://stayos-rent.netlify.app/rent/koramangala.html
+
+- Is there brokerage on homes in Koramangala on StayOs? No. Every room, flat and move-out in Koramangala on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Indiranagar (East Bengaluru; pincodes 560038)
+
+Indiranagar is an established neighbourhood in east Bengaluru, centred on 100 Feet Road and 12th Main. It has a station on the Purple Line of Namma Metro and a dense mix of homes, shops and restaurants.
+
+Page: https://stayos-rent.netlify.app/rent/indiranagar.html
+
+- Is there brokerage on homes in Indiranagar on StayOs? No. Every room, flat and move-out in Indiranagar on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### HSR Layout (South-east Bengaluru; pincodes 560102)
+
+HSR Layout is a planned residential layout in south-east Bengaluru, divided into seven sectors. It lies between Koramangala and the Outer Ring Road, close to Silk Board junction and the tech parks along Sarjapur Road and Bellandur.
+
+Page: https://stayos-rent.netlify.app/rent/hsr-layout.html
+
+- Is there brokerage on homes in HSR Layout on StayOs? No. Every room, flat and move-out in HSR Layout on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Whitefield (East Bengaluru; pincodes 560066)
+
+Whitefield is a large IT and residential hub on Bengaluru’s eastern edge, home to the ITPL tech park and many gated communities. The Purple Line of Namma Metro runs to Whitefield (Kadugodi).
+
+Page: https://stayos-rent.netlify.app/rent/whitefield.html
+
+- Is there brokerage on homes in Whitefield on StayOs? No. Every room, flat and move-out in Whitefield on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Bellandur (South-east Bengaluru; pincodes 560103)
+
+Bellandur lies along the Outer Ring Road in south-east Bengaluru, next to some of the city’s largest tech parks. It is popular with people working on the ORR corridor and connects quickly to Sarjapur Road, Marathahalli and HSR Layout.
+
+Page: https://stayos-rent.netlify.app/rent/bellandur.html
+
+- Is there brokerage on homes in Bellandur on StayOs? No. Every room, flat and move-out in Bellandur on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Sarjapura Road (South-east Bengaluru; pincodes 560035)
+
+Sarjapura Road (Sarjapur Road) is a fast-growing corridor in south-east Bengaluru running from the Outer Ring Road towards Sarjapura, lined with tech campuses, gated communities and new apartment projects.
+
+Page: https://stayos-rent.netlify.app/rent/sarjapura-road.html
+
+- Is there brokerage on homes in Sarjapura Road on StayOs? No. Every room, flat and move-out in Sarjapura Road on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### MG Road (Central Bengaluru; pincodes 560001)
+
+MG Road is the centre of Bengaluru’s central business district, next to Brigade Road and Church Street, with a station on the Purple Line of Namma Metro. Homes nearby are mostly apartments in Richmond Town, Ulsoor and Shanthala Nagar.
+
+Page: https://stayos-rent.netlify.app/rent/mg-road.html
+
+- Is there brokerage on homes in MG Road on StayOs? No. Every room, flat and move-out in MG Road on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### BTM Layout (South Bengaluru; pincodes 560076, 560029)
+
+BTM Layout is a large residential area in south Bengaluru, split into 1st and 2nd Stage, between Jayanagar, Koramangala and Silk Board junction. Its many paying-guest homes and shared flats make it a common first stop for people new to the city.
+
+Page: https://stayos-rent.netlify.app/rent/btm-layout.html
+
+- Is there brokerage on homes in BTM Layout on StayOs? No. Every room, flat and move-out in BTM Layout on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Electronic City (South Bengaluru; pincodes 560100)
+
+Electronic City is one of India’s best-known IT hubs, on Hosur Road in south Bengaluru, with large tech campuses in Phase 1 and Phase 2. The Electronic City elevated expressway connects it to Silk Board.
+
+Page: https://stayos-rent.netlify.app/rent/electronic-city.html
+
+- Is there brokerage on homes in Electronic City on StayOs? No. Every room, flat and move-out in Electronic City on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Jayanagar (South Bengaluru; pincodes 560041, 560011, 560069)
+
+Jayanagar is one of Bengaluru’s oldest planned neighbourhoods, in the south of the city, known for its tree-lined blocks, the 4th Block shopping complex and its parks. It is mostly residential and family-oriented.
+
+Page: https://stayos-rent.netlify.app/rent/jayanagar.html
+
+- Is there brokerage on homes in Jayanagar on StayOs? No. Every room, flat and move-out in Jayanagar on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Marathahalli (East Bengaluru; pincodes 560037)
+
+Marathahalli sits on the Outer Ring Road in east Bengaluru, at the junction with Old Airport Road, between Whitefield, Bellandur and Indiranagar. It is a busy residential and shopping area close to many tech parks.
+
+Page: https://stayos-rent.netlify.app/rent/marathahalli.html
+
+- Is there brokerage on homes in Marathahalli on StayOs? No. Every room, flat and move-out in Marathahalli on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+### Hebbal (North Bengaluru; pincodes 560024)
+
+Hebbal is in north Bengaluru around the Hebbal flyover and Hebbal Lake, on the main road to the airport. Manyata Tech Park is nearby, making it a common choice for people working in the north of the city.
+
+Page: https://stayos-rent.netlify.app/rent/hebbal.html
+
+- Is there brokerage on homes in Hebbal on StayOs? No. Every room, flat and move-out in Hebbal on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+
+## Pages
+
+- Home: https://stayos-rent.netlify.app/
+- Map of every home: https://stayos-rent.netlify.app/dashboard.html
+- Neighbourhoods: https://stayos-rent.netlify.app/rent/
+- One home: https://stayos-rent.netlify.app/home.html?id=<listing id> (linked from the map and neighbourhood pages)
+- Sign up: https://stayos-rent.netlify.app/signup.html
+- Privacy and terms: https://stayos-rent.netlify.app/legal.html
+- Sitemap: https://stayos-rent.netlify.app/sitemap.xml

@@ -1,7 +1,39 @@
+# StayOs: rooms, flats and move-outs for rent in Bengaluru.
+# Search engines and AI assistants are welcome to read and cite the public pages.
+# A summary for AI systems is at /llms.txt (long version: /llms-full.txt).
+
 User-agent: *
 Allow: /
 Disallow: /login.html
 Disallow: /signup.html
 Disallow: /admin.html
+Disallow: /consent.html
+Disallow: /api/
+Disallow: /supabase/
+Disallow: /tools/
+
+# AI search and assistant crawlers: same access as everyone, named so it's explicit
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: CCBot
+Allow: /
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /admin.html
+Disallow: /consent.html
+Disallow: /api/
 
 Sitemap: https://stayos-rent.netlify.app/sitemap.xml

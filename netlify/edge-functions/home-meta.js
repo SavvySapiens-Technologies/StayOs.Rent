@@ -32,7 +32,26 @@ export default async (request, context) => {
   set(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}">`);
   set(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(desc)}">`);
   if (photo) set(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(photo)}">`);
-  set(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(url.origin + url.pathname + '?id=' + id)}">`);
+  const canonical = url.origin + url.pathname + '?id=' + id;
+  set(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(canonical)}">`);
+
+  // Structured data and a plain summary in the HTML itself, for crawlers that don't run JavaScript
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Accommodation', name: l.title, url: canonical,
+      description: l.description || desc,
+      address: { '@type': 'PostalAddress', addressLocality: l.area, addressRegion: 'Karnataka', addressCountry: 'IN', postalCode: l.pincode || undefined },
+      geo: Number.isFinite(+l.lat) ? { '@type': 'GeoCoordinates', latitude: +l.lat, longitude: +l.lng } : undefined,
+      image: (l.photos || []).filter(p => typeof p === 'string' && p.startsWith('https://')).slice(0, 4),
+      offers: { '@type': 'Offer', price: +l.rent || 0, priceCurrency: 'INR', availability: l.status === 'rented' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' },
+    },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'StayOs', item: url.origin + '/' },
+      { '@type': 'ListItem', position: 2, name: l.area || 'Bengaluru', item: url.origin + '/rent/' },
+      { '@type': 'ListItem', position: 3, name: l.title, item: canonical } ] },
+  ];
+  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+  html = html.replace(/<main id="home"([^>]*)><\/main>/, `<main id="home"$1><h1>${esc(l.title)}</h1><p>${esc(kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · listed by the ${l.moveOut ? 'tenant moving out' : 'owner'} · zero brokerage.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
 
   const headers = new Headers(page.headers);
   headers.delete('content-length');

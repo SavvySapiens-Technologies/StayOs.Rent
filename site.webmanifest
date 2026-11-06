@@ -1,0 +1,16 @@
+{
+  "name": "StayOs — rooms, flats and move-outs in Bengaluru",
+  "short_name": "StayOs",
+  "description": "Rooms, flats and lease takeovers for rent in Bengaluru, direct from owners and tenants moving out. Zero brokerage.",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F5EF",
+  "theme_color": "#F6F5EF",
+  "lang": "en-IN",
+  "categories": ["lifestyle", "travel", "business"],
+  "icons": [
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

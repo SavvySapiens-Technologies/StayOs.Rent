@@ -1,0 +1,102 @@
+[
+ {
+  "slug": "koramangala",
+  "name": "Koramangala",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560034",
+   "560095"
+  ]
+ },
+ {
+  "slug": "indiranagar",
+  "name": "Indiranagar",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560038"
+  ]
+ },
+ {
+  "slug": "hsr-layout",
+  "name": "HSR Layout",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560102"
+  ]
+ },
+ {
+  "slug": "whitefield",
+  "name": "Whitefield",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560066"
+  ]
+ },
+ {
+  "slug": "bellandur",
+  "name": "Bellandur",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560103"
+  ]
+ },
+ {
+  "slug": "sarjapura-road",
+  "name": "Sarjapura Road",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560035"
+  ]
+ },
+ {
+  "slug": "mg-road",
+  "name": "MG Road",
+  "zone": "Central Bengaluru",
+  "pins": [
+   "560001"
+  ]
+ },
+ {
+  "slug": "btm-layout",
+  "name": "BTM Layout",
+  "zone": "South Bengaluru",
+  "pins": [
+   "560076",
+   "560029"
+  ]
+ },
+ {
+  "slug": "electronic-city",
+  "name": "Electronic City",
+  "zone": "South Bengaluru",
+  "pins": [
+   "560100"
+  ]
+ },
+ {
+  "slug": "jayanagar",
+  "name": "Jayanagar",
+  "zone": "South Bengaluru",
+  "pins": [
+   "560041",
+   "560011",
+   "560069"
+  ]
+ },
+ {
+  "slug": "marathahalli",
+  "name": "Marathahalli",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560037"
+  ]
+ },
+ {
+  "slug": "hebbal",
+  "name": "Hebbal",
+  "zone": "North Bengaluru",
+  "pins": [
+   "560024"
+  ]
+ }
+]
