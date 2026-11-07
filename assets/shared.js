@@ -37,7 +37,10 @@ const SAMPLE_LISTINGS = [
 // Sample homes were last updated a few days ago, so they show as live and fresh
 // They're marked as samples everywhere they show, so nobody mistakes them for real homes
 SAMPLE_LISTINGS.forEach((l, i) => { l.updated = Date.now() - ((i * 5) % 13 + 1) * 864e5; l.created = l.updated; l.sample = true; });
-const sampleTag = l => (l.sample ? '<span class="sample-tag" title="An example home that shows how StayOs works. It isn’t for rent.">Sample</span>' : '');
+// Homes gathered from another site link back to the original post, where the lister answers
+const sourceLink = l => (l.source && /^https:\/\//.test(l.sourceUrl || '') ? l.sourceUrl : '');
+const sampleTag = l => (l.sample ? '<span class="sample-tag" title="An example home that shows how StayOs works. It isn’t for rent.">Sample</span>'
+  : sourceLink(l) ? `<span class="sample-tag src-tag" title="Posted on ${esc(l.source)}. Contact the lister there.">via ${esc(l.source)}</span>` : '');
 
 // A few sample reviews so ratings show up before real visits happen
 const SAMPLE_REVIEWS = [

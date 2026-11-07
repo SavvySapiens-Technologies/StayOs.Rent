@@ -341,6 +341,7 @@ h1, h2, h3, h4 { margin: 0; }
 .lc { display: flex; flex-direction: column; margin: 0 var(--plunk) var(--plunk) 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg); cursor: pointer; transition: transform var(--duration-press) ease-in-out; }
 .lc .ph { height: 168px; margin: 1px 1px 0; }
 /* Sample homes: shown so the map isn't empty before real listings, always labelled */
+.src-tag { background: var(--neon-cyan); }
 .sample-tag { display: inline-flex; align-items: center; padding: 2px 7px 1px; background: var(--neon-yellow); color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); font: 800 9.5px/1.4 var(--font-sans); letter-spacing: 1.2px; text-transform: uppercase; }
 .strip { display: flex; justify-content: space-between; gap: 8px; margin: 0 1px; padding: 7px 12px 6px; background: var(--neo-paccha-500); color: var(--black); font: 700 10px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
 .strip em { font-style: normal; }
