@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=79">
+<link rel="stylesheet" href="assets/common.css?v=80">
 <style>
   .hp { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
   .hp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: var(--space-8); }
@@ -73,11 +73,11 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=79"></script>
-<script src="assets/auth.js?v=79"></script>
-<script src="assets/shared.js?v=79"></script>
-<script src="assets/data.js?v=79"></script>
-<script src="assets/analytics.js?v=79"></script>
+<script src="assets/config.js?v=80"></script>
+<script src="assets/auth.js?v=80"></script>
+<script src="assets/shared.js?v=80"></script>
+<script src="assets/data.js?v=80"></script>
+<script src="assets/analytics.js?v=80"></script>
 <script>
 // One home, on its own page, so it can be shared and found
 Data.ready.then(() => {
@@ -142,12 +142,12 @@ Data.ready.then(() => {
             ${l.consent?.status === 'approved' ? '<span class="tag cyan">Landlord approved</span>' : ''}
             ${l.rating ? `<span class="tag">${l.rating.home}★ · ${l.rating.count} review${l.rating.count === 1 ? '' : 's'}</span>` : ''}
           </div>
-          <div class="hp-price"><span class="price">${fmtRent(l.rent)}</span><small>per month · ${l.managed ? 'listed by StayOs' : `listed by the ${who}`}</small></div>
+          <div class="hp-price"><span class="price">${fmtRent(l.rent)}</span><small>per month · ${l.managed ? `listed by ${esc(firstName(l.ownerName || 'StayOs'))}` : `listed by the ${who}`}</small></div>
           ${total > l.rent ? `<div class="hp-total"><span>Monthly total with charges</span><span>${fmtRent(total)}</span></div>` : ''}
           ${l.flags ? `<p class="flag-note" style="margin-top:12px">${icon('alert')}Flagged by ${l.flags.count} visitor${l.flags.count === 1 ? '' : 's'} · ${esc(l.flags.top)}</p>` : ''}
           <div class="hp-ctas">
             <a class="btn btn-brand btn-lg" href="${open}" data-icon="calendar" data-track="home_book">Book a visit</a>
-            <a class="btn btn-blue btn-lg" href="${open}" data-icon="message" data-track="home_message">Message ${l.managed ? 'StayOs' : `the ${who}`}</a>
+            <a class="btn btn-blue btn-lg" href="${open}" data-icon="message" data-track="home_message">Message ${l.managed ? esc(firstName(l.ownerName || 'StayOs')) : `the ${who}`}</a>
           </div>
           <div class="hp-share">
             <button type="button" class="btn btn-sm" id="copy" data-icon="link">Copy link</button>
