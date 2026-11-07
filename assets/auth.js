@@ -137,7 +137,8 @@ const Auth = (() => {
 
   async function logout() {
     window.google?.accounts?.id?.disableAutoSelect();
-    if (client) await client.auth.signOut();
+    // Only this browser: logging out on a phone shouldn't end the session on a laptop
+    if (client) await client.auth.signOut({ scope: 'local' });
     user = client ? { ...GUEST } : { ...DEMO };
   }
 
