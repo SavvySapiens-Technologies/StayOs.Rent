@@ -135,7 +135,9 @@ Data.ready.then(async () => {
         <label class="input grow" data-icon="search"><input id="pq" type="search" placeholder="Search title, society or owner" value="${esc(propQ)}"></label>
         <span class="input"><select id="parea" aria-label="Locality"><option value="all">All localities</option>${areas.map(a => `<option ${a === propArea ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></span>
         <span class="input"><select id="pstate" aria-label="Status">${[['all', 'Any status'], ['live', 'Live'], ['paused', 'Paused'], ['rented', 'Rented'], ['removed', 'Removed']].map(([k, l]) => `<option value="${k}" ${k === propState ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
+        <button type="button" class="btn" id="pimport" data-icon="plus">Import homes</button>
       </div>
+      <p class="ad-import" id="importStatus" hidden></p>
       <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Home</th><th>Locality</th><th class="num">Rent</th><th>Owner</th><th>Status</th><th class="num">Flags</th><th>Updated</th><th></th></tr></thead><tbody>
       ${list.map(l => { const o = userOf(l.owner), fs = flagsOf(l.id).length; return `<tr data-id="${l.id}">
         <td class="who"><b>${esc(l.title)}</b><small>${esc(kindLabel(l))}${l.moveOut ? ' · Move-out' + (l.consent ? ` (${l.consent})` : '') : ''}</small></td>
@@ -151,7 +153,56 @@ Data.ready.then(async () => {
     box.addEventListener('input', () => { propQ = box.value; const pos = box.selectionStart; propertiesTab(); const b = document.getElementById('pq'); b.focus(); b.setSelectionRange(pos, pos); });
     document.getElementById('parea').addEventListener('change', e => { propArea = e.target.value; propertiesTab(); });
     document.getElementById('pstate').addEventListener('change', e => { propState = e.target.value; propertiesTab(); });
+    document.getElementById('pimport').addEventListener('click', () => document.getElementById('importPick').click());
   }
+
+  // ---------- Import a prepared folder: listings.json plus <listing id>/<nn>.webp photos ----------
+  // Runs as the signed-in admin, so the homes and photos belong to this account.
+  document.getElementById('importPick').addEventListener('change', async e => {
+    const files = [...e.target.files];
+    e.target.value = '';
+    const status = msg => { const el = document.getElementById('importStatus'); if (el) { el.hidden = false; el.textContent = msg; } };
+    const rel = f => f.webkitRelativePath.split('/').slice(1).join('/');
+    const byPath = new Map(files.map(f => [rel(f), f]));
+    const index = byPath.get('listings.json');
+    if (!index) return toast('That folder has no listings.json.', 'warning');
+    let homes;
+    try { homes = JSON.parse(await index.text()); } catch { return toast('listings.json couldn’t be read.', 'warning'); }
+    homes = (Array.isArray(homes) ? homes : []).filter(h => /^[A-Za-z0-9_-]{1,40}$/.test(h.id || '') && h.title && +h.rent > 0 && +h.lat && +h.lng);
+    const photoCount = homes.reduce((n, h) => n + (h.photos || []).filter(p => byPath.has(p)).length, 0);
+    if (!homes.length) return toast('No homes to import in that folder.', 'warning');
+    if (!confirm(`Publish ${num(homes.length)} homes with ${num(photoCount)} photos on StayOs? They go live on the map straight away.`)) return;
+    const uid = (await sb.auth.getUser()).data.user.id, bucket = sb.storage.from('listing-photos');
+    const jobs = homes.flatMap(h => (h.photos || []).filter(p => byPath.has(p)).map(p => p));
+    let doneN = 0, failed = 0;
+    const urls = new Map();
+    const worker = async () => {
+      while (jobs.length) {
+        const p = jobs.shift(), path = `${uid}/${p}`;
+        let r = await bucket.upload(path, byPath.get(p), { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
+        if (r.error) r = await bucket.upload(path, byPath.get(p), { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
+        if (r.error) failed++; else urls.set(p, bucket.getPublicUrl(path).data.publicUrl);
+        if (++doneN % 25 === 0) status(`Uploading photos: ${num(doneN)} of ${num(photoCount)}${failed ? ` · ${failed} failed` : ''}`);
+      }
+    };
+    status(`Uploading photos: 0 of ${num(photoCount)}`);
+    await Promise.all(Array.from({ length: 8 }, worker));
+    let saved = 0, bad = 0;
+    for (let i = 0; i < homes.length; i += 100) {
+      const rows = homes.slice(i, i + 100).map(h => {
+        const photos = (h.photos || []).filter(p => urls.has(p)).map(p => urls.get(p));
+        const { phone, owner, ...data } = { ...h, photos, photoCats: photos.map(() => 'property') };
+        return { id: h.id, data };
+      });
+      const r = await sb.from('listings').upsert(rows);
+      if (r.error) { bad += rows.length; console.error(r.error); } else saved += rows.length;
+      status(`Publishing homes: ${num(saved)} of ${num(homes.length)}`);
+    }
+    status(`Done: ${num(saved)} homes live, ${num(urls.size)} photos uploaded${failed ? `, ${failed} photos failed` : ''}${bad ? `, ${bad} homes failed (see console)` : ''}.`);
+    toast(`${num(saved)} homes imported.`, bad ? 'warning' : 'info');
+    const msg = document.getElementById('importStatus')?.textContent;
+    await loadAll(); propertiesTab(); status(msg);
+  });
 
   // ---------- Moderation ----------
   function moderationTab() {
