@@ -208,6 +208,73 @@ Data.ready.then(async () => {
     await loadAll(); propertiesTab(); status(msg);
   });
 
+  // ---------- To-Let boards and rent pins ----------
+  let cm = null, cmShow = 'live';
+  async function loadCommunity() {
+    const [t, r] = await Promise.all([
+      sb.from('tolet_boards').select('*').order('created_at', { ascending: false }).limit(1000),
+      sb.from('rent_pins').select('*').order('created_at', { ascending: false }).limit(2000),
+    ]);
+    if (t.error || r.error) toast('Couldn’t load To-Let boards or rents: ' + (t.error || r.error).message, 'error');
+    cm = { tolet: t.data || [], rent: r.data || [] };
+  }
+  async function communityTab() {
+    if (!cm) { main.innerHTML = '<p class="ad-empty">Loading…</p>'; await loadCommunity(); }
+    const pick = xs => xs.filter(x => (cmShow === 'removed' ? !!x.removed_at : !x.removed_at));
+    const tl = pick(cm.tolet), rp = pick(cm.rent);
+    const day = Date.now() - 864e5, liveT = cm.tolet.filter(x => !x.removed_at), liveR = cm.rent.filter(x => !x.removed_at);
+    const who = id => userOf(id)?.email || 'Unknown account';
+    const meds = Community.medians(liveR);
+    main.innerHTML = head('To-Let &amp;', 'rents', 'Boards people spotted on the street and the rents they shared. Remove anything fake or abusive.',
+      `<div class="ad-tools" style="margin:0"><button type="button" class="btn btn-sm" data-cm="tolet">${icon('camera')}Post a To-Let</button><button type="button" class="btn btn-sm" data-cm="rent">${icon('rupee')}Share a rent</button></div>`) + `
+      <div class="ad-tiles">
+        <div class="ad-tile"><small>To-Let boards</small><b>${num(liveT.length)}</b><span>${num(liveT.filter(x => new Date(x.created_at) > day).length)} in the last day</span></div>
+        <div class="ad-tile"><small>Rents shared</small><b>${num(liveR.length)}</b><span>${num(liveR.filter(x => new Date(x.created_at) > day).length)} in the last day</span></div>
+        <div class="ad-tile"><small>Contributors</small><b>${num(new Set([...liveT, ...liveR].map(x => x.user_id)).size)}</b><span>accounts that posted</span></div>
+        <div class="ad-tile"><small>Removed</small><b>${num(cm.tolet.length + cm.rent.length - liveT.length - liveR.length)}</b><span>by moderators</span></div>
+      </div>
+      <div class="ad-tools"><span class="input"><select id="cmShow" aria-label="Show">${[['live', 'On the map'], ['removed', 'Removed']].map(([k, l]) => `<option value="${k}" ${k === cmShow ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
+        <a class="btn btn-sm" href="dashboard.html?mode=search" target="_blank" rel="noopener">${icon('map')}Open the map</a></div>
+      <div class="ad-card" style="margin-bottom:22px"><h2>To-Let boards <small class="muted">${num(tl.length)}</small></h2><p>Newest first. Photos open full size.</p>
+        ${tl.length ? `<div class="cm-grid" style="padding:0">${tl.map(t => `<div class="cm-board" data-cm-id="tolet:${t.id}">
+          <img src="${esc(t.photo_url)}" alt="To-Let board" data-cm-zoom loading="lazy">
+          <b>${esc(t.area || 'Bengaluru')} · ${esc(t.kind)}</b>
+          <small>${esc(Community.ago(t.created_at))} · ${esc(who(t.user_id))}${t.accuracy ? ` · ±${t.accuracy} m` : ''}</small>
+          ${t.note ? `<small>${esc(t.note)}</small>` : ''}${t.removed_reason ? `<small>Removed: ${esc(t.removed_reason)}</small>` : ''}
+          <span style="display:flex;gap:6px;margin-top:4px"><a class="btn btn-sm" href="dashboard.html?mode=search&tolet=${t.id}" target="_blank" rel="noopener">Map</a>${t.removed_at ? '<button class="btn btn-sm btn-green" data-cm-act="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-cm-act="remove">Remove</button>'}</span></div>`).join('')}</div>` : '<p class="ad-empty">Nothing here.</p>'}</div>
+      <div class="ad-grid">
+        <div class="ad-card"><h2>What people pay</h2><p>Typical rent by home size, from ${num(liveR.length)} shared rents.</p>
+          ${meds.length ? `<table class="cm-medians"><thead><tr><th>Home</th><th class="num">Typical rent</th><th class="num">With extras</th><th class="num">Pins</th></tr></thead><tbody>${meds.map(m => `<tr><td>${m.config}</td><td class="num">${fmtRent(m.rent)}</td><td class="num">${fmtRent(m.total)}</td><td class="num">${m.n}</td></tr>`).join('')}</tbody></table>` : '<p class="ad-empty">No rents shared yet.</p>'}</div>
+      </div>
+      <div class="ad-table-wrap" style="margin-top:22px"><table class="ad-table"><thead><tr><th>Rent</th><th>Home</th><th>Area</th><th class="num">Maint.</th><th class="num">Bills</th><th class="num">Deposit</th><th>Shared by</th><th>When</th><th></th></tr></thead><tbody>
+        ${rp.map(p => `<tr data-cm-id="rent:${p.id}"><td><b>${fmtRent(p.rent)}</b></td><td>${esc(p.config)}${p.furnishing ? `<small class="muted"> · ${esc(p.furnishing)}</small>` : ''}</td><td>${esc(p.area || '—')}</td>
+          <td class="num">${p.maintenance ? fmtRent(p.maintenance) : '—'}</td><td class="num">${p.bills ? fmtRent(p.bills) : '—'}</td><td class="num">${p.deposit ? fmtRent(p.deposit) : '—'}</td>
+          <td class="who"><small>${esc(who(p.user_id))}</small></td><td>${esc(Community.ago(p.created_at))}</td>
+          <td class="acts"><a class="btn btn-sm" href="dashboard.html?mode=search&rentpin=${p.id}" target="_blank" rel="noopener">Map</a>${p.removed_at ? '<button class="btn btn-sm btn-green" data-cm-act="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-cm-act="remove">Remove</button>'}</td></tr>`).join('') || '<tr><td colspan="9" class="ad-empty">Nothing here.</td></tr>'}
+      </tbody></table></div>`;
+    hydrateIcons(main);
+    enhanceSelects(main);
+    document.getElementById('cmShow').addEventListener('change', e => { cmShow = e.target.value; communityTab(); });
+  }
+  main.addEventListener('click', async e => {
+    const add = e.target.closest('[data-cm]'), act = e.target.closest('[data-cm-act]');
+    if (add) add.dataset.cm === 'rent' ? Community.openRentForm() : Community.openToLet();
+    if (!act) return;
+    const [kind, id] = act.closest('[data-cm-id]').dataset.cmId.split(':');
+    const table = kind === 'tolet' ? 'tolet_boards' : 'rent_pins';
+    let patch = { removed_at: null, removed_reason: null };
+    if (act.dataset.cmAct === 'remove') {
+      const reason = prompt('Why remove it? (shown to the person who posted it)', kind === 'tolet' ? 'Not a To-Let board' : 'Rent looks wrong');
+      if (reason === null) return;
+      patch = { removed_at: new Date().toISOString(), removed_reason: reason.slice(0, 200) || 'Removed by moderators' };
+    }
+    const { error } = await sb.from(table).update(patch).eq('id', id);
+    if (error) return toast('Couldn’t update: ' + error.message, 'error');
+    toast(patch.removed_at ? 'Removed from the map.' : 'Back on the map.', 'info');
+    await loadCommunity(); communityTab();
+  });
+  addEventListener('stayos:community', async () => { if (location.hash.startsWith('#community')) { await loadCommunity(); communityTab(); } });
+
   // ---------- Moderation ----------
   function moderationTab() {
     const flagged = listings.filter(l => !l.removedAt && flagsOf(l.id).length).sort((a, b) => flagsOf(b.id).length - flagsOf(a.id).length);
@@ -517,6 +584,7 @@ Data.ready.then(async () => {
     if (tab === 'users') usersTab();
     else if (tab === 'properties') propertiesTab();
     else if (tab === 'moderation') moderationTab();
+    else if (tab === 'community') communityTab();
     else if (tab === 'blog') { if (!posts.length) await loadPosts(); sub ? blogEditor(sub) : blogList(); }
     else overview();
   }

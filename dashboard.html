@@ -23,11 +23,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=83">
+<link rel="stylesheet" href="assets/community.css?v=84">
+<link rel="stylesheet" href="assets/common.css?v=84">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=83"></script>
-<script src="assets/analytics.js?v=83"></script>
-<script src="assets/auth.js?v=83"></script>
+<script src="assets/config.js?v=84"></script>
+<script src="assets/analytics.js?v=84"></script>
+<script src="assets/auth.js?v=84"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -228,6 +229,14 @@
   .ess.in { opacity: 1; transform: none; pointer-events: auto; }
   .map-frame .legend { transition: opacity .3s var(--ease); }
   .map-frame.ess-on .legend { opacity: 0; pointer-events: none; }
+  /* Share-your-rent and To-Let controls sit above the legend */
+  .map-frame .cm-ctrl { bottom: 54px; z-index: 1000; transition: opacity .3s var(--ease); }
+  .map-frame.ess-on .cm-ctrl { opacity: 0; pointer-events: none; }
+  @media (max-width: 760px) {
+    .map-frame .cm-ctrl { bottom: 84px; max-width: calc(100% - 76px); gap: 6px; }
+    .map-frame .cm-add button { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
+    .map-frame .cm-layers label { padding: 2px 4px; font-size: 10.5px; }
+  }
   .ess-head { display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 6px; padding: 6px 10px 5px; background: rgba(255, 255, 255, 1); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent-ink); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .ess-head small { font-size: 10px; letter-spacing: 1px; color: var(--ink-muted); text-transform: none; }
   .ess-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 3px 4px 0; }
@@ -1365,9 +1374,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=83"></script>
-<script src="assets/data.js?v=83"></script>
-<script src="assets/nearby.js?v=83"></script>
+<script src="assets/shared.js?v=84"></script>
+<script src="assets/data.js?v=84"></script>
+<script src="assets/nearby.js?v=84"></script>
+<script src="assets/community.js?v=84"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -1545,6 +1555,8 @@
       locate: btn => { returnView = null; locateMe(map, btn); },
     });
     wirePopups(map);
+    // What people pay and To-Let boards, with buttons to add either
+    const community = Community.attach(map, { container: document.querySelector('.map-pane .map-frame') });
     const markers = new Map();
     let popup = null, popupId = null;
     let returnView = null; // the view to zoom back out to after focusing one home
@@ -3980,6 +3992,9 @@
       const [plat, plng] = params.get('place').split(',').map(Number);
       if (isFinite(plat) && isFinite(plng)) setTimeout(() => goToPlace({ lat: plat, lng: plng, short: params.get('label') || 'Searched place', sub: params.get('sub') || '' }), 400);
     }
+    const tl = params.get('tolet'), rp = params.get('rentpin');
+    if (tl || rp) setTimeout(() => community.focus(tl ? 'tolet' : 'rent', tl || rp), 600);
+    if (params.get('add') === 'rent') setTimeout(() => Community.openRentForm(), 500);
     const deep = params.get('listing') || params.get('focus');
     if (deep) setTimeout(() => { focusListing(deep); if (params.get('listing')) openDetail(deep); }, 350);
     setMode(params.get('new') ? 'list' : state.mode, params.get('view') || undefined);

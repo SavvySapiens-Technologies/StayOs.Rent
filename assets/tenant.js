@@ -81,6 +81,8 @@
             <div class="vw-sec-h"><h2>Just <em>listed</em></h2><a class="text-link" href="dashboard.html?mode=search">Open the map →</a></div>
             ${newest.length ? `<div class="vw-grid">${newest.map(card).join('')}</div>` : `<div class="vw-panel">${empty('No homes are live right now. Save an alert and we’ll tell you when one is.', 'dashboard.html?mode=search&view=saved&stab=alerts', 'Set an alert')}</div>`}
           </section>
+
+          <div id="community"></div>
         </div>
 
         <aside>
@@ -121,6 +123,7 @@
       location.href = 'dashboard.html?mode=search' + (q ? '&q=' + encodeURIComponent(q) : '');
     });
     guides();
+    Community.section(document.getElementById('community'), { role: 'tenant' });
   }
 
   let posts = null;

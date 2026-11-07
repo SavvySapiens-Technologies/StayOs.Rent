@@ -46,6 +46,8 @@ StayOs helps people in Bengaluru find a home without a broker. Every listing is 
 - Trust: only people whose visit actually happened can review a home or flag it as fake or suspicious; flags show on the map. Moderators remove fake listings and can verify owners.
 - Alerts: renters can save searches such as "1 BHK under ₹25,000 in HSR Layout" and are told when a matching home goes live.
 - Sample homes: listings marked "Sample" are examples that show how StayOs works and are not for rent.
+- What people pay: signed-in users can pin the rent they pay with the home size and optional maintenance, bills and deposit. Pins show on the map blurred to about 100 m and never with a name, alongside typical rents by home size.
+- To-Let boards: anyone signed in can photograph a To-Let board on the street; the photo is pinned at the phone's location so others can walk straight to it.
 
 ## Optional
 

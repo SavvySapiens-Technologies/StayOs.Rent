@@ -114,6 +114,8 @@
                   ${!c ? `<a class="btn btn-sm btn-primary" href="dashboard.html?mode=list&view=mine&edit=${encodeURIComponent(l.id)}">Ask now</a>` : ''}</span></div>`;
             }).join('')}</div>
           </section>` : ''}
+
+          <div id="community"></div>
         </div>
 
         <aside>
@@ -139,6 +141,7 @@
         </aside>
       </div>`;
     hydrateIcons(main);
+    Community.section(document.getElementById('community'), { role: 'landlord' });
   }
 
   main.addEventListener('click', e => {
