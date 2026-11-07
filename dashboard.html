@@ -3604,7 +3604,7 @@
       if (l.lockIn && l.lockIn !== 'None') rows.push(['Lock-in', esc(l.lockIn)]);
       if (rows.length === 1 && !l.charges) return '';
       return `<h3>Rent &amp; <em>charges</em></h3><dl class="d-charges">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-        <div class="total"><dt>Monthly total</dt><dd>${fmtRent(monthlyTotal(l))}</dd></div></dl><p class="d-zero">Zero brokerage · you deal with the ${l.moveOut ? 'tenant' : 'owner'} directly</p>`;
+        <div class="total"><dt>Monthly total</dt><dd>${fmtRent(monthlyTotal(l))}</dd></div></dl><p class="d-zero">StayOs is free for everyone. We don’t charge for anything. Please discuss individually whether there’s any brokerage applicable to either party.</p>`;
     }
 
     function renderDetailTop(l, photoIdx = 0, gcat = 'all') {
