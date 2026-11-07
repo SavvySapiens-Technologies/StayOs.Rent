@@ -23,11 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=77">
+<link rel="stylesheet" href="assets/common.css?v=78">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=77"></script>
-<script src="assets/analytics.js?v=77"></script>
-<script src="assets/auth.js?v=77"></script>
+<script src="assets/config.js?v=78"></script>
+<script src="assets/analytics.js?v=78"></script>
+<script src="assets/auth.js?v=78"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -1358,9 +1358,9 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=77"></script>
-<script src="assets/data.js?v=77"></script>
-<script src="assets/nearby.js?v=77"></script>
+<script src="assets/shared.js?v=78"></script>
+<script src="assets/data.js?v=78"></script>
+<script src="assets/nearby.js?v=78"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -3023,11 +3023,6 @@
 
     function renderVisit(l) {
       const box = $('detailVisit'), vs = Data.visitsFor(l.id);
-      if (!l.mine && sourceLink(l)) {
-        box.innerHTML = `<h3>Book a <em>visit</em></h3><p class="v-empty">This home was posted on ${esc(l.source)}. Arrange a visit with the lister there.</p>
-          <a class="btn btn-brand btn-sm" href="${esc(sourceLink(l))}" target="_blank" rel="noopener nofollow">${icon('link')}Open on ${esc(l.source)} ↗</a>`;
-        return;
-      }
       if (l.mine) {
         const up = vs.filter(isUpcoming).sort((a, b) => a.start - b.start);
         const sch = up.filter(v => v.status === 'accepted'), req = up.filter(v => v.status === 'pending');
@@ -3279,7 +3274,6 @@
           : `<div class="contact"><p>You haven’t added a number. Renters can still message you.</p><button type="button" class="link-btn" data-edit="${l.id}">Add a number</button></div>`);
         return;
       }
-      if (sourceLink(l)) { box.innerHTML = `<h3>Contact</h3><div class="contact"><p>Posted on ${esc(l.source)}. The lister’s contact is on the original post.</p><a class="link-btn" href="${esc(sourceLink(l))}" target="_blank" rel="noopener nofollow">${icon('link')}View the original post ↗</a></div>`; return; }
       const open = Data.canSeeContact(l.id, user.key), pend = Data.openVisit(l.id, user.key);
       const sample = !l.owner;
       if (!l.phone && !sample) { box.innerHTML = `<h3>Contact</h3><div class="contact"><p>The ${who} hasn’t added a number. Message them from the button below.</p></div>`; return; }
@@ -3615,7 +3609,7 @@
       const used = PHOTO_CATS.filter(c => photos.some((_, i) => catOf(i) === c.key));
       const gcats = used.length > 1 ? `<div class="gcats" role="tablist" aria-label="Photo sections">${[{ key: 'all', label: 'All images' }, ...used].map(c => `<button type="button" role="tab" class="ptab" data-gcat="${c.key}" aria-selected="${c.key === gcat}">${c.label}<i>${c.key === 'all' ? photos.length : photos.filter((_, i) => catOf(i) === c.key).length}</i></button>`).join('')}</div>` : '';
       const thumbIdx = photos.map((_, i) => i).filter(i => gcat === 'all' || catOf(i) === gcat);
-      const who = l.mine ? 'You' : sourceLink(l) ? `A lister on ${esc(l.source)}` : l.ownerName ? `${esc(firstName(l.ownerName))}, ${l.moveOut ? 'moving out' : 'owner'}` : l.moveOut ? 'Outgoing tenant' : 'Owner';
+      const who = l.mine ? 'You' : l.managed ? 'StayOs team' : l.ownerName ? `${esc(firstName(l.ownerName))}, ${l.moveOut ? 'moving out' : 'owner'}` : l.moveOut ? 'Outgoing tenant' : 'Owner';
       $('detailTop').innerHTML = `
         <div class="ph gallery">${main}${locPill(l.area, l.moveOut ? 'blush' : '')}</div>
         ${gcats}
@@ -3652,7 +3646,7 @@
       const on = saved.has(l.id);
       $('detailFoot').innerHTML = l.mine
         ? `<button class="round" data-del="${l.id}" aria-label="Remove listing">${icon('trash', 18)}</button><button class="btn" data-edit="${l.id}">${icon('edit')}Edit</button><button class="btn btn-cyan" data-locate="${l.id}">${icon('map')}Show on map</button>`
-        : `<button class="btn save${on ? ' on' : ''}" data-save="${l.id}" aria-pressed="${on}">${icon('heart')}${on ? 'Saved' : 'Save'}</button><button class="round cmp-round${cmp.includes(l.id) ? ' on' : ''}" data-cmp="${l.id}" aria-pressed="${cmp.includes(l.id)}" aria-label="${cmp.includes(l.id) ? 'Remove from compare' : 'Add to compare'}" title="${cmp.includes(l.id) ? 'In compare' : 'Compare'}">${icon(cmp.includes(l.id) ? 'check' : 'columns', 18)}</button>${sourceLink(l) ? `<a class="btn btn-blue" href="${esc(sourceLink(l))}" target="_blank" rel="noopener nofollow">${icon('link')}Contact on ${esc(l.source)} ↗</a>` : `<button class="btn btn-blue" data-message="${l.id}">${icon('message')}Message ${l.moveOut ? 'tenant' : 'owner'}</button>`}`;
+        : `<button class="btn save${on ? ' on' : ''}" data-save="${l.id}" aria-pressed="${on}">${icon('heart')}${on ? 'Saved' : 'Save'}</button><button class="round cmp-round${cmp.includes(l.id) ? ' on' : ''}" data-cmp="${l.id}" aria-pressed="${cmp.includes(l.id)}" aria-label="${cmp.includes(l.id) ? 'Remove from compare' : 'Add to compare'}" title="${cmp.includes(l.id) ? 'In compare' : 'Compare'}">${icon(cmp.includes(l.id) ? 'check' : 'columns', 18)}</button><button class="btn btn-blue" data-message="${l.id}">${icon('message')}Message ${l.managed ? 'StayOs' : l.moveOut ? 'tenant' : 'owner'}</button>`;
     }
 
     function openDetail(id) {

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=77">
+<link rel="stylesheet" href="assets/common.css?v=78">
 <style>
   .hp { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
   .hp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: var(--space-8); }
@@ -42,7 +42,6 @@
   .hp-price small { display: block; margin-top: 4px; color: var(--ink-muted); font-size: 13px; }
   .hp-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px; background: var(--neon); box-shadow: inset 0 0 0 1.5px var(--fg); font-weight: 700; }
   .hp-ctas { display: grid; gap: 10px; margin-top: 16px; }
-  .hp-src { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-70); }
   .hp-share { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
   .hp-sec { margin-top: var(--space-8); }
   .hp-sec h2 { margin: 0 0 12px; font: 800 20px/1.3 var(--font-sans); }
@@ -74,11 +73,11 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=77"></script>
-<script src="assets/auth.js?v=77"></script>
-<script src="assets/shared.js?v=77"></script>
-<script src="assets/data.js?v=77"></script>
-<script src="assets/analytics.js?v=77"></script>
+<script src="assets/config.js?v=78"></script>
+<script src="assets/auth.js?v=78"></script>
+<script src="assets/shared.js?v=78"></script>
+<script src="assets/data.js?v=78"></script>
+<script src="assets/analytics.js?v=78"></script>
 <script>
 // One home, on its own page, so it can be shared and found
 Data.ready.then(() => {
@@ -102,7 +101,6 @@ Data.ready.then(() => {
   const photos = l.photos || [];
   const total = monthlyTotal(l);
   const who = l.moveOut ? 'tenant moving out' : 'owner';
-  const src = sourceLink(l);
   const hours = l.visitHours?.on && l.visitHours.days?.length
     ? `${l.visitHours.days.map(d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]).join(', ')}, ${l.visitHours.from}–${l.visitHours.to}`
     : '';
@@ -144,14 +142,12 @@ Data.ready.then(() => {
             ${l.consent?.status === 'approved' ? '<span class="tag cyan">Landlord approved</span>' : ''}
             ${l.rating ? `<span class="tag">${l.rating.home}★ · ${l.rating.count} review${l.rating.count === 1 ? '' : 's'}</span>` : ''}
           </div>
-          <div class="hp-price"><span class="price">${fmtRent(l.rent)}</span><small>per month · ${src ? `posted on ${esc(l.source)}` : `listed by the ${who}`}</small></div>
+          <div class="hp-price"><span class="price">${fmtRent(l.rent)}</span><small>per month · ${l.managed ? 'listed by StayOs' : `listed by the ${who}`}</small></div>
           ${total > l.rent ? `<div class="hp-total"><span>Monthly total with charges</span><span>${fmtRent(total)}</span></div>` : ''}
           ${l.flags ? `<p class="flag-note" style="margin-top:12px">${icon('alert')}Flagged by ${l.flags.count} visitor${l.flags.count === 1 ? '' : 's'} · ${esc(l.flags.top)}</p>` : ''}
-          <div class="hp-ctas">${src ? `
-            <a class="btn btn-brand btn-lg" href="${esc(src)}" target="_blank" rel="noopener nofollow" data-icon="link" data-track="home_source">Contact on ${esc(l.source)} ↗</a>
-            <p class="hp-src">This home was posted on ${esc(l.source)}. The lister answers there, so visits and messages happen on ${esc(l.source)}.</p>` : `
+          <div class="hp-ctas">
             <a class="btn btn-brand btn-lg" href="${open}" data-icon="calendar" data-track="home_book">Book a visit</a>
-            <a class="btn btn-blue btn-lg" href="${open}" data-icon="message" data-track="home_message">Message the ${who}</a>`}
+            <a class="btn btn-blue btn-lg" href="${open}" data-icon="message" data-track="home_message">Message ${l.managed ? 'StayOs' : `the ${who}`}</a>
           </div>
           <div class="hp-share">
             <button type="button" class="btn btn-sm" id="copy" data-icon="link">Copy link</button>
