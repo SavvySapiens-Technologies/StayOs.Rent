@@ -20,7 +20,7 @@
 .cm-chips label { position: relative; }
 .cm-chips input { position: absolute; opacity: 0; pointer-events: none; }
 .cm-chips span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg); font: 700 13px/1 var(--font-sans); cursor: pointer; user-select: none; }
-.cm-chips input:checked + span { background: var(--neon-lime); }
+.cm-chips input:checked + span { background: var(--neon-lime); color: var(--black); }
 .cm-chips input:focus-visible + span { outline: 3px solid var(--neon-yellow); }
 .cm-map { height: 190px; margin-bottom: 6px; box-shadow: inset 0 0 0 1.5px var(--fg); background: var(--surface-2); }
 .cm-map .leaflet-container, .cm-map.leaflet-container { font: inherit; }
@@ -30,17 +30,17 @@
 .cm-photo { position: relative; margin-bottom: 14px; box-shadow: inset 0 0 0 1.5px var(--fg); background: var(--surface-2); }
 .cm-photo img { display: block; width: 100%; max-height: 260px; object-fit: contain; }
 .cm-photo button { position: absolute; right: 8px; bottom: 8px; }
-.cm-note { margin: 0 0 14px; padding: 10px 12px; background: color-mix(in srgb, var(--neon-yellow) 35%, var(--surface)); box-shadow: inset 0 0 0 1px var(--fg); font-size: 12.5px; line-height: 1.5; }
+.cm-note { margin: 0 0 14px; padding: 10px 12px; background: color-mix(in srgb, var(--neon-yellow) 22%, var(--surface)); box-shadow: inset 0 0 0 1px var(--fg); font-size: 12.5px; line-height: 1.5; }
 .cm-err { margin: 0 0 12px; color: var(--neon-red, #d33); font-weight: 700; font-size: 13px; }
 .cm-actions { display: flex; gap: 10px; align-items: center; }
 .cm-actions .btn { flex: 1; justify-content: center; }
 
 /* Map markers */
-.cm-rent-pin { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1.5px #6b6b6b; border-radius: 10px; font: 800 10.5px/1 var(--font-sans); white-space: nowrap; transform: translate(-50%, -50%); opacity: .92; }
+.cm-rent-pin { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--ink-faint); border-radius: 10px; font: 800 10.5px/1 var(--font-sans); white-space: nowrap; transform: translate(-50%, -50%); opacity: .92; }
 .cm-rent-pin::before { content: ""; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: #8a8a8a; }
 .cm-tolet-pin { display: grid; place-items: center; width: 34px; height: 34px; transform: translate(-50%, -100%); }
-.cm-tolet-pin b { display: inline-flex; align-items: center; gap: 3px; padding: 4px 6px 3px; background: #ff7a1a; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg), 2px 2px 0 0 var(--fg); font: 900 9.5px/1 var(--font-sans); letter-spacing: .8px; white-space: nowrap; }
-.cm-tolet-pin i { width: 2px; height: 10px; background: var(--fg); }
+.cm-tolet-pin b { display: inline-flex; align-items: center; gap: 3px; padding: 4px 6px 3px; background: #ff7a1a; color: var(--black); box-shadow: inset 0 0 0 1.5px var(--black), 2px 2px 0 0 var(--black); font: 900 9.5px/1 var(--font-sans); letter-spacing: .8px; white-space: nowrap; }
+.cm-tolet-pin i { width: 2px; height: 10px; background: var(--black); }
 
 /* Popups */
 .cm-pop { min-width: 210px; max-width: 260px; font: 500 13px/1.45 var(--font-sans); }
@@ -52,7 +52,7 @@
 .cm-pop .med { margin: 6px 0 0; padding: 6px 8px; background: var(--surface-2); font-size: 12px; }
 .cm-pop img { display: block; width: 100%; height: 150px; object-fit: cover; margin: 4px 0 8px; box-shadow: inset 0 0 0 1px var(--fg); cursor: zoom-in; }
 .cm-pop .acts { display: flex; gap: 8px; margin-top: 8px; }
-.cm-pop .acts a, .cm-pop .acts button { flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 5px; min-height: 32px; padding: 0 8px; border: 0; background: var(--neon-cyan); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); font: 800 11.5px/1 var(--font-sans); cursor: pointer; text-decoration: none; }
+.cm-pop .acts a, .cm-pop .acts button { flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 5px; min-height: 32px; padding: 0 8px; border: 0; background: var(--neon-cyan); color: var(--black); box-shadow: inset 0 0 0 1.5px var(--black); font: 800 11.5px/1 var(--font-sans); cursor: pointer; text-decoration: none; }
 .cm-pop .muted { color: var(--ink-muted); font-size: 11.5px; }
 
 /* Map controls: layer toggles and the add buttons */
@@ -60,7 +60,7 @@
 .cm-ctrl > * { pointer-events: auto; }
 .cm-add { display: flex; gap: 8px; flex-wrap: wrap; }
 .cm-add button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 3px 3px 0 0 var(--fg); font: 800 12px/1 var(--font-sans); cursor: pointer; }
-.cm-add button.tl { background: #ff7a1a; }
+.cm-add button.tl { background: #ff7a1a; color: var(--black); }
 .cm-add button:active { transform: translate(2px, 2px); box-shadow: inset 0 0 0 1.5px var(--fg), 1px 1px 0 0 var(--fg); }
 .cm-layers { display: flex; gap: 6px; padding: 5px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); }
 .cm-layers label { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; font: 700 11px/1 var(--font-sans); cursor: pointer; }

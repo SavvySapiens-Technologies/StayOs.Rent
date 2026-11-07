@@ -19,6 +19,7 @@ const Views = (() => {
       <span class="vw-role">${tenant ? 'Renting' : 'Listing'}</span>
       <nav class="vw-nav" aria-label="${tenant ? 'Renting' : 'Listing'}">${nav.map(([href, label, n]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${label}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>
       <div class="vw-right">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
         <a class="vw-switch" href="${tenant ? 'landlord.html' : 'tenant.html'}">${tenant ? 'Switch to listing →' : 'Switch to renting →'}</a>
         <div class="vw-me">
           <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"${user.avatar ? ` style="background-image:url('${String(user.avatar).replace(/['"()\\]/g, '')}')"` : ''}>${user.avatar ? '' : esc((user.name || 'G').trim()[0].toUpperCase())}</button>
@@ -33,6 +34,7 @@ const Views = (() => {
         </div>
       </div>`;
     document.body.prepend(top);
+    paintThemeToggles(top);
     const btn = top.querySelector('.vw-me > button'), menu = top.querySelector('.vw-menu');
     btn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); });
     document.addEventListener('click', e => { if (!menu.contains(e.target)) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });

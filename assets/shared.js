@@ -497,6 +497,30 @@ function showCity(map, listings, city, animate = true) {
   else animate ? flyTo(map, c.center, c.zoom) : map.setView(c.center, c.zoom, { animate: false });
 }
 
+// ---- Light and dark: dark by default, the choice is remembered in this browser ----
+const Theme = {
+  current: () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'),
+  set(t) {
+    if (t === 'light') document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('stayos.theme', t); } catch {}
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => Theme.paint(b));
+  },
+  toggle() { Theme.set(Theme.current() === 'light' ? 'dark' : 'light'); },
+  paint(b) {
+    const dark = Theme.current() === 'dark';
+    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    b.title = b.getAttribute('aria-label');
+    if (b.dataset.themeToggle === 'text') b.textContent = dark ? 'Light mode' : 'Dark mode';
+    else b.innerHTML = dark ? ICON_SUN : ICON_MOON;
+  },
+};
+const ICON_SUN = '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_MOON = '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+// Any element with data-theme-toggle becomes the switch
+document.addEventListener('click', e => { const b = e.target.closest('[data-theme-toggle]'); if (b) { e.preventDefault(); Theme.toggle(); } });
+const paintThemeToggles = (root = document) => root.querySelectorAll('[data-theme-toggle]').forEach(b => Theme.paint(b));
+document.addEventListener('DOMContentLoaded', () => paintThemeToggles());
+
 // Status toast: success, info, warning or error, always with an icon and one sentence.
 let toastTimer;
 const TOAST_ICON = { success: 'check', info: 'info', warning: 'alert', error: 'xcircle' };

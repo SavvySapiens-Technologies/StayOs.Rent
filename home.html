@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A home on StayOs</title>
 <meta name="description" content="A room, flat or move-out in Bengaluru on StayOs: the monthly total, house rules and visiting hours, straight from the person with the keys. Zero brokerage.">
-<meta name="theme-color" content="#F6F5EF">
+<meta name="theme-color" content="#131313">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=84">
+<link rel="stylesheet" href="assets/common.css?v=85">
 <style>
   .hp { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
   .hp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: var(--space-8); }
@@ -66,18 +66,18 @@
 <div class="hp" id="page">
   <header class="hp-top">
     <a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <div class="row"><a class="text-link" href="dashboard.html">See every home →</a></div>
+    <div class="row"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button><a class="text-link" href="dashboard.html">See every home →</a></div>
   </header>
   <main id="home" aria-live="polite"></main>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=84"></script>
-<script src="assets/auth.js?v=84"></script>
-<script src="assets/shared.js?v=84"></script>
-<script src="assets/data.js?v=84"></script>
-<script src="assets/analytics.js?v=84"></script>
+<script src="assets/config.js?v=85"></script>
+<script src="assets/auth.js?v=85"></script>
+<script src="assets/shared.js?v=85"></script>
+<script src="assets/data.js?v=85"></script>
+<script src="assets/analytics.js?v=85"></script>
 <script>
 // One home, on its own page, so it can be shared and found
 Data.ready.then(() => {

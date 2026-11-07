@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rooms, flats and move-outs for rent in Bengaluru, on a map — StayOs</title>
 <meta name="description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Zero brokerage.">
-<meta name="theme-color" content="#F6F5EF">
+<meta name="theme-color" content="#131313">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -23,12 +23,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/community.css?v=84">
-<link rel="stylesheet" href="assets/common.css?v=84">
+<link rel="stylesheet" href="assets/community.css?v=85">
+<link rel="stylesheet" href="assets/common.css?v=85">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=84"></script>
-<script src="assets/analytics.js?v=84"></script>
-<script src="assets/auth.js?v=84"></script>
+<script src="assets/config.js?v=85"></script>
+<script src="assets/analytics.js?v=85"></script>
+<script src="assets/auth.js?v=85"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -117,8 +117,8 @@
   .list-pane .chips-row { margin-top: var(--space-4); }
   .list { display: grid; gap: 14px; margin-top: var(--space-6); }
   .lcard { position: relative; display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 14px; margin: 0 var(--plunk) var(--plunk) 0; padding: 10px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg); cursor: pointer; transition: transform var(--duration-press) ease-in-out; }
-  .lcard:hover { box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.4); }
-  .lcard.active { background: #F8FFD9; box-shadow: inset 0 0 0 2px var(--fg), inset 6px 0 0 0 var(--neon); --er: var(--fg); --eb: var(--fg); }
+  .lcard:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 40%, transparent); }
+  .lcard.active { background: color-mix(in srgb, var(--neon) 14%, var(--surface)); box-shadow: inset 0 0 0 2px var(--fg), inset 6px 0 0 0 var(--neon); --er: var(--fg); --eb: var(--fg); }
   .lcard .ph { min-height: 128px; }
   .lcard-where { display: flex; align-items: center; gap: 5px; font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); padding-right: 40px; }
   .lcard-where .ico { width: 12px; height: 12px; }
@@ -185,13 +185,13 @@
   .amen .ico { width: 13px; height: 13px; stroke-width: 2; }
   .amen-bar { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 1000; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
   /* Map key: which marker means what */
-  .amen-key { pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 7px 12px; background: rgba(255, 255, 255, 1); box-shadow: inset 0 0 0 1px var(--stroke); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fade-in .4s var(--ease); }
+  .amen-key { pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 7px 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fade-in .4s var(--ease); }
   .amen-k { display: inline-flex; align-items: center; gap: 7px; font: 700 11px/1.2 var(--font-sans); letter-spacing: .3px; color: var(--ink-70); white-space: nowrap; }
   @media (max-width: 760px) { .amen-key { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; } .amen-key::-webkit-scrollbar { display: none; } }
   .amen-k i { width: 20px; height: 20px; display: grid; place-items: center; background: var(--c); color: var(--black); box-shadow: 2px 2px 0 0 rgba(40, 30, 90, 0.182); }
   .amen-k .ico { width: 12px; height: 12px; stroke-width: 2; }
   .amen-hint .link-btn { margin-left: 6px; font-size: 10px; letter-spacing: 1.6px; color: var(--accent-ink); }
-  .amen-hint { pointer-events: auto; align-self: center; padding: 7px 10px 6px; background: rgba(255, 255, 255, 1); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-70); }
+  .amen-hint { pointer-events: auto; align-self: center; padding: 7px 10px 6px; background: var(--surface); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-70); }
 
   /* What's nearby, in listing details */
   .d-nearby h3 { margin-top: 4px; }
@@ -232,20 +232,22 @@
   /* Share-your-rent and To-Let controls sit above the legend */
   .map-frame .cm-ctrl { bottom: 54px; z-index: 1000; transition: opacity .3s var(--ease); }
   .map-frame.ess-on .cm-ctrl { opacity: 0; pointer-events: none; }
+  /* Dark: the small count line reads as lime text instead of violet on a lime mark */
+  :root:not([data-theme="light"]) #count { color: var(--neon-lime); text-decoration: none; }
   @media (max-width: 760px) {
     .map-frame .cm-ctrl { bottom: 84px; max-width: calc(100% - 76px); gap: 6px; }
     .map-frame .cm-add button { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
     .map-frame .cm-layers label { padding: 2px 4px; font-size: 10.5px; }
   }
-  .ess-head { display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 6px; padding: 6px 10px 5px; background: rgba(255, 255, 255, 1); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent-ink); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .ess-head { display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 6px; padding: 6px 10px 5px; background: var(--surface); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent-ink); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .ess-head small { font-size: 10px; letter-spacing: 1px; color: var(--ink-muted); text-transform: none; }
   .ess-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 3px 4px 0; }
   .ess-row::-webkit-scrollbar { display: none; }
-  .ess-card { position: relative; flex: 0 0 auto; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 210px; min-height: 52px; padding: 8px 10px; border: 0; background: rgba(255, 255, 255, 1); color: var(--ink); box-shadow: inset 0 0 0 1px var(--stroke), inset 3px 0 0 0 var(--c); text-align: left; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: reveal-up .45s var(--ease-out-expo) backwards; animation-delay: calc(var(--n, 0) * 60ms); transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease); }
+  .ess-card { position: relative; flex: 0 0 auto; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 210px; min-height: 52px; padding: 8px 10px; border: 0; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--stroke), inset 3px 0 0 0 var(--c); text-align: left; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: reveal-up .45s var(--ease-out-expo) backwards; animation-delay: calc(var(--n, 0) * 60ms); transition: transform var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease); }
   .ess-card:hover { transform: translateY(-2px); }
   .ess-card.on { background: var(--c); color: var(--black); box-shadow: 3px 3px 0 0 rgba(40, 30, 90, 0.196); }
   .ess-card .nb-ic { width: 26px; height: 26px; background: var(--c); }
-  .ess-card.on .nb-ic { background: var(--fg); color: var(--c); }
+  .ess-card.on .nb-ic { background: var(--black); color: var(--c); }
   .ess-txt { min-width: 0; }
   .ess-txt b { display: block; font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-muted); }
   .ess-txt small { display: block; margin-top: 2px; font: 600 12px/1.3 var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -365,7 +367,7 @@
   .flag-opt b { font: 800 15px/1.25 var(--font-sans); }
   .flag-opt small { font-size: 12px; line-height: 1.4; color: rgba(13,13,13,.65); }
   .flag-opt:hover span { box-shadow: inset 0 0 0 1px var(--black); }
-  .flag-opt input:checked + span { background: var(--fg); color: var(--white); box-shadow: inset 4px 0 0 0 var(--error), 3px 3px 0 0 var(--neon); }
+  .flag-opt input:checked + span { background: var(--black); color: var(--white); box-shadow: inset 4px 0 0 0 var(--error), 3px 3px 0 0 var(--neon); }
   .flag-opt input:checked + span small { color: rgba(255, 255, 255, 0.7); }
   .flag-opt input:focus-visible + span { outline: 2px solid var(--info-400); outline-offset: 2px; }
   .flag-form textarea { width: 100%; padding: 10px 12px; border: 1px solid rgba(13,13,13,.3); background: var(--white); color: var(--black); font: 500 14px/1.45 var(--font-sans); resize: vertical; }
@@ -483,7 +485,7 @@
   .ptab[aria-selected="true"] i { background: var(--neon); color: var(--black); }
   .p-hint { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink-muted); animation: fade-in .3s var(--ease); }
   .photo-grid.swap > * { animation: reveal-up .35s var(--ease-out-expo) backwards; animation-delay: calc(var(--n, 0) * 35ms); }
-  .photo-item .tag { position: absolute; left: 4px; top: 4px; padding: 3px 6px 2px; background: rgba(255, 255, 255, 1); color: var(--fg); font: 700 9px/1.25 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; }
+  .photo-item .tag { position: absolute; left: 4px; top: 4px; padding: 3px 6px 2px; background: var(--surface); color: var(--fg); font: 700 9px/1.25 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; }
   .photo-empty { grid-column: 1 / -1; margin: 0; padding: 18px; border: 1px dashed rgba(13, 13, 13, 0.25); font-size: 13px; color: var(--ink-muted); text-align: center; }
   @media (max-width: 760px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -501,7 +503,7 @@
   .gcats { display: flex; gap: 6px; padding: 12px 24px 0; overflow-x: auto; scrollbar-width: none; }
   .gcats::-webkit-scrollbar { display: none; }
   .gcats .ptab { height: 30px; font-size: 11px; }
-  .gallery .gtag { position: absolute; right: 16px; bottom: 16px; z-index: 1; padding: 5px 9px 4px; background: rgba(255, 255, 255, 1); color: var(--fg); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; }
+  .gallery .gtag { position: absolute; right: 16px; bottom: 16px; z-index: 1; padding: 5px 9px 4px; background: var(--surface); color: var(--fg); font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; }
   .gallery img { animation: fade-in .35s var(--ease); }
 
   /* Listing details */
@@ -792,7 +794,7 @@
   .af-check input { width: 18px; height: 18px; accent-color: var(--poli-purple-500); }
 
   /* Compare tray */
-  .cmp-tray { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; margin: 16px calc(-1 * var(--space-6)) calc(-1 * var(--space-6)); padding: 12px var(--space-6); background: rgba(255, 255, 255, 1); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 1.5px 0 var(--fg), 0 -16px 30px -18px rgba(40, 30, 90, 0.224); }
+  .cmp-tray { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; margin: 16px calc(-1 * var(--space-6)) calc(-1 * var(--space-6)); padding: 12px var(--space-6); background: var(--surface); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 1.5px 0 var(--fg), 0 -16px 30px -18px rgba(40, 30, 90, 0.224); }
   .cmp-tray.in { animation: tray-in .4s var(--ease-spring); }
   @keyframes tray-in { from { transform: translateY(100%); opacity: 0; } }
   .ct-homes { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -857,6 +859,7 @@
       <kbd title="Press / to search">/</kbd>
     </label>
     <div class="top-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
       <button class="btn btn-pink" id="newBtn" data-icon="plus"><span>List a property</span></button>
       <div class="menu notif" id="notif" hidden>
         <button class="round" id="notifBtn" aria-haspopup="true" aria-expanded="false" aria-controls="notifPop" aria-label="Notifications" data-icon="bell"></button>
@@ -1374,10 +1377,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=84"></script>
-<script src="assets/data.js?v=84"></script>
-<script src="assets/nearby.js?v=84"></script>
-<script src="assets/community.js?v=84"></script>
+<script src="assets/shared.js?v=85"></script>
+<script src="assets/data.js?v=85"></script>
+<script src="assets/nearby.js?v=85"></script>
+<script src="assets/community.js?v=85"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;

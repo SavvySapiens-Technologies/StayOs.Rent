@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StayOs — Rooms, flats and move-outs, straight from the person with the keys</title>
 <meta name="description" content="Live in Bengaluru. Find a room, flat or move-out on a map. See the full monthly cost, the house rules and how far the nearest hospital and grocery store are, then talk to the owner or outgoing tenant directly. Zero brokerage.">
-<meta name="theme-color" content="#F6F5EF">
+<meta name="theme-color" content="#131313">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:locale" content="en_IN">
 <link rel="manifest" href="site.webmanifest">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=84">
+<link rel="stylesheet" href="assets/common.css?v=85">
 <style>
   /* Floating nav: elevated square keys */
   .fnav { position: fixed; top: 16px; left: 16px; right: 16px; z-index: 1200; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -670,6 +670,46 @@
   .fb-areas .fb-h { flex-basis: 100%; }
   .fb-areas a { font: 600 14px/1.6 var(--font-sans); color: var(--ink-70); }
   .fb-areas a:hover { color: var(--accent-ink); }
+
+  /* ---------- Dark theme: the glass, cards and bars that hard-code light colours ---------- */
+  :root:not([data-theme="light"]) { --glass: rgba(26, 26, 26, 0.7); --glass-strong: rgba(26, 26, 26, 0.94); --glass-line: rgba(255, 255, 255, 0.1); --glass-hi: rgba(255, 255, 255, 0.06); }
+  :root:not([data-theme="light"]) .aurora i { opacity: .18; }
+  :root:not([data-theme="light"]) .aurora .o2 { opacity: .16; }
+  :root:not([data-theme="light"]) .aurora .gridlines { background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); }
+  :root:not([data-theme="light"]) .fnav { background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)), rgba(19, 19, 19, 0.72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 20px 50px -24px rgba(0, 0, 0, 0.6); }
+  :root:not([data-theme="light"]) .fnav.scrolled { background: rgba(19, 19, 19, 0.9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 40px -20px rgba(0, 0, 0, 0.7); }
+  :root:not([data-theme="light"]) .fnav-mid { background: rgba(26, 26, 26, 0.88); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+  :root:not([data-theme="light"]) .flow-tabs { background: rgba(26, 26, 26, 0.86); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  :root:not([data-theme="light"]) .flow-steps li { background: rgba(26, 26, 26, 0.78); }
+  :root:not([data-theme="light"]) .contain.cocoa, :root:not([data-theme="light"]) .contain.sunk,
+  :root:not([data-theme="light"]) .stats .stat { background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 45%), var(--glass); }
+  :root:not([data-theme="light"]) .tool-ui { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+  :root:not([data-theme="light"]) .annc { background: #222; color: var(--fg); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08); }
+  :root:not([data-theme="light"]) .wait .tag, :root:not([data-theme="light"]) .emerald-panel .tag.butter { background: #0d0d0d; }
+  :root:not([data-theme="light"]) .homes-room .chip:not(.on) { background: rgba(26, 26, 26, 0.8); }
+  :root:not([data-theme="light"]) .hoodcard-art::after { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.1), transparent 60%); }
+  /* Home cards: dark cards with light type */
+  :root:not([data-theme="light"]) .hc { background: #1C1C1C; color: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 40px -20px rgba(0, 0, 0, 0.7); }
+  :root:not([data-theme="light"]) .hc-media { background: #232323; }
+  :root:not([data-theme="light"]) .hc-strip { background: #222; color: var(--ink); border-bottom-color: rgba(255, 255, 255, 0.08); }
+  :root:not([data-theme="light"]) .hc-body h3, :root:not([data-theme="light"]) .hc .ico,
+  :root:not([data-theme="light"]) .hc-price b, :root:not([data-theme="light"]) .hc-go { color: var(--fg); }
+  :root:not([data-theme="light"]) .hc-row, :root:not([data-theme="light"]) .hc-specs { border-bottom-color: rgba(255, 255, 255, 0.1); }
+  :root:not([data-theme="light"]) .hc-price small { color: var(--ink-muted); }
+  :root:not([data-theme="light"]) .hc-next { background: #2A2A2A; color: var(--fg); }
+  :root:not([data-theme="light"]) .hc-row, :root:not([data-theme="light"]) .hc-specs { color: var(--ink-70); }
+  :root:not([data-theme="light"]) .hc-strip em { color: #3DE5B4; }
+  :root:not([data-theme="light"]) .hero-stats b, :root:not([data-theme="light"]) .annc-cta { color: var(--black); }
+  :root:not([data-theme="light"]) .annc-cta { box-shadow: 2px 2px 0 0 var(--fg); }
+  :root:not([data-theme="light"]) .fcard { background: rgba(26, 26, 26, 0.78); }
+  :root:not([data-theme="light"]) .fcard:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+  :root:not([data-theme="light"]) .fcard[aria-selected="true"] .fc-txt small { color: inherit; opacity: .8; }
+  :root:not([data-theme="light"]) .wait, :root:not([data-theme="light"]) .wait .mh .a { color: var(--black); }
+  :root:not([data-theme="light"]) .wait .mh .b { --mark-ink: var(--poli-purple-600); }
+  :root:not([data-theme="light"]) .wait-facts li::before { background: var(--black); }
+  :root:not([data-theme="light"]) .ptile { color: var(--pk, var(--black)); }
+  :root:not([data-theme="light"]) .uc-row b.best { color: var(--black); }
+  :root:not([data-theme="light"]) .fb-h { color: var(--black); }
 </style>
 </head>
 <body>
@@ -688,6 +728,7 @@
     <a href="#top" data-side="list">I have a home to let</a>
   </nav>
   <div class="fnav-right">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
     <a href="signup.html" class="btn btn-primary fnav-cta" id="navPrimary">Sign up</a>
     <nav class="menu" id="menu" aria-label="Main">
       <button class="menu-toggle round" id="menuToggle" aria-expanded="false" aria-controls="menuLinks">
@@ -1093,12 +1134,12 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=84"></script>
-<script src="assets/analytics.js?v=84"></script>
-<script src="assets/auth.js?v=84"></script>
-<script src="assets/shared.js?v=84"></script>
-<script src="assets/data.js?v=84"></script>
-<script src="assets/nearby.js?v=84"></script>
+<script src="assets/config.js?v=85"></script>
+<script src="assets/analytics.js?v=85"></script>
+<script src="assets/auth.js?v=85"></script>
+<script src="assets/shared.js?v=85"></script>
+<script src="assets/data.js?v=85"></script>
+<script src="assets/nearby.js?v=85"></script>
 <script>
 // Start once we know who's signed in and the listings have loaded
 Data.ready.then(() => {

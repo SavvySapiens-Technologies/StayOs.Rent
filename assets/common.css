@@ -115,6 +115,31 @@
   --tiles-filter: saturate(.45) contrast(1.04) brightness(1.03);
 }
 
+/* ---------- Dark theme (the default; [data-theme="light"] switches back) ----------
+   Near-black ground, slightly lifted cards, soft off-white type and hairline strokes.
+   The NeoPOP edges stay: outlines and offset shadows draw in light instead of ink.
+   Neon fills keep ink-black text (buttons, chips and tags set --black, which never flips). */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --fg: #EDEDED;
+  --ink: #E6E6E6;
+  --ink-70: rgba(255, 255, 255, 0.7);
+  --ink-muted: rgba(255, 255, 255, 0.56);
+  --ink-faint: rgba(255, 255, 255, 0.36);
+  --bg: #131313;
+  --bg-sunk: #0E0E0E;
+  --surface: #1A1A1A;
+  --surface-2: #232323;
+  --stroke: rgba(255, 255, 255, 0.09);
+  --accent-ink: #B49AFF;
+  --ink-pink: #FF6FB5;
+  --ink-blue: #8AA6FF;
+  --ink-orange: #FF9A5C;
+  --ink-green: #3DE594;
+  --ink-red: #FF6276;
+  --tiles-filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7);
+}
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
@@ -530,3 +555,27 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
 
 /* Search inputs bring their own clear button; hide the browser's */
 input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+
+/* ---------- Dark theme: shared components that hard-code light colours ---------- */
+:root:not([data-theme="light"]) .live-pill,
+:root:not([data-theme="light"]) .btn-dark,
+:root:not([data-theme="light"]) .np-toggle input:checked ~ .mark::after { color: var(--black); }
+:root:not([data-theme="light"]) .np-toggle input:checked ~ .mark::after { background: var(--black); }
+:root:not([data-theme="light"]) .btn[disabled] { background: #2A2A2A; }
+:root:not([data-theme="light"]) .chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38); }
+:root:not([data-theme="light"]) .chip.on { box-shadow: none; }
+:root:not([data-theme="light"]) .soon-chip { border-color: rgba(255, 255, 255, 0.3); }
+:root:not([data-theme="light"]) .dd-btn .ico { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+:root:not([data-theme="light"]) .dd-list { scrollbar-color: rgba(255, 255, 255, 0.3) transparent; }
+:root:not([data-theme="light"]) .leaflet-container.tiles-loading::after { background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%); }
+:root:not([data-theme="light"]) .leaflet-container { background: #1b1b1b; }
+:root:not([data-theme="light"]) .leaflet-popup-content-wrapper, :root:not([data-theme="light"]) .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
+:root:not([data-theme="light"]) .leaflet-control-attribution { background: rgba(19, 19, 19, 0.8) !important; color: var(--ink-muted); }
+:root:not([data-theme="light"]) .leaflet-control-attribution a { color: var(--ink-70); }
+/* Accent line under headings: a deeper violet reads on the dark ground and on the neon mark */
+:root:not([data-theme="light"]) .mh .b { color: var(--mark-ink, #8A5CFF); }
+:root:not([data-theme="light"]) ::selection { background: var(--neon-violet); color: var(--white); }
+
+/* The light/dark switch */
+.theme-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px; margin: 0 var(--plunk) var(--plunk) 0; padding: 0; border: 0; background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); cursor: pointer; flex: none; }
+.theme-toggle:hover { background: var(--surface-2); }
