@@ -211,6 +211,7 @@ function visitDays(l, visits = [], days = 14) {
 // Photo sections, in the order they're shown; photos without a section count as property photos
 const PHOTO_CATS = [
   { key: 'property', label: 'Property' },
+  { key: 'living', label: 'Living room' },
   { key: 'bedroom', label: 'Bedroom' },
   { key: 'kitchen', label: 'Kitchen' },
   { key: 'bathroom', label: 'Bathroom' },
