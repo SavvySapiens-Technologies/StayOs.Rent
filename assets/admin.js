@@ -46,6 +46,8 @@ Data.ready.then(async () => {
   }
   const flagsOf = id => flags.filter(f => f.listing_id === id);
   const userOf = id => users.find(u => u.id === id);
+  // Homes StayOs lists carry the lister's name; others show the account that posted them
+  const ownerOf = l => (l.managed && l.ownerName ? { name: l.ownerName, email: '' } : userOf(l.owner));
 
   // ---------- Hover tooltips for chart marks (data-tip) ----------
   const tip = Object.assign(document.createElement('div'), { className: 'tip', hidden: true });
@@ -129,7 +131,7 @@ Data.ready.then(async () => {
   function propertiesTab() {
     const areas = [...new Set(listings.map(l => l.area).filter(Boolean))].sort();
     const q = propQ.toLowerCase();
-    const list = listings.filter(l => (propArea === 'all' || l.area === propArea) && (propState === 'all' || l.state === propState) && (!q || [l.title, l.area, l.society, userOf(l.owner)?.name, userOf(l.owner)?.email].some(v => (v || '').toLowerCase().includes(q))));
+    const list = listings.filter(l => (propArea === 'all' || l.area === propArea) && (propState === 'all' || l.state === propState) && (!q || [l.title, l.area, l.society, ownerOf(l)?.name, ownerOf(l)?.email].some(v => (v || '').toLowerCase().includes(q))));
     main.innerHTML = head('Properties', `${num(listings.length)}`, 'Every home on StayOs, by locality and status.') + `
       <div class="ad-tools">
         <label class="input grow" data-icon="search"><input id="pq" type="search" placeholder="Search title, society or owner" value="${esc(propQ)}"></label>
@@ -139,7 +141,7 @@ Data.ready.then(async () => {
       </div>
       <p class="ad-import" id="importStatus" hidden></p>
       <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Home</th><th>Locality</th><th class="num">Rent</th><th>Owner</th><th>Status</th><th class="num">Flags</th><th>Updated</th><th></th></tr></thead><tbody>
-      ${list.map(l => { const o = userOf(l.owner), fs = flagsOf(l.id).length; return `<tr data-id="${l.id}">
+      ${list.map(l => { const o = ownerOf(l), fs = flagsOf(l.id).length; return `<tr data-id="${l.id}">
         <td class="who"><b>${esc(l.title)}</b><small>${esc(kindLabel(l))}${l.moveOut ? ' · Move-out' + (l.consent ? ` (${l.consent})` : '') : ''}</small></td>
         <td>${esc(l.area)}</td><td class="num">${fmtRent(l.rent)}</td>
         <td class="who"><b>${esc(o?.name || '—')}${l.verified ? ' <span class="pillx ok">Verified</span>' : ''}</b><small>${esc(o?.email || '')}</small></td>
@@ -210,7 +212,7 @@ Data.ready.then(async () => {
   function moderationTab() {
     const flagged = listings.filter(l => !l.removedAt && flagsOf(l.id).length).sort((a, b) => flagsOf(b.id).length - flagsOf(a.id).length);
     const removed = listings.filter(l => l.removedAt);
-    const item = (l, isRemoved) => { const o = userOf(l.owner), fs = flagsOf(l.id); return `<article class="ad-item" data-id="${l.id}">
+    const item = (l, isRemoved) => { const o = ownerOf(l), fs = flagsOf(l.id); return `<article class="ad-item" data-id="${l.id}">
       <div><div class="ad-where muted">${esc(l.area)}, ${esc(l.city)}</div><h3>${esc(l.title)}</h3>
         <div class="meta"><span>${fmtRent(l.rent)}/month</span><span>${esc(o?.name || 'Owner')} · ${esc(o?.email || '')}</span>${isRemoved ? `<span>Removed ${ago(l.removedAt)}${l.removedReason ? ': ' + esc(l.removedReason) : ''}</span>` : ''}</div></div>
       <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-sm" href="home.html?id=${l.id}" target="_blank" rel="noopener">View</a>
