@@ -314,6 +314,13 @@
   .drawer form { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; }
   .drawer-foot { display: flex; gap: var(--space-3); justify-content: flex-end; align-items: center; padding: 16px 24px 20px; border-top: 1px solid var(--stroke); background: var(--surface); }
   .drawer-foot .btn { flex: 1; }
+  /* Netlify's free-plan badge is pinned bottom-right above everything: keep our buttons clear of it */
+  html:has(#nl-badge-frame) .drawer-foot { padding-bottom: 80px; }
+  @media (max-width: 760px) {
+    /* Above the bottom tab bar, and back to the corner while a panel (with its padded footer) is open */
+    html:has(#nl-badge-frame) #nl-badge-frame { bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
+    html:has(#nl-badge-frame):has(.drawer.open) #nl-badge-frame { bottom: 0 !important; }
+  }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
   .box { padding: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); transition: box-shadow var(--duration-base) var(--ease); }
   .box.invalid { box-shadow: inset 0 0 0 1px var(--red); }
