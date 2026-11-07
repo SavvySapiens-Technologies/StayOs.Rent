@@ -162,10 +162,12 @@ Data.ready.then(async () => {
     const files = [...e.target.files];
     e.target.value = '';
     const status = msg => { const el = document.getElementById('importStatus'); if (el) { el.hidden = false; el.textContent = msg; } };
-    const rel = f => f.webkitRelativePath.split('/').slice(1).join('/');
-    const byPath = new Map(files.map(f => [rel(f), f]));
-    const index = byPath.get('listings.json');
-    if (!index) return toast('That folder has no listings.json.', 'warning');
+    // Works whether they pick the import folder itself or a folder above it
+    const pathOf = f => f.webkitRelativePath || f.name;
+    const index = files.filter(f => f.name === 'listings.json').sort((x, y) => pathOf(x).length - pathOf(y).length)[0];
+    if (!index) return toast(`No listings.json in that folder (${files.length} files). Pick the stayos_import folder.`, 'warning');
+    const root = pathOf(index).slice(0, -'listings.json'.length);
+    const byPath = new Map(files.filter(f => pathOf(f).startsWith(root)).map(f => [pathOf(f).slice(root.length), f]));
     let homes;
     try { homes = JSON.parse(await index.text()); } catch { return toast('listings.json couldn’t be read.', 'warning'); }
     homes = (Array.isArray(homes) ? homes : []).filter(h => /^[A-Za-z0-9_-]{1,40}$/.test(h.id || '') && h.title && +h.rent > 0 && +h.lat && +h.lng);
