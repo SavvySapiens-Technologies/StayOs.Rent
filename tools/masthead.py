@@ -3,7 +3,7 @@ tagline. Styles are in assets/broadsheet.css (.sb-*). It sits between <!-- masth
 page, so edit BLOCK and rerun:  python3 tools/masthead.py
 
 build_areas.py imports BLOCK for the rent pages. assets/views.js and dashboard.html carry their own
-copies because they build or pack it differently. The home page keeps its StayOs text masthead.
+copies because they build or pack it differently.
 """
 import re
 
@@ -27,7 +27,7 @@ BLOCK = f'''<!-- masthead -->
 <!-- /masthead -->'''
 
 FILES = ['404.html', 'about.html', 'blog/index.html', 'blog/post.html', 'consent.html', 'contact.html',
-         'home.html', 'legal.html', 'login.html', 'resources.html', 'signup.html']
+         'home.html', 'index.html', 'legal.html', 'login.html', 'resources.html', 'signup.html']
 
 if __name__ == '__main__':
     for f in FILES:
