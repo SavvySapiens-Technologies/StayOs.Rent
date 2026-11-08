@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/common.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=93">
+<link rel="stylesheet" href="assets/broadsheet.css?v=94">
 <style>
   /* Listing artboard: one home as a feature story */
   .hm-root { min-height: 100vh; background: #F3EEE3; color: #16130F; font: 400 16px/1.4 'Newsreader', Georgia, serif; letter-spacing: normal; }
@@ -269,8 +269,8 @@
 <script src="assets/config.js?v=90"></script>
 <script src="assets/auth.js?v=90"></script>
 <script src="assets/shared.js?v=90"></script>
-<script src="assets/data.js?v=90"></script>
-<script src="assets/nearby.js?v=90"></script>
+<script src="assets/data.js?v=95"></script>
+<script src="assets/nearby.js?v=95"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script>
 // The folio date, and the page-turn that opens the paper
@@ -278,7 +278,7 @@ try { document.getElementById('today').textContent = new Date().toLocaleDateStri
 setTimeout(() => document.getElementById('root').classList.add('leafdone'), 1800);
 
 // One home, on its own page, so it can be shared and found
-Data.ready.then(() => {
+Data.ready.then(() => Data.loadOne(cleanId(new URLSearchParams(location.search).get('id')))).catch(() => 0).then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const user = Auth.current();
@@ -372,7 +372,7 @@ Data.ready.then(() => {
     .map(x => ({ x, d: Nearby.distance(l.lat, l.lng, x.lat, x.lng) })).sort((a, b) => a.d - b.d).slice(0, 3).map(o => o.x);
   const coverOf = x => { const c = x.photoCats || []; const i = ['living', 'bedroom', 'kitchen'].map(k => c.indexOf(k)).find(i => i >= 0); return x.photos[i >= 0 && i < x.photos.length ? i : 0]; };
 
-  document.title = `${l.title}, ${l.area} · ${fmtRent(l.rent)}/month — StayOs`;
+  document.title = `${l.title}${l.title.toLowerCase().includes(String(l.area).toLowerCase()) ? '' : ', ' + l.area} · ${fmtRent(l.rent)}/month — StayOs`;
   box.innerHTML = `
     <nav aria-label="Breadcrumb" class="hm-crumb">
       <a href="/">StayOs</a><span aria-hidden="true">/</span>

@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="stylesheet" href="assets/community.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=93">
+<link rel="stylesheet" href="assets/broadsheet.css?v=94">
 <style>
   /* ---- Base: the newspaper sheet sits on common.css, so reset what it sets on body ---- */
   #top { font-size: 16px; line-height: normal; letter-spacing: normal; }
@@ -156,6 +156,9 @@
   }
 
 
+  /* Section links land with the heading clear of the sticky menu */
+  #top .sec { scroll-margin-top: 84px; }
+  @media (max-width: 760px) { #top .sec { scroll-margin-top: 12px; } }
   /* B · Homes and H · Neighbourhoods: rows that scroll sideways */
   .scroll-arrows { display: flex; gap: 10px; }
   .scroll-arrows .fl-arrow:disabled { opacity: .35; cursor: default; box-shadow: none; transform: translateY(4px); }
@@ -202,7 +205,7 @@
   #lmap .mcl:hover { scale: 1.14; }
   #lmap .mcl:hover::after { inset: -8px; }
   #lmap .mcl.mid { min-width: 44px; height: 44px; background: #16130F; color: #F3EEE3; font-size: 14px; box-shadow: 0 8px 16px -8px rgba(40,25,10,.8); }
-  #lmap .mcl.big { min-width: 56px; height: 56px; background: #A3201C; color: #FFFFFF; font: 900 18px/1 'Playfair Display', serif; box-shadow: 0 10px 20px -8px rgba(90,20,10,.8); }
+  #lmap .mcl.big { min-width: 50px; height: 50px; background: #A3201C; color: #FFFFFF; font: 900 16px/1 'Playfair Display', serif; box-shadow: 0 10px 20px -8px rgba(90,20,10,.8); }
   #lmap .mcl.big::after { border-color: rgba(163,32,28,.7); }
   @keyframes mcl-in { from { opacity: 0; scale: .4; } }
   @media (prefers-reduced-motion: reduce) { #lmap .mcl { animation: none; } #lmap .pin.active { animation: none; } }
@@ -1125,8 +1128,8 @@
 <script src="assets/analytics.js?v=90"></script>
 <script src="assets/auth.js?v=90"></script>
 <script src="assets/shared.js?v=90"></script>
-<script src="assets/data.js?v=90"></script>
-<script src="assets/nearby.js?v=90"></script>
+<script src="assets/data.js?v=95"></script>
+<script src="assets/nearby.js?v=95"></script>
 <script src="assets/community.js?v=90"></script>
 <script>
 // ---- Chrome that doesn't wait for data: the date, the opening page-turn, the reading bar ----
@@ -1153,9 +1156,8 @@
   }
 })();
 
-// Start once we know who's signed in and the listings have loaded. Data.ready brings only the newest 400,
-// so the home page asks for all of Bengaluru: the map and the area counts must show every home.
-Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east: 78.1 }).catch(() => 0)).then(() => {
+// Start once we know who's signed in and the listings have loaded
+Data.ready.then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const user = Auth.current();
@@ -1277,13 +1279,14 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
   let returnView = null, flying = false;
   const markers = {};
   const pinLayer = L.markerClusterGroup ? L.markerClusterGroup({
-    disableClusteringAtZoom: 15, maxClusterRadius: 62, showCoverageOnHover: false, chunkedLoading: true,
+    disableClusteringAtZoom: 15, maxClusterRadius: 60, showCoverageOnHover: false, chunkedLoading: true,
     iconCreateFunction: c => { const n = c.getChildCount(); return L.divIcon({ className: 'mcl-wrap', html: `<span class="mcl${n >= 50 ? ' big' : n >= 10 ? ' mid' : ''}">${n}</span>`, iconSize: [0, 0] }); },
   }).addTo(lmap) : lmap;
-  LISTINGS.forEach(l => {
+  const addMarker = l => {
     markers[l.id] = L.marker([l.lat, l.lng], { icon: pinIcon(l), riseOnHover: true });
     markers[l.id].on('click', () => showOnMap(l.id, false));
-  });
+  };
+  LISTINGS.forEach(addMarker);
   function openPopup(l) {
     L.popup(POPUP_OPTS).setLatLng([l.lat, l.lng])
       .setContent(popupHTML(l, `<a class="btn btn-primary btn-sm" href="/dashboard?listing=${l.id}">View</a>`))
@@ -1360,9 +1363,9 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
       lastIds = ids;
       grid.innerHTML = homes.map(homeCard).join('');
       grid.scrollLeft = 0;
-      syncGrid();
     }
     grid.hidden = !homes.length;
+    syncGrid();
     document.getElementById('gridEmpty').hidden = homes.length > 0;
     document.getElementById('viewCount').textContent = homes.length ? `Showing ${homes.length} of ${plural(all.length, 'home', 'homes')} in ${activeCity}` : '';
     document.getElementById('seeAll').textContent = all.length > homes.length ? `See all ${all.length.toLocaleString('en-IN')} on the map →` : 'See every home on the map →';
@@ -1429,12 +1432,14 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
 
   // ---- H · Neighbourhoods: live counts on each arch, the arrows scroll the row ----
   const hoodRow = document.getElementById('hoodRow');
-  hoodRow.querySelectorAll('[data-hood]').forEach(a => {
+  const countHoods = () => hoodRow.querySelectorAll('[data-hood]').forEach(a => {
     const name = a.dataset.hood.toLowerCase();
-    const n = COUNTED.filter(l => l.city === 'Bengaluru' && l.area.toLowerCase().includes(name)).length;
+    const real = LISTINGS.filter(l => !l.sample && Data.isLive(l));
+    const n = (real.length ? real : LISTINGS).filter(l => l.city === 'Bengaluru' && l.area.toLowerCase().includes(name)).length;
     a.querySelector('.hood-n').textContent = n ? plural(n, 'home', 'homes') : 'No homes yet';
     a.setAttribute('aria-label', `${a.dataset.hood}, Bengaluru: ${n ? plural(n, 'home', 'homes') : 'no homes yet'}`);
   });
+  countHoods();
   // Sideways rows: arrows page through, a mouse can drag, and the arrows dim at either end
   function sideways(row, buttons) {
     const step = () => Math.max(260, row.clientWidth * .8);
@@ -1464,13 +1469,19 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
   syncGrid = sideways(grid, [...document.querySelectorAll('[data-grid]')]);
   syncGrid();
 
+  let refreshMap = () => {};
   // ---- C · The map: jump to a neighbourhood, a running tally, and a slow fly-in the first time it's seen ----
   (() => {
     const jump = document.getElementById('mapJump'), tally = document.getElementById('mapTally');
     const areas = [...hoodRow.querySelectorAll('[data-hood]')].map(a => a.dataset.hood);
     const inArea = name => LISTINGS.filter(l => l.city === activeCity && l.area.toLowerCase().includes(name.toLowerCase()));
-    const opts = areas.map(name => ({ name, homes: inArea(name) })).filter(o => o.homes.length);
-    jump.innerHTML = `<button type="button" data-area="" aria-pressed="true">All Bengaluru</button>` + opts.map(o => `<button type="button" data-area="${esc(o.name)}" aria-pressed="false">${esc(o.name)}<small>${o.homes.length}</small></button>`).join('');
+    let opts = [];
+    const buildJump = () => {
+      const on = jump.querySelector('[aria-pressed="true"]')?.dataset.area || '';
+      opts = areas.map(name => ({ name, homes: inArea(name) })).filter(o => o.homes.length);
+      jump.innerHTML = `<button type="button" data-area="" aria-pressed="${!on}">All Bengaluru</button>` + opts.map(o => `<button type="button" data-area="${esc(o.name)}" aria-pressed="${o.name === on}">${esc(o.name)}<small>${o.homes.length}</small></button>`).join('');
+    };
+    buildJump();
     jump.addEventListener('click', e => {
       const b = e.target.closest('[data-area]');
       if (!b) return;
@@ -1479,7 +1490,13 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
       returnView = null;
       lmap.closePopup();
       const o = opts.find(x => x.name === b.dataset.area);
-      if (o) flyToBounds(lmap, L.latLngBounds(o.homes.map(l => [l.lat, l.lng])), { padding: [60, 60], maxZoom: 14.5, duration: 1.4 });
+      if (o) {
+        // Frame where the area's homes really are: a few pins far from the rest shouldn't zoom the whole city out
+        const mid = k => [...o.homes].sort((a, b) => a[k] - b[k])[o.homes.length >> 1][k];
+        const cLat = mid('lat'), cLng = mid('lng');
+        const core = o.homes.filter(l => Nearby.distance(cLat, cLng, l.lat, l.lng) < 5000);
+        flyToBounds(lmap, L.latLngBounds((core.length >= 3 ? core : o.homes).map(l => [l.lat, l.lng])), { padding: [60, 60], maxZoom: 14.5, duration: 1.4 });
+      }
       else showCity(lmap, LISTINGS, activeCity);
     });
     const count = () => {
@@ -1488,6 +1505,7 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
       tally.textContent = `${plural(n, 'home', 'homes')} in view`;
     };
     lmap.on('moveend', count);
+    refreshMap = () => { buildJump(); count(); };
     document.getElementById('filters').addEventListener('click', () => setTimeout(count));
     count();
     if (MOTION) new IntersectionObserver((es, obs) => {
@@ -1498,8 +1516,8 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
       requestAnimationFrame(() => flyTo(lmap, c, z, 1.6));
     }, { threshold: .35 }).observe(document.getElementById('mapShell'));
   })();
-  (() => {
-    const live = REAL.length ? REAL : LISTINGS.filter(l => Data.isLive(l));
+  const fillHoodStats = () => {
+    const live = LISTINGS.filter(l => Data.isLive(l) && (!REAL.length || !l.sample));
     if (!live.length) return;
     const areas = new Set(live.map(l => l.area.toLowerCase())).size;
     const low = Math.min(...live.map(l => l.rent));
@@ -1510,7 +1528,8 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
       // A zero says "nothing here": count whole flats until there are move-outs to count
       moves ? [moves, `lease${moves === 1 ? '' : 's'} being handed over`] : (n => [n, `whole flat${n === 1 ? '' : 's'} to rent`])(live.filter(l => l.kind === 'Full flat').length),
     ].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
-  })();
+  };
+  fillHoodStats();
 
   // ---- D · Why: three cards drive a small live map ----
   (function features() {
@@ -1652,6 +1671,21 @@ Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east
     });
     new IntersectionObserver(entries => { visible = entries.some(e => e.isIntersecting); if (visible) queue(); }, { threshold: 0 }).observe(wrap);
   })();
+  // The first load brings the newest 400 homes so the page appears quickly. The rest of Bengaluru follows behind,
+  // and the pins, the counts and the row of homes fill in without holding anything up.
+  Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east: 78.1 }).then(n => {
+    if (!n) return;
+    Data.listings(user?.key).forEach(l => { if (!markers[l.id]) { LISTINGS.push(l); addMarker(l); } });
+    const x = grid.scrollLeft;
+    renderListings();
+    grid.scrollLeft = x;
+    syncGrid();
+    countHoods();
+    refreshMap();
+    fillHoodStats();
+  }).catch(() => {});
+  // The homes above a linked section have just loaded and pushed it down: land on it again
+  if (location.hash && !document.documentElement.classList.contains('cover-on')) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 });
 </script>
 </body>

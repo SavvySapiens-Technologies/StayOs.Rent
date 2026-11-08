@@ -5,7 +5,7 @@
 // Only fixed request shapes are passed on; anything else is refused.
 
 const UA = 'StayOs/1.0 (+https://stayos.rent; rentals map for Bengaluru)';
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 const ROUTERS = {
   car: ['https://routing.openstreetmap.de/routed-car/%s/v1/driving/', 'https://router.project-osrm.org/%s/v1/driving/'],
   foot: ['https://routing.openstreetmap.de/routed-foot/%s/v1/foot/'],

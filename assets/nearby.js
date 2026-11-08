@@ -58,7 +58,7 @@ const Nearby = (() => {
 
   // ---- Overpass (complete data, but the public servers are often busy) ----
   const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-  const OVERPASS_TIMEOUT = 7000;
+  const OVERPASS_TIMEOUT = 14000;
   // After Overpass fails, skip it for a few minutes so the fallbacks answer quickly
   let overpassDownUntil = 0;
   let lastOverpass = 0;
@@ -202,12 +202,28 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
     const cached = Store.get(key, null);
     if (!fresh && cached && Date.now() - cached.at < (cached.data.approx ? 36e5 : 7 * 864e5)) return Promise.resolve(cached.data);
     if (inflight.has(key)) return inflight.get(key);
-    const job = viaProxy({ svc: 'places', lat: lat.toFixed(3), lng: lng.toFixed(3) })
-      .catch(() => overpass(query(lat.toFixed(5), lng.toFixed(5))))
-      .then(json => ({ ...group(lat, lng, (json.elements || []).map(el => ({ tags: el.tags || {}, lat: el.lat ?? el.center?.lat, lng: el.lon ?? el.center?.lon }))), approx: false }))
-      .catch(async () => ({ ...group(lat, lng, await nominatimPlaces(lat, lng)), approx: true }))
-      .catch(async () => ({ ...group(lat, lng, await photon(lat, lng)), approx: true }))
-      .then(data => { Store.set(key, { at: Date.now(), data }); return data; })
+    const toData = json => ({ ...group(lat, lng, (json.elements || []).map(el => ({ tags: el.tags || {}, lat: el.lat ?? el.center?.lat, lng: el.lon ?? el.center?.lon }))), approx: false });
+    const save = data => { Store.set(key, { at: Date.now(), data }); return data; };
+    // The public Overpass servers are often busy for minutes at a time, so a failure is remembered in this browser
+    const busy = () => Date.now() < (+Store.get('stayos.overpass.busyUntil', 0) || 0);
+    const full = busy() ? Promise.reject(new Error('Overpass busy')) : Promise.any([
+      viaProxy({ svc: 'places', lat: lat.toFixed(3), lng: lng.toFixed(3) }),
+      overpass(query(lat.toFixed(5), lng.toFixed(5))),
+    ]).then(toData);
+    full.then(data => { if (data.approx === false) save(data); }, () => { if (!busy()) Store.set('stayos.overpass.busyUntil', Date.now() + 5 * 60e3); });
+    // A quick name search starts soon after, so a slow Overpass never holds the page up; a complete answer that
+    // arrives later is still saved for next time
+    const quick = (busy() ? Promise.resolve() : wait(1500))
+      .then(() => photon(lat, lng))
+      .then(rows => {
+        const data = { ...group(lat, lng, rows), approx: true };
+        if (!rows.length) throw new Error('Nothing from Photon');
+        return data;
+      })
+      .catch(async () => ({ ...group(lat, lng, await nominatimPlaces(lat, lng)), approx: true }));
+    const limit = new Promise((_, no) => setTimeout(() => no(new Error('Nearby timed out')), 20000));
+    const job = Promise.race([Promise.any([full, quick]), limit])
+      .then(data => (data.approx === false || !Store.get(key, null) ? save(data) : data))
       .finally(() => inflight.delete(key));
     inflight.set(key, job);
     return job;

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="stylesheet" href="assets/common.css?v=90">
 <link rel="stylesheet" href="assets/community.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=93">
+<link rel="stylesheet" href="assets/broadsheet.css?v=94">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=90"></script>
 <script src="assets/analytics.js?v=90"></script>
@@ -1970,8 +1970,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script src="assets/shared.js?v=90"></script>
-<script src="assets/data.js?v=90"></script>
-<script src="assets/nearby.js?v=90"></script>
+<script src="assets/data.js?v=95"></script>
+<script src="assets/nearby.js?v=95"></script>
 <script src="assets/community.js?v=90"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
@@ -4655,7 +4655,7 @@
     if (tl || rp) setTimeout(() => community.focus(tl ? 'tolet' : 'rent', tl || rp), 600);
     if (params.get('add') === 'rent') setTimeout(() => Community.openRentForm(), 500);
     const deep = params.get('listing') || params.get('focus');
-    if (deep) setTimeout(() => { focusListing(deep); if (params.get('listing')) openDetail(deep); }, 350);
+    if (deep) setTimeout(async () => { if (await Data.loadOne(cleanId(deep)).catch(() => 0)) { refreshPool(); render(); } focusListing(deep); if (params.get('listing')) openDetail(deep); }, 350);
     setMode(params.get('new') ? 'list' : state.mode, params.get('view') || undefined);
     if (state.view === 'saved' && params.get('stab') === 'alerts') { state.stab = 'alerts'; render(true); }
     // From a message notification: open that conversation

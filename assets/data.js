@@ -74,6 +74,7 @@ const Data = (() => {
       sb.from('move_out_consents').select('listing_id, token, landlord_name, landlord_contact, status, note'),
       sb.from('notifications').select('id, kind, title, body, link, read_at, created_at').order('created_at', { ascending: false }).limit(50),
     ]);
+    await loadIds([...(v.data || []).map(r => r.listing_id), ...(t.data || []).map(r => r.listing_id), ...(db.lists?.saved || []), ...(db.lists?.compare || [])]);
     db.visits = (v.data || []).map(fromVisit);
     db.consents = Object.fromEntries((mc.data || []).map(r => [cleanId(r.listing_id), { token: r.token, name: r.landlord_name || '', contact: r.landlord_contact || '', status: r.status, note: r.note || '' }]));
     db.notifications = (nt.data || []).map(n => ({ ...n, at: ms(n.created_at), read: !!n.read_at }));
@@ -88,6 +89,33 @@ const Data = (() => {
 
   // How many homes load at first; the rest arrive by map area (loadArea)
   const FIRST_LOAD = 400;
+  // Adds homes from a query to what's loaded and says how many were new
+  async function addListings(query) {
+    const { data, error } = await query;
+    if (error) return 0;
+    const have = new Set(db.listings.map(x => x.id));
+    const fresh = (data || []).filter(r => !have.has(r.id)).map(r => fromListing(r, {}));
+    db.listings.push(...fresh);
+    return fresh.length;
+  }
+  // One home by its id, for links to a home that isn't among the first ones loaded
+  async function loadOne(id) {
+    if (!sb || !id || db.listings.some(x => x.id === id)) return 0;
+    return addListings(sb.from('listings').select(LISTING_COLS).eq('id', id).limit(1));
+  }
+  // Every home in a neighbourhood, for its own page
+  async function loadNamed(name, pins = []) {
+    if (!sb || !name) return 0;
+    const safe = String(name).replace(/[%,()"]/g, '');
+    const or = [`data->>area.ilike."%${safe}%"`, ...(pins.length ? [`data->>pincode.in.(${pins.map(p => String(p).replace(/\D/g, '')).join(',')})`] : [])].join(',');
+    return addListings(sb.from('listings').select(LISTING_COLS).or(or).limit(1000));
+  }
+  // Homes someone has saved, is visiting or is talking about must load even if they're older than the first ones
+  async function loadIds(ids) {
+    const missing = [...new Set(ids.filter(Boolean))].filter(id => !db.listings.some(x => x.id === id)).slice(0, 300);
+    if (!sb || !missing.length) return 0;
+    return addListings(sb.from('listings').select(LISTING_COLS).in('id', missing));
+  }
   const loadedAreas = [];
   async function loadArea({ south, west, north, east }) {
     if (!sb || loadedAreas.some(a => a.south <= south && a.west <= west && a.north >= north && a.east >= east)) return 0;
@@ -584,5 +612,5 @@ const Data = (() => {
     };
   }
 
-  return { ready, loadArea, liveCount, exportMine, consentFor, saveConsent, consentLink, consentInfo, respondConsent, notifications, unreadNotifications, markNotificationsRead, EXPIRE_DAYS, listingState, expiresIn, isLive, setListingStatus, reviewsFor, myReview, canReview, review, canSeeContact, alerts, addAlert, updateAlert, removeAlert, alertMatches, liveSince, saved, setSaved, compareIds, setCompare, listings, saveListing, removeListing, threads, thread, threadFor, send, markRead, isUnread, unread, visits, visitsFor, openVisit, pendingVisits, requestVisit, setVisit, FLAG_REASONS, flagsFor, myFlag, canFlag, flag };
+  return { ready, loadArea, loadOne, loadNamed, liveCount, exportMine, consentFor, saveConsent, consentLink, consentInfo, respondConsent, notifications, unreadNotifications, markNotificationsRead, EXPIRE_DAYS, listingState, expiresIn, isLive, setListingStatus, reviewsFor, myReview, canReview, review, canSeeContact, alerts, addAlert, updateAlert, removeAlert, alertMatches, liveSince, saved, setSaved, compareIds, setCompare, listings, saveListing, removeListing, threads, thread, threadFor, send, markRead, isUnread, unread, visits, visitsFor, openVisit, pendingVisits, requestVisit, setVisit, FLAG_REASONS, flagsFor, myFlag, canFlag, flag };
 })();

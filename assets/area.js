@@ -1,6 +1,7 @@
 // Neighbourhood page: the homes listed in this area right now, and a few live counts.
 // The page's text is already in the HTML for search engines; this adds the live part.
-Data.ready.then(() => {
+// The first load brings only the newest homes, so ask for all of this neighbourhood's
+Data.ready.then(() => Data.loadNamed(window.AREA.name, window.AREA.pins)).catch(() => 0).then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const { name, pins } = window.AREA;

@@ -25,7 +25,7 @@ export default async (request, context) => {
   if (!l || l.status === 'removed') return note(`not-found:${status}`);
 
   const kind = l.kind === 'Full flat' ? l.config || 'Full flat' : l.config ? `${l.kind} in a ${l.config}` : l.kind;
-  const title = `${l.title}, ${l.area} · ${rupees(l.rent)}/month`;
+  const title = `${l.title}${String(l.title).toLowerCase().includes(String(l.area).toLowerCase()) ? '' : ', ' + l.area} · ${rupees(l.rent)}/month`;
   const desc = `${kind} in ${l.area}, Bengaluru, listed by ${l.managed ? (l.ownerName || 'StayOs') : l.moveOut ? 'the tenant moving out' : 'the owner'}. ${rupees(l.rent)} a month, free to use. See the monthly total, house rules and visiting hours on StayOs.`;
   const photo = (l.photos || []).find(p => typeof p === 'string' && p.startsWith('https://'));
   const url = new URL(request.url);
