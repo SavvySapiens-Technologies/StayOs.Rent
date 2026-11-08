@@ -284,7 +284,7 @@
   #bs-cover { position: fixed; inset: 0; z-index: 3000; overflow: hidden; overscroll-behavior: none; box-sizing: border-box; display: flex; padding: calc(var(--u) * 1.6); color: #16130F; font-family: 'Newsreader', Georgia, serif; font-size: 16px; line-height: normal; letter-spacing: normal; cursor: pointer; transform-origin: 0 50%; }
   #bs-cover.desk { background-color: #CFC5B2; background-image: url(/assets/paper-fibre.png), radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.22), rgba(60,40,20,.25)); background-size: 512px 512px, 100% 100%; -webkit-font-smoothing: antialiased; }
   #bs-cover a { color: #16130F; text-underline-offset: 3px; }
-  #bs-cover a:focus-visible, #bs-cover button:focus-visible { outline: 2px solid #A3201C; outline-offset: 3px; }
+  #bs-cover a:focus-visible, #bs-cover button:focus-visible { outline: 2px solid #FFE98A; outline-offset: 3px; }
   #bs-cover .paperface { background-image: url(/assets/paper-fibre.png), url(/assets/paper-fibre.png), url(/assets/paper-grain.png), linear-gradient(90deg, rgba(110,80,40,.10), transparent 3%, transparent 97%, rgba(110,80,40,.10)); background-size: 512px 512px, 512px 512px, 512px 512px, 100% 100%; background-position: 0 0, 173px 241px, 311px 97px, 0 0; box-shadow: 0 1px 1px rgba(60,40,20,.12), 0 18px 40px -12px rgba(40,25,10,.35), 0 50px 90px -30px rgba(40,25,10,.3); }
   #bs-cover .adface { background-image: url(/assets/paper-grain.png), radial-gradient(rgba(0,0,0,.10) 1px, transparent 1.5px), radial-gradient(130% 90% at 50% 30%, rgba(255,255,255,.08), transparent 55%, rgba(0,0,0,.22)); background-size: 512px 512px, 4px 4px, 100% 100%; }
   #bs-cover.turning { animation: peel 1.25s linear forwards; pointer-events: none; }
@@ -342,28 +342,21 @@
   @media (max-width: 1100px) { #bs-cover .cv-vol { display: none; } }
   @media (max-width: 860px) { #bs-cover .cv-count, #bs-cover .cv-box { display: none; } #bs-cover .cv-foot span:first-child { display: none; } #bs-cover .cv-foot { justify-content: flex-end; } }
   @media (max-width: 480px) { #bs-cover .cv-date { white-space: normal; letter-spacing: .08em; } #bs-cover .skip { letter-spacing: .06em; padding: 0 10px; } #bs-cover .cv-strip { letter-spacing: .12em; } #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; } #bs-cover .rise { padding-left: 8px; padding-right: 8px; } #bs-cover .curl, #bs-cover .cover:hover .curl { width: 34px; height: 34px; } #bs-cover .hint { letter-spacing: .05em; padding-left: 12px; padding-right: 12px; gap: 6px; } }
-  /* Full bleed: the same newsprint as every other page, from edge to edge, with the ad printed in ink */
-  #bs-cover, #bs-cover.desk { padding: 0; background-color: #F3EEE3; background-image: none; color: #16130F; }
+  /* Full bleed: red from edge to edge, with the newspaper's folio and masthead printed on it */
+  #bs-cover, #bs-cover.desk { padding: 0; background-color: #D7263D; background-image: none; color: #FFFFFF; }
   #bs-cover .cv-wrap { max-width: none; margin: 0; }
-  #bs-cover .cover.paperface { background-color: #F3EEE3; background-image: linear-gradient(90deg, rgba(110,80,40,.10), transparent 3%, transparent 97%, rgba(110,80,40,.10)), radial-gradient(circle 320px at 6% 0, rgba(150,105,45,.13), transparent), url(/assets/paper-fibre.png), url(/assets/paper-fibre.png), url(/assets/paper-grain.png); background-size: 100% 100%, 100% 100%, 512px 512px, 512px 512px, 512px 512px; background-repeat: no-repeat, no-repeat, repeat, repeat, repeat; background-position: 0 0, 0 0, 0 0, 173px 241px, 311px 97px; box-shadow: none; padding: calc(var(--u) * 1.4) clamp(14px, calc(var(--u) * 3.6), 64px) calc(var(--u) * 1.2); }
-  #bs-cover .cv-folio { border-bottom-color: #16130F; color: #16130F; }
+  #bs-cover .cover.paperface { background-color: #D7263D; background-image: url(/assets/paper-grain.png), radial-gradient(rgba(0,0,0,.10) 1px, transparent 1.5px), radial-gradient(130% 90% at 50% 40%, rgba(255,255,255,.08), transparent 55%, rgba(0,0,0,.22)); background-size: 512px 512px, 4px 4px, 100% 100%; background-position: 0 0; box-shadow: none; padding: calc(var(--u) * 1.4) clamp(14px, calc(var(--u) * 3.6), 64px) calc(var(--u) * 1.2); }
+  #bs-cover .cv-folio { border-bottom-color: rgba(255,255,255,.55); color: #FBF3E4; }
   #bs-cover .cv-folio > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  #bs-cover a.skip { background: #16130F; border-color: transparent; color: #F3EEE3; }
-  #bs-cover .cv-box { border-color: #16130F; color: #16130F; }
-  #bs-cover .cv-box-k { color: #A3201C; }
-  #bs-cover .cv-mast { color: #16130F; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 0 .9px rgba(22,19,15,.65); }
-  #bs-cover .cv-rule, #bs-cover .cv-rule div { border-top-color: #16130F; }
-  #bs-cover .cv-strip { color: #5B544B; }
-  #bs-cover .adface, #bs-cover .cover .adface { background: none; padding: 0; overflow: visible; position: static; color: #16130F; }
+  #bs-cover a.skip { background: #FBF3E4; border-color: transparent; color: #16130F; }
+  #bs-cover .cv-box { border-color: rgba(255,255,255,.6); color: #FBF3E4; }
+  #bs-cover .cv-box-k { color: #FFE98A; }
+  #bs-cover .cv-mast { color: #FFFFFF; text-shadow: 2px 2px 0 rgba(0,0,0,.2); }
+  #bs-cover .cv-rule, #bs-cover .cv-rule div { border-top-color: #FBF3E4; }
+  #bs-cover .cv-strip { color: rgba(255,255,255,.78); }
+  #bs-cover .adface, #bs-cover .cover .adface { background: none; padding: 0; overflow: visible; position: static; }
   #bs-cover .rise { border: 0; padding-top: calc(var(--u) * .4); padding-bottom: calc(var(--u) * .4); }
   #bs-cover .cv-foot { padding-right: calc(var(--u) * 8); }
-  #bs-cover .cv-kick { color: #A3201C; }
-  #bs-cover .cv-lead h1 { color: #16130F; text-shadow: 0 0 .6px rgba(22,19,15,.45); }
-  #bs-cover .cv-sale-t { color: #A3201C; text-shadow: none; }
-  #bs-cover .cv-sale-t svg path { fill: #A3201C; stroke: none; }
-  #bs-cover .cv-pill { background: #A3201C; color: #FBF3E4; box-shadow: 0 calc(var(--u) * .6) 0 #16130F; }
-  #bs-cover .cv-valid { background: #16130F; color: #E5FE40; }
-  #bs-cover .hint { background: #E5FE40; border-color: #16130F; box-shadow: 3px 3px 0 #16130F; -webkit-backdrop-filter: none; backdrop-filter: none; }
   @media (max-width: 1240px) { #bs-cover .cv-vol { display: none; } }
   @media (max-width: 980px) { #bs-cover .cv-count { display: none; } }
   /* Short screens: the signature and strip go first, so the headline stays big */
