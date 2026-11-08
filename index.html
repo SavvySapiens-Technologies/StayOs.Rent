@@ -374,6 +374,20 @@
   #bs-cover .hint svg path { stroke: #FFFE56; }
   @media (max-width: 1240px) { #bs-cover .cv-vol { display: none; } }
   @media (max-width: 980px) { #bs-cover .cv-count { display: none; } }
+  /* Two doors: one for each side of the lease */
+  #bs-cover .cv-doors { position: relative; z-index: 6; display: grid; grid-template-columns: 1fr 1fr; width: min(100%, calc(var(--u) * 92)); border-top: 1px solid #005410; border-bottom: 1px solid #005410; }
+  #bs-cover .cv-door { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * 1.4) calc(var(--u) * 2.4); text-align: center; }
+  #bs-cover .cv-door + .cv-door { border-left: 1px solid #005410; }
+  #bs-cover .cv-door h2 { margin: 0; font: 800 calc(var(--u) * 3)/1.08 'Libre Franklin', sans-serif; letter-spacing: -.015em; color: #005410; }
+  #bs-cover .cv-door p { margin: 0; flex: 1; font: 500 max(12px, calc(var(--u) * 1.7))/1.36 'Libre Franklin', sans-serif; text-wrap: balance; }
+  #bs-cover a.cv-go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 calc(var(--u) * 2.2); border-radius: 999px; background: #005410; color: #FFFE56; text-decoration: none; font: 800 max(11px, calc(var(--u) * 1.4))/1.1 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; box-shadow: 0 5px 0 rgba(0,84,16,.28); }
+  #bs-cover a.cv-go:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(0,84,16,.28); color: #FFFE56; }
+  #bs-cover a.cv-go svg { display: block; width: 16px; height: 16px; flex: none; }
+  #bs-cover a.cv-go svg path { stroke: #FFFE56; }
+  #bs-cover .curl { z-index: 7; }
+  @media (max-width: 560px) { #bs-cover .cv-kick { letter-spacing: .1em; white-space: nowrap; font-size: 10px; } #bs-cover .cv-door { padding: 10px 8px; } #bs-cover .cv-door h2 { font-size: max(15px, calc(var(--u) * 2.4)); } #bs-cover a.cv-go { padding: 0 10px; letter-spacing: .03em; font-size: 11px; gap: 5px; } #bs-cover a.cv-go svg { width: 13px; } }
+  @media (max-height: 700px) { #bs-cover .cv-valid { display: none; } }
+  @media (max-height: 620px) { #bs-cover .cv-door p, #bs-cover .cv-ps { display: none; } }
   /* Short screens: the signature and strip go first, so the headline stays big */
   @media (max-height: 680px) { #bs-cover .cv-sign, #bs-cover .cv-box { display: none; } }
   @media (max-height: 680px) and (max-width: 480px) { #bs-cover .cv-kick, #bs-cover .cv-valid, #bs-cover .cv-strip { display: none; } }
@@ -409,7 +423,7 @@
   el.className = 'desk an';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
-  el.setAttribute('aria-label', 'Today’s jacket: an advertisement. Open the paper to continue.');
+  el.setAttribute('aria-label', 'Welcome to StayOs: choose whether you’re looking for a home or have one to let.');
   el.innerHTML = `
 <div class="cv-wrap">
 <article class="cover paperface">
@@ -433,26 +447,33 @@
 <div class="cv-strip"><span>Advertisement</span><span>Jacket · Page 0</span></div>
 <section aria-labelledby="ad-h" class="adface">
 <div class="rise">
-<div class="cv-kick">An open letter · Bengaluru edition</div>
+<div class="cv-kick">An open letter · To both sides of the lease</div>
 <div class="cv-lead">
-<h1 id="ad-h">Dear renter,<br>this page has no fee for you to pay.</h1>
-<p>Rooms, flats and move-out leases across Bengaluru — on one map, with the real monthly total and the nearest hospital, booked straight with the lister. StayOs fees: ₹0. Not even a little.</p>
+<h1 id="ad-h">Dear renter, dear landlord,<br>this page has no fee for either of you.</h1>
+<p>One map for all of Bengaluru: rooms, flats and move-outs, each pinned on its building.</p>
 </div>
 <div class="cv-sale">
 <div class="cv-sale-t"><span>Fees</span><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z" fill="#FFE98A" stroke="rgba(0,0,0,.25)" stroke-width="1"></path></svg><span>Sale</span></div>
 <div class="cv-pill">FLAT 100% OFF</div>
 <div class="cv-valid"><span>✦ Valid</span><span>12 AM – 12 AM</span><span>·</span><span>Every single day</span><span>·</span><span>All of Bengaluru ✦</span></div>
 </div>
-<p class="cv-ps">P.S. If a home carries brokerage, that’s between you and the lister — agree on it before you pay. Our part stays free.</p>
-<div class="cv-sign">
-<div class="cv-sign-m"><img src="/assets/logo.svg?v=90" alt="" width="210" height="300"></div>
-<div class="cv-sign-s">homes on one map · free to use</div>
+<div class="cv-doors">
+<div class="cv-door">
+<h2>Looking for a home?</h2>
+<p>See the real monthly total and the nearest hospital, then book a visit straight with the lister.</p>
+<a class="cv-go" href="#top" data-go="renter">Find a home <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
-<div class="hint" aria-hidden="true">Tap anywhere to open the paper <svg viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div class="cv-door">
+<h2>Got a home to let?</h2>
+<p>Pin it for free, with photos and house rules. Your number stays hidden until you accept a visit.</p>
+<a class="cv-go" href="/signup?role=landlord" data-go="landlord">List your home <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<p class="cv-ps">P.S. If a home carries brokerage, that’s between the renter and the lister, so agree on it first. Our part stays free.</p>
 </div>
 <div class="curl" aria-hidden="true"></div>
 </section>
-<div class="cv-strip cv-foot"><span>Live in Bengaluru · more cities soon</span><span>Turn over for today’s paper →</span></div>
+<div class="cv-strip cv-foot"><span>Live in Bengaluru · more cities soon</span><span>Tap anywhere to open the paper →</span></div>
 <button type="button" class="turn-btn" aria-label="Open the paper — turn the page to today’s StayOs front page"></button>
 </article>
 </div>`;
@@ -484,25 +505,36 @@
     if (viaKey && mast) mast.focus({ preventScroll: true });
     else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
-  function close(animate) {
+  // Renters go on into the paper; landlords go on to listing a home (their overview once signed in)
+  function close(animate, landlord) {
     if (closed) return;
     closed = true;
+    var done = landlord ? function () {
+      var link = document.querySelector('[data-role-link="landlord"]');
+      location.href = link ? link.getAttribute('href') : '/signup?role=landlord';
+    } : finish;
     var reduce = false;
     try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!animate || reduce) return finish();
+    if (!animate || reduce) return done();
     var page = document.getElementById('top');
     if (page) page.inert = false;
     el.classList.add('turning');
-    setTimeout(finish, 1250);
+    setTimeout(done, 1250);
   }
   function onKey(e) {
     if (e.key === 'Escape') { e.preventDefault(); viaKey = true; close(false); }
-    else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === turnBtn ? skip : turnBtn).focus(); }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      var list = [].slice.call(el.querySelectorAll('.cv-go')).concat(skip, turnBtn), i = list.indexOf(document.activeElement);
+      list[(i + (e.shiftKey ? list.length - 1 : 1)) % list.length].focus();
+    }
   }
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') viaKey = true; });
   el.addEventListener('click', function (e) {
     if (e.target.closest('.skip')) { e.preventDefault(); close(false); return; }
-    close(true);
+    var go = e.target.closest('[data-go]');
+    if (go) e.preventDefault();
+    close(true, !!go && go.dataset.go === 'landlord');
   });
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('DOMContentLoaded', function () { var page = document.getElementById('top'); if (page && !closed) page.inert = true; });
