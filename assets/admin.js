@@ -7,7 +7,7 @@ Data.ready.then(async () => {
   const app = document.getElementById('app'), main = document.getElementById('main'), gate = document.getElementById('gate');
   const showGate = (a, b, text, cta = '') => {
     gate.hidden = false;
-    gate.innerHTML = `<h1 class="mh"><span class="a">${a}</span><span class="b">${b}</span></h1><p class="lead">${text}</p>${cta}`;
+    gate.innerHTML = `<a href="/" aria-label="StayOs home"><img class="ad-gate-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="99" height="142"></a><h1 class="mh"><span class="a">${a}</span><span class="b">${b}</span></h1><p class="lead">${text}</p>${cta}`;
     hydrateIcons(gate);
   };
   if (!sb) return showGate('Admin needs', 'the live site', 'The admin console runs on Supabase. Connect the project in assets/config.js.', '<a class="btn btn-primary" href="/dashboard">Back to the map</a>');

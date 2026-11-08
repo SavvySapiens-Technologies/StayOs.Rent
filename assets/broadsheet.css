@@ -215,3 +215,29 @@ a.bs-mast.bs-mast-arch img{display:inline-block;width:auto;height:var(--arch-h,c
 a.bs-mast.bs-mast-text{display:block;width:auto;height:auto;overflow:visible;text-indent:0;background:none;color:#16130F!important;text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)!important}
 /* The section menu stays on one row: links scroll sideways, the account button stays put */
 @media (max-width:1240px){.glassnav > div{flex-wrap:nowrap!important}.glassnav nav{flex:1 1 0;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.glassnav nav > a{flex:none;white-space:nowrap}.glassnav > div > div{flex:none}}
+
+/* The paper runs edge to edge on every screen, however wide: no empty desk either side */
+.sheet, .vw-sheet { box-sizing: border-box; width: 100%; max-width: none !important; margin: 0 !important; padding-left: clamp(16px, 3vw, 72px) !important; padding-right: clamp(16px, 3vw, 72px) !important; box-shadow: none !important; outline: 0 !important; }
+.pp .sheet, .pp .vw-sheet { margin: 0 !important; }
+.gl .glassnav, .gl header:has(nav) { margin-left: calc(-1 * clamp(16px, 3vw, 72px)); margin-right: calc(-1 * clamp(16px, 3vw, 72px)); padding-left: clamp(16px, 3vw, 72px) !important; padding-right: clamp(16px, 3vw, 72px) !important; }
+
+/* Short pages: the paper reaches the bottom of the screen and the footer sits on it */
+.fill-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.fill-page > footer { margin-top: auto !important; }
+.fill-page > :nth-last-child(2) { margin-bottom: 40px; }
+
+/* The twelve sketched neighbourhoods, for pages with room to spare */
+.hood-strip { border-top: 1px solid #16130F; margin-top: 36px; padding-top: 16px; }
+.hood-strip h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; line-height: 1.1; }
+.hood-strip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 44%), 1fr)); gap: 14px; margin-top: 16px; }
+.hood-strip-grid a { display: block; text-decoration: none; color: inherit; }
+.hood-strip-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #16130F; border-radius: 10px; background: #fff; }
+.hood-strip-grid span { display: block; margin-top: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.fill-page > .cs { margin-block: auto; }
+.an .fill-page > footer { animation: none !important; opacity: 1; }
+
+/* Phones: short page menus wrap to a second row rather than hide Log in or Sign up */
+@media (max-width: 480px) {
+  .sheet header nav, .vw-sheet header nav { flex-wrap: wrap !important; overflow: visible; row-gap: 4px; }
+  .sheet header nav > a, .vw-sheet header nav > a { padding-left: 8px !important; padding-right: 8px !important; }
+}

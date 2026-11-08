@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="stylesheet" href="assets/common.css?v=90">
 <link rel="stylesheet" href="assets/community.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=94">
+<link rel="stylesheet" href="assets/broadsheet.css?v=104">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=99"></script>
 <script src="assets/analytics.js?v=90"></script>
@@ -34,7 +34,7 @@
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   /* Broadsheet app shell: folio strip, compact masthead, an app bar, then the classifieds beside the map plate */
-  .app { --gut: clamp(14px, 2.2vw, 32px); display: grid; grid-template-columns: minmax(380px, 500px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); height: 100%; padding: 0 var(--gut); max-width: 1680px; margin: 0 auto; }
+  .app { --gut: clamp(14px, 2.2vw, 32px); display: grid; grid-template-columns: minmax(380px, clamp(380px, 28vw, 640px)) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); height: 100%; padding: 0 var(--gut); margin: 0; }
 
   /* Header */
   .top { grid-column: 1 / -1; position: relative; z-index: 1100; padding: 0; }

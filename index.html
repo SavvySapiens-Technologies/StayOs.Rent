@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="stylesheet" href="assets/community.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=94">
+<link rel="stylesheet" href="assets/broadsheet.css?v=104">
 <style>
   /* ---- Base: the newspaper sheet sits on common.css, so reset what it sets on body ---- */
   #top { font-size: 16px; line-height: normal; letter-spacing: normal; }
@@ -75,7 +75,7 @@
   .annc-x { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border: 0; background: none; font: 400 20px/1 'Libre Franklin', sans-serif; cursor: pointer; }
 
   /* Front page: lead photograph and the strip of homes under it */
-  #leadPlate img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  #leadPlate img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: min(62vh, 620px); object-fit: cover; }
   #leadPlate > a { display: block; }
   .lead-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
   .lead-strip:empty { display: none; }
@@ -157,6 +157,14 @@
 
 
   #filters button[hidden] { display: none !important; }
+  /* Front page rails: real homes and rents, as many as fit beside the lead story */
+  .rail-list { display: flex; flex-direction: column; margin-top: 8px; }
+  .rail-home { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dotted #16130F; text-decoration: none; }
+  .rail-home img, .rail-home i { display: block; width: 64px; height: 50px; object-fit: cover; background: rgba(22,19,15,.08); }
+  .rail-home b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .rail-home small { display: block; margin-top: 2px; font: 600 11px/1.3 'Libre Franklin', sans-serif; color: #5B544B; }
+  .rail-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dotted #16130F; font-size: 15.5px; text-decoration: none; }
+  .rail-row span:last-child { font: 700 12px/1.6 'Libre Franklin', sans-serif; white-space: nowrap; }
   /* Section links land with the heading clear of the sticky menu */
   #top .sec { scroll-margin-top: 84px; }
   @media (max-width: 760px) { #top .sec { scroll-margin-top: 12px; } }
@@ -616,12 +624,13 @@
 <p style="margin: 0; font-size: 16px; line-height: 1.45; padding-bottom: 14px; border-bottom: 1px solid rgba(22,19,15,.25)"><strong>The real monthly total.</strong> Rent plus charges, added up. No “maintenance extra, sir” at the door.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.45"><strong>Nearest hospital, by road.</strong> On every listing, before you ever visit.</p>
 </div>
+<div style="border-top: 1px solid #16130F; padding-top: 12px"><span class="k">Just listed</span><div id="railNew" class="rail-list"></div></div>
 </aside>
 
 <!-- lead story -->
 <article style="flex: 3 1 520px; min-width: 0; padding: 0 28px 24px; border-left: 1px solid #16130F; border-right: 1px solid #16130F; box-sizing: border-box">
 <span class="k acc">Front Page · Renting in Bengaluru</span>
-<h1 style="margin: 10px 0 0; font-family: 'Newsreader', serif; font-weight: 600; font-size: clamp(44px, 6.2vw, 88px); line-height: .98; letter-spacing: -.02em">Your next home is <span class="hl fl-it">someone’s move-out.</span></h1>
+<h1 style="margin: 10px 0 0; font-family: 'Newsreader', serif; font-weight: 600; font-size: clamp(44px, 5.4vw, 124px); line-height: .98; letter-spacing: -.02em">Your next home is <span class="hl fl-it">someone’s move-out.</span></h1>
 <p style="margin: 18px 0 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: #3A342D">Rooms, flats and leases from tenants leaving early — on one map, with the real monthly total, the house rules and the nearest hospital. No StayOs fees. No “sir, final price”.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase">
 <span>By the StayOs Desk</span>
@@ -662,7 +671,7 @@
 <div class="lead-strip" id="heroTiles" aria-label="A few homes on StayOs"></div>
 </figure>
 
-<div style="columns: 2 240px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); margin-top: 22px; font-size: 17.5px; line-height: 1.55; text-align: justify; hyphens: auto">
+<div style="columns: 3 260px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); margin-top: 22px; font-size: 17.5px; line-height: 1.55; text-align: justify; hyphens: auto">
 <p class="dropcap" style="margin: 0 0 12px">Every month, somewhere in this city, a tenant packs up before the lease runs out — and a broker starts calling it a “hot property”. We skip that bit. StayOs puts move-out leases on the same map as rooms and flats listed by the people letting them, and you talk to the lister directly.</p>
 <p style="margin: 0 0 12px">Every listing shows what you’ll actually pay each month — rent plus charges, not rent plus surprises — the house rules, and how far the nearest hospital is by road. Like it? Book a visit. That’s the whole process.</p>
 <p style="margin: 0">StayOs never charges a fee. Searching, messaging and listing are free for renters and listers. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay. Every pin marks the actual building.</p>
@@ -698,6 +707,7 @@
 <span class="k">Weather for house-hunters</span>
 <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Listings nobody renews for <strong><span data-expire>30</span> days</strong> vanish. Forecast: zero ghost flats.</p>
 </div>
+<div style="border-top: 1px solid #16130F; padding-top: 12px"><span class="k">Typical rents by area</span><div id="railRents" class="rail-list"></div></div>
 </aside>
 </section>
 
@@ -1259,6 +1269,33 @@ Data.ready.then(() => {
     document.getElementById('heroTiles').innerHTML = more.map(l => `<a href="/home?id=${encodeURIComponent(l.id)}" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month"><div class="ph"><img src="${esc(bestShot(l))}" alt="" loading="lazy" decoding="async"></div><span><span>${esc(l.area)}</span><b>${fmtRentShort(l.rent)}/mo</b></span></a>`).join('');
   })();
 
+  // ---- Front page rails: real homes and rents, as many as fit beside the lead story, so no column runs out early ----
+  const fillRails = () => {
+    const article = document.querySelector('.sheet > section > article');
+    const railNew = document.getElementById('railNew'), railRents = document.getElementById('railRents');
+    if (!article || !railNew) return;
+    const beside = innerWidth > 1100;
+    const fresh = LISTINGS.filter(l => Data.isLive(l) && l.photos?.length).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+    const byArea = {};
+    LISTINGS.filter(l => Data.isLive(l) && l.area).forEach(l => { (byArea[l.area] ||= []).push(monthlyTotal(l)); });
+    const areas = Object.entries(byArea).filter(([, r]) => r.length >= 3).sort((a, b) => b[1].length - a[1].length).map(([name, r]) => { r.sort((x, y) => x - y); return { name, mid: r[r.length >> 1], n: r.length }; });
+    const fill = (box, items, html, cap) => {
+      box.innerHTML = '';
+      const aside = box.closest('aside');
+      for (let i = 0; i < Math.min(items.length, cap); i++) {
+        box.insertAdjacentHTML('beforeend', html(items[i]));
+        if (beside && box.lastElementChild.getBoundingClientRect().bottom > article.lastElementChild.getBoundingClientRect().bottom) { box.lastElementChild.remove(); break; }
+        if (!beside && i >= 3) break;
+      }
+    };
+    fill(railNew, fresh, l => `<a class="rail-home" href="/home?id=${encodeURIComponent(l.id)}"><img src="${esc(bestShot(l))}" alt="" loading="lazy" decoding="async" width="64" height="50"><span><b>${esc(l.title)}</b><small>${fmtRent(monthlyTotal(l))} a month</small></span></a>`, 40);
+    fill(railRents, areas, o => `<a class="rail-row" href="/dashboard?q=${encodeURIComponent(o.name)}"><span>${esc(o.name)}</span><span>${fmtRentShort(o.mid)}</span></a>`, 40);
+  };
+  fillRails();
+  addEventListener('load', fillRails);
+  let railTimer = 0;
+  addEventListener('resize', () => { clearTimeout(railTimer); railTimer = setTimeout(fillRails, 200); });
+
   // ---- Search: the same dashboard search as before ----
   document.getElementById('heroSearch').addEventListener('submit', e => {
     Analytics.track('hero_search');
@@ -1709,6 +1746,7 @@ Data.ready.then(() => {
     countHoods();
     refreshMap();
     fillHoodStats();
+    fillRails();
   }).catch(() => {});
   // The homes above a linked section have just loaded and pushed it down: land on it again
   if (location.hash && !document.documentElement.classList.contains('cover-on')) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
