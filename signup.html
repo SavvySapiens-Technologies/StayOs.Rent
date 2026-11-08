@@ -32,7 +32,8 @@
   Auth.ready.then(u => { if (!u.guest && !u.demo) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || Auth.homeFor(u)); });
 </script>
 <style>
-  .choice { grid-template-columns: repeat(3, 1fr); }
+  .choice { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+  .choice label[hidden] { display: none; }
   @media (max-width: 440px) { .choice { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -42,16 +43,17 @@
     <div class="auth-top"><a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a></div>
 
     <div class="auth-box">
-      <h1 class="mh"><span class="a">Find your room,</span><span class="b">or fill one</span></h1>
-      <p class="lead">Free for renters, landlords and anyone moving out. Pick what brings you here, then continue with Google.</p>
+      <h1 class="mh" id="head"><span class="a">Find your room,</span><span class="b">or fill one</span></h1>
+      <p class="lead" id="lead">Free for renters, landlords and anyone moving out. Pick what brings you here, then continue with Google.</p>
 
       <form class="auth-form" id="form" novalidate>
         <div class="field">
           <span class="field-label">I'm here to</span>
           <div class="choice">
-            <label><input type="radio" name="role" value="seeker" checked><strong>Find a place</strong><small>Room or flat</small></label>
-            <label><input type="radio" name="role" value="landlord"><strong>Rent mine out</strong><small>I'm the owner</small></label>
-            <label><input type="radio" name="role" value="tenant"><strong>Move out</strong><small>Find a replacement</small></label>
+            <label data-side="search"><input type="radio" name="role" value="seeker" checked><strong>Find a place</strong><small>Room or flat</small></label>
+            <label data-side="list"><input type="radio" name="role" value="landlord"><strong>Rent my own property</strong><small>I'm the owner</small></label>
+            <label data-side="list"><input type="radio" name="role" value="tenant"><strong>Find a replacement</strong><small>I'm moving out</small></label>
+            <label data-side="list"><input type="radio" name="role" value="tolet"><strong>Pin a To-Let board</strong><small>Spotted one nearby</small></label>
           </div>
         </div>
         <div class="field">
@@ -74,8 +76,8 @@
 
   <aside class="auth-art" aria-hidden="true">
     <div>
-      <h2 class="mh on-dark"><span class="a">Moving out?</span><span class="b">Drop a pin, pass it on</span></h2>
-      <p class="lead">Pin your room or flat on the map. Renters searching nearby find it first, and you skip the broker.</p>
+      <h2 class="mh on-dark" id="artHead"><span class="a">Moving out?</span><span class="b">Drop a pin, pass it on</span></h2>
+      <p class="lead" id="artLead">Pin your room or flat on the map. Renters searching nearby find it first and message you on StayOs.</p>
     </div>
     <div class="art-card">
       <svg viewBox="0 0 440 280" fill="none">
@@ -108,17 +110,47 @@
 
   const form = document.getElementById('form');
   const err = document.getElementById('err');
+  // Coming from "I'm looking for a home" shows only that option; from "I have a home to let",
+  // the three ways to list. With no role in the link, every option shows.
   const role = params.get('role');
-  if (['seeker', 'landlord', 'tenant'].includes(role)) form.elements.role.value = role;
+  const side = role === 'seeker' ? 'search' : ['landlord', 'tenant', 'tolet'].includes(role) ? 'list' : '';
+  const labels = [...form.querySelectorAll('.choice label')];
+  if (side) labels.forEach(l => { l.hidden = l.dataset.side !== side; });
+  const shown = labels.filter(l => !l.hidden);
+  form.querySelector('.choice').style.setProperty('--n', shown.length >= 4 ? 2 : shown.length);
+  form.elements.role.value = shown.some(l => l.querySelector('input').value === role) ? role : shown[0].querySelector('input').value;
+
+  // Headline and side panel follow the choice
+  const COPY = {
+    seeker: { a: 'Find your room,', b: 'see it on the map first', lead: 'Free for renters. Pick a city, then continue with Google to save homes, book visits and get alerts.',
+      artA: 'Looking for a home?', artB: 'Every home, pinned where it is', artLead: 'See the monthly total, the house rules and the nearest hospital before you visit, then book a slot that suits you.' },
+    landlord: { a: 'Fill your place,', b: 'free on StayOs', lead: 'List a room or flat for free. Continue with Google and you’ll pin it on the map straight away.',
+      artA: 'Got a place to let?', artB: 'Pin it, fill it', artLead: 'Pin your room or flat on the map. Renters searching nearby find it first and message you on StayOs.' },
+    tenant: { a: 'Moving out early?', b: 'hand your lease over', lead: 'Find someone to take over your lease, with your landlord’s okay. Continue with Google to list it.',
+      artA: 'Moving out?', artB: 'Drop a pin, pass it on', artLead: 'Pin your room or flat on the map. Renters searching nearby find it first and message you on StayOs.' },
+    tolet: { a: 'Spotted a To-Let?', b: 'pin it for everyone', lead: 'Snap a board on the street and it goes on the map where you’re standing. Continue with Google to post it.',
+      artA: 'Seen a board?', artB: 'Snap it, pin it', artLead: 'Your photo goes on the map at the spot you took it, so anyone looking nearby can walk straight to it.' },
+  };
+  const paint = () => {
+    const c = COPY[form.elements.role.value] || COPY.seeker;
+    if (!side) return; // the general page keeps its general headline
+    document.getElementById('head').innerHTML = `<span class="a">${c.a}</span><span class="b">${c.b}</span>`;
+    document.getElementById('lead').textContent = c.lead;
+    document.getElementById('artHead').innerHTML = `<span class="a">${c.artA}</span><span class="b">${c.artB}</span>`;
+    document.getElementById('artLead').textContent = c.artLead;
+  };
+  form.addEventListener('change', e => { if (e.target.name === 'role') paint(); });
+  paint();
 
   const google = document.getElementById('google');
   if (!Auth.configured) { google.disabled = true; document.getElementById('demoNote').hidden = false; }
   // Google's own button (the sign-in shows stayos.rent); the role picked above is read when
   // the person chooses their Google account. The plain button is the fallback.
-  const destFor = r => next || (r === 'seeker' ? '/tenant' : `/dashboard?new=1&as=${r}`);
+  const destFor = r => next || (r === 'seeker' ? '/tenant' : r === 'tolet' ? '/tenant?tolet=1' : `/dashboard?new=1&as=${r}`);
+  const profileRole = r => (r === 'tolet' ? 'seeker' : r);
   Auth.mountGoogleButton(document.getElementById('gbtn'), {
     destination: () => destFor(form.elements.role.value),
-    profile: () => ({ role: form.elements.role.value, city: form.elements.city.value }),
+    profile: () => ({ role: profileRole(form.elements.role.value), city: form.elements.city.value }),
     onStart: () => { err.hidden = true; document.getElementById('gbtn').classList.add('busy'); },
     onError: ex => { document.getElementById('gbtn').classList.remove('busy'); err.textContent = ex.message || 'Couldn’t sign you in. Try again.'; err.hidden = false; },
   }).catch(() => { document.getElementById('gbtn').hidden = true; google.hidden = false; });
@@ -128,8 +160,8 @@
     google.disabled = true;
     err.hidden = true;
     // Listers land straight in the pin-your-place flow once Google sends them back
-    const dest = next || (f.role.value === 'seeker' ? '/tenant' : `/dashboard?new=1&as=${f.role.value}`);
-    try { await Auth.signInWithGoogle(dest, { role: f.role.value, city: f.city.value }); }
+    const dest = destFor(f.role.value);
+    try { await Auth.signInWithGoogle(dest, { role: profileRole(f.role.value), city: f.city.value }); }
     catch (ex) { err.textContent = ex.message || 'Couldn’t reach Google. Try again.'; err.hidden = false; google.disabled = false; }
   });
 </script>

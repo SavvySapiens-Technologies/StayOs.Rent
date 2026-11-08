@@ -138,6 +138,21 @@
 
   render();
   Analytics.track('overview_view', { view: 'tenant' });
+  // Signed up to pin a To-Let board: bring the post button into view and make it obvious
+  // (phones only open the camera from a tap, so it can't open by itself)
+  if (qs.get('tolet')) {
+    history.replaceState(null, '', '/tenant');
+    const wait = setInterval(() => {
+      const b = document.querySelector('#community [data-cm="tolet"]');
+      if (!b) return;
+      clearInterval(wait);
+      b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      b.classList.add('cm-pulse');
+      b.focus({ preventScroll: true });
+      showToast('Tap “Post it” to open your camera and pin the board.', 'info');
+    }, 200);
+    setTimeout(() => clearInterval(wait), 10000);
+  }
   // Realtime changes (a visit accepted, a new message) redraw the page
   let t;
   window.addEventListener('stayos:data', () => { clearTimeout(t); t = setTimeout(render, 250); });
