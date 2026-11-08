@@ -9,12 +9,12 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://stayos.rent/dashboard.html">
+<link rel="canonical" href="https://stayos.rent/dashboard">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Explore homes on the map — StayOs">
 <meta property="og:description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Free to use.">
-<meta property="og:url" content="https://stayos.rent/dashboard.html">
+<meta property="og:url" content="https://stayos.rent/dashboard">
 <meta property="og:image" content="https://stayos.rent/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="StayOs: your next home is someone’s move-out. Bengaluru, free to use.">
@@ -855,7 +855,7 @@
 <body>
 <div class="app">
   <header class="top">
-    <a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
+    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
     <div class="modesw" id="modeSwitch" role="tablist" aria-label="What do you want to do?">
       <button type="button" role="tab" data-mode="search" aria-selected="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search properties</span><i class="msw-dot" hidden></i></button>
       <button type="button" role="tab" data-mode="list" aria-selected="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg><span>List property</span><i class="msw-dot" hidden></i></button>
@@ -883,12 +883,12 @@
           <strong id="uName"></strong>
           <div class="muted" id="uEmail"></div>
           <hr>
-          <a href="tenant.html" id="overviewLink" data-icon="columns" hidden>My overview</a>
-          <a href="admin.html" id="adminLink" data-icon="shield" hidden>Admin console</a>
+          <a href="/tenant" id="overviewLink" data-icon="columns" hidden>My overview</a>
+          <a href="/admin" id="adminLink" data-icon="shield" hidden>Admin console</a>
           <button data-goto="messages" data-icon="message">Messages</button>
           <button data-goto="mine" data-icon="key">My listings</button>
           <button id="openAccount" data-icon="user">Your account</button>
-          <a href="index.html" data-icon="home">Back to homepage</a>
+          <a href="/" data-icon="home">Back to homepage</a>
           <button id="login" data-icon="key" hidden>Sign in with Google</button>
           <button id="logout" data-icon="logout">Log out</button>
         </div>
@@ -1467,7 +1467,7 @@
     avatarBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menuPop.classList.contains('open')); });
     document.addEventListener('click', e => { if (!menuPop.contains(e.target)) setMenu(false); });
     menuPop.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { setMenu(false); setView(g.dataset.goto); } });
-    $('logout').addEventListener('click', async () => { await Auth.logout(); location.href = 'index.html'; });
+    $('logout').addEventListener('click', async () => { await Auth.logout(); location.href = '/'; });
     $('login').addEventListener('click', () => Auth.promptSignIn());
     // Signed-out visitors get a sign-in button; the demo build has no session to end
     $('logout').hidden = !!(user.guest || user.demo);
@@ -1484,7 +1484,7 @@
       $('notifDot').textContent = n > 9 ? '9+' : n;
       notifBtn.setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications');
       $('notifList').innerHTML = list.length
-        ? list.map(x => `<a href="${esc(/^(dashboard|home)\.html/.test(x.link || '') ? x.link : 'dashboard.html')}" class="${x.read ? '' : 'new'}"><b>${esc(x.title)}</b>${x.body ? `<span>${esc(x.body)}</span>` : ''}<time>${fmtAgo(x.at, '').trim()}</time></a>`).join('')
+        ? list.map(x => `<a href="${esc(/^(dashboard|home)\.html/.test(x.link || '') ? x.link : '/dashboard')}" class="${x.read ? '' : 'new'}"><b>${esc(x.title)}</b>${x.body ? `<span>${esc(x.body)}</span>` : ''}<time>${fmtAgo(x.at, '').trim()}</time></a>`).join('')
         : '<p class="notif-empty">Nothing yet. Visit requests, messages and homes matching your alerts show up here.</p>';
     }
     notifBtn.addEventListener('click', e => {
@@ -1557,7 +1557,7 @@
     $('deleteAccount').addEventListener('click', async () => {
       closeAccount();
       if (!await ask('Your listings and photos, visits, messages, reviews and alerts go with it. This can’t be undone.', { a: 'Delete your', b: 'account?', yes: 'Delete everything', no: 'Keep my account' })) return;
-      try { await Auth.deleteAccount(); location.href = 'index.html'; }
+      try { await Auth.deleteAccount(); location.href = '/'; }
       catch (ex) { showToast('Couldn’t delete your account. ' + (ex.message || 'Try again.'), 'error'); }
     });
 
@@ -3755,7 +3755,7 @@
     $('closeDetail').addEventListener('click', () => closeDetail());
     $('shareListing').addEventListener('click', () => {
       // Its own page: shows a proper preview in WhatsApp and can be found by search engines
-      const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'home.html?id=' + encodeURIComponent(detailId);
+      const url = location.origin + '/home?id=' + encodeURIComponent(detailId);
       copyText(url)
         .then(() => { showToast('Link copied. Anyone with it can open this home.', 'info'); Analytics.track('home_shared'); })
         .catch(() => showToast('Couldn’t copy the link. Copy it from the address bar instead.', 'warning'));

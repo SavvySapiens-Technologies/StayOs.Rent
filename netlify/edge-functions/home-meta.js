@@ -1,5 +1,5 @@
 // Share previews for home pages. WhatsApp, Google and social sites read a page's meta tags
-// without running its JavaScript, so this fills in home.html's title, description and
+// without running its JavaScript, so this fills in /home's title, description and
 // photo from the listing before the page is sent. The Supabase URL and publishable key come
 // from assets/config.js (or Netlify env vars); without them the page goes out unchanged.
 
@@ -65,4 +65,4 @@ export default async (request, context) => {
   return new Response(html, { status: page.status, headers });
 };
 
-export const config = { path: '/home.html' };
+export const config = { path: '/home' };

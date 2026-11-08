@@ -21,7 +21,7 @@ Data.ready.then(() => {
 
   const list = document.getElementById('arList');
   list.innerHTML = homes.length
-    ? homes.slice(0, 12).map(l => `<a class="ar-card" href="../home.html?id=${encodeURIComponent(l.id)}">
+    ? homes.slice(0, 12).map(l => `<a class="ar-card" href="/home?id=${encodeURIComponent(l.id)}">
         <div class="ph">${listingArt(l)}</div>
         <div class="b">
           <div class="meta">${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified owner</span>' : ''}</div>
@@ -30,7 +30,7 @@ Data.ready.then(() => {
           <div class="r">${icon('calendar')}<span>${esc(fmtAvail(l.from))}</span></div>
           <div><span class="price">${fmtRent(l.rent)}</span> <span class="unit">/ month</span></div>
         </div></a>`).join('')
-    : `<p class="ar-empty">No homes are listed in ${esc(name)} yet. <a href="../dashboard.html?mode=search&amp;view=saved&amp;stab=alerts">Set an alert</a> and StayOs tells you when one goes live, or <a href="../dashboard.html?mode=list&amp;new=1">list yours</a>.</p>`;
+    : `<p class="ar-empty">No homes are listed in ${esc(name)} yet. <a href="/dashboard?mode=search&amp;view=saved&amp;stab=alerts">Set an alert</a> and StayOs tells you when one goes live, or <a href="/dashboard?mode=list&amp;new=1">list yours</a>.</p>`;
   hydrateIcons(list);
   Analytics.track('area_view', { area: name });
 });

@@ -1,6 +1,6 @@
 """Builds llms-full.txt: the long guide for AI systems, from the site's own text.
 
-FAQ answers come from index.html and neighbourhood descriptions from tools/build_areas.py,
+FAQ answers come from / and neighbourhood descriptions from tools/build_areas.py,
 so the guide says exactly what visitors read. Run from the repo root after editing either:
     python3 tools/build_llms_full.py
 """
@@ -10,7 +10,7 @@ sys.path.insert(0, 'tools')
 from build_areas import AREAS, SITE, faq  # noqa: E402
 
 text = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
-index = open('index.html').read()
+index = open('/').read()
 faqs = [(text(q), text(a)) for q, a in re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', index, re.S)]
 
 out = [f'''# StayOs — full guide
@@ -90,11 +90,11 @@ out.append(f'''
 ## Pages
 
 - Home: {SITE}/
-- Map of every home: {SITE}/dashboard.html
+- Map of every home: {SITE}/dashboard
 - Neighbourhoods: {SITE}/rent/
-- One home: {SITE}/home.html?id=<listing id> (linked from the map and neighbourhood pages)
-- Sign up: {SITE}/signup.html
-- Privacy and terms: {SITE}/legal.html
+- One home: {SITE}/home?id=<listing id> (linked from the map and neighbourhood pages)
+- Sign up: {SITE}/signup
+- Privacy and terms: {SITE}/legal
 - Sitemap: {SITE}/sitemap.xml
 ''')
 open('llms-full.txt', 'w').write(''.join(out))

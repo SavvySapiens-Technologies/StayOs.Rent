@@ -10,7 +10,7 @@
 
   function actions(l, st) {
     const b = (act, label, cls = '') => `<button type="button" class="btn btn-sm ${cls}" data-act="${act}" data-id="${esc(l.id)}">${label}</button>`;
-    const edit = `<a class="btn btn-sm" href="dashboard.html?mode=list&view=mine&edit=${encodeURIComponent(l.id)}">Edit</a>`;
+    const edit = `<a class="btn btn-sm" href="/dashboard?mode=list&view=mine&edit=${encodeURIComponent(l.id)}">Edit</a>`;
     if (st === 'live') return b('paused', 'Pause') + b('rented', 'Mark rented', 'btn-dark') + edit;
     if (st === 'paused') return b('live', 'Resume', 'btn-primary') + edit;
     if (st === 'expired') return b('live', 'Renew', 'btn-primary') + edit;
@@ -31,13 +31,13 @@
       const vs = Data.visitsFor(l.id).length, ts = threads.filter(t => t.listingId === l.id).length;
       const sub = st === 'live' ? `${Data.expiresIn(l)} day${Data.expiresIn(l) === 1 ? '' : 's'} left` : st === 'removed' && l.removedReason ? `Removed: ${esc(l.removedReason)}` : '';
       return `<div class="vw-row">
-        <a class="vw-ph" href="home.html?id=${encodeURIComponent(l.id)}" aria-label="View ${esc(l.title)}">${listingArt(l)}</a>
+        <a class="vw-ph" href="/home?id=${encodeURIComponent(l.id)}" aria-label="View ${esc(l.title)}">${listingArt(l)}</a>
         <span><b>${esc(l.title)}</b><small>${fmtRent(l.rent)}/month · ${esc(l.area)} · ${vs} visit${vs === 1 ? '' : 's'} · ${ts} chat${ts === 1 ? '' : 's'}</small>
           <small><span class="vw-st ${st}">${ST_LABEL[st] || st}</span>${sub ? ` ${sub}` : ''}${l.moveOut ? ` · Move-out` : ''}</small></span>
         <span class="acts">${actions(l, st)}</span></div>`;
     }).join('');
     const left = list.length - Math.min(homesShown, list.length);
-    box.innerHTML = (rows || `<p class="vw-empty">${q ? 'None of your homes match that.' : 'You haven’t listed a home yet. <a href="dashboard.html?mode=list&new=1">List one</a>'}</p>`)
+    box.innerHTML = (rows || `<p class="vw-empty">${q ? 'None of your homes match that.' : 'You haven’t listed a home yet. <a href="/dashboard?mode=list&new=1">List one</a>'}</p>`)
       + (left > 0 ? `<div class="vw-more"><button type="button" class="btn btn-sm" data-homes-more>Show ${Math.min(HOMES_STEP, left)} more <small>· ${left} left</small></button></div>` : '');
     hydrateIcons(box);
   }
@@ -68,7 +68,7 @@
         <section class="vw-hero"><div>
           <h1 class="mh"><span class="a">${esc(Views.hello('Welcome', user.name))}</span><span class="b">let’s list your home</span></h1>
           <p class="lead">Pin it on the map, add photos room by room and set your visiting hours. Renters message you directly, and nobody pays brokerage.</p>
-          <p style="margin-top:20px"><a class="btn btn-pink" href="dashboard.html?mode=list&new=1" data-icon="plus">List a property</a></p>
+          <p style="margin-top:20px"><a class="btn btn-pink" href="/dashboard?mode=list&new=1" data-icon="plus">List a property</a></p>
         </div></section>
         <section class="vw-tiles">
           <div class="vw-tile"><small>Step 1</small><b>Pin</b><span>Drop the pin on your building so renters see the real commute.</span></div>
@@ -86,20 +86,20 @@
           <h1 class="mh"><span class="a">${esc(Views.hello('Hi', user.name))}</span><span class="b">here’s how your homes are doing</span></h1>
           <p class="lead">${live.length} of ${mine.length} home${mine.length === 1 ? ' is' : 's are'} live on the map.${requests.length ? ` ${requests.length} visit request${requests.length === 1 ? ' needs' : 's need'} an answer.` : ''}</p>
         </div>
-        <a class="btn btn-pink" href="dashboard.html?mode=list&new=1" data-icon="plus">List a property</a>
+        <a class="btn btn-pink" href="/dashboard?mode=list&new=1" data-icon="plus">List a property</a>
       </section>
 
       <section class="vw-tiles" aria-label="At a glance">
-        <a class="vw-tile" href="dashboard.html?mode=list&view=mine"><small>Live homes</small><b>${live.length}</b><span>${mine.length - live.length ? `${mine.length - live.length} not in search` : 'All in search'}</span></a>
+        <a class="vw-tile" href="/dashboard?mode=list&view=mine"><small>Live homes</small><b>${live.length}</b><span>${mine.length - live.length ? `${mine.length - live.length} not in search` : 'All in search'}</span></a>
         <a class="vw-tile${requests.length ? ' hot' : ''}" style="--tc:var(--neon-yellow)" href="#requests"><small>Visit requests</small><b>${requests.length}</b><span>${booked.length} visit${booked.length === 1 ? '' : 's'} booked</span></a>
-        <a class="vw-tile${unread ? ' hot' : ''}" style="--tc:var(--neon-pink)" href="dashboard.html?mode=list&view=messages"><small>Unread messages</small><b>${unread}</b><span>${threads.length} renter${threads.length === 1 ? '' : 's'} in touch</span></a>
+        <a class="vw-tile${unread ? ' hot' : ''}" style="--tc:var(--neon-pink)" href="/dashboard?mode=list&view=messages"><small>Unread messages</small><b>${unread}</b><span>${threads.length} renter${threads.length === 1 ? '' : 's'} in touch</span></a>
         <a class="vw-tile${expiring.length ? ' hot' : ''}" style="--tc:var(--neon-orange)" href="#homes"><small>Expiring this week</small><b>${expiring.length}</b><span>Live homes expire after ${Data.EXPIRE_DAYS} days</span></a>
       </section>
 
       <div class="vw-cols">
         <div>
           <section class="vw-sec" id="requests">
-            <div class="vw-sec-h"><h2>Visit <em>requests</em></h2><a class="text-link" href="dashboard.html?mode=list&view=visits">All visits →</a></div>
+            <div class="vw-sec-h"><h2>Visit <em>requests</em></h2><a class="text-link" href="/dashboard?mode=list&view=visits">All visits →</a></div>
             <div class="vw-panel">${requests.length ? requests.map(v => `
               <div class="vw-row">${Views.dayTile(v.start)}
                 <span><b>${esc(v.visitorName || 'A renter')}</b><small>${esc(Views.when(v.start))} · ${v.mins} min · ${esc(v.listingTitle || '')}</small>${v.note ? `<small>“${esc(v.note)}”</small>` : ''}</span>
@@ -110,12 +110,12 @@
           ${booked.length ? `<section class="vw-sec">
             <div class="vw-sec-h"><h2>Booked <em>visits</em></h2></div>
             <div class="vw-panel">${booked.slice(0, 6).map(v => `
-              <a class="vw-row" href="dashboard.html?mode=list&view=visits">${Views.dayTile(v.start)}
+              <a class="vw-row" href="/dashboard?mode=list&view=visits">${Views.dayTile(v.start)}
                 <span><b>${esc(v.visitorName || 'A renter')}</b><small>${esc(Views.when(v.start))} · ${esc(v.listingTitle || '')}</small></span><span class="vw-st accepted">Confirmed</span></a>`).join('')}</div>
           </section>` : ''}
 
           <section class="vw-sec" id="homes">
-            <div class="vw-sec-h"><h2>Your <em>homes</em></h2><a class="text-link" href="dashboard.html?mode=list&view=mine">On the map →</a></div>
+            <div class="vw-sec-h"><h2>Your <em>homes</em></h2><a class="text-link" href="/dashboard?mode=list&view=mine">On the map →</a></div>
             <div class="vw-panel">${mine.length > HOMES_FIRST ? `<label class="input vw-find" data-icon="search"><input id="homesQ" type="search" placeholder="Find one of your ${mine.length} homes by title, area or society" value="${esc(homesQ)}" aria-label="Find a home"></label>` : ''}<div id="homesList"></div></div>
           </section>
 
@@ -128,7 +128,7 @@
                 <span><b>${esc(l.title)}</b><small>${status ? (CONSENT[status] || status) : 'You haven’t asked your landlord yet'}${c?.name ? ` · ${esc(c.name)}` : ''}</small></span>
                 <span class="acts">${status ? `<span class="vw-st ${status}">${status === 'approved' ? 'Approved' : status === 'declined' ? 'Declined' : 'Pending'}</span>` : ''}
                   ${link && status !== 'approved' ? `<button type="button" class="btn btn-sm" data-copy="${esc(link)}">Copy link</button>` : ''}
-                  ${!c ? `<a class="btn btn-sm btn-primary" href="dashboard.html?mode=list&view=mine&edit=${encodeURIComponent(l.id)}">Ask now</a>` : ''}</span></div>`;
+                  ${!c ? `<a class="btn btn-sm btn-primary" href="/dashboard?mode=list&view=mine&edit=${encodeURIComponent(l.id)}">Ask now</a>` : ''}</span></div>`;
             }).join('')}</div>
           </section>` : ''}
 
@@ -137,9 +137,9 @@
 
         <aside>
           <section class="vw-sec">
-            <div class="vw-sec-h"><h2>Messages</h2><a class="text-link" href="dashboard.html?mode=list&view=messages">Inbox →</a></div>
+            <div class="vw-sec-h"><h2>Messages</h2><a class="text-link" href="/dashboard?mode=list&view=messages">Inbox →</a></div>
             <div class="vw-panel">${threads.length ? threads.slice(0, 6).map(t => { const last = t.messages[t.messages.length - 1]; const u = Data.isUnread(t, user.key); return `
-              <a class="vw-row" href="dashboard.html?mode=list&view=messages&thread=${encodeURIComponent(t.id)}"><span class="vw-ph">${byId.get(t.listingId) ? listingArt(byId.get(t.listingId)) : ''}</span>
+              <a class="vw-row" href="/dashboard?mode=list&view=messages&thread=${encodeURIComponent(t.id)}"><span class="vw-ph">${byId.get(t.listingId) ? listingArt(byId.get(t.listingId)) : ''}</span>
                 <span><b>${esc(t.renterName || 'A renter')}</b><small>${esc(t.listingTitle || '')} · ${last.from === user.key ? 'You: ' : ''}${esc(String(last.text || '').slice(0, 60))}</small></span>
                 ${u ? '<span class="vw-dot" aria-label="Unread"></span>' : ''}</a>`; }).join('')
               : empty('When renters message you about a home, the conversation shows up here.')}</div>
@@ -153,7 +153,7 @@
               [!!user.phoneVerified, 'Verify your phone.', 'Shared with renters only after you accept their visit.'],
               [!!user.verified, 'Get the verified badge.', 'The StayOs team checks owners and marks them verified.'],
             ].map(([done, b, s]) => `<li class="${done ? 'done' : ''}"><span data-icon="${done ? 'check' : 'shield'}"></span><span><b>${b}</b> ${s}</span></li>`).join('')}</ul>
-            ${user.phoneVerified ? '' : '<p style="margin-top:10px"><a class="text-link" href="dashboard.html?mode=list&account=1">Open your account →</a></p>'}
+            ${user.phoneVerified ? '' : '<p style="margin-top:10px"><a class="text-link" href="/dashboard?mode=list&account=1">Open your account →</a></p>'}
           </section>
         </aside>
       </div>`;

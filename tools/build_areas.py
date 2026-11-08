@@ -67,7 +67,7 @@ def faq(a):
 
 
 def page(a):
-    url = f'{SITE}/rent/{a["slug"]}.html'
+    url = f'{SITE}/rent/{a["slug"]}'
     title = f'Rooms, flats and move-outs for rent in {a["name"]}, Bengaluru — StayOs'
     desc = f'Find rooms, flats and lease takeovers in {a["name"]} ({", ".join(a["pins"])}) on one map. See the monthly total, house rules and nearest hospital. Free to use.'
     qa = faq(a)
@@ -116,10 +116,10 @@ def page(a):
 <body>
 <div class="ar">
   <header class="ar-top">
-    <a href="../index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <a class="btn btn-primary" href="../dashboard.html?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">Open the map</a>
+    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
+    <a class="btn btn-primary" href="/dashboard?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">Open the map</a>
   </header>
-  <nav class="ar-crumbs" aria-label="Breadcrumb"><a href="../index.html">StayOs</a> / <a href="index.html">Bengaluru</a> / <span>{esc(a['name'])}</span></nav>
+  <nav class="ar-crumbs" aria-label="Breadcrumb"><a href="/">StayOs</a> / <a href="/">Bengaluru</a> / <span>{esc(a['name'])}</span></nav>
   <main>
     <section class="ar-hero">
       <div>
@@ -129,8 +129,8 @@ def page(a):
         <p class="lead">Every room, flat and move-out in {esc(a['name'])} is free to browse, message and visit on StayOs: we don’t charge renters or owners anything. You see the full monthly cost, the house rules and the road distance to the nearest hospital before you visit.</p>
         <div class="ar-stats" id="arStats" aria-live="polite"></div>
         <div class="ar-ctas">
-          <a class="btn btn-primary btn-lg" href="../dashboard.html?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">See {esc(a['name'])} on the map</a>
-          <a class="btn btn-pink btn-lg" href="../dashboard.html?mode=list&amp;new=1">List a home here</a>
+          <a class="btn btn-primary btn-lg" href="/dashboard?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">See {esc(a['name'])} on the map</a>
+          <a class="btn btn-pink btn-lg" href="/dashboard?mode=list&amp;new=1">List a home here</a>
         </div>
       </div>
       {art}
@@ -159,10 +159,10 @@ def page(a):
 
     <section class="ar-sec">
       <h2 class="ar-h">Nearby <em>neighbourhoods</em></h2>
-      <div class="chips-row">{near}<a class="chip" href="index.html">All of Bengaluru</a></div>
+      <div class="chips-row">{near}<a class="chip" href="/">All of Bengaluru</a></div>
     </section>
   </main>
-  <footer class="ar-foot"><a href="../index.html">StayOs</a> · Rooms, flats and move-outs across Bengaluru, free to use · <a href="../legal.html">Privacy and terms</a></footer>
+  <footer class="ar-foot"><a href="/">StayOs</a> · Rooms, flats and move-outs across Bengaluru, free to use · <a href="/legal">Privacy and terms</a></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -187,7 +187,7 @@ def index_page():
         f'<a class="ar-area" href="{a["slug"]}.html"><b>{esc(a["name"])}</b><span>{esc(", ".join(a["pins"]))}</span></a>' for a in items) + '</div></section>'
         for z, items in zones.items())
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Homes for rent across Bengaluru', 'url': url,
-          'hasPart': [{'@type': 'WebPage', 'name': f'Homes for rent in {a["name"]}', 'url': f'{SITE}/rent/{a["slug"]}.html'} for a in AREAS]}
+          'hasPart': [{'@type': 'WebPage', 'name': f'Homes for rent in {a["name"]}', 'url': f'{SITE}/rent/{a["slug"]}'} for a in AREAS]}
     return f'''<!doctype html>
 <html lang="en-IN">
 <head>
@@ -215,15 +215,15 @@ def index_page():
 <body>
 <div class="ar">
   <header class="ar-top">
-    <a href="../index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <a class="btn btn-primary" href="../dashboard.html">Open the map</a>
+    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
+    <a class="btn btn-primary" href="/dashboard">Open the map</a>
   </header>
   <main>
     <h1 class="mh mh-left"><span class="a">Homes for rent in Bengaluru,</span><span class="b">by neighbourhood</span></h1>
     <p class="lead ar-intro">Rooms, flats and lease takeovers across Bengaluru, listed by owners and by tenants moving out. Pick a neighbourhood to see what’s available, the pincodes it covers and what to check before you visit.</p>
     {groups}
   </main>
-  <footer class="ar-foot"><a href="../index.html">StayOs</a> · Free to use · <a href="../legal.html">Privacy and terms</a></footer>
+  <footer class="ar-foot"><a href="/">StayOs</a> · Free to use · <a href="/legal">Privacy and terms</a></footer>
 </div>
 </body>
 </html>
@@ -234,7 +234,7 @@ if __name__ == '__main__':
     os.makedirs('rent', exist_ok=True)
     for a in AREAS:
         open(f'rent/{a["slug"]}.html', 'w').write(page(a))
-    open('rent/index.html', 'w').write(index_page())
+    open('/rent/', 'w').write(index_page())
     listing = [{'slug': a['slug'], 'name': a['name'], 'zone': a['zone'], 'pins': a['pins']} for a in AREAS]
     json.dump(listing, open('rent/areas.json', 'w'), ensure_ascii=False, indent=1)
     # The sitemap function reads the same list

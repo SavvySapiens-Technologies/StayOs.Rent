@@ -10,13 +10,13 @@ Data.ready.then(async () => {
     gate.innerHTML = `<h1 class="mh"><span class="a">${a}</span><span class="b">${b}</span></h1><p class="lead">${text}</p>${cta}`;
     hydrateIcons(gate);
   };
-  if (!sb) return showGate('Admin needs', 'the live site', 'The admin console runs on Supabase. Connect the project in assets/config.js.', '<a class="btn btn-primary" href="dashboard.html">Back to the map</a>');
+  if (!sb) return showGate('Admin needs', 'the live site', 'The admin console runs on Supabase. Connect the project in assets/config.js.', '<a class="btn btn-primary" href="/dashboard">Back to the map</a>');
   if (Auth.isGuest()) {
     showGate('Sign in to', 'manage StayOs', 'The admin console is for the StayOs team.', '<button class="btn btn-google btn-lg" id="signin">Sign in with Google</button>');
     return document.getElementById('signin').addEventListener('click', () => Auth.promptSignIn());
   }
   const { data: isAdmin } = await sb.rpc('is_admin');
-  if (!isAdmin) return showGate('Admins', 'only', 'Your account isn’t on the StayOs team. Ask an admin to add you.', '<a class="btn btn-primary" href="dashboard.html">Back to the map</a>');
+  if (!isAdmin) return showGate('Admins', 'only', 'Your account isn’t on the StayOs team. Ask an admin to add you.', '<a class="btn btn-primary" href="/dashboard">Back to the map</a>');
   app.hidden = false;
   document.getElementById('whoami').textContent = `Signed in as ${me.name}`;
 
@@ -147,7 +147,7 @@ Data.ready.then(async () => {
         <td>${esc(l.area)}</td><td class="num">${fmtRent(l.rent)}</td>
         <td class="who"><b>${esc(o?.name || '—')}${l.verified ? ' <span class="pillx ok">Verified</span>' : ''}</b><small>${esc(o?.email || '')}</small></td>
         <td><span class="pillx ${l.state}">${STATUS[l.state] || l.state}</span></td><td class="num">${fs || '—'}</td><td>${ago(l.updatedAt)}</td>
-        <td class="acts"><a class="btn btn-sm" href="home.html?id=${l.id}" target="_blank" rel="noopener">View</a>${l.removedAt ? '<button class="btn btn-sm btn-green" data-pact="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-pact="remove">Remove</button>'}</td>
+        <td class="acts"><a class="btn btn-sm" href="/home?id=${l.id}" target="_blank" rel="noopener">View</a>${l.removedAt ? '<button class="btn btn-sm btn-green" data-pact="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-pact="remove">Remove</button>'}</td>
       </tr>`; }).join('') || '<tr><td colspan="8" class="ad-empty">No homes match.</td></tr>'}
       </tbody></table></div>
       ${list.length > PROP_PAGE ? `<div class="ad-pager"><span>${num(propPage * PROP_PAGE + 1)}–${num(Math.min(list.length, (propPage + 1) * PROP_PAGE))} of ${num(list.length)}</span><button type="button" class="btn btn-sm" data-ppage="-1" ${propPage ? '' : 'disabled'}>← Previous</button><button type="button" class="btn btn-sm" data-ppage="1" ${(propPage + 1) * PROP_PAGE >= list.length ? 'disabled' : ''}>Next →</button></div>` : ''}`;
@@ -237,14 +237,14 @@ Data.ready.then(async () => {
         <div class="ad-tile"><small>Removed</small><b>${num(cm.tolet.length + cm.rent.length - liveT.length - liveR.length)}</b><span>by moderators</span></div>
       </div>
       <div class="ad-tools"><span class="input"><select id="cmShow" aria-label="Show">${[['live', 'On the map'], ['removed', 'Removed']].map(([k, l]) => `<option value="${k}" ${k === cmShow ? 'selected' : ''}>${l}</option>`).join('')}</select></span>
-        <a class="btn btn-sm" href="dashboard.html?mode=search" target="_blank" rel="noopener">${icon('map')}Open the map</a></div>
+        <a class="btn btn-sm" href="/dashboard?mode=search" target="_blank" rel="noopener">${icon('map')}Open the map</a></div>
       <div class="ad-card" style="margin-bottom:22px"><h2>To-Let boards <small class="muted">${num(tl.length)}</small></h2><p>Newest first. Photos open full size.</p>
         ${tl.length ? `<div class="cm-grid" style="padding:0">${tl.map(t => `<div class="cm-board" data-cm-id="tolet:${t.id}">
           <img src="${esc(t.photo_url)}" alt="To-Let board" data-cm-zoom loading="lazy">
           <b>${esc(t.area || 'Bengaluru')} · ${esc(t.kind)}</b>
           <small>${esc(Community.ago(t.created_at))} · ${esc(who(t.user_id))}${t.accuracy ? ` · ±${t.accuracy} m` : ''}</small>
           ${t.note ? `<small>${esc(t.note)}</small>` : ''}${t.removed_reason ? `<small>Removed: ${esc(t.removed_reason)}</small>` : ''}
-          <span style="display:flex;gap:6px;margin-top:4px"><a class="btn btn-sm" href="dashboard.html?mode=search&tolet=${t.id}" target="_blank" rel="noopener">Map</a>${t.removed_at ? '<button class="btn btn-sm btn-green" data-cm-act="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-cm-act="remove">Remove</button>'}</span></div>`).join('')}</div>` : '<p class="ad-empty">Nothing here.</p>'}</div>
+          <span style="display:flex;gap:6px;margin-top:4px"><a class="btn btn-sm" href="/dashboard?mode=search&tolet=${t.id}" target="_blank" rel="noopener">Map</a>${t.removed_at ? '<button class="btn btn-sm btn-green" data-cm-act="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-cm-act="remove">Remove</button>'}</span></div>`).join('')}</div>` : '<p class="ad-empty">Nothing here.</p>'}</div>
       <div class="ad-grid">
         <div class="ad-card"><h2>What people pay</h2><p>Typical rent by home size, from ${num(liveR.length)} shared rents.</p>
           ${meds.length ? `<table class="cm-medians"><thead><tr><th>Home</th><th class="num">Typical rent</th><th class="num">With extras</th><th class="num">Pins</th></tr></thead><tbody>${meds.map(m => `<tr><td>${m.config}</td><td class="num">${fmtRent(m.rent)}</td><td class="num">${fmtRent(m.total)}</td><td class="num">${m.n}</td></tr>`).join('')}</tbody></table>` : '<p class="ad-empty">No rents shared yet.</p>'}</div>
@@ -253,7 +253,7 @@ Data.ready.then(async () => {
         ${rp.map(p => `<tr data-cm-id="rent:${p.id}"><td><b>${fmtRent(p.rent)}</b></td><td>${esc(p.config)}${p.furnishing ? `<small class="muted"> · ${esc(p.furnishing)}</small>` : ''}</td><td>${esc(p.area || '—')}</td>
           <td class="num">${p.maintenance ? fmtRent(p.maintenance) : '—'}</td><td class="num">${p.bills ? fmtRent(p.bills) : '—'}</td><td class="num">${p.deposit ? fmtRent(p.deposit) : '—'}</td>
           <td class="who"><small>${esc(who(p.user_id))}</small></td><td>${esc(Community.ago(p.created_at))}</td>
-          <td class="acts"><a class="btn btn-sm" href="dashboard.html?mode=search&rentpin=${p.id}" target="_blank" rel="noopener">Map</a>${p.removed_at ? '<button class="btn btn-sm btn-green" data-cm-act="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-cm-act="remove">Remove</button>'}</td></tr>`).join('') || '<tr><td colspan="9" class="ad-empty">Nothing here.</td></tr>'}
+          <td class="acts"><a class="btn btn-sm" href="/dashboard?mode=search&rentpin=${p.id}" target="_blank" rel="noopener">Map</a>${p.removed_at ? '<button class="btn btn-sm btn-green" data-cm-act="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-cm-act="remove">Remove</button>'}</td></tr>`).join('') || '<tr><td colspan="9" class="ad-empty">Nothing here.</td></tr>'}
       </tbody></table></div>`;
     hydrateIcons(main);
     enhanceSelects(main);
@@ -285,7 +285,7 @@ Data.ready.then(async () => {
     const item = (l, isRemoved) => { const o = ownerOf(l), fs = flagsOf(l.id); return `<article class="ad-item" data-id="${l.id}">
       <div><div class="ad-where muted">${esc(l.area)}, ${esc(l.city)}</div><h3>${esc(l.title)}</h3>
         <div class="meta"><span>${fmtRent(l.rent)}/month</span><span>${esc(o?.name || 'Owner')} · ${esc(o?.email || '')}</span>${isRemoved ? `<span>Removed ${ago(l.removedAt)}${l.removedReason ? ': ' + esc(l.removedReason) : ''}</span>` : ''}</div></div>
-      <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-sm" href="home.html?id=${l.id}" target="_blank" rel="noopener">View</a>
+      <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="btn btn-sm" href="/home?id=${l.id}" target="_blank" rel="noopener">View</a>
         ${isRemoved ? '<button class="btn btn-sm btn-green" data-pact="restore">Restore</button>' : `<button class="btn btn-sm btn-red" data-pact="remove">Remove</button><button class="btn btn-sm" data-pact="dismiss">Dismiss flags</button>`}</div>
       ${fs.length ? `<ul class="ad-flags">${fs.map(f => `<li><b>${esc(Data.FLAG_REASONS[f.reason] || f.reason)}</b> · ${esc(f.data?.note || 'No details given')} <span class="muted">· ${ago(f.at)}</span></li>`).join('')}</ul>` : ''}
     </article>`; };

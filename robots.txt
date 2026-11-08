@@ -4,13 +4,13 @@
 
 User-agent: *
 Allow: /
-Disallow: /login.html
-Disallow: /signup.html
-Disallow: /admin.html
-Disallow: /tenant.html
-Disallow: /landlord.html
+Disallow: /login
+Disallow: /signup
+Disallow: /admin
+Disallow: /tenant
+Disallow: /landlord
 Disallow: /blog/post.html
-Disallow: /consent.html
+Disallow: /consent
 Disallow: /api/
 Disallow: /supabase/
 Disallow: /tools/
@@ -33,13 +33,13 @@ User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: CCBot
 Allow: /
-Disallow: /login.html
-Disallow: /signup.html
-Disallow: /admin.html
-Disallow: /tenant.html
-Disallow: /landlord.html
+Disallow: /login
+Disallow: /signup
+Disallow: /admin
+Disallow: /tenant
+Disallow: /landlord
 Disallow: /blog/post.html
-Disallow: /consent.html
+Disallow: /consent
 Disallow: /api/
 
 Sitemap: https://stayos.rent/sitemap.xml

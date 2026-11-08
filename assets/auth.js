@@ -72,18 +72,21 @@ const Auth = (() => {
   const isGuest = () => !!user.guest;
 
   // Only allow redirects back to our own pages.
+  // Only our own pages, as a clean path ("/dashboard?mode=list"); old "dashboard.html?..." links still pass
   function safeNext(next) {
-    return next && /^(dashboard|index|tenant|landlord|admin|home)\.html(\?[\w=&%.+-]*)?$/.test(next) ? next : null;
+    const m = next && String(next).match(/^\/?(dashboard|index|tenant|landlord|admin|home)?(?:\.html)?(\?[\w=&%.+-]*)?$/);
+    if (!m || (!m[1] && !m[2] && next !== '/')) return null;
+    return '/' + (m[1] && m[1] !== 'index' ? m[1] : '') + (m[2] || '');
   }
 
   // Each person's own overview: renters get the tenant view, owners and people moving out
   // get the landlord view
-  const homeFor = (u = user) => (u.role === 'landlord' || u.role === 'tenant' ? 'landlord.html' : 'tenant.html');
+  const homeFor = (u = user) => (u.role === 'landlord' || u.role === 'tenant' ? '/landlord' : '/tenant');
 
   async function signInWithGoogle(next, profile) {
     if (!client) throw new Error('Sign-in isn’t switched on yet: add the Supabase project to assets/config.js.');
     if (profile) Store.set(PENDING, profile);
-    const redirectTo = new URL(safeNext(next) || (profile ? homeFor(profile) : 'tenant.html'), location.href).href;
+    const redirectTo = new URL(safeNext(next) || (profile ? homeFor(profile) : '/tenant'), location.href).href;
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } } });
     if (error) { Store.remove(PENDING); throw error; }
   }
@@ -126,7 +129,7 @@ const Auth = (() => {
         if (p) Store.set(PENDING, p);
         const { error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: raw });
         if (error) { Store.remove(PENDING); onError?.(error); return; }
-        const dest = safeNext(destination?.()) || (p ? homeFor(p) : 'tenant.html?auto=1');
+        const dest = safeNext(destination?.()) || (p ? homeFor(p) : '/tenant?auto=1');
         location.href = new URL(dest, location.href).href;
       },
     });
@@ -144,8 +147,8 @@ const Auth = (() => {
 
   // Sends a signed-out visitor to log in, remembering where they were.
   function promptSignIn() {
-    const here = location.pathname.split('/').pop() + location.search;
-    location.href = 'login.html' + (safeNext(here) ? '?next=' + encodeURIComponent(here) : '');
+    const here = location.pathname.replace(/\.html$/, '') + location.search;
+    location.href = '/login' + (safeNext(here) ? '?next=' + encodeURIComponent(here) : '');
   }
 
   // ---- Account controls ----

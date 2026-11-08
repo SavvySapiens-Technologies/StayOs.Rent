@@ -28,7 +28,7 @@ Deno.serve(async req => {
   if (!to || profile?.notify_email === false) return new Response('off');
 
   const site = env('SITE_URL') || 'https://stayos.rent';
-  const link = /^(dashboard|home)\.html/.test(n.link ?? '') ? `${site}/${n.link}` : `${site}/dashboard.html`;
+  const link = /^(dashboard|home)\.html/.test(n.link ?? '') ? `${site}/${n.link}` : `${site}/dashboard`;
   const first = (profile?.name ?? '').split(' ')[0];
   const html = `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0d0d0d">
     <p style="font-size:22px;font-weight:800;margin:0 0 18px">Stay<span style="color:#5B22F5;font-family:Georgia,serif;font-style:italic;font-weight:400">Os</span></p>

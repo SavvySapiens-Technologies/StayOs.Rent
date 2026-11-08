@@ -7,11 +7,11 @@ import { supabasePublic } from '../lib/supabase-public.mjs';
 // Main pages, the Bengaluru overview and one page per neighbourhood
 const PAGES = [
   { loc: '/', priority: '1.0', changefreq: 'daily' },
-  { loc: '/dashboard.html', priority: '0.9', changefreq: 'hourly' },
+  { loc: '/dashboard', priority: '0.9', changefreq: 'hourly' },
   { loc: '/rent/', priority: '0.8', changefreq: 'weekly' },
   { loc: '/blog/', priority: '0.7', changefreq: 'weekly' },
-  ...areas.map(a => ({ loc: `/rent/${a.slug}.html`, priority: '0.8', changefreq: 'daily' })),
-  { loc: '/legal.html', priority: '0.3', changefreq: 'monthly' },
+  ...areas.map(a => ({ loc: `/rent/${a.slug}`, priority: '0.8', changefreq: 'daily' })),
+  { loc: '/legal', priority: '0.3', changefreq: 'monthly' },
 ];
 
 export default async request => {
@@ -27,7 +27,7 @@ export default async request => {
       const rows = await res.json();
       if (Array.isArray(rows)) db += `,rows:${rows.length}`;
       for (const r of Array.isArray(rows) ? rows : []) {
-        if (!r.status || r.status === 'live') urls.push({ loc: `${origin}/home.html?id=${encodeURIComponent(r.id)}`, lastmod: r.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'weekly' });
+        if (!r.status || r.status === 'live') urls.push({ loc: `${origin}/home?id=${encodeURIComponent(r.id)}`, lastmod: r.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'weekly' });
       }
     } catch (e) { db = 'error:' + String(e.message || e).slice(0, 60); }
     // Published blog posts

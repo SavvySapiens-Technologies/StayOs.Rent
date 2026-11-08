@@ -538,8 +538,8 @@ const Data = (() => {
     })());
     return c;
   }
-  const consentLink = listingId => (db.consents[listingId]?.token ? new URL('consent.html?t=' + db.consents[listingId].token, location.href).href : '');
-  // The landlord's side, used by consent.html (no sign-in: the link is the key)
+  const consentLink = listingId => (db.consents[listingId]?.token ? new URL('/consent?t=' + db.consents[listingId].token, location.href).href : '');
+  // The landlord's side, used by /consent (no sign-in: the link is the key)
   async function consentInfo(token) {
     if (sb) { const { data, error } = await sb.rpc('consent_info', { t: token }); if (error) throw error; return data; }
     const id = Object.keys(db.consents).find(k => db.consents[k].token === token);

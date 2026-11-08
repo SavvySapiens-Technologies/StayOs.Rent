@@ -346,7 +346,7 @@ const Community = (() => {
         <button type="button" class="btn ${role === 'landlord' ? 'btn-primary' : ''}" data-cm="tolet">${icon('camera')}Spotted a To-Let? Post it</button>
         <button type="button" class="btn ${role === 'landlord' ? '' : 'btn-primary'}" data-cm="rent">${icon('rupee')}Share what I pay</button></div>`;
     const boards = tolet.length
-      ? `<div class="cm-grid">${tolet.map(t => `<a class="cm-board" href="dashboard.html?mode=search&tolet=${encodeURIComponent(t.id)}"><img src="${esc(t.photo_url)}" alt="To-Let board${t.area ? ' in ' + esc(t.area) : ''}" loading="lazy"><b>${esc(t.area || 'Bengaluru')}</b><small>${esc(t.kind)} · ${esc(ago(t.created_at))}</small></a>`).join('')}</div>`
+      ? `<div class="cm-grid">${tolet.map(t => `<a class="cm-board" href="/dashboard?mode=search&tolet=${encodeURIComponent(t.id)}"><img src="${esc(t.photo_url)}" alt="To-Let board${t.area ? ' in ' + esc(t.area) : ''}" loading="lazy"><b>${esc(t.area || 'Bengaluru')}</b><small>${esc(t.kind)} · ${esc(ago(t.created_at))}</small></a>`).join('')}</div>`
       : `<p class="vw-empty">No boards posted yet. Seen one on your street? Snap it and it goes on the map with its location.</p>`;
     const table = meds.length
       ? `<table class="cm-medians"><thead><tr><th>Home</th><th class="num">Typical rent</th><th class="num">With maintenance & bills</th><th class="num">People</th></tr></thead><tbody>${meds.map(r => `<tr><td>${r.config}</td><td class="num">${fmtRent(r.rent)}</td><td class="num">${fmtRent(r.total)}</td><td class="num">${r.n}</td></tr>`).join('')}</tbody></table>`
@@ -355,8 +355,8 @@ const Community = (() => {
     const mineHtml = posts.length ? `<section class="vw-sec"><div class="vw-sec-h"><h2>Your <em>posts</em></h2></div><div class="vw-panel">${posts.map(p => `
         <div class="vw-row"><span class="vw-ph">${p.type === 'tolet' ? `<img src="${esc(p.photo_url)}" alt="">` : ''}</span>
           <span><b>${p.type === 'tolet' ? `To-Let · ${esc(p.area || 'Bengaluru')}` : `${fmtRent(p.rent)} · ${esc(p.config)}`}</b><small>${p.type === 'tolet' ? `${esc(p.kind)} board you spotted` : `Rent you shared${p.area ? ' · ' + esc(p.area) : ''}`} · ${esc(ago(p.created_at))}${p.removed_at ? ` · Removed by moderators${p.removed_reason ? ': ' + esc(p.removed_reason) : ''}` : ''}</small></span>
-          <span class="acts"><a class="btn btn-sm" href="dashboard.html?mode=search&${p.type === 'tolet' ? 'tolet' : 'rentpin'}=${encodeURIComponent(p.id)}">Map</a><button type="button" class="btn btn-sm btn-red" data-cm-del="${p.type}:${p.id}">Delete</button></span></div>`).join('')}</div></section>` : '';
-    const boardsSec = `<section class="vw-sec"><div class="vw-sec-h"><h2>To-Let <em>boards</em></h2><a class="text-link" href="dashboard.html?mode=search">On the map →</a></div><div class="vw-panel">${boards}</div></section>`;
+          <span class="acts"><a class="btn btn-sm" href="/dashboard?mode=search&${p.type === 'tolet' ? 'tolet' : 'rentpin'}=${encodeURIComponent(p.id)}">Map</a><button type="button" class="btn btn-sm btn-red" data-cm-del="${p.type}:${p.id}">Delete</button></span></div>`).join('')}</div></section>` : '';
+    const boardsSec = `<section class="vw-sec"><div class="vw-sec-h"><h2>To-Let <em>boards</em></h2><a class="text-link" href="/dashboard?mode=search">On the map →</a></div><div class="vw-panel">${boards}</div></section>`;
     const rentsSec = `<section class="vw-sec"><div class="vw-sec-h"><h2>What people <em>pay</em></h2><span class="muted" style="font-size:12px">${rent.length ? `${rent.length} rents shared` : ''}</span></div><div class="vw-panel">${table}</div></section>`;
     box.innerHTML = `<section class="vw-sec"><div class="vw-sec-h"><h2>${role === 'landlord' ? 'Help the <em>neighbourhood</em>' : 'Spot it, <em>share it</em>'}</h2></div><div class="vw-panel">${cta}</div></section>`
       + (role === 'landlord' ? rentsSec + boardsSec : boardsSec + rentsSec) + mineHtml;

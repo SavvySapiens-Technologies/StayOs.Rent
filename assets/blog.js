@@ -41,7 +41,7 @@
     ${p.tags?.length ? `<div class="bl-tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     ${p.cover_url ? `<figure class="post-cover"><img src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}"></figure>` : ''}
     <article class="prose">${Markdown.render(p.body)}</article>
-    <div class="post-foot"><b>Looking for a home in Bengaluru?</b><a class="btn btn-dark" href="/dashboard.html" data-icon="map">See every home on the map</a></div>`;
+    <div class="post-foot"><b>Looking for a home in Bengaluru?</b><a class="btn btn-dark" href="/dashboard" data-icon="map">See every home on the map</a></div>`;
   hydrateIcons(postBox);
   Analytics.track('blog_view', { slug });
 

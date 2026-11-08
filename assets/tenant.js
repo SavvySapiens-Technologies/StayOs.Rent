@@ -5,12 +5,12 @@
   if (!user) return;
   // Straight back from Google sign-in: owners and outgoing tenants start on the listing view
   const qs = new URLSearchParams(location.search);
-  if (qs.get('auto') && Auth.homeFor(user) !== 'tenant.html') { location.replace(Auth.homeFor(user)); return; }
-  if (qs.get('auto')) history.replaceState(null, '', 'tenant.html');
+  if (qs.get('auto') && Auth.homeFor(user) !== '/tenant') { location.replace(Auth.homeFor(user)); return; }
+  if (qs.get('auto')) history.replaceState(null, '', '/tenant');
 
   const main = document.getElementById('main');
   const HOODS = [['Koramangala', 'koramangala'], ['Indiranagar', 'indiranagar'], ['HSR Layout', 'hsr-layout'], ['Whitefield', 'whitefield'], ['Bellandur', 'bellandur'], ['Sarjapura Road', 'sarjapura-road'], ['BTM Layout', 'btm-layout'], ['Electronic City', 'electronic-city'], ['Jayanagar', 'jayanagar'], ['Marathahalli', 'marathahalli'], ['Hebbal', 'hebbal'], ['MG Road', 'mg-road']];
-  const card = l => `<a class="vw-card" href="home.html?id=${encodeURIComponent(l.id)}">
+  const card = l => `<a class="vw-card" href="/home?id=${encodeURIComponent(l.id)}">
       <div class="ph">${listingArt(l)}</div>
       <div class="b"><div class="tags">${sampleTag(l)}<span class="vw-st">${esc(kindLabel(l))}</span></div>
         <h3>${esc(l.title)}</h3><small class="r"><b>${fmtRent(l.rent)}</b>/month · ${esc(l.area)}</small><small class="r">${esc(fmtAvail(l.from))}</small></div></a>`;
@@ -50,36 +50,36 @@
       </section>
 
       <section class="vw-tiles" aria-label="At a glance">
-        <a class="vw-tile" href="dashboard.html?mode=search&view=saved"><small>Saved homes</small><b>${saved.length}</b><span>${saved.length ? 'Ready to compare' : 'Tap the heart on any home'}</span></a>
-        <a class="vw-tile${fresh.size ? ' hot' : ''}" style="--tc:var(--neon-lime)" href="dashboard.html?mode=search&view=saved&stab=alerts"><small>New for your alerts</small><b>${fresh.size}</b><span>${alerts.length ? `${alerts.length} alert${alerts.length === 1 ? '' : 's'} on` : 'Save a search to get alerts'}</span></a>
-        <a class="vw-tile${upcoming.length ? ' hot' : ''}" style="--tc:var(--neon-cyan)" href="dashboard.html?mode=search&view=visits"><small>Upcoming visits</small><b>${upcoming.length}</b><span>${upcoming.filter(v => v.status === 'accepted').length} confirmed</span></a>
-        <a class="vw-tile${unread ? ' hot' : ''}" style="--tc:var(--neon-pink)" href="dashboard.html?mode=search&view=messages"><small>Unread messages</small><b>${unread}</b><span>${threads.length} conversation${threads.length === 1 ? '' : 's'}</span></a>
+        <a class="vw-tile" href="/dashboard?mode=search&view=saved"><small>Saved homes</small><b>${saved.length}</b><span>${saved.length ? 'Ready to compare' : 'Tap the heart on any home'}</span></a>
+        <a class="vw-tile${fresh.size ? ' hot' : ''}" style="--tc:var(--neon-lime)" href="/dashboard?mode=search&view=saved&stab=alerts"><small>New for your alerts</small><b>${fresh.size}</b><span>${alerts.length ? `${alerts.length} alert${alerts.length === 1 ? '' : 's'} on` : 'Save a search to get alerts'}</span></a>
+        <a class="vw-tile${upcoming.length ? ' hot' : ''}" style="--tc:var(--neon-cyan)" href="/dashboard?mode=search&view=visits"><small>Upcoming visits</small><b>${upcoming.length}</b><span>${upcoming.filter(v => v.status === 'accepted').length} confirmed</span></a>
+        <a class="vw-tile${unread ? ' hot' : ''}" style="--tc:var(--neon-pink)" href="/dashboard?mode=search&view=messages"><small>Unread messages</small><b>${unread}</b><span>${threads.length} conversation${threads.length === 1 ? '' : 's'}</span></a>
       </section>
 
       <div class="vw-cols">
         <div>
           <section class="vw-sec">
-            <div class="vw-sec-h"><h2>Your <em>visits</em></h2><a class="text-link" href="dashboard.html?mode=search&view=visits">All visits →</a></div>
+            <div class="vw-sec-h"><h2>Your <em>visits</em></h2><a class="text-link" href="/dashboard?mode=search&view=visits">All visits →</a></div>
             <div class="vw-panel">${upcoming.length ? upcoming.slice(0, 5).map(v => `
-              <a class="vw-row" href="dashboard.html?mode=search&view=visits">${Views.dayTile(v.start)}
+              <a class="vw-row" href="/dashboard?mode=search&view=visits">${Views.dayTile(v.start)}
                 <span><b>${esc(v.listingTitle || 'A home')}</b><small>${esc(Views.when(v.start))} · ${esc(v.area || '')} · with ${esc(v.ownerName || 'the owner')}</small></span>
                 <span class="vw-st ${v.status}">${v.status === 'accepted' ? 'Confirmed' : 'Waiting'}</span></a>`).join('')
-              : empty('No visits booked yet. Open any home and pick a time the owner is free.', 'dashboard.html?mode=search', 'Find a home')}</div>
+              : empty('No visits booked yet. Open any home and pick a time the owner is free.', '/dashboard?mode=search', 'Find a home')}</div>
           </section>
 
           ${fresh.size ? `<section class="vw-sec">
-            <div class="vw-sec-h"><h2>New for your <em>alerts</em></h2><a class="text-link" href="dashboard.html?mode=search&view=saved&stab=alerts">Manage alerts →</a></div>
+            <div class="vw-sec-h"><h2>New for your <em>alerts</em></h2><a class="text-link" href="/dashboard?mode=search&view=saved&stab=alerts">Manage alerts →</a></div>
             <div class="vw-grid">${[...fresh.values()].slice(0, 6).map(card).join('')}</div>
           </section>` : ''}
 
           <section class="vw-sec">
-            <div class="vw-sec-h"><h2>Saved <em>homes</em></h2>${saved.length ? '<a class="text-link" href="dashboard.html?mode=search&view=saved">See all →</a>' : ''}</div>
-            ${saved.length ? `<div class="vw-grid">${saved.slice(0, 6).map(card).join('')}</div>` : `<div class="vw-panel">${empty('Homes you save show up here, so you can come back and compare them.', 'dashboard.html?mode=search', 'Explore the map')}</div>`}
+            <div class="vw-sec-h"><h2>Saved <em>homes</em></h2>${saved.length ? '<a class="text-link" href="/dashboard?mode=search&view=saved">See all →</a>' : ''}</div>
+            ${saved.length ? `<div class="vw-grid">${saved.slice(0, 6).map(card).join('')}</div>` : `<div class="vw-panel">${empty('Homes you save show up here, so you can come back and compare them.', '/dashboard?mode=search', 'Explore the map')}</div>`}
           </section>
 
           <section class="vw-sec">
-            <div class="vw-sec-h"><h2>Just <em>listed</em></h2><a class="text-link" href="dashboard.html?mode=search">Open the map →</a></div>
-            ${newest.length ? `<div class="vw-grid">${newest.map(card).join('')}</div>` : `<div class="vw-panel">${empty('No homes are live right now. Save an alert and we’ll tell you when one is.', 'dashboard.html?mode=search&view=saved&stab=alerts', 'Set an alert')}</div>`}
+            <div class="vw-sec-h"><h2>Just <em>listed</em></h2><a class="text-link" href="/dashboard?mode=search">Open the map →</a></div>
+            ${newest.length ? `<div class="vw-grid">${newest.map(card).join('')}</div>` : `<div class="vw-panel">${empty('No homes are live right now. Save an alert and we’ll tell you when one is.', '/dashboard?mode=search&view=saved&stab=alerts', 'Set an alert')}</div>`}
           </section>
 
           <div id="community"></div>
@@ -87,9 +87,9 @@
 
         <aside>
           <section class="vw-sec">
-            <div class="vw-sec-h"><h2>Messages</h2><a class="text-link" href="dashboard.html?mode=search&view=messages">Inbox →</a></div>
+            <div class="vw-sec-h"><h2>Messages</h2><a class="text-link" href="/dashboard?mode=search&view=messages">Inbox →</a></div>
             <div class="vw-panel">${threads.length ? threads.slice(0, 5).map(t => { const last = t.messages[t.messages.length - 1]; const u = Data.isUnread(t, user.key); return `
-              <a class="vw-row" href="dashboard.html?mode=search&view=messages&thread=${encodeURIComponent(t.id)}"><span class="vw-ph">${byId.get(t.listingId) ? listingArt(byId.get(t.listingId)) : ''}</span>
+              <a class="vw-row" href="/dashboard?mode=search&view=messages&thread=${encodeURIComponent(t.id)}"><span class="vw-ph">${byId.get(t.listingId) ? listingArt(byId.get(t.listingId)) : ''}</span>
                 <span><b>${esc(t.listingTitle || 'A home')}</b><small>${last.from === user.key ? 'You: ' : ''}${esc(String(last.text || '').slice(0, 70))}</small></span>
                 ${u ? '<span class="vw-dot" aria-label="Unread"></span>' : `<small>${esc(fmtAgo(last.at, '').trim())}</small>`}</a>`; }).join('')
               : empty('Ask an owner anything from their listing. Your number stays private.')}</div>
@@ -120,7 +120,7 @@
     document.getElementById('search').addEventListener('submit', e => {
       e.preventDefault();
       const q = e.target.q.value.trim();
-      location.href = 'dashboard.html?mode=search' + (q ? '&q=' + encodeURIComponent(q) : '');
+      location.href = '/dashboard?mode=search' + (q ? '&q=' + encodeURIComponent(q) : '');
     });
     guides();
     Community.section(document.getElementById('community'), { role: 'tenant' });
