@@ -89,6 +89,82 @@
   /* Front page: lead photograph and the strip of homes under it */
   #leadPlate img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: min(62vh, 620px); object-fit: cover; }
   #leadPlate > a { display: block; }
+  /* E + F: small drawings that move while they're on screen; everything shows in full with motion off */
+  .ft-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 26px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; }
+  .ft-head h3, .hw-side h3 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .ft-head a { font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .ft-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ft { border: 1.5px solid #16130F; border-radius: 14px; box-shadow: 3px 3px 0 #16130F; padding: 14px; min-width: 0; }
+  .ft-art { height: 120px; display: flex; align-items: center; justify-content: center; }
+  .ft-art svg { display: block; width: 100%; height: 100%; }
+  .ft h4 { margin: 10px 0 2px; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; line-height: 1.2; }
+  .ft p { margin: 0; font-size: 15px; line-height: 1.3; color: #3A342D; }
+  .ft-t { font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+  .ft-t-s { font-size: 10.5px; }
+  .cmp-bars { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+  .cmp-bars a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; text-decoration: none; font: 700 11px/1.2 'Libre Franklin', sans-serif; color: #16130F; }
+  .cmp-bars a span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cmp-bars a b { grid-column: 2; grid-row: 1; }
+  .cmp-bars a i { grid-column: 1 / -1; display: block; height: 10px; width: var(--w); border: 1.5px solid #16130F; border-radius: 5px; background: #F3EEE3; transform-origin: 0 50%; }
+  .cmp-bars a i.low { background: #A3201C; }
+  .cmp-bars > i { display: block; height: 18px; border: 1.5px solid #16130F; border-radius: 5px; opacity: .25; }
+  .cmp-bars > i:nth-child(1) { width: 90%; } .cmp-bars > i:nth-child(2) { width: 60%; } .cmp-bars > i:nth-child(3) { width: 75%; }
+  .hw-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+  .hw-side + .hw-side { border-left: 1px solid #16130F; padding-left: 32px; }
+  .hw { position: relative; list-style: none; margin: 18px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; --c: 76px; }
+  .hw::before { content: ''; position: absolute; left: 16.66%; right: 16.66%; top: calc(var(--c) / 2); border-top: 2.5px dashed #16130F; }
+  .hw li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .hw-ic { position: relative; z-index: 2; display: grid; place-items: center; width: var(--c); height: var(--c); border: 2.5px solid #16130F; border-radius: 50%; background: #F3EEE3; }
+  .hw-ic svg { width: 62%; height: 62%; }
+  .hw-t { font: 600 18px/1.2 'Playfair Display', serif; max-width: 16ch; }
+  .hw-t b { display: block; font: 800 11px/1.4 'Libre Franklin', sans-serif; color: #A3201C; }
+  .hw-dot { position: absolute; z-index: 1; top: calc(var(--c) / 2 - 8px); left: 16.66%; width: 16px; height: 16px; margin-left: -8px; border: 2.5px solid #16130F; border-radius: 50%; background: #A3201C; display: none; }
+  .fq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; margin-top: 18px; }
+  .fq { border-bottom: 1px dotted #16130F; }
+  .fq summary { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 48px; padding: 10px 0; cursor: pointer; list-style: none; }
+  .fq summary::-webkit-details-marker { display: none; }
+  .fq summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid #16130F; border-bottom: 2px solid #16130F; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .fq[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .fq summary:hover h3 { color: #A3201C; }
+  .fq h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.25; }
+  .fq p { margin: 0; padding: 0 0 14px; font-size: 17px; line-height: 1.5; }
+  @media (max-width: 1000px) {
+    .ft-grid, .ft-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .ft-grid-3 > :last-child { grid-column: 1 / -1; }
+    .hw-wrap { grid-template-columns: 1fr; gap: 24px; }
+    .hw-side + .hw-side { border-left: 0; padding-left: 0; border-top: 1px solid #16130F; padding-top: 20px; }
+  }
+  @media (max-width: 700px) { .fq-list { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .ft { padding: 10px; } .ft-art { height: 92px; } .ft h4 { font-size: 16px; } .ft p { font-size: 14px; }
+    .hw { --c: 60px; } .hw-t { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ft-sec .ft-a { transform-box: fill-box; transform-origin: center; animation-duration: 6s; animation-iteration-count: infinite; animation-fill-mode: both; animation-play-state: paused; }
+    .ft-sec.ft-on .ft-a { animation-play-state: running; }
+    .ft-pop { animation-name: ft-pop; }
+    .ft-stamp { animation-name: ft-stamp; }
+    .ft-swing { animation-name: ft-swing; transform-origin: 50% 0 !important; }
+    .ft-ring { animation-name: ft-ring; }
+    .ft-wave { animation-name: ft-wave; transform-origin: 0 50% !important; animation-duration: 1.6s !important; }
+    .ft-shackle { animation-name: ft-shackle; }
+    .ft-slide { animation-name: ft-slide; }
+    .cmp-bars a i { animation-name: ft-grow; transform-origin: 0 50% !important; }
+    .hw-dot { display: block; animation-name: hw-move; transform-origin: center; }
+    .hw-ic { animation: hw-on 6s infinite both paused; animation-delay: calc(var(--i) * 2s - 6s); }
+    .ft-sec.ft-on .hw-ic { animation-play-state: running; }
+    @keyframes ft-pop { 0%, 6% { opacity: 0; transform: scale(.3); } 12%, 90% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(.8); } }
+    @keyframes ft-stamp { 0%, 8% { opacity: 0; transform: scale(1.7) rotate(-8deg); } 14%, 88% { opacity: 1; transform: scale(1) rotate(-4deg); } 96%, 100% { opacity: 0; transform: scale(1) rotate(-4deg); } }
+    @keyframes ft-swing { 0%, 30%, 100% { transform: rotate(0); } 5% { transform: rotate(14deg); } 11% { transform: rotate(-12deg); } 17% { transform: rotate(8deg); } 23% { transform: rotate(-5deg); } }
+    @keyframes ft-ring { 0% { opacity: .9; transform: scale(.4); } 45%, 100% { opacity: 0; transform: scale(3); } }
+    @keyframes ft-wave { 0%, 100% { transform: skewY(0); } 50% { transform: skewY(-8deg); } }
+    @keyframes ft-shackle { 0%, 20%, 92%, 100% { transform: translateY(0); } 28%, 84% { transform: translateY(-6px); } }
+    @keyframes ft-slide { 0%, 28% { transform: translateX(0); } 34%, 62% { transform: translateX(62px); } 68%, 94% { transform: translateX(124px); } 100% { transform: translateX(0); } }
+    @keyframes ft-grow { 0% { transform: scaleX(0); } 14%, 100% { transform: scaleX(1); } }
+    @keyframes hw-move { 0%, 16% { left: 16.66%; } 33%, 50% { left: 50%; } 66%, 92% { left: 83.33%; } 96% { left: 83.33%; opacity: 0; } 97% { left: 16.66%; opacity: 0; } 100% { left: 16.66%; opacity: 1; } }
+    @keyframes hw-on { 0%, 28% { background: #FFFE56; transform: scale(1.08); } 34%, 100% { background: #F3EEE3; transform: scale(1); } }
+  }
   .lead-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
   .lead-strip:empty { display: none; }
   .lead-strip a { display: block; text-decoration: none; }
@@ -274,7 +350,6 @@
   }
 
   /* E · Features */
-  #cmpBody b.best { color: #A3201C; }
   .flag-demo s { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; }
 
   /* H · Neighbourhood arches */
@@ -854,118 +929,42 @@
 </section>
 
 <!-- ===== E · Features ===== -->
-<section id="features" class="sec">
+<section id="features" class="sec ft-sec">
 <div class="sec-h">
 <span class="k acc">Section E · Features</span>
 <h2 class="sh2">Tools that keep it honest <span class="fl-it">on both sides</span></h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; margin-top: 24px">
-
-<div style="flex: 1 1 420px; min-width: 0; padding-right: 28px; border-right: 1px solid #16130F; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; padding-bottom: 16px">
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; text-align: center">For Renters</div>
-<div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start">
-<div class="pk-c" style="flex: 0 0 auto; border: 1px solid #16130F; padding: 12px 16px; text-align: center; min-width: 110px">
-<div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 44px; line-height: 1">✓</div>
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; margin-top: 4px">Visit-verified only</div>
+<div class="ft-head"><h3>For renters</h3><a href="/dashboard?mode=search" class="u">Start searching →</a></div>
+<div class="ft-grid">
+<article class="ft fl-butter"><div class="ft-art"><svg viewBox="0 0 200 110" aria-hidden="true"><polygon class="ft-a ft-pop" style="animation-delay:0.00s" points="30.0,24.0 33.7,32.9 43.3,33.7 36.0,39.9 38.2,49.3 30.0,44.3 21.8,49.3 24.0,39.9 16.7,33.7 26.3,32.9" fill="#16130F"/><polygon class="ft-a ft-pop" style="animation-delay:0.15s" points="65.0,24.0 68.7,32.9 78.3,33.7 71.0,39.9 73.2,49.3 65.0,44.3 56.8,49.3 59.0,39.9 51.7,33.7 61.3,32.9" fill="#16130F"/><polygon class="ft-a ft-pop" style="animation-delay:0.30s" points="100.0,24.0 103.7,32.9 113.3,33.7 106.0,39.9 108.2,49.3 100.0,44.3 91.8,49.3 94.0,39.9 86.7,33.7 96.3,32.9" fill="#16130F"/><polygon class="ft-a ft-pop" style="animation-delay:0.45s" points="135.0,24.0 138.7,32.9 148.3,33.7 141.0,39.9 143.2,49.3 135.0,44.3 126.8,49.3 129.0,39.9 121.7,33.7 131.3,32.9" fill="#16130F"/><polygon class="ft-a ft-pop" style="animation-delay:0.60s" points="170.0,24.0 173.7,32.9 183.3,33.7 176.0,39.9 178.2,49.3 170.0,44.3 161.8,49.3 164.0,39.9 156.7,33.7 166.3,32.9" fill="#16130F"/><g class="ft-a ft-stamp" style="animation-delay:.9s"><rect x="56" y="66" width="88" height="28" rx="4" fill="none" stroke="#A3201C" stroke-width="2.5"/><text x="100" y="85" text-anchor="middle" class="ft-t" fill="#A3201C">VISITED</text></g></svg></div><h4>Reviews you can trust</h4><p>Only after a real visit.</p></article>
+<article class="ft fl-mint"><div class="ft-art"><div class="cmp-bars" id="cmpBars"><i></i><i></i><i></i></div></div><h4>Compare three homes</h4><p>Live from the map.</p></article>
+<article class="ft fl-lav"><div class="ft-art"><svg viewBox="0 0 200 110" aria-hidden="true"><g class="ft-a ft-swing"><path d="M100 14c-16 0-26 12-26 30v18l-10 14h72l-10-14V44c0-18-10-30-26-30z" fill="#F3EEE3" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 84c2 8 18 8 20 0" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></g><g class="ft-a ft-pop" style="animation-delay:.5s"><rect x="128" y="14" width="50" height="24" rx="12" fill="#A3201C"/><text x="153" y="31" text-anchor="middle" class="ft-t" fill="#fff">NEW</text></g></svg></div><h4>Alerts, marked New</h4><p>Fresh matches find you.</p></article>
+<article class="ft fl-blush"><div class="ft-art"><svg viewBox="0 0 200 110" aria-hidden="true"><circle class="ft-a ft-ring" cx="88" cy="96" r="10" fill="none" stroke="#A3201C" stroke-width="2"/><path d="M88 96C70 72 60 60 60 42a28 28 0 0 1 56 0c0 18-10 30-28 54z" fill="#F3EEE3" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="88" cy="42" r="9" fill="#16130F"/><path d="M116 18v60" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path class="ft-a ft-wave" d="M116 18h46l-10 13 10 13h-46z" fill="#A3201C" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h4>Suspicious? It’s flagged.</h4><p>The warning sits on the pin.</p></article>
 </div>
-<div style="flex: 1 1 220px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Reviews you can trust</h3>
-<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Only renters whose visit actually happened can review. No paid five-stars, no cousin reviews. Home and lister are rated separately.</p>
-</div>
-</div>
-<div style="border-top: 1px dotted #16130F; padding-top: 18px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Compare up to three homes</h3>
-<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Side by side, the way the markets page lists stocks. Three homes on the map today:</p>
-<div style="overflow-x: auto">
-<table style="width: 100%; border-collapse: collapse; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 360px">
-<thead>
-<tr style="border-top: 2px solid #16130F; border-bottom: 1px solid #16130F">
-<th scope="col" style="text-align: left; padding: 8px 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Home</th>
-<th scope="col" style="text-align: right; padding: 8px 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Monthly</th>
-<th scope="col" style="text-align: right; padding: 8px 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Deposit</th>
-<th scope="col" style="text-align: right; padding: 8px 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Size</th>
-</tr>
-</thead>
-<tbody id="cmpBody">
-<tr style="border-bottom: 2px solid #16130F"><td colspan="4" style="padding: 9px 6px; color: #5B544B">Loading homes…</td></tr>
-</tbody>
-</table>
-</div>
-<a href="/dashboard?mode=search" class="u" style="display: inline-block; margin-top: 10px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">Start searching →</a>
-</div>
-<div style="border-top: 1px dotted #16130F; padding-top: 18px; display: flex; gap: 18px; flex-wrap: wrap">
-<div style="flex: 1 1 200px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Alerts, marked New</h3>
-<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Save a search like “1 BHK in HSR under ₹25K” and fresh matches land in Saved with a New tag.</p>
-</div>
-<div style="flex: 1 1 200px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Suspicious? It’s flagged.</h3>
-<div class="flag-demo" id="flagDemo" style="margin-top: 8px; border: 1px solid #16130F; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: 'Libre Franklin', sans-serif; font-size: 13px">
-<span style="font-family: 'Newsreader', serif; font-size: 17px">The warning sits on the pin</span>
-<span style="font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: #A3201C">Flagged after a visit</span>
-</div>
-</div>
-</div>
-</div>
-
-<div style="flex: 1 1 420px; min-width: 0; padding-left: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; padding-bottom: 16px">
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; text-align: center">For Owners &amp; Movers</div>
-<div>
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Your number stays private</h3>
-<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Your number stays masked until you confirm a visit. No more 9 pm calls from “property consultants”.</p>
-<div style="display: inline-flex; align-items: center; gap: 12px; border: 1px solid #16130F; padding: 10px 14px; font-family: 'Libre Franklin', sans-serif; font-size: 15px; font-variant-numeric: tabular-nums">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-<span>+91 ••••• •••••</span>
-<span style="font-size: 11px; color: #5B544B; letter-spacing: .08em; text-transform: uppercase">Shown after visit confirmed</span>
-</div>
-</div>
-<div style="border-top: 1px dotted #16130F; padding-top: 18px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Pause, mark rented, renew</h3>
-<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">The moment a home is rented it leaves search. Relist it later in a tap.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px" aria-hidden="true">
-<span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">Pause</span>
-<span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #16130F; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">Mark rented</span>
-<span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">Renew</span>
-</div>
-</div>
-<div style="border-top: 1px dotted #16130F; padding-top: 18px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 600">Visiting hours, on your terms</h3>
-<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Set the hours you’re free to show the home. Visit requests come to you to accept or decline — no surprise doorbells.</p>
-<a href="/dashboard?mode=list&amp;new=1" id="toolsList" class="u" style="display: inline-block; margin-top: 10px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">List a property →</a>
-</div>
-<div style="border: 1px solid #16130F; padding: 4px; margin-top: auto">
-<div style="border: 1px solid #16130F; padding: 18px; text-align: center">
-<p style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1.25">“Listers choose who moves in. Renters see the real total. StayOs never charges a fee.”</p>
-</div>
-</div>
-</div>
+<div class="ft-head"><h3>For owners &amp; movers</h3><a href="/dashboard?mode=list&amp;new=1" id="toolsList" class="u">List a property →</a></div>
+<div class="ft-grid ft-grid-3">
+<article class="ft fl-mint"><div class="ft-art"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="14" y="16" width="172" height="40" rx="20" fill="#F3EEE3" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><text x="82" y="42" text-anchor="middle" class="ft-t" fill="#16130F">+91 ••••• •••••</text><path class="ft-a ft-shackle" d="M155 32v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="150" y="31" width="26" height="17" rx="3" fill="#16130F"/><g class="ft-a ft-stamp" style="animation-delay:.9s"><rect x="24" y="70" width="152" height="28" rx="4" fill="none" stroke="#A3201C" stroke-width="2.5"/><text x="100" y="89" text-anchor="middle" class="ft-t" fill="#A3201C">VISIT CONFIRMED</text></g></svg></div><h4>Your number stays private</h4><p>Hidden until you confirm.</p></article>
+<article class="ft fl-butter"><div class="ft-art"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M100 8 66 34h10v26h48V34h10z" fill="#F3EEE3" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect class="ft-a ft-slide" x="7" y="72" width="62" height="30" rx="15" fill="#FFFE56"/><g fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="72" width="62" height="30" rx="15"/><rect x="69" y="72" width="62" height="30" rx="15"/><rect x="131" y="72" width="62" height="30" rx="15"/></g><text x="38" y="91" text-anchor="middle" class="ft-t ft-t-s" fill="#16130F">PAUSE</text><text x="100" y="91" text-anchor="middle" class="ft-t ft-t-s" fill="#16130F">RENTED</text><text x="162" y="91" text-anchor="middle" class="ft-t ft-t-s" fill="#16130F">RENEW</text></svg></div><h4>Pause, mark rented, renew</h4><p>One tap each.</p></article>
+<article class="ft fl-lav"><div class="ft-art"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="28" y="10" width="144" height="94" rx="6" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="28" y="10" width="144" height="24" rx="6" fill="#16130F"/><text x="100" y="27" text-anchor="middle" class="ft-t ft-t-s" fill="#F3EEE3">VISITING HOURS</text><rect x="38" y="42" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="70" y="42" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="102" y="42" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="134" y="42" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="38" y="72" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="70" y="72" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="102" y="72" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><rect x="134" y="72" width="26" height="24" rx="3" fill="#F3EEE3" stroke="#16130F" stroke-width="2"/><path class="ft-a ft-pop" style="animation-delay:0.00s" d="M44 54l5 6 9-11" fill="none" stroke="#005410" stroke-width="3.5" stroke-linecap="round"/><path class="ft-a ft-pop" style="animation-delay:0.45s" d="M108 54l5 6 9-11" fill="none" stroke="#005410" stroke-width="3.5" stroke-linecap="round"/><path class="ft-a ft-pop" style="animation-delay:0.90s" d="M77 78l12 12m0-12-12 12" fill="none" stroke="#A3201C" stroke-width="3.5" stroke-linecap="round"/><path class="ft-a ft-pop" style="animation-delay:1.35s" d="M140 84l5 6 9-11" fill="none" stroke="#005410" stroke-width="3.5" stroke-linecap="round"/></svg></div><h4>Visiting hours, your terms</h4><p>Accept or decline.</p></article>
 </div>
 </section>
 
 <!-- ===== F · How it works ===== -->
-<section id="how" class="sec">
+<section id="how" class="sec ft-sec">
 <div class="sec-h">
 <span class="k acc">Section F · How it works</span>
 <h2 class="sh2">One platform, <span class="fl-it">both sides of the lease</span></h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; margin-top: 24px">
-<div style="flex: 1 1 420px; min-width: 0; padding-right: 28px; border-right: 1px solid #16130F; box-sizing: border-box; padding-bottom: 12px">
-<h3 style="margin: 0 0 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase">If you’re renting</h3>
-<ol style="list-style: none; margin: 0; padding: 0">
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">1</span><div><div style="font-size: 23px; font-weight: 600">Start from your office or college</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Homes are sorted by how far they are from where you actually spend your day, with the commute drawn on the map.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">2</span><div><div style="font-size: 23px; font-weight: 600">Shortlist and compare</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Put up to three homes side by side — monthly total, rules, photos and reviews — and set an alert for the ones not listed yet.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">3</span><div><div style="font-size: 23px; font-weight: 600">Book a visit, move in</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Pick a slot in the lister’s visiting hours; once it’s confirmed, their number unlocks. Like it? Shake hands. StayOs doesn’t invoice you for the handshake.</p></div></li>
-</ol>
-<a href="/dashboard?mode=search" class="pk b-ink" style="margin-top: 10px">Find homes</a>
+<div class="hw-wrap">
+<div class="hw-side">
+<h3>If you’re renting</h3>
+<ol class="hw"><i class="hw-dot ft-a" aria-hidden="true"></i><li><span class="hw-ic" style="--i:0"><svg viewBox="0 0 56 54" aria-hidden="true"><path d="M12 44V10h20v34M32 22h12v22M6 44h44M18 17h8M18 25h8M18 33h8" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="hw-t"><b>1</b>Start from your office or college</span></li><li><span class="hw-ic" style="--i:1"><svg viewBox="0 0 56 54" aria-hidden="true"><path d="M5 18h13v26H5zM21 8h13v36H21zM37 24h13v20H37z" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="hw-t"><b>2</b>Shortlist and compare</span></li><li><span class="hw-ic" style="--i:2"><svg viewBox="0 0 56 54" aria-hidden="true"><circle cx="17" cy="28" r="10" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 22 46 9M38 14l5 6M31 18l4 6" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="hw-t"><b>3</b>Book a visit, move in</span></li></ol>
+<a href="/dashboard?mode=search" class="pk b-ink">Find homes</a>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; padding-left: 28px; box-sizing: border-box; padding-bottom: 12px">
-<h3 style="margin: 0 0 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase">If you’re letting</h3>
-<ol style="list-style: none; margin: 0; padding: 0">
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">1</span><div><div style="font-size: 23px; font-weight: 600">Pin it and show it</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Drop the pin on your building, pick the size, from a 1 RK to a penthouse, and add photographs, room by room.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">2</span><div><div style="font-size: 23px; font-weight: 600">Set your terms upfront</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Rent, monthly charges, deposit, notice period, lock-in and house rules — stated before anyone calls.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">3</span><div><div style="font-size: 23px; font-weight: 600">Choose who moves in</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Accept the visits that suit you, share your number only with them, and mark the home rented when the keys change hands.</p></div></li>
-</ol>
-<a href="/signup?role=landlord" class="pk-l b-line" id="listLink2" style="margin-top: 10px">List a property</a>
+<div class="hw-side">
+<h3>If you’re letting</h3>
+<ol class="hw"><i class="hw-dot ft-a" aria-hidden="true"></i><li><span class="hw-ic" style="--i:0"><svg viewBox="0 0 56 54" aria-hidden="true"><path d="M28 48C16 34 10 27 10 19a18 18 0 0 1 36 0c0 8-6 15-18 29z" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="28" cy="19" r="6" fill="#16130F"/></svg></span><span class="hw-t"><b>1</b>Pin it and show it</span></li><li><span class="hw-ic" style="--i:1"><svg viewBox="0 0 56 54" aria-hidden="true"><path d="M12 6h32v42H12zM19 16h18M19 25h18M19 34h11" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="hw-t"><b>2</b>Set your terms upfront</span></li><li><span class="hw-ic" style="--i:2"><svg viewBox="0 0 56 54" aria-hidden="true"><circle cx="19" cy="16" r="8" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 46c0-12 6-18 14-18s14 6 14 18" fill="none" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 26l5 6 10-13" fill="none" stroke="#005410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hw-t"><b>3</b>Choose who moves in</span></li></ol>
+<a href="/signup?role=landlord" class="pk-l b-line" id="listLink2">List a property</a>
 </div>
 </div>
 </section>
@@ -1083,17 +1082,17 @@
 <span class="k acc">Section J · Q&amp;A</span>
 <h2 class="sh2">Questions <span class="fl-it">our readers ask</span></h2>
 </div>
-<div style="columns: 3 280px; column-gap: 32px; column-rule: 1px solid rgba(22,19,15,.35); margin-top: 22px; font-size: 17px; line-height: 1.5">
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Is StayOs free to use?</h3><p style="margin: 0">Yes. Searching, messaging and listing are free, and StayOs never charges renters or listers a fee. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Can I list my room if I'm a tenant, not the owner?</h3><p style="margin: 0">Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">What does the monthly total include?</h3><p style="margin: 0">The rent plus every monthly charge the lister adds, such as maintenance, a cook’s share or club fees. One-time costs like the deposit or a society move-in fee are shown separately, along with the notice period and lock-in.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">How are distances to hospitals and shops worked out?</h3><p style="margin: 0">We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">When do I see the lister’s phone number?</h3><p style="margin: 0">Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Who can leave a review?</h3><p style="margin: 0">Only renters whose visit was confirmed and has already happened. They rate the home and the lister separately, so every rating comes from someone who’s been inside.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Can StayOs tell me when a new home comes up?</h3><p style="margin: 0">Yes. Set an alert with an area, a home size and your budget, like a 1 BHK under ₹25K in HSR. Homes that match show up in Saved → Alerts with a New tag, and you can turn on browser notifications.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">What happens when my home is rented?</h3><p style="margin: 0">Mark it rented and it leaves search straight away; anyone with an upcoming visit is told. You can relist it later. Listings you don’t update for 30 days expire, so renters only see homes that are really free.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">How do I know where the home is?</h3><p style="margin: 0">The lister pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.</p></div>
-<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Which cities are you in?</h3><p style="margin: 0">Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting with 560, and listings outside it can’t be published yet. More cities are coming soon.</p></div>
+<div class="fq-list">
+<details class="fq" name="faq"><summary><h3>Is StayOs free to use?</h3></summary><p>Yes. Searching, messaging and listing are free, and StayOs never charges renters or listers a fee. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay.</p></details>
+<details class="fq" name="faq"><summary><h3>Can I list my room if I'm a tenant, not the owner?</h3></summary><p>Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.</p></details>
+<details class="fq" name="faq"><summary><h3>What does the monthly total include?</h3></summary><p>The rent plus every monthly charge the lister adds, such as maintenance, a cook’s share or club fees. One-time costs like the deposit or a society move-in fee are shown separately, along with the notice period and lock-in.</p></details>
+<details class="fq" name="faq"><summary><h3>How are distances to hospitals and shops worked out?</h3></summary><p>We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.</p></details>
+<details class="fq" name="faq"><summary><h3>When do I see the lister’s phone number?</h3></summary><p>Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.</p></details>
+<details class="fq" name="faq"><summary><h3>Who can leave a review?</h3></summary><p>Only renters whose visit was confirmed and has already happened. They rate the home and the lister separately, so every rating comes from someone who’s been inside.</p></details>
+<details class="fq" name="faq"><summary><h3>Can StayOs tell me when a new home comes up?</h3></summary><p>Yes. Set an alert with an area, a home size and your budget, like a 1 BHK under ₹25K in HSR. Homes that match show up in Saved → Alerts with a New tag, and you can turn on browser notifications.</p></details>
+<details class="fq" name="faq"><summary><h3>What happens when my home is rented?</h3></summary><p>Mark it rented and it leaves search straight away; anyone with an upcoming visit is told. You can relist it later. Listings you don’t update for 30 days expire, so renters only see homes that are really free.</p></details>
+<details class="fq" name="faq"><summary><h3>How do I know where the home is?</h3></summary><p>The lister pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.</p></details>
+<details class="fq" name="faq"><summary><h3>Which cities are you in?</h3></summary><p>Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting with 560, and listings outside it can’t be published yet. More cities are coming soon.</p></details>
 </div>
 </section>
 
@@ -1460,24 +1459,22 @@ Data.ready.then(() => {
     io.observe(document.getElementById('numbers'));
   })();
 
-  // ---- E · Features: compare three real homes; show a real flagged pin when there is one ----
+  // ---- E + F: the drawings move only while they're on screen ----
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ft-on', e.isIntersecting)), { rootMargin: '60px' });
+    document.querySelectorAll('.ft-sec').forEach(el => seen.observe(el));
+  } else document.querySelectorAll('.ft-sec').forEach(el => el.classList.add('ft-on'));
+
+  // ---- E · Features: compare three real homes ----
   (() => {
     const pool = [...FEATURED.map(id => REAL.find(l => l.id === id)).filter(Boolean), ...REAL];
     const three = [];
     pool.forEach(l => { if (three.length < 3 && !three.includes(l) && !three.some(t => t.area === l.area)) three.push(l); });
-    const body = document.getElementById('cmpBody');
-    if (three.length < 2) { body.innerHTML = '<tr style="border-bottom: 2px solid #16130F"><td colspan="4" style="padding: 9px 6px; color: #5B544B">Shortlist homes on the map to compare them here.</td></tr>'; }
-    else {
-      const totals = three.map(monthlyTotal), deps = three.map(l => l.deposit || Infinity);
-      const minT = Math.min(...totals), minD = Math.min(...deps);
-      body.innerHTML = three.map((l, i) => `<tr style="border-bottom: ${i === three.length - 1 ? '2px solid' : '1px dotted'} #16130F">
-        <th scope="row" style="text-align: left; padding: 9px 6px; font-weight: 600"><a href="/home?id=${encodeURIComponent(l.id)}" style="text-decoration: none">${esc(l.area)}</a></th>
-        <td style="text-align: right; padding: 9px 6px">${totals[i] === minT ? `<b class="best">${fmtRentShort(totals[i])}</b>` : fmtRentShort(totals[i])}</td>
-        <td style="text-align: right; padding: 9px 6px">${l.deposit ? (l.deposit === minD ? `<b class="best">${fmtRentShort(l.deposit)}</b>` : fmtRentShort(l.deposit)) : '<span style="color: #5B544B">—</span>'}</td>
-        <td style="text-align: right; padding: 9px 6px">${esc(kindShort(l))}</td></tr>`).join('');
+    const box = document.getElementById('cmpBars');
+    if (three.length >= 2) {
+      const totals = three.map(monthlyTotal), max = Math.max(...totals), min = Math.min(...totals);
+      box.innerHTML = three.map((l, i) => `<a href="/home?id=${encodeURIComponent(l.id)}" aria-label="${esc(l.area)}, ${fmtRentShort(totals[i])} a month"><span>${esc(l.area)}</span><i class="ft-a${totals[i] === min ? ' low' : ''}" style="--w:${Math.max(22, Math.round(totals[i] / max * 100))}%;animation-delay:${i * .2}s"></i><b>${fmtRentShort(totals[i])}</b></a>`).join('');
     }
-    const flagged = REAL.find(l => l.flags);
-    if (flagged) document.getElementById('flagDemo').innerHTML = `<span><s>${fmtRentShort(flagged.rent)}</s></span><span style="font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: #A3201C">Flagged by ${plural(flagged.flags.count, 'visitor', 'visitors')} · ${esc(flagged.flags.top)}</span>`;
   })();
 
   // ---- H · Neighbourhoods: live counts on each arch, the arrows scroll the row ----
