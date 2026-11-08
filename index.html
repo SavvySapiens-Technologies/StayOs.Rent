@@ -294,6 +294,7 @@
   #bs-cover.turning { animation: peel 1.25s linear forwards; pointer-events: none; }
   #bs-cover.turning::after { content: ""; position: fixed; inset: 0; z-index: 7; pointer-events: none; background: linear-gradient(to top left, transparent calc(var(--f) - 6%), rgba(20,12,4,.28) var(--f), #E9E0CC var(--f), #FFFDF6 calc(var(--f) + 2.2%), #F1E9D6 calc(var(--f) + 4.4%), #BFB29A calc(var(--f) + 6.6%), rgba(20,12,4,.32) calc(var(--f) + 7%), rgba(20,12,4,0) calc(var(--f) + 11%)); animation: curl 1.25s linear forwards; }
   #bs-cover.turning .curl, #bs-cover.turning .hint { display: none; }
+  #bs-cover .cover:hover .curl { width: 132px; height: 132px; }
   #bs-cover .turn-btn { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; }
   #bs-cover .curl { position: absolute; right: 0; bottom: 0; width: 96px; height: 96px; z-index: 4; pointer-events: none; background: linear-gradient(to top left, #CFC5B2 0%, #CFC5B2 50%, #F6EFDF 50%, #EDE4D0 72%, #D6CAB2 100%); filter: drop-shadow(-5px -5px 8px rgba(0,0,0,.3)); transform-origin: 100% 100%; transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
   @media (prefers-reduced-motion: no-preference) {
@@ -309,93 +310,75 @@
   @keyframes curl-peek { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
   @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
   @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
-  /* The open paper: two pages, renter on the left and landlord on the right, meeting at a centre fold. One screen,
-     never a scroll: every size comes from --u (a share of the screen), and --k shrinks it further if it must. */
-  #bs-cover, #bs-cover.desk { --k: 1; --u: calc(min(1vh, .875vw) * var(--k)); --u: calc(min(1dvh, .875vw) * var(--k)); padding: 0; display: block; background: #FFFE56; color: #005410; }
-  #bs-cover .cv-spread { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
-  #bs-cover .cv-page { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #FFFE56; }
-  /* The face is a little wider than its page: the part nearest the fold is drawn squeezed, so it ends exactly on the fold */
-  #bs-cover .cv-face { position: absolute; top: 0; bottom: 0; width: 105.52%; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--u) * 1.4) clamp(14px, calc(var(--u) * 3), 48px) calc(var(--u) * 1.2); background-color: #FFFE56; background-image: url(/assets/paper-grain.png), radial-gradient(rgba(0,84,16,.08) 1px, transparent 1.5px); background-size: 512px 512px, 4px 4px; color: #005410; }
-  #bs-cover [data-side="renter"] .cv-face { left: 0; }
-  #bs-cover [data-side="landlord"] .cv-face { right: 0; }
-  #bs-cover [data-side="renter"] .cv-face.cv-base { clip-path: inset(0 16% 0 0); }
-  #bs-cover [data-side="landlord"] .cv-face.cv-base { clip-path: inset(0 0 0 16%); }
-  #bs-cover .cv-strip-face { pointer-events: none; }
-  /* Shading where the paper rolls into the fold */
-  #bs-cover .cv-page::after { content: ""; position: absolute; top: 0; bottom: 0; width: 15.5%; z-index: 3; pointer-events: none; }
-  #bs-cover [data-side="renter"]::after { right: 0; background: linear-gradient(to right, transparent, rgba(255,255,255,.34) 30%, transparent 52%, rgba(0,50,10,.1) 74%, rgba(0,40,8,.46)); }
-  #bs-cover [data-side="landlord"]::after { left: 0; background: linear-gradient(to left, transparent, rgba(255,255,255,.34) 30%, transparent 52%, rgba(0,50,10,.1) 74%, rgba(0,40,8,.46)); }
-  #bs-cover .cv-gutter { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 4; pointer-events: none; background: rgba(0,35,6,.62); box-shadow: 0 0 7px 1px rgba(0,35,6,.42); }
-  /* Small type printed along the fold: it bends into the crease with the paper */
-  #bs-cover .cv-edge { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; writing-mode: vertical-rl; white-space: nowrap; font: 800 calc(var(--u) * 1.5)/1 'Libre Franklin', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #005410; opacity: .85; }
-  #bs-cover [data-side="renter"] .cv-edge { right: 2.5%; }
-  #bs-cover [data-side="landlord"] .cv-edge { left: 2.5%; transform: rotate(180deg); }
-  #bs-cover .cv-folio { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; min-height: 34px; padding-bottom: calc(var(--u) * .6); border-bottom: 1px solid #005410; font: 600 max(9.5px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-  #bs-cover [data-side="renter"] .cv-folio, #bs-cover [data-side="renter"] .cv-mast, #bs-cover [data-side="renter"] .cv-rule, #bs-cover [data-side="renter"] .rise { margin-right: 9%; }
-  #bs-cover [data-side="landlord"] .cv-folio, #bs-cover [data-side="landlord"] .cv-mast, #bs-cover [data-side="landlord"] .cv-rule, #bs-cover [data-side="landlord"] .rise { margin-left: 9%; }
-  #bs-cover .cv-folio > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  #bs-cover a.skip.skip-m { display: none; }
-  #bs-cover .cv-folio a.skip { margin-left: auto; }
-  #bs-cover a.skip { position: relative; z-index: 6; flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: #005410; border: 0; color: #FFFE56; text-decoration: none; font-weight: 700; letter-spacing: .1em; }
-  #bs-cover .cv-mast { flex: none; text-align: center; line-height: 0; padding: calc(var(--u) * .9) 0 calc(var(--u) * .7); }
-  #bs-cover .cv-mast img { display: inline-block; width: auto; height: calc(var(--u) * 6.4); }
-  #bs-cover .cv-rule { flex: none; border-top: 4px solid #005410; padding-top: 2px; }
-  #bs-cover .cv-rule div { border-top: 1px solid #005410; }
-  #bs-cover .rise { flex: 1; min-width: 0; min-height: 0; box-sizing: border-box; padding: calc(var(--u) * .8) 0 calc(var(--u) * 1); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; gap: calc(var(--u) * .5); }
-  #bs-cover .cv-kick { font: 800 max(9.5px, calc(var(--u) * 1.35))/1.2 'Libre Franklin', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #005410; }
-  #bs-cover .cv-lead h1, #bs-cover .cv-lead h2 { margin: 0 auto; font: 800 calc(var(--u) * 7)/1.02 'Libre Franklin', sans-serif; letter-spacing: -.025em; color: #005410; text-wrap: balance; }
-  #bs-cover .cv-lead p { margin: calc(var(--u) * 1.2) auto 0; max-width: 60ch; font: 500 max(12px, calc(var(--u) * 2))/1.38 'Libre Franklin', sans-serif; text-wrap: balance; }
-  #bs-cover .cv-sale { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .9); }
-  #bs-cover .cv-sale-t { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); font: italic 900 calc(var(--u) * 4)/1 'Playfair Display', serif; letter-spacing: .02em; color: #005410; }
-  #bs-cover .cv-sale-t svg { display: block; height: calc(var(--u) * 4); width: auto; }
-  #bs-cover .cv-sale-t svg path { fill: #005410; stroke: none; }
-  #bs-cover .cv-pill { background: #005410; color: #FFFE56; border-radius: 999px; padding: calc(var(--u) * .8) calc(var(--u) * 3.6); font: 900 calc(var(--u) * 3.8)/1.05 'Libre Franklin', sans-serif; letter-spacing: .01em; box-shadow: 0 calc(var(--u) * .55) 0 rgba(0,84,16,.28); white-space: nowrap; }
-  #bs-cover .cv-valid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; margin-top: calc(var(--u) * .3); background: #005410; color: #FFFE56; padding: calc(var(--u) * .6) 14px; font: 800 max(9px, calc(var(--u) * 1.2))/1.25 'Libre Franklin', sans-serif; letter-spacing: .13em; text-transform: uppercase; }
-  #bs-cover .cv-ps { margin: 0; max-width: 58ch; font: italic 400 max(12px, calc(var(--u) * 1.9))/1.32 'Newsreader', serif; text-wrap: balance; }
-  #bs-cover .cv-sign { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 1.2); }
-  #bs-cover .cv-sign img { display: block; width: auto; height: calc(var(--u) * 8); }
-  #bs-cover .cv-sign span { font: 600 max(10px, calc(var(--u) * 1.4))/1.25 'Libre Franklin', sans-serif; letter-spacing: .04em; text-align: left; }
-  #bs-cover .hint { position: relative; flex: none; pointer-events: none; display: inline-flex; align-items: center; gap: 10px; padding: calc(var(--u) * .9) 16px; border-radius: 999px; background: #005410; border: 0; color: #FFFE56; box-shadow: 0 8px 18px -10px rgba(0,84,16,.8); font: 700 max(10px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  /* One screen, never a scroll: every size comes from --u (a share of the screen), and --k shrinks it further if a small screen still can't fit */
+  #bs-cover { --k: 1; --u: calc(min(1vh, 1.75vw) * var(--k)); --u: calc(min(1dvh, 1.75vw) * var(--k)); }
+  #bs-cover .cv-wrap { flex: 1; min-width: 0; min-height: 0; max-width: 1320px; margin: 0 auto; display: flex; }
+  #bs-cover .cover { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--u) * 1) clamp(12px, calc(var(--u) * 3), 40px) calc(var(--u) * 1.2); background-color: #F3EEE3; transform-origin: 0 50%; }
+  #bs-cover .cv-folio { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; padding-bottom: calc(var(--u) * .7); border-bottom: 1px solid #16130F; font: 600 max(9.5px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  #bs-cover .skip { position: relative; z-index: 6; flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(255,253,247,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(22,19,15,.25); text-decoration: none; font-weight: 700; letter-spacing: .12em; }
+  #bs-cover .cv-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(var(--u) * .9) 0 calc(var(--u) * .6); }
+  #bs-cover .cv-box { flex: 0 0 clamp(150px, 18%, 210px); box-sizing: border-box; border: 1px solid #16130F; padding: calc(var(--u) * .7) 10px; font: 400 max(10px, calc(var(--u) * 1.25))/1.4 'Libre Franklin', sans-serif; }
+  #bs-cover .cv-box-k { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D7263D; }
+  #bs-cover .cv-box-n { font: 700 calc(var(--u) * 2.6)/1 'Newsreader', serif; }
+  #bs-cover .cv-mast { flex: 1; min-width: 0; text-align: center; font-size: calc(var(--u) * 10); line-height: .92; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 0 .9px rgba(22,19,15,.65); }
+  #bs-cover .cv-rule { flex: none; border-top: 4px solid #16130F; padding-top: 2px; }
+  #bs-cover .cv-rule div { border-top: 1px solid #16130F; }
+  #bs-cover .cv-strip { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: calc(var(--u) * .5) 0; font: 700 max(8.5px, calc(var(--u) * 1.1))/1.2 'Libre Franklin', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #5B544B; white-space: nowrap; }
+  #bs-cover .cv-foot { padding-bottom: 0; }
+  #bs-cover .adface { position: relative; flex: 1; min-height: 0; display: flex; box-sizing: border-box; background-color: #D7263D; color: #FFFFFF; padding: calc(var(--u) * 1.2); overflow: hidden; }
+  #bs-cover .rise { flex: 1; min-width: 0; min-height: 0; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,.55); padding: calc(var(--u) * 1.6) clamp(10px, calc(var(--u) * 4), 64px); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; gap: calc(var(--u) * .6); }
+  #bs-cover .cv-kick { font: 800 max(9.5px, calc(var(--u) * 1.35))/1.2 'Libre Franklin', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #FFE98A; }
+  #bs-cover .cv-lead h1 { margin: 0 auto; max-width: 1040px; font: 800 calc(var(--u) * 7.2)/1.02 'Libre Franklin', sans-serif; letter-spacing: -.025em; text-shadow: 1.5px 1px 0 rgba(0,0,0,.18); color: #FFFFFF; text-wrap: balance; }
+  #bs-cover .cv-lead p { margin: calc(var(--u) * 1.4) auto 0; max-width: 62ch; font: 500 max(12px, calc(var(--u) * 2))/1.4 'Libre Franklin', sans-serif; text-wrap: balance; }
+  #bs-cover .cv-sale { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1); }
+  #bs-cover .cv-sale-t { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); font: italic 900 calc(var(--u) * 4.2)/1 'Playfair Display', serif; letter-spacing: .02em; color: #FFE98A; text-shadow: 2px 2px 0 rgba(0,0,0,.25); }
+  #bs-cover .cv-sale-t svg { display: block; height: calc(var(--u) * 4.2); width: auto; }
+  #bs-cover .cv-pill { background: #FBF3E4; color: #D7263D; border-radius: 999px; padding: calc(var(--u) * .9) calc(var(--u) * 4); font: 900 calc(var(--u) * 4)/1.05 'Libre Franklin', sans-serif; letter-spacing: .01em; box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.18); white-space: nowrap; }
+  #bs-cover .cv-valid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: calc(var(--u) * .3); background: rgba(0,0,0,.28); padding: calc(var(--u) * .7) 16px; font: 800 max(9px, calc(var(--u) * 1.3))/1.25 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #FFE98A; }
+  #bs-cover .cv-ps { margin: 0; max-width: 64ch; font: italic 400 max(12px, calc(var(--u) * 1.95))/1.35 'Newsreader', serif; text-wrap: balance; }
+  #bs-cover .cv-sign { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  #bs-cover .cv-sign-m { font-size: calc(var(--u) * 5.4); line-height: 1; }
+  #bs-cover .cv-sign-s { font: 600 max(10px, calc(var(--u) * 1.45))/1.2 'Libre Franklin', sans-serif; letter-spacing: .04em; }
+  #bs-cover .hint { flex: none; pointer-events: none; display: inline-flex; align-items: center; gap: 10px; padding: calc(var(--u) * .9) 16px; border-radius: 999px; background: rgba(255,253,247,.55); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -12px rgba(0,0,0,.5); font: 700 max(10px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #16130F; white-space: nowrap; }
   #bs-cover .hint svg { display: block; width: 16px; height: 16px; flex: none; }
+  #bs-cover .curl { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+  #bs-cover .cover:hover .curl { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+  @media (max-width: 1100px) { #bs-cover .cv-vol { display: none; } }
+  @media (max-width: 860px) { #bs-cover .cv-count, #bs-cover .cv-box { display: none; } #bs-cover .cv-foot span:first-child { display: none; } #bs-cover .cv-foot { justify-content: flex-end; } }
+  @media (max-width: 480px) { #bs-cover .cv-date { white-space: normal; letter-spacing: .08em; } #bs-cover .skip { letter-spacing: .06em; padding: 0 10px; } #bs-cover .cv-strip { letter-spacing: .12em; } #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; } #bs-cover .rise { padding-left: 8px; padding-right: 8px; } #bs-cover .curl, #bs-cover .cover:hover .curl { width: 34px; height: 34px; } #bs-cover .hint { letter-spacing: .05em; padding-left: 12px; padding-right: 12px; gap: 6px; } }
+  /* Full bleed in the brand's colours: yellow from edge to edge, everything printed in green */
+  #bs-cover, #bs-cover.desk { padding: 0; background-color: #FFFE56; background-image: none; color: #005410; }
+  #bs-cover .cv-wrap { max-width: none; margin: 0; }
+  #bs-cover .cover.paperface { background-color: #FFFE56; background-image: url(/assets/paper-grain.png), radial-gradient(rgba(0,84,16,.08) 1px, transparent 1.5px), radial-gradient(130% 90% at 50% 40%, transparent 60%, rgba(0,84,16,.09)); background-size: 512px 512px, 4px 4px, 100% 100%; background-position: 0 0; box-shadow: none; padding: calc(var(--u) * 1.4) clamp(14px, calc(var(--u) * 3.6), 64px) calc(var(--u) * 1.2); }
+  #bs-cover .cv-folio { border-bottom-color: #005410; color: #005410; }
+  #bs-cover .cv-folio > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #bs-cover a.skip { background: #005410; border-color: transparent; color: #FFFE56; }
+  #bs-cover .cv-box { border-color: #005410; color: #005410; }
+  #bs-cover .cv-box-k { color: #005410; }
+  #bs-cover .cv-mast { line-height: 0; text-shadow: none; }
+  #bs-cover .cv-mast img { display: inline-block; width: auto; height: calc(var(--u) * 6.4); }
+  #bs-cover .cv-rule, #bs-cover .cv-rule div { border-top-color: #005410; }
+  #bs-cover .cv-strip { color: #005410; }
+  #bs-cover .adface, #bs-cover .cover .adface { background: none; padding: 0; overflow: visible; position: static; color: #005410; }
+  #bs-cover .rise { border: 0; padding-top: calc(var(--u) * .4); padding-bottom: calc(var(--u) * .4); }
+  #bs-cover .cv-foot { padding-right: calc(var(--u) * 8); }
+  #bs-cover .cv-kick { color: #005410; }
+  #bs-cover .cv-lead h1 { color: #005410; text-shadow: none; }
+  #bs-cover .cv-sale-t { color: #005410; text-shadow: none; }
+  #bs-cover .cv-sale-t svg path { fill: #005410; stroke: none; }
+  #bs-cover .cv-pill { background: #005410; color: #FFFE56; box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,84,16,.28); }
+  #bs-cover .cv-valid { background: #005410; color: #FFFE56; }
+  #bs-cover .cv-sign-m { line-height: 0; }
+  #bs-cover .cv-sign-m img { display: inline-block; width: auto; height: calc(var(--u) * 11); }
+  #bs-cover .hint { background: #005410; border-color: #005410; color: #FFFE56; box-shadow: 0 8px 18px -10px rgba(0,84,16,.8); -webkit-backdrop-filter: none; backdrop-filter: none; }
   #bs-cover .hint svg path { stroke: #FFFE56; }
-  /* A page corner lifting on the outer bottom corner of each page */
-  #bs-cover .curl { position: absolute; bottom: 0; z-index: 5; width: calc(var(--u) * 10); height: calc(var(--u) * 10); pointer-events: none; filter: drop-shadow(0 -4px 7px rgba(0,30,5,.3)); }
-  #bs-cover [data-side="landlord"] .curl { right: 0; left: auto; background: linear-gradient(to top left, #F3EEE3 0%, #E5DCC8 49.5%, #FFFDF2 50%, #FFFE9A 72%, #E8E64A 100%); transform-origin: 100% 100%; }
-  #bs-cover [data-side="renter"] .curl { left: 0; right: auto; background: linear-gradient(to top right, #F3EEE3 0%, #E5DCC8 49.5%, #FFFDF2 50%, #FFFE9A 72%, #E8E64A 100%); transform-origin: 0 100%; }
-  #bs-cover .cv-page:hover .curl { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
-  #bs-cover .turn-btn { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; }
-  /* The whole paper turns from the corner that was tapped */
-  #bs-cover.turning .cv-gutter { display: none; }
-  #bs-cover.turning.from-left { animation-name: peel-l; }
-  #bs-cover.turning.from-left::after { background: linear-gradient(to top right, transparent calc(var(--f) - 6%), rgba(20,12,4,.28) var(--f), #E9E0CC var(--f), #FFFDF6 calc(var(--f) + 2.2%), #F1E9D6 calc(var(--f) + 4.4%), #BFB29A calc(var(--f) + 6.6%), rgba(20,12,4,.32) calc(var(--f) + 7%), rgba(20,12,4,0) calc(var(--f) + 11%)); }
-  @keyframes peel-l { 0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%); } 20% { clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%, 0 80%); } 50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 0); } 80% { clip-path: polygon(80% 0, 100% 0, 100% 20%, 100% 20%, 80% 0); } 100% { clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0, 100% 0); visibility: hidden; } }
-  @media (max-width: 1100px) { #bs-cover .cv-vol, #bs-cover .cv-count { display: none; } }
-  /* Upright screens: the same two pages, one above the other, with the fold running across */
-  @media (max-aspect-ratio: 1/1) {
-    #bs-cover, #bs-cover.desk { --u: calc(min(.5vh, 1.75vw) * var(--k)); --u: calc(min(.5dvh, 1.75vw) * var(--k)); }
-    #bs-cover .cv-spread { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-    #bs-cover .cv-face, #bs-cover [data-side] .cv-face { left: 0; right: 0; width: 100%; clip-path: none !important; }
-    #bs-cover .cv-strip-face, #bs-cover .cv-edge { display: none; }
-    #bs-cover [data-side] .cv-folio, #bs-cover [data-side] .cv-mast, #bs-cover [data-side] .cv-rule, #bs-cover [data-side] .rise { margin-left: 0; margin-right: 0; }
-    #bs-cover .cv-page::after { left: 0 !important; right: 0 !important; width: auto; height: 7%; }
-    #bs-cover [data-side="renter"]::after { top: auto; bottom: 0; background: linear-gradient(to bottom, transparent, rgba(0,50,10,.1) 60%, rgba(0,40,8,.42)); }
-    #bs-cover [data-side="landlord"]::after { top: 0; bottom: auto; background: linear-gradient(to top, transparent, rgba(0,50,10,.1) 60%, rgba(0,40,8,.42)); }
-    #bs-cover .cv-gutter { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 2px; margin: -1px 0 0; }
-    #bs-cover .cv-sign, #bs-cover .cv-lead p, #bs-cover .cv-valid { display: none; }
-    #bs-cover a.skip.skip-m { display: inline-flex; }
-    #bs-cover .cv-lead h1, #bs-cover .cv-lead h2 { font-size: calc(min(8.6vw, 4.6dvh) * var(--k)); }
-    #bs-cover .cv-pill { font-size: calc(min(6vw, 3dvh) * var(--k)); }
-    #bs-cover .cv-sale-t { font-size: calc(min(5.4vw, 2.8dvh) * var(--k)); }
-    #bs-cover .cv-sale-t svg { height: calc(min(5.4vw, 2.8dvh) * var(--k)); }
-    #bs-cover .cv-mast img { height: calc(min(7vw, 3.2dvh) * var(--k)) !important; }
-    #bs-cover [data-side="landlord"] .cv-folio { display: none; }
-    #bs-cover .cv-mast img { height: calc(var(--u) * 5.4); }
-    #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; }
-  }
-  /* Short screens: the extras go first, so the headline stays big */
-  @media (max-height: 680px) { #bs-cover .cv-sign { display: none; } }
-  @media (max-height: 720px) and (max-aspect-ratio: 1/1) { #bs-cover .cv-ps, #bs-cover .cv-kick { display: none; } }
-  @media (max-height: 520px) { #bs-cover .cv-kick, #bs-cover .cv-valid, #bs-cover .cv-ps, #bs-cover .cv-sign, #bs-cover .cv-sale-t, #bs-cover .cv-lead p { display: none; } #bs-cover .cv-mast img { height: calc(var(--u) * 7); } }
+  @media (max-width: 1240px) { #bs-cover .cv-vol { display: none; } }
+  @media (max-width: 980px) { #bs-cover .cv-count { display: none; } }
+  /* Short screens: the signature and strip go first, so the headline stays big */
+  @media (max-height: 680px) { #bs-cover .cv-sign, #bs-cover .cv-box { display: none; } }
+  @media (max-height: 680px) and (max-width: 480px) { #bs-cover .cv-kick, #bs-cover .cv-valid, #bs-cover .cv-strip { display: none; } }
+  /* Very short screens (a phone on its side): keep the message, drop the extras */
+  @media (max-height: 520px) { #bs-cover .cv-head, #bs-cover .cv-strip, #bs-cover .cv-kick, #bs-cover .cv-sign, #bs-cover .cv-valid, #bs-cover .cv-ps { display: none; } #bs-cover .cv-rule { margin-top: 4px; } }
 
   /* Phones: one scrolling nav row, a dock that fits inside the gutters, room at the bottom for it */
   @media (max-width: 760px) {
@@ -428,102 +411,64 @@
   el.setAttribute('aria-modal', 'true');
   el.setAttribute('aria-label', 'Today’s jacket: an advertisement. Open the paper to continue.');
   el.innerHTML = `
-<div class="cv-spread">
-<section class="cv-page" data-side="renter" aria-labelledby="ad-h">
-<div class="cv-face cv-base">
-<div class="cv-folio"><span class="cv-vol">Vol. I · The Bengaluru Edition</span><span class="cv-date">${today}</span><a class="skip skip-m" href="#top">Skip to the paper →</a></div>
+<div class="cv-wrap">
+<article class="cover paperface">
+<div class="cv-folio">
+<span class="cv-vol">Vol. I · The Bengaluru Edition</span><span class="cv-date">${today}</span><span class="cv-count">₹0 StayOs fees · <span data-cover-count>today’s homes inside</span></span>
+<a class="skip" href="#top">Skip to today’s paper →</a>
+</div>
+<header class="cv-head">
+<div class="cv-box">
+<div class="cv-box-k">Inside today</div>
+<div>B1 Homes · C1 The map</div>
+<div>G1 Moving out · J1 Q&amp;A</div>
+</div>
 <div class="cv-mast"><img src="/assets/logo-word.svg?v=90" alt="StayOs" width="490" height="100"></div>
+<div class="cv-box">
+<div class="cv-box-n">₹0</div>
+<div>StayOs fees, for renters and listers. Always.</div>
+</div>
+</header>
 <div class="cv-rule"><div></div></div>
+<div class="cv-strip"><span>Advertisement</span><span>Jacket · Page 0</span></div>
+<section aria-labelledby="ad-h" class="adface">
 <div class="rise">
-<div class="cv-kick">An open letter · For renters</div>
+<div class="cv-kick">An open letter · Bengaluru edition</div>
 <div class="cv-lead">
 <h1 id="ad-h">Dear renter,<br>this page has no fee for you to pay.</h1>
 <p>Rooms, flats and move-out leases across Bengaluru — on one map, with the real monthly total and the nearest hospital, booked straight with the lister. StayOs fees: ₹0. Not even a little.</p>
 </div>
 <div class="cv-sale">
-<div class="cv-sale-t"><span>Fees</span><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z"></path></svg><span>Sale</span></div>
+<div class="cv-sale-t"><span>Fees</span><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z" fill="#FFE98A" stroke="rgba(0,0,0,.25)" stroke-width="1"></path></svg><span>Sale</span></div>
 <div class="cv-pill">FLAT 100% OFF</div>
 <div class="cv-valid"><span>✦ Valid</span><span>12 AM – 12 AM</span><span>·</span><span>Every single day</span><span>·</span><span>All of Bengaluru ✦</span></div>
 </div>
 <p class="cv-ps">P.S. If a home carries brokerage, that’s between you and the lister — agree on it before you pay. Our part stays free.</p>
-<div class="cv-sign"><img src="/assets/logo.svg?v=90" alt="" width="210" height="300"><span>homes on one map<br>free to use</span></div>
-<div class="hint" aria-hidden="true">Tap to open the paper <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div class="cv-sign">
+<div class="cv-sign-m"><img src="/assets/logo.svg?v=90" alt="" width="210" height="300"></div>
+<div class="cv-sign-s">homes on one map · free to use</div>
 </div>
-<div class="cv-edge" aria-hidden="true">THE BENGALURU EDITION · FOLD HERE · ALL THE HOMES, ONE MAP · THE BENGALURU EDITION · FOLD HERE · ALL THE HOMES, ONE MAP</div>
-</div>
-<div class="curl" aria-hidden="true"></div>
-<button type="button" class="turn-btn" aria-label="For renters: open the paper and turn to today’s StayOs front page"></button>
-</section>
-<section class="cv-page" data-side="landlord" aria-labelledby="ad-h2">
-<div class="cv-face cv-base">
-<div class="cv-folio"><span class="cv-count">₹0 StayOs fees · <span data-cover-count>today’s homes inside</span></span><a class="skip" href="#top">Skip to today’s paper →</a></div>
-<div class="cv-mast"><img src="/assets/logo-word.svg?v=90" alt="StayOs" width="490" height="100"></div>
-<div class="cv-rule"><div></div></div>
-<div class="rise">
-<div class="cv-kick">An open letter · For landlords</div>
-<div class="cv-lead">
-<h2 id="ad-h2">Dear landlord,<br>this page has no fee for you to pay either.</h2>
-<p>Pin your room or flat on the map, with photos room by room, the rent and the house rules. Set your visiting hours. Your number is shown only after you accept a visit. StayOs fees: ₹0.</p>
-</div>
-<div class="cv-sale">
-<div class="cv-sale-t"><span>Fees</span><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z"></path></svg><span>Sale</span></div>
-<div class="cv-pill">FLAT 100% OFF</div>
-<div class="cv-valid"><span>✦ Valid</span><span>12 AM – 12 AM</span><span>·</span><span>Every single day</span><span>·</span><span>All of Bengaluru ✦</span></div>
-</div>
-<p class="cv-ps">P.S. Moving out early? Hand your lease over too, with your landlord’s okay. Our part stays free.</p>
-<div class="cv-sign"><img src="/assets/logo.svg?v=90" alt="" width="210" height="300"><span>homes on one map<br>free to use</span></div>
-<div class="hint" aria-hidden="true">Tap to list your home <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
-</div>
-<div class="cv-edge" aria-hidden="true">THE BENGALURU EDITION · FOLD HERE · ALL THE HOMES, ONE MAP · THE BENGALURU EDITION · FOLD HERE · ALL THE HOMES, ONE MAP</div>
+<div class="hint" aria-hidden="true">Tap anywhere to open the paper <svg viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
 </div>
 <div class="curl" aria-hidden="true"></div>
-<button type="button" class="turn-btn" aria-label="For landlords: list your home on StayOs"></button>
 </section>
-</div>
-<div class="cv-gutter" aria-hidden="true"></div>
-`;
+<div class="cv-strip cv-foot"><span>Live in Bengaluru · more cities soon</span><span>Turn over for today’s paper →</span></div>
+<button type="button" class="turn-btn" aria-label="Open the paper — turn the page to today’s StayOs front page"></button>
+</article>
+</div>`;
   document.body.insertBefore(el, document.body.firstChild);
   // Whatever the screen and fonts, the ad fits: shrink a step at a time until nothing overflows
-  // The part of each page nearest the fold is redrawn in thin strips, each narrower than the last, so the print
-  // bends into the crease just as it does on real paper
-  var S = [.94, .86, .76, .64, .5, .34], BAND = 16;
-  el.querySelectorAll('.cv-page').forEach(function (page) {
-    var base = page.querySelector('.cv-base'), left = page.dataset.side === 'renter', w = BAND / S.length, off = 0;
-    S.forEach(function (sc, i) {
-      var c = base.cloneNode(true);
-      c.classList.remove('cv-base');
-      c.classList.add('cv-strip-face');
-      c.setAttribute('aria-hidden', 'true');
-      c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
-      c.querySelectorAll('a, button').forEach(function (n) { n.setAttribute('tabindex', '-1'); });
-      c.querySelectorAll('img').forEach(function (n) { n.alt = ''; });
-      if (left) {
-        var from = 100 - BAND + i * w;
-        c.style.clipPath = 'inset(0 ' + (100 - from - w) + '% 0 ' + from + '%)';
-        c.style.transformOrigin = from + '% 50%';
-        c.style.transform = 'translateX(' + off + '%) scaleX(' + sc + ')';
-      } else {
-        var to = BAND - i * w;
-        c.style.clipPath = 'inset(0 ' + (100 - to) + '% 0 ' + (to - w) + '%)';
-        c.style.transformOrigin = to + '% 50%';
-        c.style.transform = 'translateX(' + (-off) + '%) scaleX(' + sc + ')';
-      }
-      off += w * (sc - 1);
-      page.insertBefore(c, base.nextSibling);
-    });
-  });
-  var ads = [].slice.call(el.querySelectorAll('.cv-base .rise'));
-  function over() { return ads.some(function (a) { return a.scrollHeight > a.clientHeight + 1 || a.scrollWidth > a.clientWidth + 1; }); }
+  var ad = el.querySelector('.rise');
   function fit() {
     if (!el.isConnected || el.classList.contains('turning')) return;
     var k = 1;
     el.style.setProperty('--k', k);
-    while (over() && k > .5) { k -= .03; el.style.setProperty('--k', k.toFixed(2)); }
+    while (ad.scrollHeight > ad.clientHeight + 1 && k > .55) { k -= .03; el.style.setProperty('--k', k.toFixed(2)); }
   }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   addEventListener('resize', fit);
-  var turnBtns = [].slice.call(el.querySelectorAll('.turn-btn')), turnBtn = turnBtns[0], skip = el.querySelector('.cv-base .skip:not(.skip-m)'), closed = false, viaKey = false;
+  var turnBtn = el.querySelector('.turn-btn'), skip = el.querySelector('.skip'), closed = false, viaKey = false;
   function finish() {
     el.remove();
     html.classList.remove('cover-on');
@@ -539,35 +484,25 @@
     if (viaKey && mast) mast.focus({ preventScroll: true });
     else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
-  // The renter's page opens the paper; the landlord's goes on to listing a home (their overview once signed in)
-  function close(animate, side) {
+  function close(animate) {
     if (closed) return;
     closed = true;
-    var done = side === 'landlord' ? function () {
-      var link = document.querySelector('[data-role-link="landlord"]');
-      location.href = link ? link.getAttribute('href') : '/signup?role=landlord';
-    } : finish;
     var reduce = false;
     try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!animate || reduce) return done();
+    if (!animate || reduce) return finish();
     var page = document.getElementById('top');
     if (page) page.inert = false;
-    el.classList.add('turning', side === 'renter' ? 'from-left' : 'from-right');
-    setTimeout(done, 1250);
+    el.classList.add('turning');
+    setTimeout(finish, 1250);
   }
   function onKey(e) {
     if (e.key === 'Escape') { e.preventDefault(); viaKey = true; close(false); }
-    else if (e.key === 'Tab') {
-      e.preventDefault();
-      var list = turnBtns.concat(skip), i = list.indexOf(document.activeElement);
-      list[(i + (e.shiftKey ? list.length - 1 : 1)) % list.length].focus();
-    }
+    else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === turnBtn ? skip : turnBtn).focus(); }
   }
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') viaKey = true; });
   el.addEventListener('click', function (e) {
     if (e.target.closest('.skip')) { e.preventDefault(); close(false); return; }
-    var page = e.target.closest('.cv-page');
-    close(true, page ? page.dataset.side : 'renter');
+    close(true);
   });
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('DOMContentLoaded', function () { var page = document.getElementById('top'); if (page && !closed) page.inert = true; });
