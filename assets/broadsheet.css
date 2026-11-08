@@ -212,3 +212,4 @@ a.bs-mast{display:inline-block;flex:none;width:3.6em;height:.76em;overflow:hidde
 a.bs-mast.bs-mast-arch{display:block;width:auto;height:auto;overflow:visible;text-indent:0;background:none;text-align:center;line-height:0}
 a.bs-mast.bs-mast-arch img{display:inline-block;width:auto;height:var(--arch-h,clamp(104px,12vw,168px))}
 .bs-foot-logo{display:inline-block;width:auto;height:42px;margin-right:12px;vertical-align:middle}
+a.bs-mast.bs-mast-text{display:block;width:auto;height:auto;overflow:visible;text-indent:0;background:none;color:#16130F!important;text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)!important}
