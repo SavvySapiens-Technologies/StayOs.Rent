@@ -11,6 +11,7 @@ const PAGES = [
   { loc: '/rent/', priority: '0.8', changefreq: 'weekly' },
   { loc: '/blog/', priority: '0.7', changefreq: 'weekly' },
   ...areas.map(a => ({ loc: `/rent/${a.slug}`, priority: '0.8', changefreq: 'daily' })),
+  { loc: '/about', priority: '0.5', changefreq: 'monthly' },
   { loc: '/legal', priority: '0.3', changefreq: 'monthly' },
 ];
 

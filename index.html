@@ -93,7 +93,9 @@
   .hero-alt { margin: var(--space-6) 0 0; color: var(--ink-70); font-size: 14px; }
   .hero-tiles { position: absolute; inset: 0; pointer-events: none; }
   .tile { position: absolute; display: block; width: 224px; margin: 0 var(--plunk) var(--plunk) 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); pointer-events: auto; transition: transform var(--duration-press) ease-in-out; animation: fade-up .6s var(--ease) backwards; }
-  .tile .ph { height: 150px; margin: 1px 1px 0; }
+  .tile .ph { position: relative; height: 150px; margin: 1px 1px 0; overflow: hidden; }
+  .tile .ph > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out-expo); }
+  .tile:hover .ph > img { transform: scale(1.06); }
   .tile .figcap { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px 12px; }
   .tile .figcap span { font: 700 11px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); }
   .tile .figcap b { font: 800 16px/1.25 var(--font-sans); letter-spacing: .2px; }
@@ -776,8 +778,8 @@
 <header class="fnav">
   <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
   <nav class="fnav-mid" aria-label="Who are you?">
-    <a href="#top" data-side="search" aria-current="true">I’m looking for a home</a>
-    <a href="#top" data-side="list">I have a home to let</a>
+    <a href="/signup?role=seeker" data-side="search" data-role-link="seeker" aria-current="true">I’m looking for a home</a>
+    <a href="/signup?role=landlord" data-side="list" data-role-link="landlord">I have a home to let</a>
   </nav>
   <div class="fnav-right">
     <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
@@ -788,16 +790,10 @@
         <span class="visually-hidden">Menu</span>
       </button>
       <div class="menu-links" id="menuLinks" inert>
-        <a href="#homes">Homes</a>
-        <a href="#map">The map</a>
-        <a href="#hoods">Neighbourhoods</a>
-        <a href="#why">Why StayOs</a>
-        <a href="#tools">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#moveout">Moving out</a>
-        <a href="#faq">FAQ</a>
-        <a href="/blog/" data-blog-link hidden>Blog</a>
-        <a href="/login" id="navLogin">Log in</a>
+        <a href="/">StayOs</a>
+        <a href="/about">About Us</a>
+        <a href="/signup?role=seeker" data-role-link="seeker">Looking for a Home</a>
+        <a href="/signup?role=landlord" data-role-link="landlord">Looking for a Tenant</a>
       </div>
     </nav>
   </div>
@@ -1277,7 +1273,7 @@ Data.ready.then(() => {
   // Signed-in visitors go straight to their dashboard
   if (!user.guest) {
     Object.assign(document.getElementById('navPrimary'), { textContent: 'Dashboard', href: '/dashboard' });
-    Object.assign(document.getElementById('navLogin'), { textContent: 'My overview', href: Auth.homeFor(user) });
+    document.querySelectorAll('[data-role-link]').forEach(a => { a.href = a.dataset.roleLink === 'seeker' ? '/tenant' : '/landlord'; });
     document.getElementById('listLink').href = '/dashboard?mode=list&new=1&as=landlord';
     document.getElementById('listLink2').href = '/dashboard?mode=list&new=1&as=landlord';
     document.getElementById('moveLink').href = '/dashboard?mode=list&new=1&as=tenant';
@@ -1298,11 +1294,13 @@ Data.ready.then(() => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
 
   // Hero tiles: real inventory around the headline, each opens its listing
-  document.getElementById('heroTiles').innerHTML = ['s1', 's7', 's4', 's9'].map(id => {
-    const l = SAMPLE_LISTINGS.find(x => x.id === id);
-    return `<a class="tile" href="/dashboard?listing=${l.id}" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month"><div class="ph">${listingArt(l)}${locPill(l.area)}</div>
-      <div class="figcap"><span>${esc(l.kind)}</span><b>${fmtRentShort(l.rent)}/mo</b></div></a>`;
-  }).join('');
+  // Hero tiles: four of the best-looking homes on StayOs, each on its best room photo
+  const HERO_PICKS = ['umw1mkohvsb2', 'umw18n0utyfs', 'umw02pdl788e', 'umvw65reiaj3', 'umw2dnkq4y7u', 'umvymhorvnn1'];
+  const bestShot = l => { const c = l.photoCats || []; const i = ['living', 'bedroom', 'kitchen'].map(k => c.indexOf(k)).find(i => i >= 0); return l.photos[i >= 0 && i < l.photos.length ? i : 0]; };
+  const heroHomes = HERO_PICKS.map(id => LISTINGS.find(l => l.id === id && Data.isLive(l) && l.photos?.length)).filter(Boolean).slice(0, 4);
+  document.getElementById('heroTiles').innerHTML = (heroHomes.length >= 4 ? heroHomes : ['s1', 's7', 's4', 's9'].map(id => SAMPLE_LISTINGS.find(x => x.id === id))).map(l =>
+    `<a class="tile" href="/home?id=${encodeURIComponent(l.id)}" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month"><div class="ph">${l.photos?.length ? `<img src="${esc(bestShot(l))}" alt="" loading="eager" decoding="async">` : listingArt(l)}${locPill(l.area)}</div>
+      <div class="figcap"><span>${esc(l.kind === 'Full flat' ? l.config || 'Full flat' : l.kind)}</span><b>${fmtRentShort(l.rent)}/mo</b></div></a>`).join('');
 
   // FAQ answers slide open and closed
   document.querySelectorAll('.faq details').forEach(d => {
@@ -1323,11 +1321,7 @@ Data.ready.then(() => {
   if (matchMedia('(max-width: 520px)').matches) document.getElementById('loc').placeholder = 'Area, society or landmark';
   // ---- Header: "I'm looking" / "I have a home" switch the hero to that flow ----
   const sideLinks = document.querySelectorAll('.fnav-mid [data-side]');
-  sideLinks.forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(`.flow-tabs [data-flow="${a.dataset.side}"]`).click();
-    window.scrollTo({ top: 0, behavior: MOTION ? 'smooth' : 'auto' });
-  }));
+  // (each one links to sign-up for that side; signed-in visitors go to their overview instead)
   const markSide = side => sideLinks.forEach(a => a.setAttribute('aria-current', String(a.dataset.side === side)));
 
   // ---- What StayOs shows you: three cards drive a small live map ----

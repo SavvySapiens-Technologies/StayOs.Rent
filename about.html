@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { if (localStorage.getItem('stayos.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<title>About StayOs</title>
+<meta name="description" content="StayOs is a map of rooms, flats and move-outs for rent in Bengaluru. Free for people looking for a home and for people looking for a tenant.">
+<meta name="theme-color" content="#131313">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://stayos.rent/about">
+<meta property="og:site_name" content="StayOs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About StayOs">
+<meta property="og:description" content="A map of rooms, flats and move-outs for rent in Bengaluru. Free to use.">
+<meta property="og:url" content="https://stayos.rent/about">
+<meta property="og:image" content="https://stayos.rent/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=88">
+<style>
+  .page { max-width: 760px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
+  .page > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: var(--space-16); }
+  .page > header .row { display: flex; gap: 10px; align-items: center; }
+  .lead { margin: var(--space-4) auto var(--space-12); max-width: 60ch; text-align: center; }
+  section { padding: var(--space-8); background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); margin-bottom: var(--space-6); animation: fade-up .5s var(--ease) backwards; }
+  section + section { animation-delay: .08s; }
+  section h2 { margin: 0 0 var(--space-3); font: 800 24px/32px var(--font-sans); letter-spacing: .2px; }
+  section h2 em { font-family: var(--font-serif); font-weight: 400; background: var(--highlight); color: var(--on-highlight); padding: 0 6px; }
+  section p, section li { color: var(--ink-70); font-size: 15.5px; line-height: 1.65; }
+  section ul { margin: var(--space-3) 0 0; padding-left: 20px; display: grid; gap: 8px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-bottom: var(--space-6); }
+  .two section { margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-5); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: var(--space-4); }
+  .facts div { padding: 14px 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--stroke); }
+  .facts b { display: block; font: 400 30px/1.1 var(--font-serif); color: var(--fg); }
+  .facts span { font-size: 13px; color: var(--ink-muted); }
+  @media (max-width: 760px) { .page { padding: var(--space-4) var(--space-4) var(--space-12); } section { padding: var(--space-6); } .two, .facts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
+    <div class="row"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button><a href="/" class="btn">Back home</a></div>
+  </header>
+
+  <h1 class="mh"><span class="a">About</span><span class="b">StayOs</span></h1>
+  <p class="lead">StayOs is a map of rooms, flats and move-outs for rent in Bengaluru, built to make finding a home, or the next person for one, simpler and more honest.</p>
+
+  <section>
+    <h2>What we <em>do</em></h2>
+    <p>Every home on StayOs is pinned on the map where it is. Before you visit, you see the full monthly cost (rent plus maintenance and other charges), the house rules, the photos room by room, and the road distance to the nearest hospital, grocery store and other essentials.</p>
+    <div class="facts" id="facts">
+      <div><b id="fHomes">—</b><span>homes on the map</span></div>
+      <div><b id="fAreas">—</b><span>Bengaluru neighbourhoods</span></div>
+      <div><b>₹0</b><span>StayOs fees, for anyone</span></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Looking for a <em>home</em></h2>
+      <ul>
+        <li>Search the map by area, budget, size and move-in date.</li>
+        <li>Compare the monthly total, rules and photos side by side.</li>
+        <li>Book a visit in the lister’s free slots and message them on StayOs.</li>
+        <li>Save a search and get told when a matching home goes live.</li>
+      </ul>
+      <div class="cta"><a class="btn btn-primary" href="/signup?role=seeker" data-role-link="seeker">Find a home</a></div>
+    </section>
+    <section>
+      <h2>Looking for a <em>tenant</em></h2>
+      <ul>
+        <li>List a room or flat for free, pinned on the building itself.</li>
+        <li>Add photos room by room, the rent, charges and house rules.</li>
+        <li>Set visiting hours; your number is shown only after you accept a visit.</li>
+        <li>Moving out early? Hand your lease over with your landlord’s okay.</li>
+      </ul>
+      <div class="cta"><a class="btn btn-pink" href="/signup?role=landlord" data-role-link="landlord">List a home</a></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>How we <em>work</em></h2>
+    <ul>
+      <li><b>Free to use.</b> StayOs doesn’t charge renters or the people listing homes. If any brokerage applies to a home, it’s between the two parties, so agree on it before you pay anything.</li>
+      <li><b>Trust built in.</b> Only people whose visit actually happened can review a home or flag it, and moderators remove fake listings.</li>
+      <li><b>Community map.</b> Anyone can share what they pay or post a To-Let board they’ve spotted, so everyone sees real rents nearby.</li>
+      <li><b>Bengaluru first.</b> StayOs is live across Bengaluru today, with more cities planned.</li>
+    </ul>
+    <div class="cta"><a class="btn" href="/dashboard?mode=search">Open the map</a><a class="text-link" href="/legal">Privacy and terms →</a></div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js?v=88"></script>
+<script src="assets/analytics.js?v=88"></script>
+<script src="assets/auth.js?v=88"></script>
+<script src="assets/shared.js?v=88"></script>
+<script src="assets/data.js?v=88"></script>
+<script>
+  hydrateIcons();
+  // Live numbers, and signed-in visitors go to their overview instead of sign-up
+  Data.ready.then(() => {
+    const user = Auth.current();
+    const live = Data.listings(user.key).filter(l => !l.sample && Data.isLive(l));
+    if (live.length) {
+      document.getElementById('fHomes').textContent = Math.max(live.length, Data.liveCount()).toLocaleString('en-IN');
+      document.getElementById('fAreas').textContent = new Set(live.map(l => l.area.toLowerCase())).size;
+    }
+    if (!user.guest) document.querySelectorAll('[data-role-link]').forEach(a => { a.href = a.dataset.roleLink === 'seeker' ? '/tenant' : '/landlord'; });
+  });
+</script>
+</body>
+</html>
