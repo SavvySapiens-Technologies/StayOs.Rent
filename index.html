@@ -1508,8 +1508,11 @@ Data.ready.then(() => {
   const cardStep = () => (grid.firstElementChild?.offsetWidth || 380) + 24;
 
   // Shortlist card: where, which home, when, what it is, who listed it, how much
+  // Open each card on its best room shot (living room, then bedroom, then kitchen) rather than a doorway
+  const coverIndex = l => { const c = l.photoCats || []; const i = ['living', 'bedroom', 'kitchen'].map(k => c.indexOf(k)).find(i => i >= 0); return i >= 0 && i < (l.photos || []).length ? i : 0; };
   function homeCard(l) {
     const photos = l.photos?.length ? l.photos : null;
+    const ci = photos ? coverIndex(l) : 0;
     const specs = [
       ['bed', kindLabel(l)],
       ['sofa', l.furnishing],
@@ -1517,11 +1520,11 @@ Data.ready.then(() => {
       l.extra ? ['sparkle', l.extra] : null,
     ].filter(Boolean);
     return `<article class="hc" data-id="${l.id}" tabindex="0" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month">
-      <div class="hc-media" data-i="0">${photos ? `<img src="${esc(photos[0])}" alt="">` : roomArt(l)}
+      <div class="hc-media" data-i="${ci}">${photos ? `<img src="${esc(photos[ci])}" alt="" loading="lazy">` : roomArt(l)}
         <span class="hc-loc">${icon('pin')}${esc(l.area)}</span>${l.sample ? '<span class="sample-tag hc-sample">Sample</span>' : ''}
-        ${photos && photos.length > 1 ? `<button class="hc-next" data-next aria-label="Next photo">${icon('arrowRight')}</button><div class="hc-dots" aria-hidden="true">${photos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
+        ${photos && photos.length > 1 ? `<button class="hc-next" data-next aria-label="Next photo">${icon('arrowRight')}</button><div class="hc-dots" aria-hidden="true">${photos.map((_, i) => `<i class="${i === ci ? 'on' : ''}"></i>`).join('')}</div>` : ''}
       </div>
-      <div class="hc-strip"><em>${l.moveOut ? 'Move-out' : 'Direct'}</em> · ${l.moveOut ? 'Take over the lease' : 'No StayOs fees'} →</div>
+      <div class="hc-strip"><em>${l.moveOut ? 'Move-out' : l.kind === 'Full flat' ? 'Whole flat' : 'Room'}</em> · ${l.moveOut ? 'Take over the lease' : 'No StayOs fees'} →</div>
       <div class="hc-body">
         <h3>${esc(l.title)}</h3>
         <div class="hc-row">${icon('calendar')}<span>${fmtAvail(l.from)}</span></div>
@@ -1547,6 +1550,9 @@ Data.ready.then(() => {
   // Cards show the chosen city and type; the map shows every pin of that type
   let lastIds = '';
   const STRIP = 20;
+  // Homes chosen by eye for the homepage strip, strongest first; ones that go off the market drop out
+  const FEATURED = ['umw1mkohvsb2', 'umw18n0utyfs', 'umw02pdl788e', 'umvw65reiaj3', 'umw2dnkq4y7u', 'umvymhorvnn1', 'umw49xh4j9nj', 'umw4z2fii62k', 'umvwzoy81ryb', 'umw4zbjafjpi', 'umvwr7kq0uet', 'umvwp9rzxcnl', 'umw4d3a9x43n', 'umw4clkdcmt2', 'umw50bd46lmk', 'umw5kso5662n', 'umvxjznyxanl', 'umvy0p8hphqm', 'umw01nzrkvzf', 'umw1mpocawf2'];
+  const showcase = l => (l.furnishing === 'Fully furnished' ? 3 : l.furnishing === 'Semi-furnished' ? 1 : 0) + Math.min(3, (l.photos || []).length / 3) + ((l.photoCats || []).includes('living') ? 2 : 0) + (l.rent >= 30000 ? 2 : l.rent >= 20000 ? 1 : 0) + (l.building === 'Gated' ? 1 : 0);
   function renderListings() {
     const items = LISTINGS.filter(l => matchesFilter(l, filter));
     const onIds = new Set(items.map(l => l.id)), add = [], drop = [];
@@ -1557,9 +1563,13 @@ Data.ready.then(() => {
     });
     if (pinLayer === lmap) { add.forEach(m => m.addTo(lmap)); drop.forEach(m => m.remove()); }
     else { pinLayer.removeLayers(drop); pinLayer.addLayers(add); }
-    // The strip shows the 20 newest; the last card opens the map with all of them
+    // The strip leads with hand-picked homes that photograph well, then the best-presented of the rest
+    // (furnished, plenty of photos, a living-room shot); the last card opens the map with all of them
     const all = items.filter(l => l.city === activeCity);
-    const homes = [...all].sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, STRIP);
+    const byId = new Map(all.map(l => [l.id, l]));
+    const picked = FEATURED.map(id => byId.get(id)).filter(Boolean);
+    const rest = all.filter(l => !FEATURED.includes(l.id)).sort((a, b) => showcase(b) - showcase(a));
+    const homes = [...picked, ...rest].slice(0, STRIP);
     homesCount = homes.length;
     const ids = activeCity + ':' + homes.map(l => l.id).join();
     if (ids !== lastIds) {
