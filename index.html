@@ -156,6 +156,7 @@
   }
 
 
+  #filters button[hidden] { display: none !important; }
   /* Section links land with the heading clear of the sticky menu */
   #top .sec { scroll-margin-top: 84px; }
   @media (max-width: 760px) { #top .sec { scroll-margin-top: 12px; } }
@@ -1127,9 +1128,9 @@
 <script src="assets/config.js?v=90"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script src="assets/auth.js?v=90"></script>
-<script src="assets/shared.js?v=90"></script>
-<script src="assets/data.js?v=95"></script>
-<script src="assets/nearby.js?v=95"></script>
+<script src="assets/shared.js?v=96"></script>
+<script src="assets/data.js?v=96"></script>
+<script src="assets/nearby.js?v=96"></script>
 <script src="assets/community.js?v=90"></script>
 <script>
 // ---- Chrome that doesn't wait for data: the date, the opening page-turn, the reading bar ----
@@ -1282,6 +1283,7 @@ Data.ready.then(() => {
     disableClusteringAtZoom: 15, maxClusterRadius: 60, showCoverageOnHover: false, chunkedLoading: true,
     iconCreateFunction: c => { const n = c.getChildCount(); return L.divIcon({ className: 'mcl-wrap', html: `<span class="mcl${n >= 50 ? ' big' : n >= 10 ? ' mid' : ''}">${n}</span>`, iconSize: [0, 0] }); },
   }).addTo(lmap) : lmap;
+  declutterClusters(lmap);
   const addMarker = l => {
     markers[l.id] = L.marker([l.lat, l.lng], { icon: pinIcon(l), riseOnHover: true });
     markers[l.id].on('click', () => showOnMap(l.id, false));
@@ -1364,6 +1366,8 @@ Data.ready.then(() => {
       grid.innerHTML = homes.map(homeCard).join('');
       grid.scrollLeft = 0;
     }
+    // No move-outs listed yet: don't offer a filter that leads nowhere
+    document.querySelector('[data-filter="move"]').hidden = !LISTINGS.some(l => matchesFilter(l, 'move'));
     grid.hidden = !homes.length;
     syncGrid();
     document.getElementById('gridEmpty').hidden = homes.length > 0;

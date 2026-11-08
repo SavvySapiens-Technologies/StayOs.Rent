@@ -268,9 +268,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=90"></script>
 <script src="assets/auth.js?v=90"></script>
-<script src="assets/shared.js?v=90"></script>
-<script src="assets/data.js?v=95"></script>
-<script src="assets/nearby.js?v=95"></script>
+<script src="assets/shared.js?v=96"></script>
+<script>window.STAYOS_FIRST_LOAD = 0; // this page loads just its own home and its neighbours</script>
+<script src="assets/data.js?v=96"></script>
+<script src="assets/nearby.js?v=96"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script>
 // The folio date, and the page-turn that opens the paper
@@ -278,7 +279,13 @@ try { document.getElementById('today').textContent = new Date().toLocaleDateStri
 setTimeout(() => document.getElementById('root').classList.add('leafdone'), 1800);
 
 // One home, on its own page, so it can be shared and found
-Data.ready.then(() => Data.loadOne(cleanId(new URLSearchParams(location.search).get('id')))).catch(() => 0).then(() => {
+Data.ready.then(async () => {
+  const wanted = cleanId(new URLSearchParams(location.search).get('id'));
+  await Data.loadOne(wanted);
+  const me = Data.listings(Auth.current()?.key).find(x => x.id === wanted);
+  // Its neighbours, for "More homes nearby"
+  if (me && Number.isFinite(+me.lat)) await Data.loadArea({ south: +me.lat - .025, west: +me.lng - .025, north: +me.lat + .025, east: +me.lng + .025 });
+}).catch(() => 0).then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const user = Auth.current();
@@ -650,8 +657,10 @@ Data.ready.then(() => Data.loadOne(cleanId(new URLSearchParams(location.search).
   const map = L.map('hpMap', { ...MAP_OPTS, scrollWheelZoom: false }).setView([l.lat, l.lng], 15);
   addTiles(map);
   L.marker([l.lat, l.lng], { icon: L.divIcon({ className: 'pin-wrap', html: '<div class="hm-home-pin"></div>', iconSize: [0, 0] }), zIndexOffset: 1000, title: l.title }).addTo(map);
-  (async () => {
+  let essLayer = L.layerGroup().addTo(map);
+  const drawEssentials = async () => {
     const note = document.getElementById('essNote');
+    essLayer.clearLayers();
     let data = null;
     try { data = await Nearby.places(l.lat, l.lng); } catch { /* shown below */ }
     const picks = data ? ESS.map(c => ({ c, pl: data.lists?.[c.key]?.[0] })) : [];
@@ -667,7 +676,7 @@ Data.ready.then(() => Data.loadOne(cleanId(new URLSearchParams(location.search).
       r.querySelector('td').innerHTML = pl ? `≈ ${Nearby.fmtDist(pl.dist)}<small>straight line</small>` : '—';
       r.querySelector('td').classList.remove('wait');
       if (pl) L.marker([pl.lat, pl.lng], { icon: L.divIcon({ className: 'pin-wrap', html: `<div class="hm-place-pin">${icon(c.icon, 12)}</div>`, iconSize: [0, 0] }), keyboard: false })
-        .bindTooltip(`${esc(pl.name)} · ${c.label}`, { className: 'hm-tip', direction: 'top', offset: [0, -12] }).addTo(map);
+        .bindTooltip(`${esc(pl.name)} · ${c.label}`, { className: 'hm-tip', direction: 'top', offset: [0, -12] }).addTo(essLayer);
     });
     const found = picks.filter(p => p.pl);
     note.textContent = 'Working out road distances…';
@@ -679,7 +688,7 @@ Data.ready.then(() => Data.loadOne(cleanId(new URLSearchParams(location.search).
       if (r) roadBy[c.key] = r.dist;
       if (r) row(c.key).querySelector('td').innerHTML = `${Nearby.fmtDist(r.dist)}<small>${r.mins} min ${r.mode === 'walk' ? 'walk' : 'drive'}</small>`;
     });
-    note.textContent = roads ? 'Road distance via OpenStreetMap. Traffic not included.' : 'Straight-line distance via OpenStreetMap; road routes are busy right now.';
+    note.textContent = (roads ? 'Road distance via OpenStreetMap. Traffic not included.' : 'Straight-line distance via OpenStreetMap; road routes are busy right now.') + (data.approx ? ' From a quick search for now, so it may miss some places.' : '');
     const hosp = found.findIndex(p => p.c.key === 'hospital');
     const hd = hosp >= 0 ? (roads?.[hosp]?.dist ?? null) : null;
     if (hd != null) document.getElementById('standNear').textContent = ` The nearest hospital is ${Nearby.fmtDist(hd)} away by road.`;
@@ -688,12 +697,14 @@ Data.ready.then(() => Data.loadOne(cleanId(new URLSearchParams(location.search).
     await Promise.all(found.filter(p => p.c.key === 'hospital' || p.c.key === 'pharmacy').map(async ({ c, pl }) => {
       let coords = [[l.lat, l.lng], [pl.lat, pl.lng]], label = roadBy[c.key] != null ? `${c.label} · ${Nearby.fmtDist(roadBy[c.key])}` : `${c.label} · ≈ ${Nearby.fmtDist(pl.dist)}`;
       try { const r = await Nearby.route(l, pl); coords = [[l.lat, l.lng], ...r.coords, [pl.lat, pl.lng]]; label = `${c.label} · ${Nearby.fmtDist(roadBy[c.key] ?? r.dist)}`; } catch {}
-      L.polyline(coords, { color: ACC, weight: c.key === 'hospital' ? 3 : 2.5, dashArray: c.key === 'hospital' ? '6 5' : '3 4', interactive: false }).addTo(map);
-      L.tooltip({ permanent: true, direction: 'right', offset: [12, 0], className: 'hm-tip' }).setLatLng([pl.lat, pl.lng]).setContent(esc(label)).addTo(map);
+      L.polyline(coords, { color: ACC, weight: c.key === 'hospital' ? 3 : 2.5, dashArray: c.key === 'hospital' ? '6 5' : '3 4', interactive: false }).addTo(essLayer);
+      L.tooltip({ permanent: true, direction: 'right', offset: [12, 0], className: 'hm-tip' }).setLatLng([pl.lat, pl.lng]).setContent(esc(label)).addTo(essLayer);
       pts.push([pl.lat, pl.lng]);
     }));
     if (pts.length > 1) map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 16 });
-  })();
+  };
+  drawEssentials();
+  addEventListener('stayos:nearby-full', e => { if (Math.abs(e.detail.lat - l.lat) < 1e-6 && Math.abs(e.detail.lng - l.lng) < 1e-6) drawEssentials(); });
   Analytics.track('home_view', { area: l.area });
 });
 </script>

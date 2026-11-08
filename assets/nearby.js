@@ -58,7 +58,7 @@ const Nearby = (() => {
 
   // ---- Overpass (complete data, but the public servers are often busy) ----
   const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-  const OVERPASS_TIMEOUT = 14000;
+  const OVERPASS_TIMEOUT = 25000;
   // After Overpass fails, skip it for a few minutes so the fallbacks answer quickly
   let overpassDownUntil = 0;
   let lastOverpass = 0;
@@ -210,7 +210,12 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
       viaProxy({ svc: 'places', lat: lat.toFixed(3), lng: lng.toFixed(3) }),
       overpass(query(lat.toFixed(5), lng.toFixed(5))),
     ]).then(toData);
-    full.then(data => { if (data.approx === false) save(data); }, () => { if (!busy()) Store.set('stayos.overpass.busyUntil', Date.now() + 5 * 60e3); });
+    let shownQuick = false;
+    full.then(data => {
+      save(data);
+      // The page is showing the quick answer: let it swap in the complete one
+      if (shownQuick) dispatchEvent(new CustomEvent('stayos:nearby-full', { detail: { lat, lng } }));
+    }, () => { if (!busy()) Store.set('stayos.overpass.busyUntil', Date.now() + 5 * 60e3); });
     // A quick name search starts soon after, so a slow Overpass never holds the page up; a complete answer that
     // arrives later is still saved for next time
     const quick = (busy() ? Promise.resolve() : wait(1500))
@@ -223,7 +228,7 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
       .catch(async () => ({ ...group(lat, lng, await nominatimPlaces(lat, lng)), approx: true }));
     const limit = new Promise((_, no) => setTimeout(() => no(new Error('Nearby timed out')), 20000));
     const job = Promise.race([Promise.any([full, quick]), limit])
-      .then(data => (data.approx === false || !Store.get(key, null) ? save(data) : data))
+      .then(data => { shownQuick = !!data.approx; return data.approx === false || !Store.get(key, null) ? save(data) : data; })
       .finally(() => inflight.delete(key));
     inflight.set(key, job);
     return job;

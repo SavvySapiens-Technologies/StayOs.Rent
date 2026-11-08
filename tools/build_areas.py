@@ -8,7 +8,7 @@ Run from the repo root:  python3 tools/build_areas.py
 import html, json, os
 
 SITE = 'https://stayos.rent'
-V = '95'
+V = '96'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -322,6 +322,7 @@ def page(a):
 <script src="/assets/analytics.js?v={V}"></script>
 <script src="/assets/auth.js?v={V}"></script>
 <script src="/assets/shared.js?v={V}"></script>
+<script>window.STAYOS_FIRST_LOAD = 0;</script>
 <script src="/assets/data.js?v={V}"></script>
 <script>window.AREA = {json.dumps({'name': a['name'], 'pins': a['pins']})};</script>
 <script src="/assets/area.js?v={V}"></script>

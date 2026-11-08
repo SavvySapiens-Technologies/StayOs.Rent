@@ -134,7 +134,7 @@ const Data = (() => {
     me = Auth.current().key;
     const signed = !Auth.isGuest();
     const [l, own, cnt, rv, fl, al, ls] = await Promise.all([
-      sb.from('listings').select(LISTING_COLS).order('updated_at', { ascending: false }).limit(FIRST_LOAD),
+      window.STAYOS_FIRST_LOAD === 0 ? { data: [] } : sb.from('listings').select(LISTING_COLS).order('updated_at', { ascending: false }).limit(FIRST_LOAD),
       signed ? sb.from('listings').select(LISTING_COLS).eq('owner_id', me) : { data: [] },
       sb.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'live').is('removed_at', null),
       sb.from('reviews').select('*'),

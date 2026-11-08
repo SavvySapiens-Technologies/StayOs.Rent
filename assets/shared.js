@@ -432,6 +432,31 @@ function flyToBounds(map, bounds, opts = {}) {
 }
 
 // Round zoom buttons, "show all", optional locate, and pins that shrink to dots when zoomed far out.
+// Numbered clusters whose centres fall close together get nudged apart so no count is hidden.
+// Only the drawing moves, by a few pixels; the cluster stays where it is on the map.
+function declutterClusters(map) {
+  const pane = map.getPane('markerPane');
+  let timer = 0;
+  const run = () => {
+    const els = [...pane.querySelectorAll('.mcl')];
+    els.forEach(e => { e.style.transform = ''; });
+    const pts = els.map(e => { const r = e.getBoundingClientRect(); return { e, x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 + 5, dx: 0, dy: 0 }; }).filter(p => p.r > 5);
+    for (let pass = 0; pass < 8; pass++) {
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j];
+        let vx = (b.x + b.dx) - (a.x + a.dx), vy = (b.y + b.dy) - (a.y + a.dy);
+        const d = Math.hypot(vx, vy) || 1, gap = a.r + b.r - d;
+        if (gap <= 0) continue;
+        vx /= d; vy /= d;
+        a.dx -= vx * gap / 2; a.dy -= vy * gap / 2; b.dx += vx * gap / 2; b.dy += vy * gap / 2;
+      }
+    }
+    pts.forEach(p => { if (p.dx || p.dy) p.e.style.transform = `translate(${p.dx.toFixed(1)}px, ${p.dy.toFixed(1)}px)`; });
+  };
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(run, 280); }).observe(pane, { childList: true });
+  map.on('zoomend', () => { clearTimeout(timer); timer = setTimeout(run, 320); });
+}
+
 function enhanceMap(map, { fit, locate } = {}) {
   const Controls = L.Control.extend({
     options: { position: 'bottomright' },

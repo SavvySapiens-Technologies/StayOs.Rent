@@ -144,11 +144,12 @@
   .lc-save.on { color: #A3201C; }
   .lc-save.on .ico { fill: currentColor; }
   .lc-yours { padding: 3px 8px; border: 1px solid #16130F; border-radius: 999px; font: 700 10.5px/1.3 var(--bs-sans); letter-spacing: .12em; text-transform: uppercase; background: #DAD7F4; }
+  #filters .chip[hidden] { display: none !important; }
   .mcl-wrap { background: none; border: 0; }
   .mcl { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px; background: #F3EEE3; color: #16130F; box-shadow: inset 0 0 0 1.5px #16130F, 0 3px 0 #16130F; font: 700 13px/1 var(--bs-sans); cursor: pointer; transition: transform var(--duration-press) ease-in-out; }
   .mcl.mid { min-width: 40px; height: 40px; background: #16130F; color: #F3EEE3; font-size: 14px; box-shadow: 0 3px 0 #6E675E; }
   .mcl.big { min-width: 48px; height: 48px; background: #A3201C; color: #fff; font-size: 15px; box-shadow: inset 0 0 0 1.5px #16130F, 0 3px 0 #16130F; }
-  .mcl-wrap:hover .mcl { transform: scale(1.08); }
+  .mcl-wrap:hover .mcl { scale: 1.08; }
   .more-wrap { display: flex; justify-content: center; padding: 18px 0 18px; border-bottom: 3px double #16130F; }
   .more-btn small { margin-left: 4px; font-weight: 600; opacity: .7; }
   .lcard-where { display: none; }
@@ -1969,9 +1970,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="assets/shared.js?v=90"></script>
-<script src="assets/data.js?v=95"></script>
-<script src="assets/nearby.js?v=95"></script>
+<script src="assets/shared.js?v=96"></script>
+<script src="assets/data.js?v=96"></script>
+<script src="assets/nearby.js?v=96"></script>
 <script src="assets/community.js?v=90"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
@@ -2246,6 +2247,7 @@
     }
 
     // Pins group into numbered clusters when zoomed out and split apart at street level
+    declutterClusters(map);
     const cluster = L.markerClusterGroup ? L.markerClusterGroup({
       disableClusteringAtZoom: 15, maxClusterRadius: 52, showCoverageOnHover: false, spiderfyOnMaxZoom: true, chunkedLoading: true,
       iconCreateFunction: c => { const n = c.getChildCount(); return L.divIcon({ className: 'mcl-wrap', html: `<span class="mcl${n >= 50 ? ' big' : n >= 10 ? ' mid' : ''}">${n}</span>`, iconSize: [0, 0] }); },
@@ -2373,7 +2375,12 @@
       updateCounts();
     }
 
-    function render(animate) { syncMarkers(items()); renderList(animate); }
+    function render(animate) {
+      // No move-outs listed yet: don't offer a filter that leads nowhere
+      const moveChip = document.querySelector('#filters [data-filter="move"]');
+      if (moveChip) moveChip.hidden = !pool.some(l => matchesFilter(l, 'move'));
+      syncMarkers(items()); renderList(animate);
+    }
 
     // The list shows homes 30 at a time; "Show more" and picking a pin further down load the rest
     function appendCards(upTo) {
@@ -4513,6 +4520,10 @@
 
     // ---- What's nearby a listing: hospital, medical store, mall, food, grocery, police, fire (within 5 km) ----
     let amenDetail = null, nearbyFor = null, nearbyTargets = {};
+    addEventListener('stayos:nearby-full', e => {
+      const l = nearbyFor && pool.find(x => x.id === nearbyFor);
+      if (l && Math.abs(e.detail.lat - l.lat) < 1e-6 && Math.abs(e.detail.lng - l.lng) < 1e-6) loadNearby(l);
+    });
     async function loadNearby(l, fresh = false) {
       const box = $('detailNearby');
       nearbyFor = l.id;
