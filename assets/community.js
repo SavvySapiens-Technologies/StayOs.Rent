@@ -182,7 +182,7 @@ const Community = (() => {
       const { error } = await sb().from('rent_pins').insert(row);
       btn.disabled = false;
       if (error) return fail(/daily_limit/.test(error.message) ? 'You’ve shared 5 rents today. Try again tomorrow.' : 'Couldn’t save it. ' + error.message);
-      close(); showToast('Thanks! Your rent is on the map.'); window.Analytics?.track('rent_pin_added', { config: row.config }); changed();
+      close(); showToast('Thanks! Your rent is on the map.'); (typeof Analytics !== 'undefined' ? Analytics : { track() {} }).track('rent_pin_added', { config: row.config }); changed();
     });
   }
 
@@ -243,7 +243,7 @@ const Community = (() => {
         const f = form.elements;
         const { error } = await sb().from('tolet_boards').insert({ lat: ll.lat, lng: ll.lng, accuracy, photo_url, kind: f.kind.value, note: f.note.value.trim() || null, area: await areaName(ll.lat, ll.lng) });
         if (error) { await sb().storage.from('tolet-photos').remove([path]); throw error; }
-        close(); URL.revokeObjectURL(preview); showToast('Posted! The To-Let is on the map.'); window.Analytics?.track('tolet_added', { kind: f.kind.value }); changed();
+        close(); URL.revokeObjectURL(preview); showToast('Posted! The To-Let is on the map.'); (typeof Analytics !== 'undefined' ? Analytics : { track() {} }).track('tolet_added', { kind: f.kind.value }); changed();
       } catch (ex) {
         btn.disabled = false; btn.innerHTML = `${icon('send')}Post To-Let`;
         fail(/daily_limit/.test(ex.message || '') ? 'You’ve posted 30 To-Let boards today. Thank you! Try again tomorrow.' : 'Couldn’t post it. ' + (ex.message || 'Try again.'));

@@ -15,7 +15,7 @@ const Data = (() => {
   let me = '';
 
   const ms = t => (t ? new Date(t).getTime() : 0);
-  const count = (name, props) => window.Analytics?.track(name, props);
+  const count = (name, props) => (typeof Analytics !== 'undefined' ? Analytics.track(name, props) : undefined);
   const iso = n => new Date(n).toISOString();
   const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -74,6 +74,9 @@ const Data = (() => {
       sb.from('move_out_consents').select('listing_id, token, landlord_name, landlord_contact, status, note'),
       sb.from('notifications').select('id, kind, title, body, link, read_at, created_at').order('created_at', { ascending: false }).limit(50),
     ]);
+    // A failed read must not look like "you have none": keep what's on screen and try again next time
+    const failed = [v, c, t, m, rd, mc, nt].find(r => r.error);
+    if (failed) { console.error('Loading private data failed', failed.error); return; }
     await loadIds([...(v.data || []).map(r => r.listing_id), ...(t.data || []).map(r => r.listing_id), ...(db.lists?.saved || []), ...(db.lists?.compare || [])]);
     db.visits = (v.data || []).map(fromVisit);
     db.consents = Object.fromEntries((mc.data || []).map(r => [cleanId(r.listing_id), { token: r.token, name: r.landlord_name || '', contact: r.landlord_contact || '', status: r.status, note: r.note || '' }]));
@@ -106,8 +109,8 @@ const Data = (() => {
   // Every home in a neighbourhood, for its own page
   async function loadNamed(name, pins = []) {
     if (!sb || !name) return 0;
-    const safe = String(name).replace(/[%,()"]/g, '');
-    const or = [`data->>area.ilike."%${safe}%"`, ...(pins.length ? [`data->>pincode.in.(${pins.map(p => String(p).replace(/\D/g, '')).join(',')})`] : [])].join(',');
+    const clean = t => String(t).replace(/[%,()"]/g, '');
+    const or = [...hoodTerms(name).map(t => `data->>area.ilike."%${clean(t)}%"`), ...(pins.length ? [`data->>pincode.in.(${pins.map(p => String(p).replace(/\D/g, '')).join(',')})`] : [])].join(',');
     return addListings(sb.from('listings').select(LISTING_COLS).or(or).limit(1000));
   }
   // Homes someone has saved, is visiting or is talking about must load even if they're older than the first ones
@@ -120,14 +123,20 @@ const Data = (() => {
   async function loadArea({ south, west, north, east }) {
     if (!sb || loadedAreas.some(a => a.south <= south && a.west <= west && a.north >= north && a.east >= east)) return 0;
     if (db.listings.length < FIRST_LOAD && (db.liveTotal ?? 0) <= db.listings.length) return 0;
-    const { data, error } = await sb.from('listings').select(LISTING_COLS)
-      .gte('lat', south).lte('lat', north).gte('lng', west).lte('lng', east).limit(1000);
-    if (error) return 0;
-    loadedAreas.push({ south, west, north, east });
     const have = new Set(db.listings.map(x => x.id));
-    const fresh = (data || []).filter(r => !have.has(r.id)).map(r => fromListing(r, {}));
-    db.listings.push(...fresh);
-    return fresh.length;
+    const PAGE = 1000;
+    let added = 0;
+    for (let from = 0; from < 5 * PAGE; from += PAGE) {
+      const { data, error } = await sb.from('listings').select(LISTING_COLS)
+        .gte('lat', south).lte('lat', north).gte('lng', west).lte('lng', east).order('id').range(from, from + PAGE - 1);
+      if (error) return added; // not recorded as loaded, so it's tried again
+      const fresh = (data || []).filter(r => !have.has(r.id)).map(r => fromListing(r, {}));
+      fresh.forEach(r => have.add(r.id));
+      db.listings.push(...fresh);
+      added += fresh.length;
+      if ((data || []).length < PAGE) { loadedAreas.push({ south, west, north, east }); break; }
+    }
+    return added;
   }
 
   async function loadRemote() {
@@ -136,7 +145,7 @@ const Data = (() => {
     const [l, own, cnt, rv, fl, al, ls] = await Promise.all([
       window.STAYOS_FIRST_LOAD === 0 ? { data: [] } : sb.from('listings').select(LISTING_COLS).order('updated_at', { ascending: false }).limit(FIRST_LOAD),
       signed ? sb.from('listings').select(LISTING_COLS).eq('owner_id', me) : { data: [] },
-      sb.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'live').is('removed_at', null),
+      sb.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'live').is('removed_at', null).gte('updated_at', new Date(Date.now() - 30 * 864e5).toISOString()),
       sb.from('reviews').select('*'),
       sb.from('flags').select('*'),
       signed ? sb.from('alerts').select('id, data') : { data: [] },
@@ -222,6 +231,8 @@ const Data = (() => {
     const { phone, owner, ...data } = { ...l, photos };
     const r = await sb.from('listings').upsert({ id: l.id, data });
     if (r.error) return r;
+    // Only an explicitly cleared number removes it; a save that simply doesn't carry one (pausing, renewing) leaves it alone
+    if (phone === undefined) return r;
     return phone
       ? sb.from('listing_contacts').upsert({ listing_id: l.id, phone })
       : sb.from('listing_contacts').delete().eq('listing_id', l.id);

@@ -2,7 +2,7 @@
 
 > StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, on one map. Free to use.
 
-StayOs helps people in Bengaluru find a home without a broker. Every listing is pinned on the building itself and shows the full monthly cost, the house rules, visiting hours and the road distance to the nearest hospital, grocery store and other essentials. Owners and tenants who are moving out list for free and talk to renters directly.
+StayOs helps people in Bengaluru find a home on one map. Every listing is pinned on the building itself and shows the full monthly cost, the house rules, visiting hours and the road distance to the nearest hospital, grocery store and other essentials. Owners and tenants who are moving out list for free and talk to renters directly.
 
 ## Main pages
 
@@ -38,7 +38,7 @@ StayOs helps people in Bengaluru find a home without a broker. Every listing is 
 ## Key facts
 
 - Service area: Bengaluru, India (pincodes beginning 560). More cities are planned but not live.
-- Price: free for renters, owners and tenants moving out. StayOs charges no brokerage to anyone.
+- Price: free for renters, owners and tenants moving out. StayOs charges no fee to anyone; if any brokerage applies to a home, it is between the renter and the lister.
 - Who lists: property owners, and tenants who are leaving before their lease ends and want someone to take it over (a "move-out"). Move-outs ask for the landlord's approval through a private link, and approved ones carry a "Landlord approved" badge.
 - What each listing shows: rent, deposit, maintenance and other charges added into a monthly total; furnishing; who can stay (family, bachelors, women only, pets, food and smoking rules); available-from date; visiting hours; photos by room.
 - Nearby essentials: road distance from each home to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km, from OpenStreetMap data.

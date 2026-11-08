@@ -14,7 +14,7 @@ Data.ready.then(() => Data.loadNamed(window.AREA.name, window.AREA.pins)).catch(
     document.querySelectorAll('[data-signed-in-href]').forEach(a => { a.href = a.dataset.signedInHref; });
   }
 
-  const inArea = l => (l.area || '').toLowerCase().includes(name.toLowerCase()) || pins.includes(l.pincode);
+  const inArea = l => inHood(l.area, name) || pins.includes(l.pincode);
   const all = Data.listings(Auth.current().key).filter(l => Data.isLive(l) && inArea(l));
   const real = all.filter(l => !l.sample);
   const homes = real.length ? real : all;
@@ -33,7 +33,7 @@ Data.ready.then(() => Data.loadNamed(window.AREA.name, window.AREA.pins)).catch(
   const list = document.getElementById('arList');
   if (homes.length) {
     list.insertAdjacentHTML('beforebegin', homes.slice(0, 12).map(l => {
-      const tags = `${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified owner</span>' : ''}`;
+      const tags = `${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified</span>' : ''}`;
       return `<article class="ar-card">
         <div class="plate ar-ph">${listingArt(l)}</div>
         <div class="ar-k">${esc(kindLabel(l))}${l.furnishing ? ' · ' + esc(l.furnishing) : ''}</div>

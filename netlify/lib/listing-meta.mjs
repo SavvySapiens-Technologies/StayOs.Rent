@@ -29,12 +29,13 @@ export async function fetchListing(origin, id) {
 export function preview(l, origin, id) {
   const area = l.area || 'Bengaluru';
   const kind = l.kind === 'Full flat' ? l.config || 'Full flat' : l.config ? `${l.kind} in a ${l.config}` : l.kind || 'Home';
-  const by = l.managed ? (l.ownerName || 'StayOs') : l.moveOut ? 'the tenant moving out' : 'the owner';
+  // Only the lister's first name, as on the listing itself
+  const by = l.ownerName ? String(l.ownerName).trim().split(/\s+/)[0] : '';
   const rented = l.status === 'rented';
   const title = `${kind} for rent in ${area}, Bengaluru · ${rupees(l.rent)}/month${rented ? ' (rented)' : ''}`;
-  const facts = [l.furnishing, l.deposit ? `${rupees(l.deposit)} deposit` : '', `listed by ${by}`].filter(Boolean).join(' · ');
+  const facts = [l.furnishing, l.deposit ? `${rupees(l.deposit)} deposit` : '', by ? `listed by ${by}` : ''].filter(Boolean).join(' · ');
   const name = String(l.title || '').trim().replace(/[.!]+$/, '');
-  const desc = `${name ? name + '. ' : ''}${facts[0].toUpperCase() + facts.slice(1)}. See the monthly total, house rules, nearby hospitals and visiting hours on StayOs. No brokerage, free to use.`;
+  const desc = `${name ? name + '. ' : ''}${facts ? facts[0].toUpperCase() + facts.slice(1) + '. ' : ''}See the monthly total, house rules, nearby hospitals and visiting hours on StayOs. No brokerage, free to use.`;
   const photos = (l.photos || []).filter(p => typeof p === 'string' && p.startsWith('https://'));
   const keywords = [
     `${kind} for rent in ${area}`, `flats for rent in ${area}`, `rooms for rent in ${area}`, `house for rent in ${area}`,
@@ -55,7 +56,8 @@ export function preview(l, origin, id) {
 
 // Writes the card into the page's <head>, replacing whatever generic tags it had
 export function applyPreview(html, p) {
-  const set = (re, tag) => { html = re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>'); };
+  // Function replacers: a listing's text must never be read as a replacement pattern ($&, $`)
+  const set = (re, tag) => { html = re.test(html) ? html.replace(re, () => tag) : html.replace('</head>', () => tag + '\n</head>'); };
   set(/<title>[^<]*<\/title>/, `<title>${esc(p.title)} — StayOs</title>`);
   set(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(p.desc)}">`);
   set(/<meta name="keywords"[^>]*>/, `<meta name="keywords" content="${esc(p.keywords.join(', '))}">`);

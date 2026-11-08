@@ -8,7 +8,7 @@ Run from the repo root:  python3 tools/build_areas.py
 import html, json, os
 
 SITE = 'https://stayos.rent'
-V = '96'
+V = '98'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -77,7 +77,7 @@ def faq(a):
         (f'Can I see how far hospitals and grocery stores are from a home in {a["name"]}?',
          'Yes. Open any home on the map and StayOs shows the road distance to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km.'),
         (f'How do I visit a home in {a["name"]}?',
-         'Pick a slot from the owner’s visiting hours on the listing. Once they confirm, their phone number unlocks and you can meet at the home.'),
+         'Pick a slot from the lister’s visiting hours on the listing. Once they confirm, their phone number unlocks and you can meet at the home.'),
     ]
 
 
@@ -184,10 +184,10 @@ def colophon(left, right):
 
 
 TILTS = [
-    ('I', 'Monthly cost', 'Rent plus maintenance and any other charges the owner enters, added up for you.'),
+    ('I', 'Monthly cost', 'Rent plus maintenance and any other charges the lister enters, added up for you.'),
     ('II', 'Distances', 'By road, within 5 km: hospital, medical store, grocery, food, mall, police and fire station.'),
     ('III', 'House rules', 'Family, bachelors, women only, pets, food and smoking — shown upfront, not at the door.'),
-    ('IV', 'Visiting', 'Book a slot the owner has opened. Their phone number unlocks once they confirm.'),
+    ('IV', 'Visiting', 'Book a slot the lister has opened. Their phone number unlocks once they confirm.'),
     ('V', 'Reviews', 'Only people whose visit took place can rate a home — or flag it as fake.'),
 ]
 
@@ -210,7 +210,8 @@ def page(a):
     n, z = esc(a['name']), esc(a['zone'])
     pins_txt = esc(', '.join(a['pins']))
     img = f'{SITE}/assets/hoods/{a["img"]}.webp' if a['img'] else f'{SITE}/assets/og.png'
-    map_href = f'/dashboard?q={esc(a["name"])}&amp;city=Bengaluru'
+    map_q = {'sarjapura-road': 'Sarjapur', 'hsr-layout': 'HSR', 'btm-layout': 'BTM'}.get(a['slug'], a['name'])
+    map_href = f'/dashboard?q={esc(map_q)}&amp;city=Bengaluru'
     alert_href = '/dashboard?mode=search&amp;view=saved&amp;stab=alerts'
     near = ''.join(f'<a href="/rent/{s}">{esc(BY[s]["name"])}<span aria-hidden="true">→</span></a>' for s in a['near'] if s in BY)
     if a['img']:

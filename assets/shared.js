@@ -281,6 +281,7 @@ function fmtDate(iso) {
   return d.toLocaleDateString('en-GB', opts);
 }
 function isAvailableNow(iso) {
+  if (!iso) return true;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   return new Date(iso + 'T00:00') <= today;
 }
@@ -290,8 +291,7 @@ const fmtFrom = fmtAvail;
 const firstName = name => String(name).trim().split(/\s+/)[0];
 function listedBy(l) {
   if (l.mine) return 'Listed by you';
-  const role = l.moveOut ? 'outgoing tenant' : 'owner';
-  return l.ownerName ? `Listed by ${esc(firstName(l.ownerName))}` : `Listed by the ${role}`;
+  return l.ownerName ? `Listed by ${esc(firstName(l.ownerName))}` : 'Listed on StayOs';
 }
 
 function fmtTime(ts) {
@@ -432,6 +432,11 @@ function flyToBounds(map, bounds, opts = {}) {
 }
 
 // Round zoom buttons, "show all", optional locate, and pins that shrink to dots when zoomed far out.
+// A neighbourhood's page and counts must find its homes however the listing spells the area
+const HOOD_TERMS = { 'sarjapura road': ['sarjapur'], 'hsr layout': ['hsr'], 'btm layout': ['btm'], 'mg road': ['mg road', 'm g road', 'm.g. road', 'mahatma gandhi road'], 'electronic city': ['electronic city', 'electronics city'] };
+const hoodTerms = name => HOOD_TERMS[String(name).toLowerCase()] || [String(name).toLowerCase()];
+const inHood = (area, name) => { const a = String(area || '').toLowerCase(); return hoodTerms(name).some(t => a.includes(t)); };
+
 // Numbered clusters whose centres fall close together get nudged apart so no count is hidden.
 // Only the drawing moves, by a few pixels; the cluster stays where it is on the map.
 function declutterClusters(map) {
@@ -528,7 +533,7 @@ async function showBlogLinks(root = document) {
   if (!links.length) return;
   let n = null;
   try { const c = JSON.parse(sessionStorage.getItem('stayos.blogCount') || 'null'); if (c && Date.now() - c.at < 6e5) n = c.n; } catch {}
-  if (n === null && window.Auth?.client) {
+  if (n === null && typeof Auth !== 'undefined' && Auth.client) {
     const { count } = await Auth.client.from('blog_posts').select('id', { count: 'exact', head: true }).eq('status', 'published');
     n = count || 0;
     try { sessionStorage.setItem('stayos.blogCount', JSON.stringify({ n, at: Date.now() })); } catch {}

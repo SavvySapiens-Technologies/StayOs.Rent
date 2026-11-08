@@ -43,7 +43,10 @@ export default async request => {
       const body = await Promise.any(OVERPASS.map(async url => {
         const res = await within(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 9000);
         if (!res.ok) throw new Error(String(res.status));
-        return res.text();
+        const text = await res.text();
+        // Overpass can answer OK with an error note and no places: never keep that for two weeks
+        if (/"remark"/.test(text) || !/"elements"\s*:\s*\[\s*\{/.test(text)) throw new Error('no data');
+        return text;
       }));
       return json(body, 200, 14 * DAY);
     } catch { return json({ error: 'Overpass busy' }, 503); }

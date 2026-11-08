@@ -4,14 +4,14 @@ FAQ answers come from / and neighbourhood descriptions from tools/build_areas.py
 so the guide says exactly what visitors read. Run from the repo root after editing either:
     python3 tools/build_llms_full.py
 """
-import html, re, sys
+import html, json, re, sys
 
 sys.path.insert(0, 'tools')
 from build_areas import AREAS, SITE, faq  # noqa: E402
 
 text = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
-index = open('/').read()
-faqs = [(text(q), text(a)) for q, a in re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', index, re.S)]
+index = open('index.html').read()
+faqs = [(q['name'], text(q['acceptedAnswer']['text'])) for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', index, re.S) for node in (lambda d: d if isinstance(d, list) else [d])(json.loads(blk)) if node.get('@type') == 'FAQPage' for q in node['mainEntity']]
 
 out = [f'''# StayOs — full guide
 
@@ -21,10 +21,10 @@ This is the long version of {SITE}/llms.txt. It explains what StayOs is, how ren
 
 ## What StayOs is
 
-- A website for finding a room, a flat or a lease takeover ("move-out") in Bengaluru, India, without a broker.
-- Listings come from two kinds of people: property owners, and tenants who are leaving before their lease ends and want someone to take it over.
+- A website for finding a room, a flat or a lease takeover ("move-out") in Bengaluru, India.
+- Listings cover rooms and flats to let, and leases from tenants who are leaving early and want someone to take over.
 - Every listing is pinned on a map at the building itself.
-- StayOs is free for everyone and charges no brokerage. It is not a party to any rental agreement.
+- StayOs charges no fee to anyone. If any brokerage applies to a home, it is between the renter and the lister. StayOs is not a party to any rental agreement.
 - Live in Bengaluru only (pincodes beginning 560). Other cities are planned but not live.
 - Website: {SITE}/
 
@@ -82,7 +82,7 @@ for q, a in faqs:
 
 out.append('\n## Neighbourhoods\n')
 for a in AREAS:
-    out.append(f'\n### {a["name"]} ({a["zone"]}; pincodes {", ".join(a["pins"])})\n\n{a["about"]}\n\nPage: {SITE}/rent/{a["slug"]}.html\n')
+    out.append(f'\n### {a["name"]} ({a["zone"]}; pincodes {", ".join(a["pins"])})\n\n{a["about"]}\n\nPage: {SITE}/rent/{a["slug"]}\n')
     for q, ans in faq(a)[:1]:
         out.append(f'\n- {q} {ans}\n')
 

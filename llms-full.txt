@@ -6,10 +6,10 @@ This is the long version of https://stayos.rent/llms.txt. It explains what StayO
 
 ## What StayOs is
 
-- A website for finding a room, a flat or a lease takeover ("move-out") in Bengaluru, India, without a broker.
-- Listings come from two kinds of people: property owners, and tenants who are leaving before their lease ends and want someone to take it over.
+- A website for finding a room, a flat or a lease takeover ("move-out") in Bengaluru, India.
+- Listings cover rooms and flats to let, and leases from tenants who are leaving early and want someone to take over.
 - Every listing is pinned on a map at the building itself.
-- StayOs is free for everyone and charges no brokerage. It is not a party to any rental agreement.
+- StayOs charges no fee to anyone. If any brokerage applies to a home, it is between the renter and the lister. StayOs is not a party to any rental agreement.
 - Live in Bengaluru only (pincodes beginning 560). Other cities are planned but not live.
 - Website: https://stayos.rent/
 
@@ -62,6 +62,10 @@ This is the long version of https://stayos.rent/llms.txt. It explains what StayO
 
 ## Frequently asked questions
 
+### Is StayOs free to use?
+
+Yes. Searching, messaging and listing are free, and StayOs never charges renters or listers a fee. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay.
+
 ### Can I list my room if I'm a tenant, not the owner?
 
 Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.
@@ -74,7 +78,7 @@ The rent plus every monthly charge the lister adds, such as maintenance, a cook�
 
 We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.
 
-### When do I see the owner’s phone number?
+### When do I see the lister’s phone number?
 
 Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.
 
@@ -92,7 +96,7 @@ Mark it rented and it leaves search straight away; anyone with an upcoming visit
 
 ### How do I know where the home is?
 
-The owner or tenant pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.
+The lister pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.
 
 ### Which cities are you in?
 

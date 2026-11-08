@@ -27,7 +27,7 @@ A listing that says "no brokerage" isn't always one. A few quick checks:
 
 1. **Ask who you'll sign the agreement with.** If the answer is anyone other than the owner (or a tenant with the owner's written consent), you're dealing with a middleman.
 2. **Look at the photos.** The same flat posted with different numbers, or a "portfolio" of ten flats from one phone number, usually means an agent.
-3. **Ask about the fee before you visit.** A straight "Is there any brokerage or service charge?" saves a wasted Saturday. On StayOs, listings show who listed the home: the owner, the tenant moving out, or a managed listing.
+3. **Ask about the fee before you visit.** A straight "Is there any brokerage or service charge?" saves a wasted Saturday. On StayOs you can filter homes by who listed them: the owner, or the tenant moving out.
 
 ## What to ask the owner on the first call
 

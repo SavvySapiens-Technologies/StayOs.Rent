@@ -36,8 +36,8 @@ export default async (request, context) => {
       { '@type': 'ListItem', position: 2, name: l.area || 'Bengaluru', item: url.origin + '/rent/' },
       { '@type': 'ListItem', position: 3, name: l.title, item: p.canonical } ] },
   ];
-  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
-  html = html.replace(/<main id="home"([^>]*)><\/main>/, `<main id="home"$1><h1>${esc(l.title)}</h1><p>${esc(p.kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · listed by ${esc(p.by)} · free to use.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
+  html = html.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+  html = html.replace(/<main id="home"([^>]*)><\/main>/, (_, attrs) => `<main id="home"${attrs}><h1>${esc(l.title)}</h1><p>${esc(p.kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · ${p.by ? `listed by ${esc(p.by)} · ` : ''}free to use.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
 
   const headers = new Headers(page.headers);
   headers.delete('content-length');

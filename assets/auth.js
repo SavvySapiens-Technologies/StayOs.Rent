@@ -47,9 +47,15 @@ const Auth = (() => {
     const pending = Store.get(PENDING, null);
     if (pending) {
       Store.remove(PENDING);
-      const patch = { role: pending.role, city: pending.city };
-      const { error } = await client.from('profiles').update(patch).eq('id', u.id);
-      if (!error) p = { ...p, ...patch };
+      // A sign-up choice applies to a new account, or when someone just chose to list a home. The default choice,
+      // or one left behind by an abandoned sign-in, must never change an existing account.
+      const isNew = Date.now() - new Date(u.created_at).getTime() < 15 * 60e3;
+      const recent = Date.now() - (pending.at || 0) < 15 * 60e3;
+      if (isNew || (recent && pending.role !== 'seeker')) {
+        const patch = { role: pending.role, city: pending.city };
+        const { error } = await client.from('profiles').update(patch).eq('id', u.id);
+        if (!error) p = { ...p, ...patch };
+      }
     }
     user = {
       id: u.id,
@@ -74,7 +80,7 @@ const Auth = (() => {
   // Only allow redirects back to our own pages.
   // Only our own pages, as a clean path ("/dashboard?mode=list"); old "dashboard.html?..." links still pass
   function safeNext(next) {
-    const m = next && String(next).match(/^\/?(dashboard|index|tenant|landlord|admin|home)?(?:\.html)?(\?[\w=&%.+-]*)?$/);
+    const m = next && String(next).match(/^\/?(dashboard|index|tenant|landlord|admin|home|about|rent(?:\/[\w-]*)?|blog(?:\/[\w-]*)?)?(?:\.html)?(\?[\w=&%.+,'()!*~-]*)?$/);
     if (!m || (!m[1] && !m[2] && next !== '/')) return null;
     return '/' + (m[1] && m[1] !== 'index' ? m[1] : '') + (m[2] || '');
   }
@@ -85,7 +91,7 @@ const Auth = (() => {
 
   async function signInWithGoogle(next, profile) {
     if (!client) throw new Error('Sign-in isn’t switched on yet: add the Supabase project to assets/config.js.');
-    if (profile) Store.set(PENDING, profile);
+    if (profile) Store.set(PENDING, { ...profile, at: Date.now() });
     const redirectTo = new URL(safeNext(next) || (profile ? homeFor(profile) : '/tenant'), location.href).href;
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } } });
     if (error) { Store.remove(PENDING); throw error; }
@@ -126,7 +132,7 @@ const Auth = (() => {
       callback: async ({ credential }) => {
         onStart?.();
         const p = profile?.() || null;
-        if (p) Store.set(PENDING, p);
+        if (p) Store.set(PENDING, { ...p, at: Date.now() });
         const { error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: raw });
         if (error) { Store.remove(PENDING); onError?.(error); return; }
         const dest = safeNext(destination?.()) || (p ? homeFor(p) : '/tenant?auto=1');
