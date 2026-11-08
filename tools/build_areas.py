@@ -178,7 +178,7 @@ def masthead(folio, current=''):
 
 
 def colophon(left, right):
-    return f'''<footer class="bs-colophon"><div>{left}{right}</div></footer>
+    return f'''<footer class="bs-colophon"><div><img class="bs-foot-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="30" height="42">{left}{right}</div></footer>
 </div>
 </div>'''
 
@@ -231,8 +231,8 @@ def page(a):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#F3EEE3">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.svg?v=90" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=90">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
@@ -392,7 +392,7 @@ def index_page():
 <meta name="description" content="Browse rooms, flats and move-outs for rent across Bengaluru by neighbourhood: Koramangala, Indiranagar, HSR Layout, Whitefield, Bellandur and more. Free to use.">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#F3EEE3">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg?v=90" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:title" content="Homes for rent in Bengaluru, by neighbourhood · StayOs">

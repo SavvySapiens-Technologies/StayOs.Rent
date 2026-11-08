@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F3EEE3">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg?v=90" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=90">
 <link rel="canonical" href="https://stayos.rent/signup">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/common.css?v=89">
-<link rel="stylesheet" href="assets/broadsheet.css?v=89">
+<link rel="stylesheet" href="assets/common.css?v=90">
+<link rel="stylesheet" href="assets/broadsheet.css?v=90">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=89"></script>
-<script src="assets/analytics.js?v=89"></script>
-<script src="assets/auth.js?v=89"></script>
+<script src="assets/config.js?v=90"></script>
+<script src="assets/analytics.js?v=90"></script>
+<script src="assets/auth.js?v=90"></script>
 <script>
   Auth.ready.then(u => { if (!u.guest && !u.demo) location.replace(Auth.safeNext(new URLSearchParams(location.search).get('next')) || Auth.homeFor(u)); });
 </script>
@@ -145,12 +145,12 @@
 </form>
 </div>
 
-<footer style="margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B"><span>© 2026 StayOs · <a href="/legal#privacy" style="color: #5B544B">Privacy</a> · <a href="/legal#terms" style="color: #5B544B">Terms</a></span><a href="/" style="color: #5B544B">← Back to the front page</a></div></footer>
+<footer style="margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B"><span><img class="bs-foot-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="30" height="42">© 2026 StayOs · <a href="/legal#privacy" style="color: #5B544B">Privacy</a> · <a href="/legal#terms" style="color: #5B544B">Terms</a></span><a href="/" style="color: #5B544B">← Back to the front page</a></div></footer>
 
 </div>
 </div>
 
-<script src="assets/shared.js?v=89"></script>
+<script src="assets/shared.js?v=90"></script>
 <script>
   // Broadsheet chrome: today's date in the folio, and the page-turn clears itself
   try { const d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); document.querySelectorAll('[data-today]').forEach(el => { el.textContent = d; }); } catch {}
