@@ -275,22 +275,18 @@
 
   /* ---- The jacket: a full-page ad shown on every visit, peeled away to reveal the paper ---- */
   html.cover-on { overflow: hidden; }
-  #bs-cover { position: fixed; inset: 0; z-index: 3000; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: clamp(0px, 3vw, 36px) clamp(0px, 3vw, 36px) 48px; color: #16130F; font-family: 'Newsreader', Georgia, serif; font-size: 16px; line-height: normal; letter-spacing: normal; cursor: pointer; transform-origin: 0 50%; }
+  #bs-cover { position: fixed; inset: 0; z-index: 3000; overflow: hidden; overscroll-behavior: none; box-sizing: border-box; display: flex; padding: calc(var(--u) * 1.6); color: #16130F; font-family: 'Newsreader', Georgia, serif; font-size: 16px; line-height: normal; letter-spacing: normal; cursor: pointer; transform-origin: 0 50%; }
   #bs-cover.desk { background-color: #CFC5B2; background-image: url(/assets/paper-fibre.png), radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.22), rgba(60,40,20,.25)); background-size: 512px 512px, 100% 100%; -webkit-font-smoothing: antialiased; }
   #bs-cover a { color: #16130F; text-underline-offset: 3px; }
   #bs-cover a:focus-visible, #bs-cover button:focus-visible { outline: 2px solid #FFE98A; outline-offset: 3px; }
   #bs-cover .paperface { background-image: url(/assets/paper-fibre.png), url(/assets/paper-fibre.png), url(/assets/paper-grain.png), linear-gradient(90deg, rgba(110,80,40,.10), transparent 3%, transparent 97%, rgba(110,80,40,.10)); background-size: 512px 512px, 512px 512px, 512px 512px, 100% 100%; background-position: 0 0, 173px 241px, 311px 97px, 0 0; box-shadow: 0 1px 1px rgba(60,40,20,.12), 0 18px 40px -12px rgba(40,25,10,.35), 0 50px 90px -30px rgba(40,25,10,.3); }
   #bs-cover .adface { background-image: url(/assets/paper-grain.png), radial-gradient(rgba(0,0,0,.10) 1px, transparent 1.5px), radial-gradient(130% 90% at 50% 30%, rgba(255,255,255,.08), transparent 55%, rgba(0,0,0,.22)); background-size: 512px 512px, 4px 4px, 100% 100%; }
-  #bs-cover .cover { position: relative; transform-origin: 0 50%; }
   #bs-cover.turning { animation: peel 1.25s linear forwards; pointer-events: none; }
   #bs-cover.turning::after { content: ""; position: fixed; inset: 0; z-index: 7; pointer-events: none; background: linear-gradient(to top left, transparent calc(var(--f) - 6%), rgba(20,12,4,.28) var(--f), #E9E0CC var(--f), #FFFDF6 calc(var(--f) + 2.2%), #F1E9D6 calc(var(--f) + 4.4%), #BFB29A calc(var(--f) + 6.6%), rgba(20,12,4,.32) calc(var(--f) + 7%), rgba(20,12,4,0) calc(var(--f) + 11%)); animation: curl 1.25s linear forwards; }
   #bs-cover.turning .curl, #bs-cover.turning .hint { display: none; }
   #bs-cover .cover:hover .curl { width: 132px; height: 132px; }
   #bs-cover .turn-btn { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; }
   #bs-cover .curl { position: absolute; right: 0; bottom: 0; width: 96px; height: 96px; z-index: 4; pointer-events: none; background: linear-gradient(to top left, #CFC5B2 0%, #CFC5B2 50%, #F6EFDF 50%, #EDE4D0 72%, #D6CAB2 100%); filter: drop-shadow(-5px -5px 8px rgba(0,0,0,.3)); transform-origin: 100% 100%; transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
-  #bs-cover .hint { position: absolute; right: 110px; bottom: 22px; z-index: 4; pointer-events: none; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(255,253,247,.55); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -12px rgba(0,0,0,.5); font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #16130F; }
-  #bs-cover .hint svg { display: inline-block; }
-  #bs-cover .skip { position: absolute; top: 16px; right: 16px; z-index: 6; }
   @media (prefers-reduced-motion: no-preference) {
     #bs-cover.an .curl { animation: curl-peek 2.4s ease-in-out infinite; }
     #bs-cover.an .hint svg { animation: nudge 1.6s ease-in-out infinite; }
@@ -304,16 +300,47 @@
   @keyframes curl-peek { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
   @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
   @keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
-  @media (max-width: 760px) {
-    #bs-cover .cover { padding-top: 62px !important; }
-    #bs-cover .curl, #bs-cover .cover:hover .curl { width: 62px; height: 62px; }
-    #bs-cover .hint { right: 70px; left: 12px; bottom: 14px; justify-content: center; font-size: 10px; letter-spacing: .08em; padding: 8px 10px; }
-    #bs-cover .adface > .rise { padding-bottom: 96px !important; }
-    #bs-cover .skip { left: 16px; right: 16px; justify-content: center; }
-  }
-  @media (max-width: 600px) { #bs-cover .cover header > div { display: none !important; } }
-  /* The way into the paper is always on screen, however tall the ad is */
-  #bs-cover .hint { position: fixed !important; left: 50% !important; right: auto !important; bottom: 18px !important; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; z-index: 8; }
+  /* One screen, never a scroll: every size comes from --u (a share of the screen), and --k shrinks it further if a small screen still can't fit */
+  #bs-cover { --k: 1; --u: calc(min(1vh, 1.75vw) * var(--k)); --u: calc(min(1dvh, 1.75vw) * var(--k)); }
+  #bs-cover .cv-wrap { flex: 1; min-width: 0; min-height: 0; max-width: 1320px; margin: 0 auto; display: flex; }
+  #bs-cover .cover { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--u) * 1) clamp(12px, calc(var(--u) * 3), 40px) calc(var(--u) * 1.2); background-color: #F3EEE3; transform-origin: 0 50%; }
+  #bs-cover .cv-folio { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; padding-bottom: calc(var(--u) * .7); border-bottom: 1px solid #16130F; font: 600 max(9.5px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  #bs-cover .skip { position: relative; z-index: 6; flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(255,253,247,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(22,19,15,.25); text-decoration: none; font-weight: 700; letter-spacing: .12em; }
+  #bs-cover .cv-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(var(--u) * .9) 0 calc(var(--u) * .6); }
+  #bs-cover .cv-box { flex: 0 0 clamp(150px, 18%, 210px); box-sizing: border-box; border: 1px solid #16130F; padding: calc(var(--u) * .7) 10px; font: 400 max(10px, calc(var(--u) * 1.25))/1.4 'Libre Franklin', sans-serif; }
+  #bs-cover .cv-box-k { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D7263D; }
+  #bs-cover .cv-box-n { font: 700 calc(var(--u) * 2.6)/1 'Newsreader', serif; }
+  #bs-cover .cv-mast { flex: 1; min-width: 0; text-align: center; font-size: calc(var(--u) * 10); line-height: .92; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 0 .9px rgba(22,19,15,.65); }
+  #bs-cover .cv-rule { flex: none; border-top: 4px solid #16130F; padding-top: 2px; }
+  #bs-cover .cv-rule div { border-top: 1px solid #16130F; }
+  #bs-cover .cv-strip { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: calc(var(--u) * .5) 0; font: 700 max(8.5px, calc(var(--u) * 1.1))/1.2 'Libre Franklin', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #5B544B; white-space: nowrap; }
+  #bs-cover .cv-foot { padding-bottom: 0; }
+  #bs-cover .adface { position: relative; flex: 1; min-height: 0; display: flex; box-sizing: border-box; background-color: #D7263D; color: #FFFFFF; padding: calc(var(--u) * 1.2); overflow: hidden; }
+  #bs-cover .rise { flex: 1; min-width: 0; min-height: 0; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,.55); padding: calc(var(--u) * 1.6) clamp(10px, calc(var(--u) * 4), 64px); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; gap: calc(var(--u) * .6); }
+  #bs-cover .cv-kick { font: 800 max(9.5px, calc(var(--u) * 1.35))/1.2 'Libre Franklin', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #FFE98A; }
+  #bs-cover .cv-lead h1 { margin: 0 auto; max-width: 1040px; font: 800 calc(var(--u) * 7.2)/1.02 'Libre Franklin', sans-serif; letter-spacing: -.025em; text-shadow: 1.5px 1px 0 rgba(0,0,0,.18); color: #FFFFFF; text-wrap: balance; }
+  #bs-cover .cv-lead p { margin: calc(var(--u) * 1.4) auto 0; max-width: 62ch; font: 500 max(12px, calc(var(--u) * 2))/1.4 'Libre Franklin', sans-serif; text-wrap: balance; }
+  #bs-cover .cv-sale { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1); }
+  #bs-cover .cv-sale-t { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); font: italic 900 calc(var(--u) * 4.2)/1 'Playfair Display', serif; letter-spacing: .02em; color: #FFE98A; text-shadow: 2px 2px 0 rgba(0,0,0,.25); }
+  #bs-cover .cv-sale-t svg { display: block; height: calc(var(--u) * 4.2); width: auto; }
+  #bs-cover .cv-pill { background: #FBF3E4; color: #D7263D; border-radius: 999px; padding: calc(var(--u) * .9) calc(var(--u) * 4); font: 900 calc(var(--u) * 4)/1.05 'Libre Franklin', sans-serif; letter-spacing: .01em; box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.18); white-space: nowrap; }
+  #bs-cover .cv-valid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: calc(var(--u) * .3); background: rgba(0,0,0,.28); padding: calc(var(--u) * .7) 16px; font: 800 max(9px, calc(var(--u) * 1.3))/1.25 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #FFE98A; }
+  #bs-cover .cv-ps { margin: 0; max-width: 64ch; font: italic 400 max(12px, calc(var(--u) * 1.95))/1.35 'Newsreader', serif; text-wrap: balance; }
+  #bs-cover .cv-sign { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  #bs-cover .cv-sign-m { font-size: calc(var(--u) * 5.4); line-height: 1; }
+  #bs-cover .cv-sign-s { font: 600 max(10px, calc(var(--u) * 1.45))/1.2 'Libre Franklin', sans-serif; letter-spacing: .04em; }
+  #bs-cover .hint { flex: none; pointer-events: none; display: inline-flex; align-items: center; gap: 10px; padding: calc(var(--u) * .9) 16px; border-radius: 999px; background: rgba(255,253,247,.55); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -12px rgba(0,0,0,.5); font: 700 max(10px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #16130F; white-space: nowrap; }
+  #bs-cover .hint svg { display: block; width: 16px; height: 16px; flex: none; }
+  #bs-cover .curl { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+  #bs-cover .cover:hover .curl { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+  @media (max-width: 1100px) { #bs-cover .cv-vol { display: none; } }
+  @media (max-width: 860px) { #bs-cover .cv-count, #bs-cover .cv-box { display: none; } #bs-cover .cv-foot span:first-child { display: none; } #bs-cover .cv-foot { justify-content: flex-end; } }
+  @media (max-width: 480px) { #bs-cover .cv-date { white-space: normal; letter-spacing: .08em; } #bs-cover .skip { letter-spacing: .06em; padding: 0 10px; } #bs-cover .cv-strip { letter-spacing: .12em; } #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; } #bs-cover .rise { padding-left: 8px; padding-right: 8px; } #bs-cover .curl, #bs-cover .cover:hover .curl { width: 34px; height: 34px; } #bs-cover .hint { letter-spacing: .05em; padding-left: 12px; padding-right: 12px; gap: 6px; } }
+  /* Short screens: the signature and strip go first, so the headline stays big */
+  @media (max-height: 680px) { #bs-cover .cv-sign, #bs-cover .cv-box { display: none; } }
+  @media (max-height: 680px) and (max-width: 480px) { #bs-cover .cv-kick, #bs-cover .cv-valid, #bs-cover .cv-strip { display: none; } }
+  /* Very short screens (a phone on its side): keep the message, drop the extras */
+  @media (max-height: 520px) { #bs-cover .cv-head, #bs-cover .cv-strip, #bs-cover .cv-kick, #bs-cover .cv-sign, #bs-cover .cv-valid, #bs-cover .cv-ps { display: none; } #bs-cover .cv-rule { margin-top: 4px; } }
 
   /* Phones: one scrolling nav row, a dock that fits inside the gutters, room at the bottom for it */
   @media (max-width: 760px) {
@@ -346,63 +373,69 @@
   el.setAttribute('aria-modal', 'true');
   el.setAttribute('aria-label', 'Today’s jacket: an advertisement. Open the paper to continue.');
   el.innerHTML = `
-<div style="max-width: 1100px; margin: 0 auto">
-<article class="cover paperface" style="background-color: #F3EEE3; padding: 18px clamp(16px, 3vw, 40px) 40px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">
-<span>Vol. I · The Bengaluru Edition</span><span>${today}</span><span>₹0 StayOs fees · <span data-cover-count>today’s homes inside</span></span>
+<div class="cv-wrap">
+<article class="cover paperface">
+<div class="cv-folio">
+<span class="cv-vol">Vol. I · The Bengaluru Edition</span><span class="cv-date">${today}</span><span class="cv-count">₹0 StayOs fees · <span data-cover-count>today’s homes inside</span></span>
+<a class="skip" href="#top">Skip to today’s paper →</a>
 </div>
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 14px">
-<div style="flex: 1 1 160px; max-width: 200px; border: 1px solid #16130F; padding: 10px 12px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; line-height: 1.5">
-<div style="font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D7263D">Inside today</div>
+<header class="cv-head">
+<div class="cv-box">
+<div class="cv-box-k">Inside today</div>
 <div>B1 Homes · C1 The map</div>
 <div>G1 Moving out · J1 Q&amp;A</div>
 </div>
-<div style="flex: 10 1 320px; text-align: center; ${M}; font-size: clamp(60px, 9.5vw, 128px); line-height: .92; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 0 .9px rgba(22,19,15,.65)">StayOs</div>
-<div style="flex: 1 1 160px; max-width: 200px; border: 1px solid #16130F; padding: 10px 12px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; line-height: 1.5">
-<div style="font-family: 'Newsreader', serif; font-size: 26px; font-weight: 700; line-height: 1">₹0</div>
+<div class="cv-mast" style="${M}">StayOs</div>
+<div class="cv-box">
+<div class="cv-box-n">₹0</div>
 <div>StayOs fees, for renters and listers. Always.</div>
 </div>
 </header>
-<div style="border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F"></div></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0 12px; font-family: 'Libre Franklin', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #5B544B"><span>Advertisement</span><span>Jacket · Page 0</span></div>
-<section aria-labelledby="ad-h" class="adface" style="position: relative; background-color: #D7263D; color: #FFFFFF; padding: 16px">
-<div class="rise" style="border: 1.5px solid rgba(255,255,255,.55); padding: clamp(36px, 6vw, 84px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(22px, 3vw, 34px)">
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #FFE98A">An open letter · Bengaluru edition</div>
-<div style="max-width: 820px">
-<h1 id="ad-h" style="margin: 0; font-family: 'Libre Franklin', sans-serif; font-weight: 800; font-size: clamp(42px, 6.4vw, 88px); line-height: 1.02; letter-spacing: -.025em; text-shadow: 1.5px 1px 0 rgba(0,0,0,.18); color: #FFFFFF">Dear renter,<br>this page has no fee for you to pay.</h1>
-<p style="margin: 22px auto 0; max-width: 620px; font-family: 'Libre Franklin', sans-serif; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; font-weight: 500">Rooms, flats and move-out leases across Bengaluru — on one map, with the real monthly total and the nearest hospital, booked straight with the lister. StayOs fees: ₹0. Not even a little.</p>
+<div class="cv-rule"><div></div></div>
+<div class="cv-strip"><span>Advertisement</span><span>Jacket · Page 0</span></div>
+<section aria-labelledby="ad-h" class="adface">
+<div class="rise">
+<div class="cv-kick">An open letter · Bengaluru edition</div>
+<div class="cv-lead">
+<h1 id="ad-h">Dear renter,<br>this page has no fee for you to pay.</h1>
+<p>Rooms, flats and move-out leases across Bengaluru — on one map, with the real monthly total and the nearest hospital, booked straight with the lister. StayOs fees: ₹0. Not even a little.</p>
 </div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
-<div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 900; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: .02em; color: #FFE98A; text-shadow: 2px 2px 0 rgba(0,0,0,.25)">
-<span>Fees</span>
-<svg width="28" height="40" viewBox="0 0 28 40" aria-hidden="true" style="display: inline-block"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z" fill="#FFE98A" stroke="rgba(0,0,0,.25)" stroke-width="1"></path></svg>
-<span>Sale</span>
+<div class="cv-sale">
+<div class="cv-sale-t"><span>Fees</span><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z" fill="#FFE98A" stroke="rgba(0,0,0,.25)" stroke-width="1"></path></svg><span>Sale</span></div>
+<div class="cv-pill">FLAT 100% OFF</div>
+<div class="cv-valid"><span>✦ Valid</span><span>12 AM – 12 AM</span><span>·</span><span>Every single day</span><span>·</span><span>All of Bengaluru ✦</span></div>
 </div>
-<div style="background: #FBF3E4; color: #D7263D; border-radius: 999px; padding: 12px 40px; font-family: 'Libre Franklin', sans-serif; font-weight: 900; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: .01em; box-shadow: 0 6px 0 rgba(0,0,0,.18)">FLAT 100% OFF</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; background: rgba(0,0,0,.28); padding: 9px 20px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #FFE98A">
-<span>✦ Valid</span><span>12 AM – 12 AM</span><span>·</span><span>Every single day</span><span>·</span><span>All of Bengaluru ✦</span>
+<p class="cv-ps">P.S. If a home carries brokerage, that’s between you and the lister — agree on it before you pay. Our part stays free.</p>
+<div class="cv-sign">
+<div class="cv-sign-m" style="${M}">StayOs</div>
+<div class="cv-sign-s">homes on one map · free to use</div>
 </div>
-</div>
-<p style="margin: 0; max-width: 560px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5">P.S. If a home carries brokerage, that’s between you and the lister — agree on it before you pay. Our part stays free.</p>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px">
-<div style="${M}; font-size: clamp(48px, 5vw, 66px); line-height: 1">StayOs</div>
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .04em">homes on one map · free to use</div>
-</div>
+<div class="hint" aria-hidden="true">Tap anywhere to open the paper <svg viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
 </div>
 <div class="curl" aria-hidden="true"></div>
-<div class="hint" aria-hidden="true">Tap anywhere to open the paper <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
 </section>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; font-family: 'Libre Franklin', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #5B544B"><span>Live in Bengaluru · more cities soon</span><span>Turn over for today’s paper →</span></div>
+<div class="cv-strip cv-foot"><span>Live in Bengaluru · more cities soon</span><span>Turn over for today’s paper →</span></div>
 <button type="button" class="turn-btn" aria-label="Open the paper — turn the page to today’s StayOs front page"></button>
-<a class="skip" href="#top" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,253,247,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(22,19,15,.25); text-decoration: none; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">Skip to today’s paper →</a>
 </article>
 </div>`;
   document.body.insertBefore(el, document.body.firstChild);
+  // Whatever the screen and fonts, the ad fits: shrink a step at a time until nothing overflows
+  var ad = el.querySelector('.rise');
+  function fit() {
+    if (!el.isConnected || el.classList.contains('turning')) return;
+    var k = 1;
+    el.style.setProperty('--k', k);
+    while (ad.scrollHeight > ad.clientHeight + 1 && k > .55) { k -= .03; el.style.setProperty('--k', k.toFixed(2)); }
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
   var turnBtn = el.querySelector('.turn-btn'), skip = el.querySelector('.skip'), closed = false, viaKey = false;
   function finish() {
     el.remove();
     html.classList.remove('cover-on');
     document.removeEventListener('keydown', onKey, true);
+    removeEventListener('resize', fit);
     var page = document.getElementById('top');
     if (page) page.inert = false;
     // Keyboard users land on the masthead; a tap just leaves focus at the top of the page
