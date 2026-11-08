@@ -89,13 +89,6 @@
   /* Front page: lead photograph and the strip of homes under it */
   #leadPlate img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: min(62vh, 620px); object-fit: cover; }
   #leadPlate > a { display: block; }
-  .fq { break-inside: avoid; border-bottom: 1px dotted #16130F; }
-  .fq summary { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; min-height: 44px; padding: 12px 0; cursor: pointer; list-style: none; }
-  .fq summary::-webkit-details-marker { display: none; }
-  .fq summary::after { content: '+'; flex: none; font-family: 'Libre Franklin', sans-serif; font-weight: 700; font-size: 18px; }
-  .fq[open] summary::after { content: '–'; }
-  .fq h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.25; }
-  .fq p { margin: 0; padding: 0 0 14px; }
   .lead-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
   .lead-strip:empty { display: none; }
   .lead-strip a { display: block; text-decoration: none; }
@@ -477,7 +470,7 @@
 <div class="cv-kick">An open letter · Both sides of the lease, please read</div>
 <div class="cv-lead">
 <h1 id="ad-h">Whomsoever is looking at us,<br>We charge neither of you.<br>We checked twice.</h1>
-<p>One map of Bengaluru. Every home pinned on its actual building.</p>
+<p>One map of Bengaluru, every home pinned on its actual building. Not “just 5 minutes from Koramangala” (on a Sunday, at 6 am).</p>
 </div>
 <div class="cv-sale">
 <div class="cv-sale-t"><span>Fees</span><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M17 0 L2 23 H12 L8 40 L26 14 H15 Z" fill="#FFE98A" stroke="rgba(0,0,0,.25)" stroke-width="1"></path></svg><span>Sale</span></div>
@@ -487,16 +480,16 @@
 <div class="cv-doors">
 <div class="cv-door">
 <h2>Hunting for a home?</h2>
-<p>See the real monthly total before “maintenance extra, sir” finds you.</p>
+<p>See the real monthly total before “maintenance extra, sir” finds you. Plus the nearest hospital, by road.</p>
 <a class="cv-go" href="#top" data-go="renter">Show me homes <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <div class="cv-door">
 <h2>Got a home sitting empty?</h2>
-<p>Pin it free. Your number stays hidden until you say yes to a visit.</p>
+<p>Pin it free, with photos and house rules. Your number stays hidden until you say yes to a visit. Your phone can finally rest.</p>
 <a class="cv-go" href="/signup?role=landlord" data-go="landlord">Put it on the map <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </div>
-<p class="cv-ps">P.S. Any brokerage is between the two of you, so agree on it first.</p>
+<p class="cv-ps">P.S. If a home comes with brokerage, that’s between the two of you, so agree on it first. We’ll be over here, charging nothing.</p>
 </div>
 <div class="curl" aria-hidden="true"></div>
 </section>
@@ -637,6 +630,12 @@
 <button type="submit" class="pk" style="height: 48px; border: 0; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer">Search properties</button>
 <a href="/dashboard?mode=search&amp;near=1" class="u" style="font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; line-height: 1.4">Or sort homes by distance from your office or college →</a>
 </form>
+<div style="border-top: 1px solid #16130F; padding-top: 12px; display: flex; flex-direction: column; gap: 14px">
+<span class="k">In brief</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; padding-bottom: 14px; border-bottom: 1px solid rgba(22,19,15,.25)"><strong>Free on both sides.</strong> StayOs never charges renters or listers a fee. If any brokerage applies, it’s between you and the lister — agree on it before you pay.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; padding-bottom: 14px; border-bottom: 1px solid rgba(22,19,15,.25)"><strong>The real monthly total.</strong> Rent plus charges, added up. No “maintenance extra, sir” at the door.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45"><strong>Nearest hospital, by road.</strong> On every listing, before you ever visit.</p>
+</div>
 <div style="border-top: 1px solid #16130F; padding-top: 12px"><span class="k">Just listed</span><div id="railNew" class="rail-list"></div></div>
 </aside>
 
@@ -644,7 +643,7 @@
 <article style="flex: 3 1 520px; min-width: 0; padding: 0 28px 24px; border-left: 1px solid #16130F; border-right: 1px solid #16130F; box-sizing: border-box">
 <span class="k acc">Front Page · Renting in Bengaluru</span>
 <h1 style="margin: 10px 0 0; font-family: 'Newsreader', serif; font-weight: 600; font-size: clamp(44px, 5.4vw, 124px); line-height: .98; letter-spacing: -.02em">Your next home is <span class="hl fl-it">someone’s move-out.</span></h1>
-<p style="margin: 18px 0 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: #3A342D">Rooms, flats and move-outs on one map, with the real monthly total. No StayOs fees.</p>
+<p style="margin: 18px 0 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: #3A342D">Rooms, flats and leases from tenants leaving early — on one map, with the real monthly total, the house rules and the nearest hospital. No StayOs fees. No “sir, final price”.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase">
 <span>By the StayOs Desk</span>
 <span style="color: #5B544B" id="bylineCount">Bengaluru</span>
@@ -684,6 +683,11 @@
 <div class="lead-strip" id="heroTiles" aria-label="A few homes on StayOs"></div>
 </figure>
 
+<div style="columns: 3 260px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); margin-top: 22px; font-size: 17.5px; line-height: 1.55; text-align: justify; hyphens: auto">
+<p class="dropcap" style="margin: 0 0 12px">Every month, somewhere in this city, a tenant packs up before the lease runs out — and a broker starts calling it a “hot property”. We skip that bit. StayOs puts move-out leases on the same map as rooms and flats listed by the people letting them, and you talk to the lister directly.</p>
+<p style="margin: 0 0 12px">Every listing shows what you’ll actually pay each month — rent plus charges, not rent plus surprises — the house rules, and how far the nearest hospital is by road. Like it? Book a visit. That’s the whole process.</p>
+<p style="margin: 0">StayOs never charges a fee. Searching, messaging and listing are free for renters and listers. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay. Every pin marks the actual building.</p>
+</div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
 <a href="/dashboard?mode=search" class="pk shimmer b-ink">Search properties</a>
 <a href="/signup?role=landlord" class="pk-l b-line" id="listLink">List property</a>
@@ -711,6 +715,10 @@
 <div style="font-size: 16px; line-height: 1.4; margin-top: 6px; font-style: italic">StayOs fees you’ll pay. Today, tomorrow, forever.</div>
 </div>
 </div>
+<div style="border-top: 1px solid #16130F; padding-top: 12px">
+<span class="k">Weather for house-hunters</span>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Listings nobody renews for <strong><span data-expire>30</span> days</strong> vanish. Forecast: zero ghost flats.</p>
+</div>
 <div style="border-top: 1px solid #16130F; padding-top: 12px"><span class="k">Typical rents by area</span><div id="railRents" class="rail-list"></div></div>
 </aside>
 </section>
@@ -725,7 +733,7 @@
 <a href="/dashboard?mode=search" class="u" style="font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 12px 0">See every home →</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 12px">
-<p style="margin: 0; font-style: italic; font-size: 19px; line-height: 1.4; max-width: 640px">Not “spacious 2BHK, pics on WhatsApp”.</p>
+<p style="margin: 0; font-style: italic; font-size: 19px; line-height: 1.4; max-width: 640px">Rooms in shared flats, whole flats and move-out leases — photographed room by room. Not “spacious 2BHK, pics on WhatsApp”.</p>
 <div role="group" aria-label="Filter listings" id="filters" style="display: flex; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">
 <button type="button" aria-pressed="true" data-filter="all">All</button>
 <button type="button" aria-pressed="false" data-filter="room">Rooms</button>
@@ -763,10 +771,10 @@
 <div class="map-hint" id="mapHint">Click the map, then scroll to zoom</div>
 </div>
 </div>
-<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Map data: OpenStreetMap. Distances by road, traffic not included.</figcaption>
+<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Every pin is a live listing, labelled with its rent. Open a home to see road routes to its nearest essentials. Map data: OpenStreetMap. Distances by road, traffic not included.</figcaption>
 </figure>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 19px; line-height: 1.5">Listers pin the actual building, not “just 5 minutes from Koramangala”.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5"><span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Bengaluru — </span>Listers pin the actual building — not “just 5 minutes from Koramangala” (on a Sunday, at 6 am). Open a home and we draw the road route to the nearest hospital, medical store and grocer.</p>
 <div style="border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; padding: 14px 0">
 <div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px">Key to the map</div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
@@ -792,18 +800,21 @@
 <div style="flex: 1 1 280px; padding: 26px 24px; border-right: 1px solid rgba(22,19,15,.35); text-align: center">
 <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(64px, 7vw, 96px); line-height: 1"><span class="np-y" id="pCats">7</span></div>
 <div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: 10px; color: #A3201C"><span class="np-y">Essentials measured</span></div>
-<p style="margin: 6px auto 0; max-width: 280px; font-size: 17px; line-height: 1.45; font-style: italic">Measured by road, not by vibes.</p>
+<p style="margin: 6px auto 0; max-width: 280px; font-size: 17px; line-height: 1.45; font-style: italic">Hospital, medical store, grocery, food, mall, police and fire station — measured by road, not by vibes.</p>
 </div>
 <div style="flex: 1 1 280px; padding: 26px 24px; text-align: center">
 <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(64px, 7vw, 96px); line-height: 1"><span class="np-y" id="pDays">30</span></div>
 <div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: 10px; color: #A3201C"><span class="np-y">Days to stay fresh</span></div>
-<p style="margin: 6px auto 0; max-width: 260px; font-size: 17px; line-height: 1.45; font-style: italic">Unrenewed listings disappear.</p>
+<p style="margin: 6px auto 0; max-width: 260px; font-size: 17px; line-height: 1.45; font-style: italic">Unrenewed listings disappear. No “that one just got rented, but I have similar”.</p>
 </div>
 </div>
 </section>
 
 <!-- ===== Positioning marquee ===== -->
 <section class="flx" aria-hidden="true" style="margin-top: 56px">
+<div class="fl-mq" style="font-family: 'Newsreader', serif; font-weight: 600; font-size: clamp(26px, 3vw, 38px); line-height: 1.3; color: rgba(22,19,15,.22); padding: 6px 0">
+<span class="fl-mq-track"><span>Any brokerage? Ask before you visit.</span><span>◆</span><span>Any brokerage? Ask before you visit.</span><span>◆</span><span>Any brokerage? Ask before you visit.</span><span>◆</span><span>Any brokerage? Ask before you visit.</span><span>◆</span><span>Any brokerage? Ask before you visit.</span><span>◆</span><span>Any brokerage? Ask before you visit.</span><span>◆</span></span>
+</div>
 <div style="background: #008E75; border-radius: 999px; padding: 14px 0; margin-top: 8px; overflow: hidden">
 <div class="fl-mq fl-mq-rev" style="font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(26px, 3vw, 38px); line-height: 1.3; color: #FFE98A">
 <span class="fl-mq-track"><span>StayOs never charges a fee — not renters, not listers.</span><span>◆</span><span>StayOs never charges a fee — not renters, not listers.</span><span>◆</span><span>StayOs never charges a fee — not renters, not listers.</span><span>◆</span><span>StayOs never charges a fee — not renters, not listers.</span><span>◆</span></span>
@@ -811,6 +822,11 @@
 </div>
 </section>
 
+<!-- ===== Editorial ===== -->
+<section aria-label="Editorial" style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 0 1 200px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; border-top: 3px solid #16130F; padding-top: 10px">Opinion<br><span style="font-weight: 500; letter-spacing: .08em; color: #5B544B">From the editor’s desk</span></div>
+<blockquote style="flex: 5 1 520px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.12; letter-spacing: -.01em">“Finding a home was never meant to come with a fee. <span style="color: #A3201C">So StayOs never charges one</span> — not to renters, not to listers.”</blockquote>
+</section>
 
 <!-- ===== D · Why StayOs ===== -->
 <section id="why" class="sec">
@@ -825,19 +841,19 @@
 <article role="tab" tabindex="0" id="feat0" aria-controls="featStage" aria-selected="true" data-feat="0" style="flex: 1 1 300px; min-width: 0; padding: 0 24px 16px 0; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box">
 <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #A3201C">I.</div>
 <h3 style="margin: 6px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.12">Every pin is a real home</h3>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.55">Pinned on the actual building. If something’s off, it gets flagged in public.</p>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.55">Listers pin the actual building, with the rent and the day it’s free. If visitors find something off, the listing gets flagged — in public. No “property sold out, but come see another one”.</p>
 <i class="fc-bar" aria-hidden="true"></i>
 </article>
 <article role="tab" tabindex="-1" id="feat1" aria-controls="featStage" aria-selected="false" data-feat="1" style="flex: 1 1 300px; min-width: 0; padding: 0 24px 16px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box">
 <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #A3201C">II.</div>
 <h3 style="margin: 6px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.12">One trip, several homes</h3>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.55">Book visits back to back and follow the route. One Saturday, not four.</p>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.55">Book visiting slots back to back, then follow the road route from one home to the next. One Saturday, not four. Your house-hunting era can be a weekend.</p>
 <i class="fc-bar" aria-hidden="true"></i>
 </article>
 <article role="tab" tabindex="-1" id="feat2" aria-controls="featStage" aria-selected="false" data-feat="2" style="flex: 1 1 300px; min-width: 0; padding: 0 0 16px 24px; box-sizing: border-box">
 <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #A3201C">III.</div>
 <h3 style="margin: 6px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.12">The neighbourhood, measured</h3>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.55">Seven everyday essentials, measured by road. Crows don’t pay rent.</p>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.55">Distance to seven everyday essentials within 5 km, along real roads on OpenStreetMap. Not as the crow flies — crows don’t pay rent.</p>
 <i class="fc-bar" aria-hidden="true"></i>
 </article>
 </div>
@@ -848,7 +864,7 @@
 <div class="feat-cap" id="featCap" aria-live="polite"></div>
 </div>
 </div>
-<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Keep scrolling to turn the page.</figcaption>
+<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Live from the map, on real homes. Keep scrolling to turn the page.</figcaption>
 </figure>
 </div>
 </div>
@@ -871,12 +887,12 @@
 </div>
 <div style="flex: 1 1 220px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Reviews you can trust</h3>
-<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Only renters who actually visited can review. No cousin reviews.</p>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Only renters whose visit actually happened can review. No paid five-stars, no cousin reviews. Home and lister are rated separately.</p>
 </div>
 </div>
 <div style="border-top: 1px dotted #16130F; padding-top: 18px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Compare up to three homes</h3>
-<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Side by side, three homes from the map today:</p>
+<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Side by side, the way the markets page lists stocks. Three homes on the map today:</p>
 <div style="overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 360px">
 <thead>
@@ -897,7 +913,7 @@
 <div style="border-top: 1px dotted #16130F; padding-top: 18px; display: flex; gap: 18px; flex-wrap: wrap">
 <div style="flex: 1 1 200px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Alerts, marked New</h3>
-<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Save a search. Fresh matches land with a New tag.</p>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Save a search like “1 BHK in HSR under ₹25K” and fresh matches land in Saved with a New tag.</p>
 </div>
 <div style="flex: 1 1 200px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Suspicious? It’s flagged.</h3>
@@ -913,7 +929,7 @@
 <div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; text-align: center">For Owners &amp; Movers</div>
 <div>
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Your number stays private</h3>
-<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Masked until you confirm a visit. No 9 pm “property consultants”.</p>
+<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Your number stays masked until you confirm a visit. No more 9 pm calls from “property consultants”.</p>
 <div style="display: inline-flex; align-items: center; gap: 12px; border: 1px solid #16130F; padding: 10px 14px; font-family: 'Libre Franklin', sans-serif; font-size: 15px; font-variant-numeric: tabular-nums">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
 <span>+91 ••••• •••••</span>
@@ -922,7 +938,7 @@
 </div>
 <div style="border-top: 1px dotted #16130F; padding-top: 18px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Pause, mark rented, renew</h3>
-<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">Rented homes leave search. Relist in a tap.</p>
+<p style="margin: 6px 0 12px; font-size: 17px; line-height: 1.5">The moment a home is rented it leaves search. Relist it later in a tap.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px" aria-hidden="true">
 <span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">Pause</span>
 <span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #16130F; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">Mark rented</span>
@@ -931,8 +947,13 @@
 </div>
 <div style="border-top: 1px dotted #16130F; padding-top: 18px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 600">Visiting hours, on your terms</h3>
-<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Accept or decline visits. No surprise doorbells.</p>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">Set the hours you’re free to show the home. Visit requests come to you to accept or decline — no surprise doorbells.</p>
 <a href="/dashboard?mode=list&amp;new=1" id="toolsList" class="u" style="display: inline-block; margin-top: 10px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">List a property →</a>
+</div>
+<div style="border: 1px solid #16130F; padding: 4px; margin-top: auto">
+<div style="border: 1px solid #16130F; padding: 18px; text-align: center">
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1.25">“Listers choose who moves in. Renters see the real total. StayOs never charges a fee.”</p>
+</div>
 </div>
 </div>
 </div>
@@ -948,18 +969,18 @@
 <div style="flex: 1 1 420px; min-width: 0; padding-right: 28px; border-right: 1px solid #16130F; box-sizing: border-box; padding-bottom: 12px">
 <h3 style="margin: 0 0 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase">If you’re renting</h3>
 <ol style="list-style: none; margin: 0; padding: 0">
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">1</span><div><div style="font-size: 23px; font-weight: 600">Start from your office or college</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Homes sorted by distance, commute drawn on the map.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">2</span><div><div style="font-size: 23px; font-weight: 600">Shortlist and compare</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Three homes side by side, plus alerts for what’s not listed yet.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">3</span><div><div style="font-size: 23px; font-weight: 600">Book a visit, move in</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Once it’s confirmed, their number unlocks. We don’t invoice the handshake.</p></div></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">1</span><div><div style="font-size: 23px; font-weight: 600">Start from your office or college</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Homes are sorted by how far they are from where you actually spend your day, with the commute drawn on the map.</p></div></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">2</span><div><div style="font-size: 23px; font-weight: 600">Shortlist and compare</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Put up to three homes side by side — monthly total, rules, photos and reviews — and set an alert for the ones not listed yet.</p></div></li>
+<li style="display: flex; gap: 18px; padding: 16px 0"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px">3</span><div><div style="font-size: 23px; font-weight: 600">Book a visit, move in</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Pick a slot in the lister’s visiting hours; once it’s confirmed, their number unlocks. Like it? Shake hands. StayOs doesn’t invoice you for the handshake.</p></div></li>
 </ol>
 <a href="/dashboard?mode=search" class="pk b-ink" style="margin-top: 10px">Find homes</a>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; padding-left: 28px; box-sizing: border-box; padding-bottom: 12px">
 <h3 style="margin: 0 0 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase">If you’re letting</h3>
 <ol style="list-style: none; margin: 0; padding: 0">
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">1</span><div><div style="font-size: 23px; font-weight: 600">Pin it and show it</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Drop the pin on your building and add photos.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">2</span><div><div style="font-size: 23px; font-weight: 600">Set your terms upfront</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Rent, deposit, lock-in and rules, before anyone calls.</p></div></li>
-<li style="display: flex; gap: 18px; padding: 16px 0"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">3</span><div><div style="font-size: 23px; font-weight: 600">Choose who moves in</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Accept the visits that suit you. Mark it rented when keys change hands.</p></div></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">1</span><div><div style="font-size: 23px; font-weight: 600">Pin it and show it</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Drop the pin on your building, pick the size, from a 1 RK to a penthouse, and add photographs, room by room.</p></div></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dotted #16130F"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">2</span><div><div style="font-size: 23px; font-weight: 600">Set your terms upfront</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Rent, monthly charges, deposit, notice period, lock-in and house rules — stated before anyone calls.</p></div></li>
+<li style="display: flex; gap: 18px; padding: 16px 0"><span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 48px; line-height: .9; min-width: 40px; color: #A3201C">3</span><div><div style="font-size: 23px; font-weight: 600">Choose who moves in</div><p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #3A342D">Accept the visits that suit you, share your number only with them, and mark the home rented when the keys change hands.</p></div></li>
 </ol>
 <a href="/signup?role=landlord" class="pk-l b-line" id="listLink2" style="margin-top: 10px">List a property</a>
 </div>
@@ -972,7 +993,7 @@
 <div style="text-align: center">
 <span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #A3201C">Section G · Public Notice</span>
 <h2 style="margin: 10px auto 0; max-width: 820px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05">Moving out early? Hand over the lease, skip the penalty.</h2>
-<p style="margin: 14px auto 0; max-width: 640px; font-style: italic; font-size: 19px; line-height: 1.45">Let the next tenant find your home on the map, and agree the handover with your landlord.</p>
+<p style="margin: 14px auto 0; max-width: 640px; font-style: italic; font-size: 19px; line-height: 1.45">Breaking a lease early can cost you a notice period or part of your deposit. Let the next tenant find your home on the map, and agree the handover with your landlord.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; margin-top: 30px; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F">
 <div style="flex: 1 1 220px; padding: 18px 18px 18px 0; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 1</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Your move-out goes on the map</div></div>
@@ -992,14 +1013,14 @@
 <div style="flex: 1 1 380px; min-width: 0; border-top: 3px solid #16130F; padding-top: 14px">
 <span class="k acc">Reader sightings</span>
 <h3 style="margin: 8px 0 8px; font-size: 32px; font-weight: 600; line-height: 1.1">Spotted a To-Let board?</h3>
-<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.5">Photograph it and it’s pinned where you’re standing.</p>
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.5">Photograph it and it’s pinned where you’re standing. Every board you share puts one more home on the map for the next person looking.</p>
 <button type="button" class="pk-l b-line" data-spot="tolet">Post a To-Let board</button>
 <p class="muted-s" id="spotTl" style="margin: 10px 0 0"></p>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; border-top: 3px solid #16130F; padding-top: 14px">
 <span class="k acc">Letters to the map</span>
 <h3 style="margin: 8px 0 8px; font-size: 32px; font-weight: 600; line-height: 1.1">Share what you pay</h3>
-<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.5">No name, blurred to about 100 m. So the next renter knows what’s a “Bangalore rate”.</p>
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.5">Add your rent and extras to the map. It’s shown blurred to about 100 m, with no name — so the next renter knows what’s fair, and what’s a “Bangalore rate”.</p>
 <button type="button" class="pk-l b-line" data-spot="rent">Pin my rent</button>
 <p class="muted-s" id="spotRp" style="margin: 10px 0 0"></p>
 </div>
@@ -1014,6 +1035,7 @@
 <h2 class="sh2">Explore <span class="fl-it">by neighbourhood</span></h2>
 </div>
 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span style="font-style: italic; font-size: 17px">Each opens that area’s homes, rents and essentials.</span>
 <div class="scroll-arrows">
 <button type="button" class="fl-arrow" aria-label="Scroll neighbourhoods left" data-arch="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <button type="button" class="fl-arrow" aria-label="Scroll neighbourhoods right" data-arch="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
@@ -1046,6 +1068,7 @@
 <h2 style="margin: 8px 0 0; font-weight: 600; font-size: clamp(32px, 4vw, 54px); line-height: 1.02; letter-spacing: -.01em">Didn’t find it? <span class="fl-it">We’ll tell you first.</span></h2>
 <ul style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.45">
 <li style="padding-bottom: 12px; border-bottom: 1px dotted #16130F">Every new listing is checked against your alerts.</li>
+<li style="padding-bottom: 12px; border-bottom: 1px dotted #16130F">Pause or delete an alert whenever you like.</li>
 <li>No phone number needed. No “sir, still looking?” calls. Ever.</li>
 </ul>
 </div>
@@ -1078,16 +1101,16 @@
 <h2 class="sh2">Questions <span class="fl-it">our readers ask</span></h2>
 </div>
 <div style="columns: 3 280px; column-gap: 32px; column-rule: 1px solid rgba(22,19,15,.35); margin-top: 22px; font-size: 17px; line-height: 1.5">
-<details class="fq"><summary><h3>Is StayOs free to use?</h3></summary><p>Yes. Searching, messaging and listing are free, and StayOs never charges renters or listers a fee. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay.</p></details>
-<details class="fq"><summary><h3>Can I list my room if I'm a tenant, not the owner?</h3></summary><p>Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.</p></details>
-<details class="fq"><summary><h3>What does the monthly total include?</h3></summary><p>The rent plus every monthly charge the lister adds, such as maintenance, a cook’s share or club fees. One-time costs like the deposit or a society move-in fee are shown separately, along with the notice period and lock-in.</p></details>
-<details class="fq"><summary><h3>How are distances to hospitals and shops worked out?</h3></summary><p>We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.</p></details>
-<details class="fq"><summary><h3>When do I see the lister’s phone number?</h3></summary><p>Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.</p></details>
-<details class="fq"><summary><h3>Who can leave a review?</h3></summary><p>Only renters whose visit was confirmed and has already happened. They rate the home and the lister separately, so every rating comes from someone who’s been inside.</p></details>
-<details class="fq"><summary><h3>Can StayOs tell me when a new home comes up?</h3></summary><p>Yes. Set an alert with an area, a home size and your budget, like a 1 BHK under ₹25K in HSR. Homes that match show up in Saved → Alerts with a New tag, and you can turn on browser notifications.</p></details>
-<details class="fq"><summary><h3>What happens when my home is rented?</h3></summary><p>Mark it rented and it leaves search straight away; anyone with an upcoming visit is told. You can relist it later. Listings you don’t update for 30 days expire, so renters only see homes that are really free.</p></details>
-<details class="fq"><summary><h3>How do I know where the home is?</h3></summary><p>The lister pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.</p></details>
-<details class="fq"><summary><h3>Which cities are you in?</h3></summary><p>Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting with 560, and listings outside it can’t be published yet. More cities are coming soon.</p></details>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Is StayOs free to use?</h3><p style="margin: 0">Yes. Searching, messaging and listing are free, and StayOs never charges renters or listers a fee. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Can I list my room if I'm a tenant, not the owner?</h3><p style="margin: 0">Yes, that’s what move-out listings are for. List your room or the whole flat to find someone to take over. Check with your landlord before you list, since they’ll need to agree to the new tenant.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">What does the monthly total include?</h3><p style="margin: 0">The rent plus every monthly charge the lister adds, such as maintenance, a cook’s share or club fees. One-time costs like the deposit or a society move-in fee are shown separately, along with the notice period and lock-in.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">How are distances to hospitals and shops worked out?</h3><p style="margin: 0">We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">When do I see the lister’s phone number?</h3><p style="margin: 0">Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Who can leave a review?</h3><p style="margin: 0">Only renters whose visit was confirmed and has already happened. They rate the home and the lister separately, so every rating comes from someone who’s been inside.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Can StayOs tell me when a new home comes up?</h3><p style="margin: 0">Yes. Set an alert with an area, a home size and your budget, like a 1 BHK under ₹25K in HSR. Homes that match show up in Saved → Alerts with a New tag, and you can turn on browser notifications.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">What happens when my home is rented?</h3><p style="margin: 0">Mark it rented and it leaves search straight away; anyone with an upcoming visit is told. You can relist it later. Listings you don’t update for 30 days expire, so renters only see homes that are really free.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dotted #16130F"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">How do I know where the home is?</h3><p style="margin: 0">The lister pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.</p></div>
+<div style="break-inside: avoid; padding-bottom: 16px; margin-bottom: 16px"><h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">Which cities are you in?</h3><p style="margin: 0">Bengaluru only, for now. Every home on StayOs is in a Bengaluru pincode starting with 560, and listings outside it can’t be published yet. More cities are coming soon.</p></div>
 </div>
 </section>
 
