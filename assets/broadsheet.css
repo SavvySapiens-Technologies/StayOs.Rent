@@ -208,7 +208,7 @@ html.bs body{letter-spacing:normal}
 }
 
 /* Brand: the StayOs wordmark in page headers, sized from each header's own font-size; the arch logo where there's room */
-a.bs-mast{display:inline-block;flex:none;width:3.6em;height:.76em;overflow:hidden;white-space:nowrap;text-indent:110%;color:transparent!important;text-shadow:none!important;background:url(/assets/logo-word.svg?v=90) left center/contain no-repeat}
+a.bs-mast{display:inline-block;flex:none;box-sizing:border-box;width:3.75em;height:1em;overflow:hidden;white-space:nowrap;text-indent:110%;color:transparent!important;text-shadow:none!important;background:url(/assets/logo-word.svg?v=90) center/3.35em auto no-repeat,radial-gradient(rgba(0,84,16,.13) 1px,transparent 1.5px) 0 0/4px 4px,#FFFE56}
 a.bs-mast.bs-mast-arch{display:block;width:auto;height:auto;overflow:visible;text-indent:0;background:none;text-align:center;line-height:0}
 a.bs-mast.bs-mast-arch img{display:inline-block;width:auto;height:var(--arch-h,clamp(104px,12vw,168px))}
 .bs-foot-logo{display:inline-block;width:auto;height:42px;margin-right:12px;vertical-align:middle}
