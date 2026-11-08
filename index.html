@@ -342,6 +342,23 @@
   @media (max-width: 1100px) { #bs-cover .cv-vol { display: none; } }
   @media (max-width: 860px) { #bs-cover .cv-count, #bs-cover .cv-box { display: none; } #bs-cover .cv-foot span:first-child { display: none; } #bs-cover .cv-foot { justify-content: flex-end; } }
   @media (max-width: 480px) { #bs-cover .cv-date { white-space: normal; letter-spacing: .08em; } #bs-cover .skip { letter-spacing: .06em; padding: 0 10px; } #bs-cover .cv-strip { letter-spacing: .12em; } #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; } #bs-cover .rise { padding-left: 8px; padding-right: 8px; } #bs-cover .curl, #bs-cover .cover:hover .curl { width: 34px; height: 34px; } #bs-cover .hint { letter-spacing: .05em; padding-left: 12px; padding-right: 12px; gap: 6px; } }
+  /* Full bleed: red from edge to edge, with the newspaper's folio and masthead printed on it */
+  #bs-cover, #bs-cover.desk { padding: 0; background-color: #D7263D; background-image: none; color: #FFFFFF; }
+  #bs-cover .cv-wrap { max-width: none; margin: 0; }
+  #bs-cover .cover.paperface { background-color: #D7263D; background-image: url(/assets/paper-grain.png), radial-gradient(rgba(0,0,0,.10) 1px, transparent 1.5px), radial-gradient(130% 90% at 50% 40%, rgba(255,255,255,.08), transparent 55%, rgba(0,0,0,.22)); background-size: 512px 512px, 4px 4px, 100% 100%; background-position: 0 0; box-shadow: none; padding: calc(var(--u) * 1.4) clamp(14px, calc(var(--u) * 3.6), 64px) calc(var(--u) * 1.2); }
+  #bs-cover .cv-folio { border-bottom-color: rgba(255,255,255,.55); color: #FBF3E4; }
+  #bs-cover .cv-folio > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #bs-cover a.skip { background: #FBF3E4; border-color: transparent; color: #16130F; }
+  #bs-cover .cv-box { border-color: rgba(255,255,255,.6); color: #FBF3E4; }
+  #bs-cover .cv-box-k { color: #FFE98A; }
+  #bs-cover .cv-mast { color: #FFFFFF; text-shadow: 2px 2px 0 rgba(0,0,0,.2); }
+  #bs-cover .cv-rule, #bs-cover .cv-rule div { border-top-color: #FBF3E4; }
+  #bs-cover .cv-strip { color: rgba(255,255,255,.78); }
+  #bs-cover .adface, #bs-cover .cover .adface { background: none; padding: 0; overflow: visible; position: static; }
+  #bs-cover .rise { border: 0; padding-top: calc(var(--u) * .4); padding-bottom: calc(var(--u) * .4); }
+  #bs-cover .cv-foot { padding-right: calc(var(--u) * 8); }
+  @media (max-width: 1240px) { #bs-cover .cv-vol { display: none; } }
+  @media (max-width: 980px) { #bs-cover .cv-count { display: none; } }
   /* Short screens: the signature and strip go first, so the headline stays big */
   @media (max-height: 680px) { #bs-cover .cv-sign, #bs-cover .cv-box { display: none; } }
   @media (max-height: 680px) and (max-width: 480px) { #bs-cover .cv-kick, #bs-cover .cv-valid, #bs-cover .cv-strip { display: none; } }
