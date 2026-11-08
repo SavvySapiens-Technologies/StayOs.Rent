@@ -36,9 +36,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/common.css?v=104">
-<link rel="stylesheet" href="/assets/area.css?v=104">
-<link rel="stylesheet" href="/assets/broadsheet.css?v=104">
+<link rel="stylesheet" href="/assets/common.css?v=108">
+<link rel="stylesheet" href="/assets/area.css?v=108">
+<link rel="stylesheet" href="/assets/broadsheet.css?v=108">
 <style>
 .pp header > a.bs-mast{text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)}
 .gl header:has(nav){position:relative!important}
@@ -84,9 +84,18 @@ header nav > a{white-space:nowrap;flex:none}
 <div class="leaf-curl" aria-hidden="true"></div>
 <div class="sheet">
 <div class="sprog" aria-hidden="true"></div>
-<div class="bs-folio"><span>The Koramangala Edition</span><span><span data-today></span></span><span>Pincodes 560034 · 560095</span></div>
-<header class="bs-head">
-<a href="/" class="bs-mast" aria-label="StayOs home">StayOs</a>
+<!-- masthead -->
+<div class="sb-top">
+<div class="sb-folio"><span>Vol. I · The Bengaluru Edition</span><span data-today id="today"></span><span>Live in Bengaluru · more cities soon</span></div>
+<div class="sb-row">
+<div class="sb-ear"><b>₹0</b><div>StayOs fees, for renters and listers. Always.</div></div>
+<a href="/" class="bs-mast sb-word" aria-label="StayOs home">StayOs</a>
+<div class="sb-ear"><small>Today’s edition</small><div>Rooms, whole flats and move-out leases — on one map.</div></div>
+</div>
+<div class="sb-tag"><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true"><line x1="0" y1="7" x2="92" y2="7" stroke="#16130F" stroke-width=".8"></line><circle cx="96" cy="7" r="1.2" fill="#16130F"></circle><path d="M100 7 L106 1 L112 7 L106 13 Z" fill="none" stroke="#16130F" stroke-width="1"></path><circle cx="106" cy="7" r="1.8" fill="#A3201C"></circle><circle cx="117" cy="7" r="1.2" fill="#16130F"></circle></svg><span>“All the homes. One map. No fees from us.” — The Bengaluru Rental Register</span><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true" style="transform: scaleX(-1)"><line x1="0" y1="7" x2="92" y2="7" stroke="#16130F" stroke-width=".8"></line><circle cx="96" cy="7" r="1.2" fill="#16130F"></circle><path d="M100 7 L106 1 L112 7 L106 13 Z" fill="none" stroke="#16130F" stroke-width="1"></path><circle cx="106" cy="7" r="1.8" fill="#A3201C"></circle><circle cx="117" cy="7" r="1.2" fill="#16130F"></circle></svg></div>
+</div>
+<!-- /masthead -->
+<header class="bs-head sb-navrow">
 <nav aria-label="Main" class="bs-nav">
 <a href="/dashboard?mode=search">Open the map</a>
 <a href="/rent/">Neighbourhoods</a>
@@ -168,13 +177,13 @@ header nav > a{white-space:nowrap;flex:none}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/assets/config.js?v=104"></script>
-<script src="/assets/analytics.js?v=104"></script>
-<script src="/assets/auth.js?v=104"></script>
-<script src="/assets/shared.js?v=104"></script>
+<script src="/assets/config.js?v=108"></script>
+<script src="/assets/analytics.js?v=108"></script>
+<script src="/assets/auth.js?v=108"></script>
+<script src="/assets/shared.js?v=108"></script>
 <script>window.STAYOS_FIRST_LOAD = 0;</script>
-<script src="/assets/data.js?v=104"></script>
+<script src="/assets/data.js?v=108"></script>
 <script>window.AREA = {"name": "Koramangala", "pins": ["560034", "560095"]};</script>
-<script src="/assets/area.js?v=104"></script>
+<script src="/assets/area.js?v=108"></script>
 </body>
 </html>

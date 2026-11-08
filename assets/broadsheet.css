@@ -241,3 +241,41 @@ a.bs-mast.bs-mast-text{display:block;width:auto;height:auto;overflow:visible;tex
   .sheet header nav, .vw-sheet header nav { flex-wrap: wrap !important; overflow: visible; row-gap: 4px; }
   .sheet header nav > a, .vw-sheet header nav > a { padding-left: 8px !important; padding-right: 8px !important; }
 }
+
+/* The StayOs masthead, the same on every page (tools/masthead.py) */
+.sb-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 12px 0; border-bottom: 1px solid #16130F; font: 600 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.sb-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0 18px; }
+.sb-ear { flex: 1 1 170px; max-width: 210px; box-sizing: border-box; border: 1px solid #16130F; padding: 12px 14px; font: 400 12px/1.45 'Libre Franklin', sans-serif; }
+.sb-ear b { display: block; font: 700 30px/1 'Newsreader', serif; }
+.sb-ear small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A3201C; }
+.sb-ear div { margin-top: 4px; }
+a.bs-mast.sb-word { margin: 0 auto; font-size: clamp(64px, 7vw, 92px); line-height: 1; text-decoration: none; }
+.sb-tag { display: flex; align-items: center; justify-content: center; gap: 14px; padding-bottom: 14px; font: italic 400 17px/1.3 'Newsreader', serif; text-align: center; }
+.sb-tag svg { flex: 0 1 120px; min-width: 0; }
+.sb-top { border-bottom: 4px solid #16130F; }
+header.sb-navrow, .gl header.sb-navrow { justify-content: center; padding-top: 2px; padding-bottom: 2px; }
+header.sb-navrow nav { margin: 0; justify-content: center; }
+/* The map page packs the same parts so the map keeps its height */
+.sb-row-tight { padding: 6px 0; }
+.sb-row-tight .sb-ear { display: flex; align-items: center; gap: 10px; padding: 5px 10px; max-width: 280px; flex-basis: 240px; font-size: 11px; line-height: 1.3; }
+.sb-row-tight .sb-ear b { font-size: 22px; }
+.sb-row-tight .sb-ear small { flex: none; max-width: 60px; font-size: 9px; }
+.sb-row-tight .sb-ear div { margin: 0; }
+.sb-row-tight a.bs-mast.sb-word { font-size: 46px; }
+@media (max-height: 760px) and (min-width: 761px) { .sb-row-tight { padding: 4px 0; } .sb-row-tight .sb-ear { display: none; } .sb-row-tight a.bs-mast.sb-word { font-size: 36px; } }
+@media (max-width: 760px) {
+  .sb-ear, .sb-row-tight .sb-ear { display: none; }
+  .sb-row { padding: 16px 0 10px; }
+  a.bs-mast.sb-word { font-size: clamp(56px, 18vw, 72px); }
+  .sb-row-tight { padding: 4px 0; }
+  .sb-row-tight a.bs-mast.sb-word { font-size: 34px; }
+}
+@media (max-width: 520px) { .sb-tag svg { display: none; } .sb-tag { font-size: 15px; } }
+.fill-page > * { min-width: 0; }
+.fill-page > main { width: 100%; box-sizing: border-box; }
+.post .btn { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 760px) {
+  .vw-head.sb-navrow nav { order: 0; flex: 0 1 auto; margin: 0; }
+  .vw-head.sb-navrow .vw-me { order: 1; }
+  .vw-head.sb-navrow { gap: 2px 8px; }
+}

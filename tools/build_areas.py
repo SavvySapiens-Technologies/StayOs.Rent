@@ -6,9 +6,10 @@ nearby areas, with structured data. The homes themselves load live from StayOs.
 Run from the repo root:  python3 tools/build_areas.py
 """
 import html, json, os
+from masthead import BLOCK
 
 SITE = 'https://stayos.rent'
-V = '104'
+V = '108'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -158,15 +159,13 @@ def head_links(extra_css):
 def masthead(folio, current=''):
     """Folio line, blackletter masthead with the main nav, and the double rule under it."""
     cur = lambda k: ' aria-current="page"' if k == current else ''
-    spans = ''.join(f'<span>{s}</span>' for s in folio)
     return f'''<div class="bs-root bs np fl pp gl an">
 <div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
 <div class="leaf-curl" aria-hidden="true"></div>
 <div class="sheet">
 <div class="sprog" aria-hidden="true"></div>
-<div class="bs-folio">{spans}</div>
-<header class="bs-head">
-<a href="/" class="bs-mast" aria-label="StayOs home">StayOs</a>
+{BLOCK}
+<header class="bs-head sb-navrow">
 <nav aria-label="Main" class="bs-nav">
 <a href="/dashboard?mode=search"{cur('map')}>Open the map</a>
 <a href="/rent/"{cur('rent')}>Neighbourhoods</a>

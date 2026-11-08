@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/common.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=104">
+<link rel="stylesheet" href="assets/broadsheet.css?v=108">
 <style>
   /* common.css draws its own push-button edges on .pk; let the broadsheet ones win */
   .np :is(.pk,.pk-l,.pk-a,.pk-y,.pk-c)::before { top: auto; clip-path: none; }
@@ -71,11 +71,18 @@
 <div class="sheet" style="max-width: 1280px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3">
 <div class="sprog" aria-hidden="true"></div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">
-<span>The Bengaluru Rental Register</span><span data-today></span><span>Free to use · ₹0 StayOs fees</span>
+<!-- masthead -->
+<div class="sb-top">
+<div class="sb-folio"><span>Vol. I · The Bengaluru Edition</span><span data-today id="today"></span><span>Live in Bengaluru · more cities soon</span></div>
+<div class="sb-row">
+<div class="sb-ear"><b>₹0</b><div>StayOs fees, for renters and listers. Always.</div></div>
+<a href="/" class="bs-mast sb-word" aria-label="StayOs home">StayOs</a>
+<div class="sb-ear"><small>Today’s edition</small><div>Rooms, whole flats and move-out leases — on one map.</div></div>
 </div>
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 10px">
-<a href="/" class="bs-mast" aria-label="StayOs home" style="font-size: 56px; line-height: 1; text-decoration: none">StayOs</a>
+<div class="sb-tag"><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true"><line x1="0" y1="7" x2="92" y2="7" stroke="#16130F" stroke-width=".8"></line><circle cx="96" cy="7" r="1.2" fill="#16130F"></circle><path d="M100 7 L106 1 L112 7 L106 13 Z" fill="none" stroke="#16130F" stroke-width="1"></path><circle cx="106" cy="7" r="1.8" fill="#A3201C"></circle><circle cx="117" cy="7" r="1.2" fill="#16130F"></circle></svg><span>“All the homes. One map. No fees from us.” — The Bengaluru Rental Register</span><svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true" style="transform: scaleX(-1)"><line x1="0" y1="7" x2="92" y2="7" stroke="#16130F" stroke-width=".8"></line><circle cx="96" cy="7" r="1.2" fill="#16130F"></circle><path d="M100 7 L106 1 L112 7 L106 13 Z" fill="none" stroke="#16130F" stroke-width="1"></path><circle cx="106" cy="7" r="1.8" fill="#A3201C"></circle><circle cx="117" cy="7" r="1.2" fill="#16130F"></circle></svg></div>
+</div>
+<!-- /masthead -->
+<header class="sb-navrow">
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
 <a href="/dashboard?mode=search" style="padding: 15px 12px; text-decoration: none">Open the map</a>
 <a href="/rent" style="padding: 15px 12px; text-decoration: none">Neighbourhoods</a>
