@@ -31,7 +31,7 @@ export default async (request, context) => {
   // RSS feed
   if (path === '/blog/rss.xml') {
     const posts = (await query(origin, 'select=slug,title,excerpt,published_at,cover_url&status=eq.published&order=published_at.desc&limit=50')) || [];
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>The StayOs blog</title><link>${origin}/blog/</link><description>Renting in Bengaluru, without the broker.</description><language>en-in</language>\n${posts.map(p => `<item><title>${esc(p.title)}</title><link>${origin}/blog/${esc(p.slug)}</link><guid>${origin}/blog/${esc(p.slug)}</guid><pubDate>${new Date(p.published_at).toUTCString()}</pubDate>${p.excerpt ? `<description>${esc(p.excerpt)}</description>` : ''}</item>`).join('\n')}\n</channel></rss>\n`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>The StayOs blog</title><link>${origin}/blog/</link><description>Renting in Bengaluru, made simpler.</description><language>en-in</language>\n${posts.map(p => `<item><title>${esc(p.title)}</title><link>${origin}/blog/${esc(p.slug)}</link><guid>${origin}/blog/${esc(p.slug)}</guid><pubDate>${new Date(p.published_at).toUTCString()}</pubDate>${p.excerpt ? `<description>${esc(p.excerpt)}</description>` : ''}</item>`).join('\n')}\n</channel></rss>\n`;
     return new Response(xml, { headers: { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=600' } });
   }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rooms, flats and move-outs for rent in Bengaluru, on a map — StayOs</title>
-<meta name="description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Zero brokerage.">
+<meta name="description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Free to use.">
 <meta name="theme-color" content="#131313">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,23 +13,23 @@
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Explore homes on the map — StayOs">
-<meta property="og:description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Zero brokerage.">
+<meta property="og:description" content="Every room, flat and move-out in Bengaluru on one map, with the monthly total, house rules and the nearest essentials. Free to use.">
 <meta property="og:url" content="https://stayos.rent/dashboard.html">
 <meta property="og:image" content="https://stayos.rent/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="StayOs: your next home is someone’s move-out. Bengaluru, zero brokerage.">
+<meta property="og:image:alt" content="StayOs: your next home is someone’s move-out. Bengaluru, free to use.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="assets/community.css?v=86">
-<link rel="stylesheet" href="assets/common.css?v=86">
+<link rel="stylesheet" href="assets/community.css?v=87">
+<link rel="stylesheet" href="assets/common.css?v=87">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=86"></script>
-<script src="assets/analytics.js?v=86"></script>
-<script src="assets/auth.js?v=86"></script>
+<script src="assets/config.js?v=87"></script>
+<script src="assets/analytics.js?v=87"></script>
+<script src="assets/auth.js?v=87"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -904,7 +904,7 @@
     <button data-view="mine" data-modes="list" data-icon="key" data-icon-size="18" hidden><span>My listings</span><em id="nMine"></em></button>
     <button data-view="visits" data-modes="search list" data-icon="calendar" data-icon-size="18"><span id="visitsLabel">My visits</span><em id="nVisits" class="alert"></em></button>
     <button data-view="messages" data-modes="search list" data-icon="message" data-icon-size="18"><span>Messages</span><em id="nMsgs" class="alert"></em></button>
-    <div class="rail-note"><b>No brokers here.</b>Every message goes straight to the person with the keys.</div>
+    <div class="rail-note"><b>Free to use.</b>StayOs never charges renters or owners.</div>
   </nav>
 
   <section class="list-pane" id="listPane">
@@ -1386,10 +1386,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="assets/shared.js?v=86"></script>
-<script src="assets/data.js?v=86"></script>
-<script src="assets/nearby.js?v=86"></script>
-<script src="assets/community.js?v=86"></script>
+<script src="assets/shared.js?v=87"></script>
+<script src="assets/data.js?v=87"></script>
+<script src="assets/nearby.js?v=87"></script>
+<script src="assets/community.js?v=87"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -2584,7 +2584,7 @@
       const dep = +f.deposit.value || 0;
       const prev = el.dataset.v;
       el.dataset.v = rent + monthly;
-      el.innerHTML = `<b>Monthly total<small>Rent + monthly charges</small></b><div style="text-align:right"><strong class="${prev && prev !== el.dataset.v ? 'bump' : ''}">${rent + monthly ? fmtRent(rent + monthly) : '₹ —'}</strong><small>${dep + once ? `${fmtRent(dep + once)} to move in, plus first month` : 'Zero brokerage'}</small></div>`;
+      el.innerHTML = `<b>Monthly total<small>Rent + monthly charges</small></b><div style="text-align:right"><strong class="${prev && prev !== el.dataset.v ? 'bump' : ''}">${rent + monthly ? fmtRent(rent + monthly) : '₹ —'}</strong><small>${dep + once ? `${fmtRent(dep + once)} to move in, plus first month` : 'No StayOs fees'}</small></div>`;
     }
     function renderCharges(animate = true) {
       const f = form.elements;

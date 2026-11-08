@@ -1,6 +1,6 @@
 # StayOs — full guide
 
-> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, listed directly by owners and by tenants moving out. Zero brokerage.
+> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, on one map. Free to use.
 
 This is the long version of https://stayos.rent/llms.txt. It explains what StayOs is, how renting and listing work, what each listing shows, who can see what, and the neighbourhoods it covers. Everything here describes how the site works today.
 
@@ -106,7 +106,7 @@ Koramangala is a residential and commercial neighbourhood in south-east Bengalur
 
 Page: https://stayos.rent/rent/koramangala.html
 
-- Is there brokerage on homes in Koramangala on StayOs? No. Every room, flat and move-out in Koramangala on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Koramangala on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Indiranagar (East Bengaluru; pincodes 560038)
 
@@ -114,7 +114,7 @@ Indiranagar is an established neighbourhood in east Bengaluru, centred on 100 Fe
 
 Page: https://stayos.rent/rent/indiranagar.html
 
-- Is there brokerage on homes in Indiranagar on StayOs? No. Every room, flat and move-out in Indiranagar on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Indiranagar on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### HSR Layout (South-east Bengaluru; pincodes 560102)
 
@@ -122,7 +122,7 @@ HSR Layout is a planned residential layout in south-east Bengaluru, divided into
 
 Page: https://stayos.rent/rent/hsr-layout.html
 
-- Is there brokerage on homes in HSR Layout on StayOs? No. Every room, flat and move-out in HSR Layout on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in HSR Layout on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Whitefield (East Bengaluru; pincodes 560066)
 
@@ -130,7 +130,7 @@ Whitefield is a large IT and residential hub on Bengaluru’s eastern edge, home
 
 Page: https://stayos.rent/rent/whitefield.html
 
-- Is there brokerage on homes in Whitefield on StayOs? No. Every room, flat and move-out in Whitefield on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Whitefield on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Bellandur (South-east Bengaluru; pincodes 560103)
 
@@ -138,7 +138,7 @@ Bellandur lies along the Outer Ring Road in south-east Bengaluru, next to some o
 
 Page: https://stayos.rent/rent/bellandur.html
 
-- Is there brokerage on homes in Bellandur on StayOs? No. Every room, flat and move-out in Bellandur on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Bellandur on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Sarjapura Road (South-east Bengaluru; pincodes 560035)
 
@@ -146,7 +146,7 @@ Sarjapura Road (Sarjapur Road) is a fast-growing corridor in south-east Bengalur
 
 Page: https://stayos.rent/rent/sarjapura-road.html
 
-- Is there brokerage on homes in Sarjapura Road on StayOs? No. Every room, flat and move-out in Sarjapura Road on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Sarjapura Road on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### MG Road (Central Bengaluru; pincodes 560001)
 
@@ -154,7 +154,7 @@ MG Road is the centre of Bengaluru’s central business district, next to Brigad
 
 Page: https://stayos.rent/rent/mg-road.html
 
-- Is there brokerage on homes in MG Road on StayOs? No. Every room, flat and move-out in MG Road on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in MG Road on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### BTM Layout (South Bengaluru; pincodes 560076, 560029)
 
@@ -162,7 +162,7 @@ BTM Layout is a large residential area in south Bengaluru, split into 1st and 2n
 
 Page: https://stayos.rent/rent/btm-layout.html
 
-- Is there brokerage on homes in BTM Layout on StayOs? No. Every room, flat and move-out in BTM Layout on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in BTM Layout on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Electronic City (South Bengaluru; pincodes 560100)
 
@@ -170,7 +170,7 @@ Electronic City is one of India’s best-known IT hubs, on Hosur Road in south B
 
 Page: https://stayos.rent/rent/electronic-city.html
 
-- Is there brokerage on homes in Electronic City on StayOs? No. Every room, flat and move-out in Electronic City on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Electronic City on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Jayanagar (South Bengaluru; pincodes 560041, 560011, 560069)
 
@@ -178,7 +178,7 @@ Jayanagar is one of Bengaluru’s oldest planned neighbourhoods, in the south of
 
 Page: https://stayos.rent/rent/jayanagar.html
 
-- Is there brokerage on homes in Jayanagar on StayOs? No. Every room, flat and move-out in Jayanagar on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Jayanagar on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Marathahalli (East Bengaluru; pincodes 560037)
 
@@ -186,7 +186,7 @@ Marathahalli sits on the Outer Ring Road in east Bengaluru, at the junction with
 
 Page: https://stayos.rent/rent/marathahalli.html
 
-- Is there brokerage on homes in Marathahalli on StayOs? No. Every room, flat and move-out in Marathahalli on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Marathahalli on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ### Hebbal (North Bengaluru; pincodes 560024)
 
@@ -194,7 +194,7 @@ Hebbal is in north Bengaluru around the Hebbal flyover and Hebbal Lake, on the m
 
 Page: https://stayos.rent/rent/hebbal.html
 
-- Is there brokerage on homes in Hebbal on StayOs? No. Every room, flat and move-out in Hebbal on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.
+- Is there brokerage on homes in Hebbal on StayOs? StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.
 
 ## Pages
 

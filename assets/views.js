@@ -17,7 +17,7 @@ const Views = (() => {
     top.innerHTML = `
       <a href="index.html" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
       <span class="vw-role">${tenant ? 'Renting' : 'Listing'}</span>
-      <nav class="vw-nav" aria-label="${tenant ? 'Renting' : 'Listing'}">${nav.map(([href, label, n]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${label}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>
+      <nav class="vw-nav" aria-label="${tenant ? 'Renting' : 'Listing'}">${nav.map(([href, label, n]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}${href === '/blog/' ? ' data-blog-link hidden' : ''}>${label}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>
       <div class="vw-right">
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
         <a class="vw-switch" href="${tenant ? 'landlord.html' : 'tenant.html'}">${tenant ? 'Switch to listing →' : 'Switch to renting →'}</a>
@@ -35,6 +35,12 @@ const Views = (() => {
       </div>`;
     document.body.prepend(top);
     paintThemeToggles(top);
+    showBlogLinks(top);
+    // Phones: keep the current tab in view, and drop the edge fade once you've scrolled to the end
+    const navEl = top.querySelector('.vw-nav');
+    const fade = () => navEl.classList.toggle('at-end', navEl.scrollLeft + navEl.clientWidth >= navEl.scrollWidth - 4);
+    navEl.addEventListener('scroll', fade, { passive: true });
+    requestAnimationFrame(() => { navEl.querySelector('[aria-current]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); fade(); });
     const btn = top.querySelector('.vw-me > button'), menu = top.querySelector('.vw-menu');
     btn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); });
     document.addEventListener('click', e => { if (!menu.contains(e.target)) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });

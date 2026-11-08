@@ -13,7 +13,9 @@ Data.ready.then(() => {
   if (real.length) {
     const low = Math.min(...real.map(l => l.rent));
     const moves = real.filter(l => l.moveOut).length;
-    stats.innerHTML = [[real.length, real.length === 1 ? 'home listed' : 'homes listed'], [fmtRentShort(low), 'lowest rent'], [moves, moves === 1 ? 'move-out' : 'move-outs']]
+    const rents = real.map(l => l.rent).sort((a, b) => a - b), mid = rents[rents.length >> 1];
+    // A zero reads as "nothing here", so move-outs only show once there are some
+    stats.innerHTML = [[real.length, real.length === 1 ? 'home listed' : 'homes listed'], [fmtRentShort(low), 'lowest rent'], moves ? [moves, moves === 1 ? 'move-out' : 'move-outs'] : [fmtRentShort(mid), 'typical rent']]
       .map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join('');
   }
 

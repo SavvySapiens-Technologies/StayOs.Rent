@@ -15,7 +15,7 @@ faqs = [(text(q), text(a)) for q, a in re.findall(r'<details>\s*<summary>(.*?)</
 
 out = [f'''# StayOs — full guide
 
-> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, listed directly by owners and by tenants moving out. Zero brokerage.
+> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, on one map. Free to use.
 
 This is the long version of {SITE}/llms.txt. It explains what StayOs is, how renting and listing work, what each listing shows, who can see what, and the neighbourhoods it covers. Everything here describes how the site works today.
 

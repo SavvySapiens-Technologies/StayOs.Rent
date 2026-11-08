@@ -311,7 +311,7 @@ const listingArt = l => (l.photos?.length ? `<img src="${esc(l.photos[0])}" alt=
 const locPill = (area, cls = '') => `<span class="pill ${cls}">${icon('pin')}${esc(area)}</span>`;
 
 // Caps offer strip: one fact, four words at most.
-const stripHTML = l => `<div class="strip"><span>${l.moveOut ? 'Move-out · Take over lease' : 'Direct · Zero brokerage'}</span><span aria-hidden="true">→</span></div>`;
+const stripHTML = l => `<div class="strip"><span>${l.moveOut ? 'Move-out · Take over lease' : 'Free on StayOs'}</span><span aria-hidden="true">→</span></div>`;
 
 // The room illustration every listing without photos draws, defined once per page.
 function injectRoomSymbol() {
@@ -496,6 +496,21 @@ function showCity(map, listings, city, animate = true) {
   if (b) animate ? flyToBounds(map, b, { maxZoom: 14 }) : map.fitBounds(b, { maxZoom: 14, animate: false });
   else animate ? flyTo(map, c.center, c.zoom) : map.setView(c.center, c.zoom, { animate: false });
 }
+
+// ---- Blog links stay hidden until at least one post is published ----
+async function showBlogLinks(root = document) {
+  const links = root.querySelectorAll('[data-blog-link]');
+  if (!links.length) return;
+  let n = null;
+  try { const c = JSON.parse(sessionStorage.getItem('stayos.blogCount') || 'null'); if (c && Date.now() - c.at < 6e5) n = c.n; } catch {}
+  if (n === null && window.Auth?.client) {
+    const { count } = await Auth.client.from('blog_posts').select('id', { count: 'exact', head: true }).eq('status', 'published');
+    n = count || 0;
+    try { sessionStorage.setItem('stayos.blogCount', JSON.stringify({ n, at: Date.now() })); } catch {}
+  }
+  links.forEach(a => { a.hidden = !n; });
+}
+document.addEventListener('DOMContentLoaded', () => showBlogLinks());
 
 // ---- Light and dark: dark by default, the choice is remembered in this browser ----
 const Theme = {

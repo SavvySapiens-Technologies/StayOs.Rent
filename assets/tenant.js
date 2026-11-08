@@ -41,7 +41,7 @@
       <section class="vw-hero">
         <div>
           <h1 class="mh"><span class="a">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}, ${esc(Views.first(user.name))}</span><span class="b">let’s find your home</span></h1>
-          <p class="lead">Every room, flat and move-out in Bengaluru, listed by owners and outgoing tenants. No brokerage.</p>
+          <p class="lead">Every room, flat and move-out in Bengaluru, on one map. StayOs is free to use.</p>
           <form class="vw-search" id="search" role="search">
             <label class="input"><span data-icon="search"></span><input name="q" placeholder="A neighbourhood, society or pincode" aria-label="Search homes" autocomplete="off"></label>
             <button class="btn btn-primary" data-icon="map">Search the map</button>

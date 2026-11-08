@@ -579,3 +579,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* The light/dark switch */
 .theme-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px; margin: 0 var(--plunk) var(--plunk) 0; padding: 0; border: 0; background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); cursor: pointer; flex: none; }
 .theme-toggle:hover { background: var(--surface-2); }
+
+/* Links that wait on data (the blog) stay out of sight until shown */
+[data-blog-link][hidden] { display: none !important; }

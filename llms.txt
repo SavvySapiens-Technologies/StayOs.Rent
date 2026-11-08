@@ -1,6 +1,6 @@
 # StayOs
 
-> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, listed directly by owners and by tenants moving out. Zero brokerage.
+> StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, on one map. Free to use.
 
 StayOs helps people in Bengaluru find a home without a broker. Every listing is pinned on the building itself and shows the full monthly cost, the house rules, visiting hours and the road distance to the nearest hospital, grocery store and other essentials. Owners and tenants who are moving out list for free and talk to renters directly.
 

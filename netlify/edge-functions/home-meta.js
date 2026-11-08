@@ -26,7 +26,7 @@ export default async (request, context) => {
 
   const kind = l.kind === 'Full flat' ? l.config || 'Full flat' : l.config ? `${l.kind} in a ${l.config}` : l.kind;
   const title = `${l.title}, ${l.area} · ${rupees(l.rent)}/month`;
-  const desc = `${kind} in ${l.area}, Bengaluru, listed by the ${l.moveOut ? 'tenant moving out' : 'owner'}. ${rupees(l.rent)} a month, zero brokerage. See the monthly total, house rules and visiting hours on StayOs.`;
+  const desc = `${kind} in ${l.area}, Bengaluru, listed by ${l.managed ? (l.ownerName || 'StayOs') : l.moveOut ? 'the tenant moving out' : 'the owner'}. ${rupees(l.rent)} a month, free to use. See the monthly total, house rules and visiting hours on StayOs.`;
   const photo = (l.photos || []).find(p => typeof p === 'string' && p.startsWith('https://'));
   const url = new URL(request.url);
 
@@ -56,7 +56,7 @@ export default async (request, context) => {
       { '@type': 'ListItem', position: 3, name: l.title, item: canonical } ] },
   ];
   html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
-  html = html.replace(/<main id="home"([^>]*)><\/main>/, `<main id="home"$1><h1>${esc(l.title)}</h1><p>${esc(kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · listed by the ${l.moveOut ? 'tenant moving out' : 'owner'} · zero brokerage.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
+  html = html.replace(/<main id="home"([^>]*)><\/main>/, `<main id="home"$1><h1>${esc(l.title)}</h1><p>${esc(kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · listed by ${l.managed ? (l.ownerName || 'StayOs') : l.moveOut ? 'the tenant moving out' : 'the owner'} · free to use.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
 
   const headers = new Headers(page.headers);
   headers.delete('content-length');

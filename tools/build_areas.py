@@ -56,7 +56,7 @@ esc = lambda s: html.escape(s, quote=True)
 def faq(a):
     return [
         (f'Is there brokerage on homes in {a["name"]} on StayOs?',
-         f'No. Every room, flat and move-out in {a["name"]} on StayOs is listed by the owner or by the tenant moving out, and you talk to them directly. StayOs charges no brokerage to renters or owners.'),
+         f'StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.'),
         (f'Which pincodes does {a["name"]} cover?',
          f'{a["name"]} homes on StayOs are in pincode{"s" if len(a["pins"]) > 1 else ""} {", ".join(a["pins"])}. Each listing is pinned on the building itself, so you see exactly where it is.'),
         (f'Can I see how far hospitals and grocery stores are from a home in {a["name"]}?',
@@ -69,7 +69,7 @@ def faq(a):
 def page(a):
     url = f'{SITE}/rent/{a["slug"]}.html'
     title = f'Rooms, flats and move-outs for rent in {a["name"]}, Bengaluru — StayOs'
-    desc = f'Find rooms, flats and lease takeovers in {a["name"]} ({", ".join(a["pins"])}) direct from owners and tenants moving out. See the monthly total, house rules and nearest hospital. Zero brokerage.'
+    desc = f'Find rooms, flats and lease takeovers in {a["name"]} ({", ".join(a["pins"])}) on one map. See the monthly total, house rules and nearest hospital. Free to use.'
     qa = faq(a)
     ld = [
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -101,7 +101,7 @@ def page(a):
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="{esc(f'Homes for rent in {a["name"]}, Bengaluru · zero brokerage')}">
+<meta property="og:title" content="{esc(f'Homes for rent in {a["name"]}, Bengaluru · free to use')}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
@@ -126,7 +126,7 @@ def page(a):
         <span class="tag butter">{esc(a['zone'])} · {esc(', '.join(a['pins']))}</span>
         <h1 class="mh mh-left"><span class="a">Homes for rent in</span><span class="b">{esc(a['name'])}</span></h1>
         <p class="lead">{esc(a['about'])}</p>
-        <p class="lead">On StayOs every room, flat and move-out in {esc(a['name'])} comes straight from the owner or the tenant moving out: no brokers, no brokerage. You see the full monthly cost, the house rules and the road distance to the nearest hospital before you visit.</p>
+        <p class="lead">Every room, flat and move-out in {esc(a['name'])} is free to browse, message and visit on StayOs: we don’t charge renters or owners anything. You see the full monthly cost, the house rules and the road distance to the nearest hospital before you visit.</p>
         <div class="ar-stats" id="arStats" aria-live="polite"></div>
         <div class="ar-ctas">
           <a class="btn btn-primary btn-lg" href="../dashboard.html?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">See {esc(a['name'])} on the map</a>
@@ -162,7 +162,7 @@ def page(a):
       <div class="chips-row">{near}<a class="chip" href="index.html">All of Bengaluru</a></div>
     </section>
   </main>
-  <footer class="ar-foot"><a href="../index.html">StayOs</a> · Rooms, flats and move-outs across Bengaluru, zero brokerage · <a href="../legal.html">Privacy and terms</a></footer>
+  <footer class="ar-foot"><a href="../index.html">StayOs</a> · Rooms, flats and move-outs across Bengaluru, free to use · <a href="../legal.html">Privacy and terms</a></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -194,14 +194,14 @@ def index_page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rooms and flats for rent in Bengaluru by neighbourhood — StayOs</title>
-<meta name="description" content="Browse rooms, flats and move-outs for rent across Bengaluru by neighbourhood: Koramangala, Indiranagar, HSR Layout, Whitefield, Bellandur and more. Direct from owners, zero brokerage.">
+<meta name="description" content="Browse rooms, flats and move-outs for rent across Bengaluru by neighbourhood: Koramangala, Indiranagar, HSR Layout, Whitefield, Bellandur and more. Free to use.">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#F6F5EF">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../site.webmanifest">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:title" content="Homes for rent in Bengaluru, by neighbourhood · StayOs">
-<meta property="og:description" content="Rooms, flats and move-outs across Bengaluru, direct from owners and tenants moving out. Zero brokerage.">
+<meta property="og:description" content="Rooms, flats and move-outs across Bengaluru, on one map. Free to use.">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -223,7 +223,7 @@ def index_page():
     <p class="lead ar-intro">Rooms, flats and lease takeovers across Bengaluru, listed by owners and by tenants moving out. Pick a neighbourhood to see what’s available, the pincodes it covers and what to check before you visit.</p>
     {groups}
   </main>
-  <footer class="ar-foot"><a href="../index.html">StayOs</a> · Zero brokerage · <a href="../legal.html">Privacy and terms</a></footer>
+  <footer class="ar-foot"><a href="../index.html">StayOs</a> · Free to use · <a href="../legal.html">Privacy and terms</a></footer>
 </div>
 </body>
 </html>
