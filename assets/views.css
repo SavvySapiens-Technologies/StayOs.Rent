@@ -229,7 +229,7 @@ a.vw-row:hover b { color: #A3201C; }
 .an .vw-list article:hover { transform: translateX(6px); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .an .vw-col > section, .an .vw-band, .an .vw-foot, .an .vw-list article { animation: np-rv linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    .an .vw-col > section, .an .vw-band, .an .vw-foot, .an .vw-list article { animation: np-rv linear both; animation-timeline: view(); animation-range: entry 0 entry 140px; }
   }
 }
 

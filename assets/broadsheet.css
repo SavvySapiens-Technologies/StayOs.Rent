@@ -200,3 +200,9 @@ html.bs body{letter-spacing:normal}
 .np .pk::before,.np .pk-l::before,.np .pk-a::before,.np .pk-y::before,.np .pk-c::before{top:auto;clip-path:none}
 .np .pk::after,.np .pk-l::after,.np .pk-a::after,.np .pk-y::after,.np .pk-c::after{left:auto;clip-path:none}
 .np .tag{display:inline;font:inherit;text-transform:inherit}
+/* Reveal on scroll: finish within the first 140px of a section, however tall it is, so nothing reads as
+   blank while you scroll. The lead story is on screen at load, so it is never faded. */
+@supports (animation-timeline: view()) {
+  .an .sheet > section, .an .sheet > footer, .an .sheet > figure, .an .sheet > div > section, .an .sheet > div > article, .an .sheet > div > aside, .an .sheet > div > div > section, .an .sheet > div > div > form, .an article > section { animation-range: entry 0 entry 140px !important; }
+  .an .sheet > section:first-of-type, .an .sheet > div:first-of-type > section:first-child, .an .sheet > div:first-of-type > article:first-child { animation: none !important; opacity: 1; }
+}

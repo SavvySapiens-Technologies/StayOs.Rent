@@ -222,6 +222,8 @@
     #bs-cover .skip { left: 16px; right: 16px; justify-content: center; }
   }
   @media (max-width: 600px) { #bs-cover .cover header > div { display: none !important; } }
+  /* The way into the paper is always on screen, however tall the ad is */
+  #bs-cover .hint { position: fixed !important; left: 50% !important; right: auto !important; bottom: 18px !important; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; z-index: 8; }
 
   /* Phones: one scrolling nav row, a dock that fits inside the gutters, room at the bottom for it */
   @media (max-width: 760px) {
