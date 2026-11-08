@@ -127,7 +127,8 @@ Data.ready.then(async () => {
   }
 
   // ---------- Properties ----------
-  let propQ = '', propArea = 'all', propState = 'all';
+  let propQ = '', propArea = 'all', propState = 'all', propPage = 0;
+  const PROP_PAGE = 50;
   function propertiesTab() {
     const areas = [...new Set(listings.map(l => l.area).filter(Boolean))].sort();
     const q = propQ.toLowerCase();
@@ -141,20 +142,22 @@ Data.ready.then(async () => {
       </div>
       <p class="ad-import" id="importStatus" hidden></p>
       <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Home</th><th>Locality</th><th class="num">Rent</th><th>Owner</th><th>Status</th><th class="num">Flags</th><th>Updated</th><th></th></tr></thead><tbody>
-      ${list.map(l => { const o = ownerOf(l), fs = flagsOf(l.id).length; return `<tr data-id="${l.id}">
+      ${list.slice(propPage * PROP_PAGE, (propPage + 1) * PROP_PAGE).map(l => { const o = ownerOf(l), fs = flagsOf(l.id).length; return `<tr data-id="${l.id}">
         <td class="who"><b>${esc(l.title)}</b><small>${esc(kindLabel(l))}${l.moveOut ? ' · Move-out' + (l.consent ? ` (${l.consent})` : '') : ''}</small></td>
         <td>${esc(l.area)}</td><td class="num">${fmtRent(l.rent)}</td>
         <td class="who"><b>${esc(o?.name || '—')}${l.verified ? ' <span class="pillx ok">Verified</span>' : ''}</b><small>${esc(o?.email || '')}</small></td>
         <td><span class="pillx ${l.state}">${STATUS[l.state] || l.state}</span></td><td class="num">${fs || '—'}</td><td>${ago(l.updatedAt)}</td>
         <td class="acts"><a class="btn btn-sm" href="home.html?id=${l.id}" target="_blank" rel="noopener">View</a>${l.removedAt ? '<button class="btn btn-sm btn-green" data-pact="restore">Restore</button>' : '<button class="btn btn-sm btn-red" data-pact="remove">Remove</button>'}</td>
       </tr>`; }).join('') || '<tr><td colspan="8" class="ad-empty">No homes match.</td></tr>'}
-      </tbody></table></div>`;
+      </tbody></table></div>
+      ${list.length > PROP_PAGE ? `<div class="ad-pager"><span>${num(propPage * PROP_PAGE + 1)}–${num(Math.min(list.length, (propPage + 1) * PROP_PAGE))} of ${num(list.length)}</span><button type="button" class="btn btn-sm" data-ppage="-1" ${propPage ? '' : 'disabled'}>← Previous</button><button type="button" class="btn btn-sm" data-ppage="1" ${(propPage + 1) * PROP_PAGE >= list.length ? 'disabled' : ''}>Next →</button></div>` : ''}`;
     hydrateIcons(main);
     enhanceSelects(main);
     const box = document.getElementById('pq');
-    box.addEventListener('input', () => { propQ = box.value; const pos = box.selectionStart; propertiesTab(); const b = document.getElementById('pq'); b.focus(); b.setSelectionRange(pos, pos); });
-    document.getElementById('parea').addEventListener('change', e => { propArea = e.target.value; propertiesTab(); });
-    document.getElementById('pstate').addEventListener('change', e => { propState = e.target.value; propertiesTab(); });
+    main.querySelectorAll('[data-ppage]').forEach(b => b.addEventListener('click', () => { propPage += +b.dataset.ppage; propertiesTab(); window.scrollTo(0, 0); }));
+    box.addEventListener('input', () => { propQ = box.value; propPage = 0; const pos = box.selectionStart; propertiesTab(); const b = document.getElementById('pq'); b.focus(); b.setSelectionRange(pos, pos); });
+    document.getElementById('parea').addEventListener('change', e => { propArea = e.target.value; propPage = 0; propertiesTab(); });
+    document.getElementById('pstate').addEventListener('change', e => { propState = e.target.value; propPage = 0; propertiesTab(); });
     document.getElementById('pimport').addEventListener('click', () => document.getElementById('importPick').click());
   }
 

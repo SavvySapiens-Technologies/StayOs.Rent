@@ -23,12 +23,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/community.css?v=85">
-<link rel="stylesheet" href="assets/common.css?v=85">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="assets/community.css?v=86">
+<link rel="stylesheet" href="assets/common.css?v=86">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=85"></script>
-<script src="assets/analytics.js?v=85"></script>
-<script src="assets/auth.js?v=85"></script>
+<script src="assets/config.js?v=86"></script>
+<script src="assets/analytics.js?v=86"></script>
+<script src="assets/auth.js?v=86"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   .app { display: grid; grid-template-columns: 232px 430px 1fr; grid-template-rows: 84px 1fr; height: 100%; }
@@ -118,6 +119,13 @@
   .list { display: grid; gap: 14px; margin-top: var(--space-6); }
   .lcard { position: relative; display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 14px; margin: 0 var(--plunk) var(--plunk) 0; padding: 10px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg); cursor: pointer; transition: transform var(--duration-press) ease-in-out; }
   .lcard:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 40%, transparent); }
+  .mcl-wrap { background: none; border: 0; }
+  .mcl { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; background: var(--neon-cyan); color: var(--black); box-shadow: inset 0 0 0 1.5px var(--black), 3px 3px 0 0 var(--black); font: 800 13px/1 var(--font-sans); cursor: pointer; transition: transform var(--duration-press) ease-in-out; }
+  .mcl.mid { min-width: 40px; height: 40px; background: var(--neon-lime); font-size: 14px; }
+  .mcl.big { min-width: 48px; height: 48px; background: var(--neon-pink); font-size: 15px; }
+  .mcl-wrap:hover .mcl { transform: scale(1.08); }
+  .more-wrap { display: flex; justify-content: center; padding: 6px 0 18px; }
+  .more-btn small { margin-left: 4px; font-weight: 600; opacity: .7; }
   .lcard.active { background: color-mix(in srgb, var(--neon) 14%, var(--surface)); box-shadow: inset 0 0 0 2px var(--fg), inset 6px 0 0 0 var(--neon); --er: var(--fg); --eb: var(--fg); }
   .lcard .ph { min-height: 128px; }
   .lcard-where { display: flex; align-items: center; gap: 5px; font: 700 10px/1.25 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); padding-right: 40px; }
@@ -1377,10 +1385,11 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/shared.js?v=85"></script>
-<script src="assets/data.js?v=85"></script>
-<script src="assets/nearby.js?v=85"></script>
-<script src="assets/community.js?v=85"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="assets/shared.js?v=86"></script>
+<script src="assets/data.js?v=86"></script>
+<script src="assets/nearby.js?v=86"></script>
+<script src="assets/community.js?v=86"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -1412,6 +1421,8 @@
 
     const $ = id => document.getElementById(id);
     const listEl = $('list'), emptyEl = $('empty');
+    const PAGE = 30;
+    let listAll = [], listLimit = PAGE;
     const drawer = $('drawer'), detail = $('detail'), chat = $('chat'), scrim = $('scrim');
     const syncScrim = () => scrim.classList.toggle('show', [drawer, detail, chat].some(p => p.classList.contains('open')));
 
@@ -1636,15 +1647,23 @@
       popup = L.popup(POPUP_OPTS).setLatLng([l.lat, l.lng]).setContent(popupFor(l)).openOn(map);
     }
 
+    // Pins group into numbered clusters when zoomed out and split apart at street level
+    const cluster = L.markerClusterGroup ? L.markerClusterGroup({
+      disableClusteringAtZoom: 15, maxClusterRadius: 52, showCoverageOnHover: false, spiderfyOnMaxZoom: true, chunkedLoading: true,
+      iconCreateFunction: c => { const n = c.getChildCount(); return L.divIcon({ className: 'mcl-wrap', html: `<span class="mcl${n >= 50 ? ' big' : n >= 10 ? ' mid' : ''}">${n}</span>`, iconSize: [0, 0] }); },
+    }).addTo(map) : map;
     function syncMarkers(list) {
       const ids = new Set(list.map(l => l.id));
-      for (const [id, m] of markers) if (!ids.has(id)) { m.remove(); markers.delete(id); }
+      const gone = [], fresh = [];
+      for (const [id, m] of markers) if (!ids.has(id)) { gone.push(m); markers.delete(id); }
       list.forEach(l => {
         if (markers.has(l.id)) return;
-        const m = L.marker([l.lat, l.lng], { icon: pinIcon(l), riseOnHover: true }).addTo(map);
+        const m = L.marker([l.lat, l.lng], { icon: pinIcon(l), riseOnHover: true });
         m.on('click', () => focusListing(l.id, true));
-        markers.set(l.id, m);
+        markers.set(l.id, m); fresh.push(m);
       });
+      if (cluster === map) { gone.forEach(m => m.remove()); fresh.forEach(m => m.addTo(map)); }
+      else { cluster.removeLayers(gone); cluster.addLayers(fresh); }
       highlight(state.active);
     }
 
@@ -1727,8 +1746,9 @@
         const shown = sortList(state.view === 'explore' ? (anchor ? [...list].sort((x, y) => distTo(x) - distTo(y)) : list.filter(l => b.contains([l.lat, l.lng]))) : list);
         const a = state.view === 'saved' && state.stab === 'alerts' && Data.alerts(user.key).find(x => x.id === state.alertId);
         listEl.innerHTML = (state.view === 'saved' ? savedTabs() : '') +
-          (a ? `<div class="abar"><button type="button" class="link-btn" data-aback>${icon('arrowLeft')}All alerts</button><b>${esc(alertLabel(a))}</b></div>${shown.length ? '' : '<p class="v-empty">Nothing matches right now. We’ll tell you as soon as a home like this goes live.</p>'}` : '') +
-          shown.map(lcard).join('');
+          (a ? `<div class="abar"><button type="button" class="link-btn" data-aback>${icon('arrowLeft')}All alerts</button><b>${esc(alertLabel(a))}</b></div>${shown.length ? '' : '<p class="v-empty">Nothing matches right now. We’ll tell you as soon as a home like this goes live.</p>'}` : '');
+        listAll = shown; listLimit = PAGE;
+        appendCards();
         n = shown.length;
       }
       const alertsTab = state.view === 'saved' && state.stab === 'alerts';
@@ -1754,6 +1774,19 @@
 
     function render(animate) { syncMarkers(items()); renderList(animate); }
 
+    // The list shows homes 30 at a time; "Show more" and picking a pin further down load the rest
+    function appendCards(upTo) {
+      listEl.querySelector('.more-wrap')?.remove();
+      const have = listEl.querySelectorAll('.lcard').length;
+      if (upTo) listLimit = Math.max(listLimit, upTo);
+      const next = listAll.slice(have, listLimit);
+      if (next.length) listEl.insertAdjacentHTML('beforeend', next.map(lcard).join(''));
+      const left = listAll.length - Math.max(have + next.length, 0);
+      if (left > 0) listEl.insertAdjacentHTML('beforeend', `<div class="more-wrap"><button type="button" class="btn more-btn" data-more>Show ${Math.min(PAGE, left)} more <small>· ${left} left</small></button></div>`);
+      hydrateIcons(listEl);
+    }
+    listEl.addEventListener('click', e => { if (e.target.closest('[data-more]')) { listLimit += PAGE; appendCards(); } });
+
     function fitTo(list) {
       if (list.length) flyToBounds(map, L.latLngBounds(list.map(l => [l.lat, l.lng])).pad(0.2), { maxZoom: 14 });
     }
@@ -1770,6 +1803,7 @@
       state.active = id;
       if (changed && typeof scheduleAmen === 'function') scheduleAmen(300);
       highlight(id);
+      if (fromMap && id && !listEl.querySelector(`[data-id="${id}"]`)) { const i = listAll.findIndex(l => l.id === id); if (i >= 0) appendCards(i + 1); }
       listEl.querySelectorAll('.lcard').forEach(c => c.classList.toggle('active', c.dataset.id === id));
       if (fromMap) listEl.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: MOTION ? 'smooth' : 'auto' });
     }

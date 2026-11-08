@@ -18,6 +18,32 @@
     return edit;
   }
 
+  // Your homes: the newest few, a search box once there are many, and "Show more"
+  const HOMES_FIRST = 6, HOMES_STEP = 10;
+  let homesShown = HOMES_FIRST, homesQ = '', homeRows = null;
+  function fillHomes() {
+    const box = document.getElementById('homesList');
+    if (!box || !homeRows) return;
+    const { mine, threads, state } = homeRows, q = homesQ.trim().toLowerCase();
+    const list = q ? mine.filter(l => [l.title, l.area, l.society].some(v => (v || '').toLowerCase().includes(q))) : mine;
+    const rows = list.slice(0, homesShown).map(l => {
+      const st = state(l);
+      const vs = Data.visitsFor(l.id).length, ts = threads.filter(t => t.listingId === l.id).length;
+      const sub = st === 'live' ? `${Data.expiresIn(l)} day${Data.expiresIn(l) === 1 ? '' : 's'} left` : st === 'removed' && l.removedReason ? `Removed: ${esc(l.removedReason)}` : '';
+      return `<div class="vw-row">
+        <a class="vw-ph" href="home.html?id=${encodeURIComponent(l.id)}" aria-label="View ${esc(l.title)}">${listingArt(l)}</a>
+        <span><b>${esc(l.title)}</b><small>${fmtRent(l.rent)}/month · ${esc(l.area)} · ${vs} visit${vs === 1 ? '' : 's'} · ${ts} chat${ts === 1 ? '' : 's'}</small>
+          <small><span class="vw-st ${st}">${ST_LABEL[st] || st}</span>${sub ? ` ${sub}` : ''}${l.moveOut ? ` · Move-out` : ''}</small></span>
+        <span class="acts">${actions(l, st)}</span></div>`;
+    }).join('');
+    const left = list.length - Math.min(homesShown, list.length);
+    box.innerHTML = (rows || `<p class="vw-empty">${q ? 'None of your homes match that.' : 'You haven’t listed a home yet. <a href="dashboard.html?mode=list&new=1">List one</a>'}</p>`)
+      + (left > 0 ? `<div class="vw-more"><button type="button" class="btn btn-sm" data-homes-more>Show ${Math.min(HOMES_STEP, left)} more <small>· ${left} left</small></button></div>` : '');
+    hydrateIcons(box);
+  }
+  main.addEventListener('input', e => { if (e.target.id === 'homesQ') { homesQ = e.target.value; homesShown = HOMES_FIRST; fillHomes(); } });
+  main.addEventListener('click', e => { if (e.target.closest('[data-homes-more]')) { homesShown += HOMES_STEP; fillHomes(); } });
+
   function render() {
     const all = Data.listings(user.key);
     const mine = all.filter(l => l.mine).sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0));
@@ -90,16 +116,7 @@
 
           <section class="vw-sec" id="homes">
             <div class="vw-sec-h"><h2>Your <em>homes</em></h2><a class="text-link" href="dashboard.html?mode=list&view=mine">On the map →</a></div>
-            <div class="vw-panel">${mine.map(l => {
-              const st = state(l);
-              const vs = Data.visitsFor(l.id).length, ts = threads.filter(t => t.listingId === l.id).length;
-              const sub = st === 'live' ? `${Data.expiresIn(l)} day${Data.expiresIn(l) === 1 ? '' : 's'} left` : st === 'removed' && l.removedReason ? `Removed: ${esc(l.removedReason)}` : '';
-              return `<div class="vw-row">
-                <a class="vw-ph" href="home.html?id=${encodeURIComponent(l.id)}" aria-label="View ${esc(l.title)}">${listingArt(l)}</a>
-                <span><b>${esc(l.title)}</b><small>${fmtRent(l.rent)}/month · ${esc(l.area)} · ${vs} visit${vs === 1 ? '' : 's'} · ${ts} chat${ts === 1 ? '' : 's'}</small>
-                  <small><span class="vw-st ${st}">${ST_LABEL[st] || st}</span>${sub ? ` ${sub}` : ''}${l.moveOut ? ` · Move-out` : ''}</small></span>
-                <span class="acts">${actions(l, st)}</span></div>`;
-            }).join('')}</div>
+            <div class="vw-panel">${mine.length > HOMES_FIRST ? `<label class="input vw-find" data-icon="search"><input id="homesQ" type="search" placeholder="Find one of your ${mine.length} homes by title, area or society" value="${esc(homesQ)}" aria-label="Find a home"></label>` : ''}<div id="homesList"></div></div>
           </section>
 
           ${moveOuts.length ? `<section class="vw-sec">
@@ -141,6 +158,8 @@
         </aside>
       </div>`;
     hydrateIcons(main);
+    homeRows = { mine, threads, state };
+    fillHomes();
     Community.section(document.getElementById('community'), { role: 'landlord' });
   }
 

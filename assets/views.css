@@ -84,3 +84,9 @@ a.vw-row:hover { background: color-mix(in srgb, var(--neon-yellow) 18%, var(--su
   .vw-row { grid-template-columns: auto minmax(0, 1fr); }
   .vw-row .acts { grid-column: 1 / -1; justify-content: flex-start; }
 }
+
+/* Long lists on the overviews: a search box and "Show more" */
+.vw-find { display: flex; margin: 12px 14px 4px; min-height: 44px; }
+.vw-find input { flex: 1; }
+.vw-more { display: flex; justify-content: center; padding: 12px 14px 16px; border-top: 1px solid var(--stroke); }
+.vw-more small { margin-left: 4px; font-weight: 600; opacity: .7; }

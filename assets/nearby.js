@@ -116,7 +116,11 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
           found.forEach(f => rows.push({ key: n.key, tags: { name: f.name }, lat: +f.lat, lng: +f.lon }));
           ok++;
           if (found.length) break;
-        } catch { break; /* one missing category shouldn't hide the rest */ }
+        } catch (e) {
+          // Refused or offline: stop here and let the next source answer, instead of 13 more failing calls
+          if (Date.now() < nomiPausedUntil) { if (!ok) throw e; return rows; }
+          break; /* one missing category shouldn't hide the rest */
+        }
       }
     }
     if (!ok) throw new Error('Nominatim unavailable');
@@ -211,12 +215,24 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
 
   // ---- Nominatim ----
   let lastNominatim = 0;
+  // Nominatim allows about one request a second, from everyone on this page together: requests wait
+  // in one queue, and after a refusal we leave it alone for a minute instead of piling on
+  let nomiQueue = Promise.resolve(), nomiPausedUntil = 0;
   async function nominatim(path) {
     try { return await viaProxy({ svc: 'nominatim', path }, 9000); } catch { /* straight to Nominatim below */ }
-    const gap = 1100 - (Date.now() - lastNominatim);
-    if (gap > 0) await wait(gap);
-    lastNominatim = Date.now();
-    const res = await fetch('https://nominatim.openstreetmap.org/' + path + '&format=jsonv2&accept-language=en');
+    if (Date.now() < nomiPausedUntil) throw new Error('Nominatim paused');
+    const turn = nomiQueue.then(async () => {
+      const gap = 1100 - (Date.now() - lastNominatim);
+      if (gap > 0) await wait(gap);
+      lastNominatim = Date.now();
+    });
+    nomiQueue = turn.catch(() => {});
+    await turn;
+    if (Date.now() < nomiPausedUntil) throw new Error('Nominatim paused');
+    let res;
+    try { res = await fetch('https://nominatim.openstreetmap.org/' + path + '&format=jsonv2&accept-language=en'); }
+    catch (e) { nomiPausedUntil = Date.now() + 60e3; throw e; }
+    if (res.status === 429 || res.status === 403) nomiPausedUntil = Date.now() + 60e3;
     if (!res.ok) throw new Error('Nominatim ' + res.status);
     return res.json();
   }
