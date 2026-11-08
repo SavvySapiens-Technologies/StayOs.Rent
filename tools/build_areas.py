@@ -183,23 +183,6 @@ def colophon(left, right):
 </div>'''
 
 
-def plate_svg(a):
-    """For areas without a sketch card: an engraved name plate with the area's own facts."""
-    pins = ' · '.join(a['pins'])
-    return f'''<svg viewBox="0 0 420 420" role="img" aria-label="{esc(a['name'])}, {esc(a['zone'])}, pincode {esc(', '.join(a['pins']))}" style="display:block;width:100%;height:auto;background:#F3EEE3">
-<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(22,19,15,.35)" stroke-width=".7"></line></pattern></defs>
-<rect x="20" y="20" width="380" height="380" fill="url(#hat)" stroke="#16130F" stroke-width="1.2"></rect>
-<rect x="56" y="110" width="308" height="200" fill="#F3EEE3" stroke="#16130F" stroke-width="1.2"></rect>
-<rect x="64" y="118" width="292" height="184" fill="none" stroke="#16130F" stroke-width=".6"></rect>
-<text x="210" y="160" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#A3201C">{esc(a['zone'].upper())}</text>
-<text x="210" y="222" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="{40 if len(a['name']) < 12 else 32}" fill="#16130F">{esc(a['name'])}</text>
-<line x1="150" y1="244" x2="270" y2="244" stroke="#16130F" stroke-width=".8"></line>
-<text x="210" y="272" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="15" fill="#16130F">{esc(pins)}</text>
-<path d="M210 40 L216 54 L210 51 L204 54 Z" fill="#16130F"></path>
-<text x="210" y="74" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#16130F">N</text>
-</svg>'''
-
-
 TILTS = [
     ('I', 'Monthly cost', 'Rent plus maintenance and any other charges the owner enters, added up for you.'),
     ('II', 'Distances', 'By road, within 5 km: hospital, medical store, grocery, food, mall, police and fire station.'),
@@ -234,8 +217,8 @@ def page(a):
         art = f'<img src="/assets/hoods/{a["img"]}.webp" alt="Sketch card of {n}, {z}" width="560" height="785">'
         cap = f'{n}, sketched. Every home is pinned to its exact building.'
     else:
-        art = plate_svg(a)
-        cap = f'{n}, {"pincodes" if len(a["pins"]) > 1 else "pincode"} {esc(" and ".join(a["pins"]))}. Every home is pinned to its exact building.'
+        art = f'<img src="/assets/hoods/{a["slug"]}.svg?v=90" alt="Sketch of {n}, {z}" width="560" height="420" style="display:block;width:100%;height:auto;background:#FFE98A">'
+        cap = f'{n}, sketched. Every home is pinned to its exact building.'
     tilts = ''.join(f'<div><div class="ar-num">{r}</div><h3>{t}</h3><p>{p}</p></div>' for r, t, p in TILTS)
     faq_html = ''.join(f'<div class="ar-qa"><h3>{esc(q)}</h3><p>{esc(ans)}</p></div>' for q, ans in qa)
     return f'''<!doctype html>

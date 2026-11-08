@@ -91,7 +91,7 @@
   #filters button { min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: #16130F; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
   #filters button + button { border-left: 1px solid #16130F; }
   #filters button[aria-pressed="true"] { background: #16130F; color: #F3EEE3; }
-  #grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  #grid { display: flex !important; }
   #grid[hidden] { display: none !important; }
   #grid > article { min-width: 0; cursor: pointer; }
   #grid .plate { position: relative; overflow: hidden; }
@@ -128,12 +128,7 @@
   #why .fl-tilts > article { position: relative; cursor: pointer; }
   #why .fl-tilts > article[aria-selected="true"] { box-shadow: 0 0 0 2px #A3201C, 0 20px 25px -5px rgba(0,0,0,.1) !important; }
   #why .fl-tilts > article:focus-visible { outline: 2px solid #A3201C; outline-offset: 4px; }
-  .why-map { flex: 1 1 380px; min-width: 0; margin: 0; position: sticky; top: 110px; }
-  .why-map .map-shell { height: 520px; }
   .fc-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #A3201C; transform: scaleX(0); transform-origin: left; border-radius: 0 0 18px 18px; }
-  #why.cycling .fl-tilts > [aria-selected="true"] .fc-bar { animation: fc-fill var(--feat-ms, 8s) linear forwards; }
-  #why.paused .fc-bar { animation-play-state: paused !important; }
-  @keyframes fc-fill { to { transform: scaleX(1); } }
   .feat-cap { position: absolute; left: 12px; bottom: 12px; z-index: 500; max-width: calc(100% - 24px); padding: 6px 10px; background: #F3EEE3; box-shadow: inset 0 0 0 1px #16130F; font: 600 11px/1.35 'Libre Franklin', sans-serif; letter-spacing: .04em; color: #16130F; }
   .feat-cap:empty { display: none; }
   .leaflet-tooltip.ftag { padding: 6px 10px 5px; border: 0; border-radius: 0; background: var(--tc, #A3201C); color: var(--tk, #FFFFFF); box-shadow: 2px 2px 0 0 #16130F; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .02em; white-space: nowrap; }
@@ -153,7 +148,100 @@
     #top.an.fl #why .fl-tilts > * { position: relative; top: auto !important; grid-template-columns: 64px minmax(0, 1fr); padding: 26px 22px !important; min-height: 0; column-gap: 16px; }
     #top.an.fl #why .fl-tilts > * > div:first-child { font-size: 52px !important; }
   }
-  @media (max-width: 900px) { .why-map { order: -1; position: relative; top: 0; flex-basis: 100%; } .why-map .map-shell { height: 360px; } }
+
+
+  /* B · Homes and H · Neighbourhoods: rows that scroll sideways */
+  .scroll-arrows { display: flex; gap: 10px; }
+  .scroll-arrows .fl-arrow:disabled { opacity: .35; cursor: default; box-shadow: none; transform: translateY(4px); }
+  .hscroll-wrap { margin-top: 18px; }
+  .hscroll-wrap > .scroll-arrows { justify-content: flex-end; }
+  #top.fl #grid { flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: 30px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.55) transparent; cursor: grab; }
+  #top.fl #grid.dragging, #top.fl #hoodRow.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+  #top.fl #grid.dragging a, #top.fl #hoodRow.dragging a, #top.fl #grid.dragging img { pointer-events: none; }
+  #top.fl #grid:focus-visible { outline: 2px solid #A3201C; outline-offset: 3px; }
+  #top #grid > article { flex: 0 0 clamp(272px, 24vw, 316px) !important; scroll-snap-align: start; animation: none !important; }
+  #top #grid img { -webkit-user-drag: none; }
+  @media (max-width: 760px) { #top.pp #grid { padding: 34px 18px 24px !important; gap: 20px !important; } #top #grid > article { flex-basis: min(76vw, 300px) !important; } #top.fl #grid { scroll-padding-left: 18px; } }
+
+  /* H · Arches: the area's sketch fills the dome */
+  #top.fl #hoodRow { cursor: grab; scrollbar-color: rgba(22,19,15,.45) transparent; }
+  #top.fl #hoodRow > a { flex: 0 0 244px; min-height: 0; padding: 0 12px 18px !important; justify-content: flex-start !important; overflow: hidden; gap: 4px; font-size: 23px !important; scroll-snap-align: start; }
+  #hoodRow .hood-sk { display: block; flex: none; width: calc(100% + 24px); margin: 0 -12px 12px; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid #15102E; }
+  #hoodRow .hood-sk img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; transition: transform .6s cubic-bezier(.2,.8,.2,1); -webkit-user-drag: none; }
+  #hoodRow > a:hover .hood-sk img { transform: scale(1.06); }
+
+  /* C · The map, redrawn: a printed city plan with soft pins and smooth moves */
+  .map-jump { display: flex; gap: 6px; padding: 8px 8px 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #16130F; }
+  .map-jump::-webkit-scrollbar { display: none; }
+  .map-jump button { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid #16130F; border-radius: 999px; background: transparent; color: #16130F; font: 700 11px/1 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
+  .map-jump button:hover { transform: translateY(-2px); background: #FBF7EC; }
+  .map-jump button[aria-pressed="true"] { background: #16130F; color: #F3EEE3; }
+  .map-jump small { margin-left: 5px; font: inherit; opacity: .6; }
+  #mapFrame .map-shell { height: clamp(460px, 68vh, 680px); }
+  #mapShell::after { content: ""; position: absolute; inset: 0; z-index: 900; pointer-events: none; background: url(/assets/paper-fibre.png) 0 0 / 512px 512px, radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(70,45,20,.2)); mix-blend-mode: multiply; opacity: .75; }
+  #lmap .leaflet-tile-pane { filter: grayscale(.8) sepia(.42) contrast(1.06) brightness(1.03); }
+  #lmap .map-ctl { gap: 6px; }
+  #lmap .map-ctl button { width: 40px; height: 40px; margin: 0; border-radius: 50%; background: rgba(255,253,247,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px #16130F, 0 6px 14px -6px rgba(40,25,10,.6); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s; }
+  #lmap .map-ctl button:hover:not([disabled]) { transform: scale(1.1); background: #FBF7EC; }
+  #lmap .map-ctl button::before, #lmap .map-ctl button::after { display: none; }
+  #lmap .pin { border-radius: 3px; margin: 0; box-shadow: inset 0 0 0 1.5px #16130F, 0 5px 10px -4px rgba(40,25,10,.6); transition: scale .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s; }
+  #lmap .pin::before, #lmap .pin::after { display: none; }
+  #lmap .pin.flat { box-shadow: 0 5px 10px -4px rgba(40,25,10,.7); }
+  #lmap .pin.flagged { box-shadow: inset 0 0 0 2px #16130F, 0 0 0 2px #A3201C; }
+  #lmap .pin:hover { transform: none; scale: 1.14; z-index: 2; }
+  #lmap .pin.active { background: #E5FE40; color: #0D0D0D; transform: none; scale: 1.14; animation: pin-ring 1.8s ease-out infinite; }
+  @keyframes pin-ring { 0% { box-shadow: inset 0 0 0 1.5px #16130F, 0 0 0 0 rgba(163,32,28,.55); } 100% { box-shadow: inset 0 0 0 1.5px #16130F, 0 0 0 16px rgba(163,32,28,0); } }
+  #lmap .mcl { min-width: 36px; height: 36px; background: #FBF7EC; box-shadow: inset 0 0 0 1.5px #16130F, 0 8px 16px -8px rgba(40,25,10,.7); font: 700 13px/1 'Libre Franklin', sans-serif; transition: scale .25s cubic-bezier(.2,.8,.2,1); animation: mcl-in .45s cubic-bezier(.2,.9,.25,1.2) backwards; }
+  #lmap .mcl::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(22,19,15,.55); transition: inset .25s; pointer-events: none; }
+  #lmap .mcl:hover { scale: 1.14; }
+  #lmap .mcl:hover::after { inset: -8px; }
+  #lmap .mcl.mid { min-width: 44px; height: 44px; background: #16130F; color: #F3EEE3; font-size: 14px; box-shadow: 0 8px 16px -8px rgba(40,25,10,.8); }
+  #lmap .mcl.big { min-width: 56px; height: 56px; background: #A3201C; color: #FFFFFF; font: 900 18px/1 'Playfair Display', serif; box-shadow: 0 10px 20px -8px rgba(90,20,10,.8); }
+  #lmap .mcl.big::after { border-color: rgba(163,32,28,.7); }
+  @keyframes mcl-in { from { opacity: 0; scale: .4; } }
+  @media (prefers-reduced-motion: reduce) { #lmap .mcl { animation: none; } #lmap .pin.active { animation: none; } }
+  #lmap .leaflet-marker-icon.leaflet-zoom-animated, #lmap .leaflet-cluster-anim .leaflet-marker-icon { transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+  #lmap .leaflet-popup-content-wrapper { border-radius: 4px; box-shadow: inset 0 0 0 1px #16130F, 0 22px 36px -16px rgba(40,25,10,.65); transform-origin: 50% 100%; animation: map-pop .36s cubic-bezier(.2,.9,.25,1.15); }
+  @keyframes map-pop { from { opacity: 0; transform: translateY(10px) scale(.92); } }
+  .map-tally { position: absolute; left: 12px; bottom: 12px; z-index: 1000; padding: 7px 12px; border-radius: 999px; background: rgba(255,253,247,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px #16130F; font: 700 11px/1.2 'Libre Franklin', sans-serif; letter-spacing: .06em; pointer-events: none; }
+  .map-tally:empty { display: none; }
+  .map-hint { top: auto; bottom: 12px; right: auto; left: 50%; translate: -50% 0; padding: 7px 12px; border-radius: 999px; background: rgba(22,19,15,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); white-space: nowrap; }
+  @media (max-width: 760px) { #mapFrame .map-shell { height: 420px; } .map-hint { display: none; } .map-jump button { min-height: 34px; padding: 0 12px; } }
+
+  /* D · Why: one stage pinned while you scroll. Scrolling turns the cards and changes the map */
+  #why { animation: none !important; }
+  .why-wrap { display: block; margin-top: 24px; position: relative; height: 270vh; }
+  .why-pin { position: sticky; top: 76px; height: calc(100vh - 170px); min-height: 480px; display: grid; grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.05fr); gap: 0 26px; align-items: stretch; }
+  .why-steps { display: flex; flex-direction: column; gap: 8px; padding: 10% 0; }
+  .why-steps i { position: relative; flex: 1; width: 3px; margin: 0 auto; background: rgba(22,19,15,.18); overflow: hidden; }
+  .why-steps i::after { content: ""; position: absolute; inset: 0; background: #A3201C; transform: scaleY(var(--fill, 0)); transform-origin: top; }
+  #top.fl #why #whyCards { position: relative; display: block !important; margin: 0 !important; padding: 0 !important; gap: 0; overflow: hidden; }
+  #top.an.fl #why #whyCards > article { position: absolute !important; left: 6px; right: 6px; top: 50% !important; margin: 0; min-height: 240px; padding: 36px 40px !important; display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 24px; align-content: center; border-radius: 18px; animation: none !important; overflow: hidden; transform: translateY(var(--y, 120%)) scale(var(--s, .94)) rotate(var(--r, 1.5deg)) !important; opacity: var(--o, 0); transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .4s; pointer-events: none; }
+  #top.an.fl #why #whyCards > article[data-pos="active"] { --y: -50%; --s: 1; --r: 0deg; --o: 1; z-index: 3; pointer-events: auto; }
+  #top.an.fl #why #whyCards > article[data-pos="next"] { --y: calc(-50% + 150px); --s: .9; --r: 1.2deg; --o: .55; z-index: 2; pointer-events: auto; }
+  #top.an.fl #why #whyCards > article[data-pos="after"] { --y: calc(-50% + 210px); --s: .84; --r: -1deg; --o: 0; z-index: 1; }
+  #top.an.fl #why #whyCards > article[data-pos="past"] { --y: calc(-50% - 170%); --s: .94; --r: -3deg; --o: 0; z-index: 1; }
+  #top.an.fl #why #whyCards > article > div:first-child { grid-row: span 2; font-size: 84px !important; line-height: 1; }
+  #why #whyCards .fc-bar { transform: scaleX(var(--step, 0)); border-radius: 0; animation: none !important; }
+  .why-map { position: relative; top: auto; margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .why-map .map-frame { flex: 1; min-height: 0; display: flex; }
+  .why-map .map-shell { flex: 1; height: auto; }
+  @media (prefers-reduced-motion: reduce) { #top.an.fl #why #whyCards > article { transition: none; } }
+  /* Phones: the map holds at the top, the cards scroll past beneath it */
+  @media (max-width: 900px) {
+    .why-wrap { height: auto; }
+    .why-pin { position: static; height: auto; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+    .why-steps { display: none; }
+    .why-map { order: -1; position: sticky; top: 0; z-index: 5; background: #F3EEE3; padding: 6px 0; }
+    .why-map .map-frame { display: block; }
+    .why-map .map-shell { height: 250px; flex: none; }
+    .why-map figcaption { display: none; }
+    #top.fl #why #whyCards { display: flex !important; flex-direction: column; gap: 16px; overflow: visible; }
+    #top.an.fl #why #whyCards > article, #top.an.fl #why #whyCards > article[data-pos] { position: relative !important; left: 0; right: 0; top: auto !important; min-height: 0; padding: 24px 20px !important; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; transform: none !important; opacity: .5; pointer-events: auto; box-shadow: 0 8px 18px -12px rgba(40,25,10,.5); }
+    #top.an.fl #why #whyCards > article[aria-selected="true"] { opacity: 1; }
+    #top.an.fl #why #whyCards > article > div:first-child { font-size: 46px !important; }
+    #why #whyCards .fc-bar { display: none; }
+  }
 
   /* E · Features */
   #cmpBody b.best { color: #A3201C; }
@@ -525,7 +613,13 @@
 <button type="button" aria-pressed="false" data-filter="move">Move-outs</button>
 </div>
 </div>
-<div class="fl-room" id="grid" aria-label="Homes" aria-live="polite" style="display: flex; flex-wrap: wrap; margin-top: 26px; border-top: 1px solid #16130F"></div>
+<div class="hscroll-wrap">
+<div class="scroll-arrows" id="gridArrows">
+<button type="button" class="fl-arrow" aria-label="Scroll homes left" data-grid="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="fl-arrow" aria-label="Scroll homes right" data-grid="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div class="fl-room" id="grid" tabindex="0" aria-label="Homes. Scroll sideways to see more." aria-live="polite" style="display: flex; margin-top: 14px; border-top: 1px solid #16130F"></div>
+</div>
 <div id="gridEmpty" hidden>No homes of this type yet. Try another filter, or <a href="#alerts" class="u">set an alert</a>.</div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; margin-top: 18px">
 <span class="muted-s" id="viewCount"></span>
@@ -541,10 +635,11 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 24px">
 <figure style="flex: 3 1 560px; min-width: 0; margin: 0">
-<div class="map-frame" style="border: 1px solid #16130F; padding: 4px; position: relative">
-<span class="gchip" style="left: 18px; top: 18px">Tap a pin · the home opens</span>
+<div class="map-frame" id="mapFrame" style="border: 1px solid #16130F; padding: 4px; position: relative">
+<div class="map-jump" id="mapJump" role="group" aria-label="Jump to a neighbourhood"></div>
 <div class="map-shell" id="mapShell">
 <div id="lmap" aria-label="Map of available homes"></div>
+<div class="map-tally" id="mapTally" aria-live="polite"></div>
 <div class="map-hint" id="mapHint">Click the map, then scroll to zoom</div>
 </div>
 </div>
@@ -570,9 +665,9 @@
 <section aria-label="By the numbers" class="popband padx" style="margin-top: 56px; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; padding: 4px 0">
 <div class="fl-tiles" id="numbers" style="border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; display: flex; flex-wrap: wrap">
 <div style="flex: 1 1 280px; padding: 26px 24px; border-right: 1px solid rgba(22,19,15,.35); text-align: center">
-<div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(64px, 7vw, 96px); line-height: 1"><span class="np-y" id="nHomes">—</span></div>
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: 10px; color: #A3201C"><span class="np-y" id="nHomesLabel">Homes on the map</span></div>
-<p style="margin: 6px auto 0; max-width: 260px; font-size: 17px; line-height: 1.45; font-style: italic">Rooms, flats and move-outs, each pinned on its building. Counted live, not rounded up.</p>
+<div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(64px, 7vw, 96px); line-height: 1"><span class="np-y" id="nHomes" data-count="895">895</span></div>
+<div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: 10px; color: #A3201C"><span class="np-y" id="nHomesLabel">Properties pinned</span></div>
+<p style="margin: 6px auto 0; max-width: 260px; font-size: 17px; line-height: 1.45; font-style: italic">Within 48 hours of StayOs going live.</p>
 </div>
 <div style="flex: 1 1 280px; padding: 26px 24px; border-right: 1px solid rgba(22,19,15,.35); text-align: center">
 <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(64px, 7vw, 96px); line-height: 1"><span class="np-y" id="pCats">7</span></div>
@@ -611,7 +706,9 @@
 <span class="k acc">Section D · Why StayOs</span>
 <h2 class="sh2">Renting, <span class="fl-it">minus the guesswork</span></h2>
 </div>
-<div class="why-wrap">
+<div class="why-wrap" id="whyWrap">
+<div class="why-pin" id="whyPin">
+<div class="why-steps" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="fl-tilts" id="whyCards" role="tablist" aria-label="What StayOs shows you" style="display: flex; flex-wrap: wrap; margin-top: 24px">
 <article role="tab" tabindex="0" id="feat0" aria-controls="featStage" aria-selected="true" data-feat="0" style="flex: 1 1 300px; min-width: 0; padding: 0 24px 16px 0; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box">
 <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #A3201C">I.</div>
@@ -639,8 +736,9 @@
 <div class="feat-cap" id="featCap" aria-live="polite"></div>
 </div>
 </div>
-<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Live from the map: choose a card to see it on real homes.</figcaption>
+<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Live from the map, on real homes. Keep scrolling to turn the page.</figcaption>
 </figure>
+</div>
 </div>
 </section>
 
@@ -810,25 +908,25 @@
 </div>
 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
 <span style="font-style: italic; font-size: 17px">Each opens that area’s homes, rents and essentials.</span>
-<div class="flx"><div style="display: flex; gap: 10px">
+<div class="scroll-arrows">
 <button type="button" class="fl-arrow" aria-label="Scroll neighbourhoods left" data-arch="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <button type="button" class="fl-arrow" aria-label="Scroll neighbourhoods right" data-arch="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-</div></div>
+</div>
 </div>
 </div>
 <div class="fl-arches" id="hoodRow" aria-label="Neighbourhoods" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; border-top: 1px solid #16130F">
-<a href="/rent/koramangala" data-hood="Koramangala" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Koramangala<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/indiranagar" data-hood="Indiranagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Indiranagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/hsr-layout" data-hood="HSR Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">HSR Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/whitefield" data-hood="Whitefield" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Whitefield<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/bellandur" data-hood="Bellandur" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Bellandur<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/sarjapura-road" data-hood="Sarjapura Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Sarjapura Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/mg-road" data-hood="MG Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">MG Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/btm-layout" data-hood="BTM Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">BTM Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/electronic-city" data-hood="Electronic City" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Electronic City<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/jayanagar" data-hood="Jayanagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Jayanagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/marathahalli" data-hood="Marathahalli" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Marathahalli<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/hebbal" data-hood="Hebbal" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500">Hebbal<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/koramangala" data-hood="Koramangala" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/koramangala.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Koramangala<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/indiranagar" data-hood="Indiranagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/indiranagar.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Indiranagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/hsr-layout" data-hood="HSR Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/hsr-layout.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>HSR Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/whitefield" data-hood="Whitefield" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/whitefield.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Whitefield<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/bellandur" data-hood="Bellandur" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/bellandur.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Bellandur<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/sarjapura-road" data-hood="Sarjapura Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/sarjapura-road.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Sarjapura Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/mg-road" data-hood="MG Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/mg-road.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>MG Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/btm-layout" data-hood="BTM Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/btm-layout.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>BTM Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/electronic-city" data-hood="Electronic City" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/electronic-city.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Electronic City<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/jayanagar" data-hood="Jayanagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/jayanagar.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Jayanagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/marathahalli" data-hood="Marathahalli" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/marathahalli.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Marathahalli<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/hebbal" data-hood="Hebbal" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/hebbal.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Hebbal<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
 </div>
 <div class="hood-stats" id="hoodStats"></div>
 <p style="margin: 18px 0 0; font-size: 17px"><strong>Not listed yet?</strong> <a href="#alerts" class="u">Set an alert for your area</a> and we’ll tell you the day a home appears. Or <a href="/rent" class="u">browse every neighbourhood</a>.</p>
@@ -985,8 +1083,9 @@
   }
 })();
 
-// Start once we know who's signed in and the listings have loaded
-Data.ready.then(() => {
+// Start once we know who's signed in and the listings have loaded. Data.ready brings only the newest 400,
+// so the home page asks for all of Bengaluru: the map and the area counts must show every home.
+Data.ready.then(() => Data.loadArea({ south: 12.5, west: 77.1, north: 13.5, east: 78.1 }).catch(() => 0)).then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const user = Auth.current();
@@ -1108,7 +1207,7 @@ Data.ready.then(() => {
   let returnView = null, flying = false;
   const markers = {};
   const pinLayer = L.markerClusterGroup ? L.markerClusterGroup({
-    disableClusteringAtZoom: 15, maxClusterRadius: 52, showCoverageOnHover: false, chunkedLoading: true,
+    disableClusteringAtZoom: 15, maxClusterRadius: 62, showCoverageOnHover: false, chunkedLoading: true,
     iconCreateFunction: c => { const n = c.getChildCount(); return L.divIcon({ className: 'mcl-wrap', html: `<span class="mcl${n >= 50 ? ' big' : n >= 10 ? ' mid' : ''}">${n}</span>`, iconSize: [0, 0] }); },
   }).addTo(lmap) : lmap;
   LISTINGS.forEach(l => {
@@ -1143,7 +1242,8 @@ Data.ready.then(() => {
   // ---- B · Homes: pinned paper cards, hand-picked homes first ----
   let filter = 'all';
   const grid = document.getElementById('grid');
-  const STRIP = 8;
+  let syncGrid = () => {};
+  const STRIP = 16;
   const FEATURED = ['umw1mkohvsb2', 'umw18n0utyfs', 'umw02pdl788e', 'umvw65reiaj3', 'umw2dnkq4y7u', 'umvymhorvnn1', 'umw49xh4j9nj', 'umw4z2fii62k', 'umvwzoy81ryb', 'umw4zbjafjpi', 'umvwr7kq0uet', 'umvwp9rzxcnl', 'umw4d3a9x43n', 'umw4clkdcmt2', 'umw50bd46lmk', 'umw5kso5662n', 'umvxjznyxanl', 'umvy0p8hphqm', 'umw01nzrkvzf', 'umw1mpocawf2'];
   const catLabel = (l, i) => (PHOTO_CATS.find(c => c.key === photoCat(l, i)) || PHOTO_CATS[0]).label;
   const LF = "font-family: 'Libre Franklin', sans-serif";
@@ -1189,6 +1289,8 @@ Data.ready.then(() => {
     if (ids !== lastIds) {
       lastIds = ids;
       grid.innerHTML = homes.map(homeCard).join('');
+      grid.scrollLeft = 0;
+      syncGrid();
     }
     grid.hidden = !homes.length;
     document.getElementById('gridEmpty').hidden = homes.length > 0;
@@ -1227,9 +1329,7 @@ Data.ready.then(() => {
 
   // ---- By the numbers: live figures, counted up as they arrive ----
   (() => {
-    const nHomes = document.getElementById('nHomes');
-    if (homesLive) nHomes.textContent = homesLive.toLocaleString('en-IN');
-    else { nHomes.textContent = new Set(COUNTED.map(l => l.area)).size; document.getElementById('nHomesLabel').textContent = 'Neighbourhoods'; }
+    // The launch figure is a fixed fact: properties pinned in StayOs's first 48 hours
     document.getElementById('pCats').textContent = Nearby.CATS.length;
     document.getElementById('pDays').textContent = Data.EXPIRE_DAYS;
     if (!('IntersectionObserver' in window)) return;
@@ -1265,7 +1365,69 @@ Data.ready.then(() => {
     a.querySelector('.hood-n').textContent = n ? plural(n, 'home', 'homes') : 'No homes yet';
     a.setAttribute('aria-label', `${a.dataset.hood}, Bengaluru: ${n ? plural(n, 'home', 'homes') : 'no homes yet'}`);
   });
-  document.querySelectorAll('[data-arch]').forEach(b => b.addEventListener('click', () => hoodRow.scrollBy({ left: +b.dataset.arch * 452, behavior: MOTION ? 'smooth' : 'auto' })));
+  // Sideways rows: arrows page through, a mouse can drag, and the arrows dim at either end
+  function sideways(row, buttons) {
+    const step = () => Math.max(260, row.clientWidth * .8);
+    const sync = () => {
+      const [back, on] = buttons;
+      back.disabled = row.scrollLeft <= 2;
+      on.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => row.scrollBy({ left: (i ? 1 : -1) * step(), behavior: MOTION ? 'smooth' : 'auto' })));
+    row.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    let down = null, moved = false;
+    row.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('button')) { down = { x: e.clientX, left: row.scrollLeft }; moved = false; } });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('dragging'); }
+      if (moved) row.scrollLeft = down.left - dx;
+    });
+    addEventListener('pointerup', () => { if (!down) return; down = null; row.classList.remove('dragging'); setTimeout(() => { moved = false; }, 0); });
+    // A drag must not also open the home it ended on
+    row.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    row.addEventListener('dragstart', e => e.preventDefault());
+    return sync;
+  }
+  sideways(hoodRow, [...document.querySelectorAll('[data-arch]')])();
+  syncGrid = sideways(grid, [...document.querySelectorAll('[data-grid]')]);
+  syncGrid();
+
+  // ---- C · The map: jump to a neighbourhood, a running tally, and a slow fly-in the first time it's seen ----
+  (() => {
+    const jump = document.getElementById('mapJump'), tally = document.getElementById('mapTally');
+    const areas = [...hoodRow.querySelectorAll('[data-hood]')].map(a => a.dataset.hood);
+    const inArea = name => LISTINGS.filter(l => l.city === activeCity && l.area.toLowerCase().includes(name.toLowerCase()));
+    const opts = areas.map(name => ({ name, homes: inArea(name) })).filter(o => o.homes.length);
+    jump.innerHTML = `<button type="button" data-area="" aria-pressed="true">All Bengaluru</button>` + opts.map(o => `<button type="button" data-area="${esc(o.name)}" aria-pressed="false">${esc(o.name)}<small>${o.homes.length}</small></button>`).join('');
+    jump.addEventListener('click', e => {
+      const b = e.target.closest('[data-area]');
+      if (!b) return;
+      jump.querySelectorAll('[data-area]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      b.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'nearest', inline: 'center' });
+      returnView = null;
+      lmap.closePopup();
+      const o = opts.find(x => x.name === b.dataset.area);
+      if (o) flyToBounds(lmap, L.latLngBounds(o.homes.map(l => [l.lat, l.lng])), { padding: [60, 60], maxZoom: 14.5, duration: 1.4 });
+      else showCity(lmap, LISTINGS, activeCity);
+    });
+    const count = () => {
+      const box = lmap.getBounds();
+      const n = LISTINGS.filter(l => matchesFilter(l, filter) && box.contains([l.lat, l.lng])).length;
+      tally.textContent = `${plural(n, 'home', 'homes')} in view`;
+    };
+    lmap.on('moveend', count);
+    document.getElementById('filters').addEventListener('click', () => setTimeout(count));
+    count();
+    if (MOTION) new IntersectionObserver((es, obs) => {
+      if (!es.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      const z = lmap.getZoom(), c = lmap.getCenter();
+      lmap.setView(c, z - 1.25, { animate: false });
+      requestAnimationFrame(() => flyTo(lmap, c, z, 1.6));
+    }, { threshold: .35 }).observe(document.getElementById('mapShell'));
+  })();
   (() => {
     const live = REAL.length ? REAL : LISTINGS.filter(l => Data.isLive(l));
     if (!live.length) return;
@@ -1286,9 +1448,7 @@ Data.ready.then(() => {
     const fmap = L.map('featMap', { ...MAP_OPTS, zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false });
     addTiles(fmap);
     fmap.setView([12.925, 77.63], 13, { animate: false });
-    let layer = L.layerGroup().addTo(fmap), idx = 0, run = 0, timer = null, started = false;
-    const MS = 8000;
-    section.style.setProperty('--feat-ms', MS + 'ms');
+    let layer = L.layerGroup().addTo(fmap), idx = 0, run = 0, started = false;
     const cap = document.getElementById('featCap');
     const tag = (latlng, html, cls = '', dir = 'top', delay = 0, offset = [0, -26]) =>
       L.tooltip({ permanent: true, direction: dir, className: 'ftag ' + cls, offset, interactive: false }).setLatLng(latlng).setContent(`<span style="--d:${delay}ms">${html}</span>`).addTo(layer);
@@ -1347,56 +1507,80 @@ Data.ready.then(() => {
         try { data = await Nearby.places(home.lat, home.lng); } catch { /* shown below */ }
         if (my !== run) return;
         if (!data) { cap.textContent = 'Map services are busy. Open any home to see what’s nearby.'; return; }
-        const picks = ['hospital', 'grocery', 'mall', 'police', 'food'].map(k => ({ c: Nearby.CATS.find(c => c.key === k), pl: data.lists[k]?.[0] })).filter(x => x.c && x.pl);
+        const slim = document.getElementById('featMap').offsetWidth < 560;
+        const picks = (slim ? ['hospital', 'grocery', 'food'] : ['hospital', 'grocery', 'mall', 'police', 'food']).map(k => ({ c: Nearby.CATS.find(c => c.key === k), pl: data.lists[k]?.[0] })).filter(x => x.c && x.pl);
         const cls = { hospital: '', grocery: 'white', mall: 'paccha', police: 'dark', food: 'mint' };
         const pts = [[home.lat, home.lng]];
         picks.forEach(({ c, pl }, i) => {
           pts.push([pl.lat, pl.lng]);
           L.marker([pl.lat, pl.lng], { icon: Nearby.catIcon(c), keyboard: false, interactive: false }).addTo(layer);
           Nearby.animateRoute(fmap, [[home.lat, home.lng], [pl.lat, pl.lng]], c.color, { delay: 600 + i * 220 }).addTo(layer);
-          const ang = [-150, -90, -30, 30, 150][i] * Math.PI / 180, R = 130;
+          const ang = (slim ? [-150, -30, 90] : [-150, -90, -30, 30, 150])[i] * Math.PI / 180, R = slim ? 72 : 130;
           tag([home.lat, home.lng], `${esc(c.label)}<small>${Nearby.fmtDist(pl.dist)} away</small>`, cls[c.key], 'center', 900 + i * 220, [Math.cos(ang) * R * 1.25, Math.sin(ang) * R]);
         });
         cap.textContent = picks.length ? 'Nearest essentials, measured from the front door' : 'Nothing found nearby';
         fmap.invalidateSize();
-        flyToBounds(fmap, L.latLngBounds(pts).pad(0.2), { padding: [150, 150], maxZoom: 15, duration: 1 });
+        flyToBounds(fmap, L.latLngBounds(pts).pad(0.2), { padding: slim ? [40, 40] : [150, 150], maxZoom: 15, duration: 1 });
       },
     ];
-    function show(i, byUser) {
+    const wrap = document.getElementById('whyWrap'), pin = document.getElementById('whyPin'), steps = [...document.querySelectorAll('.why-steps i')];
+    const stacked = () => matchMedia('(min-width: 901px)').matches;
+    const POS = (n, i) => (n < i ? 'past' : n === i ? 'active' : n === i + 1 ? 'next' : 'after');
+    function show(i) {
+      if (started && i === idx) return;
       idx = i;
+      started = true;
       const my = ++run;
-      cards.forEach((c, n) => { c.setAttribute('aria-selected', String(n === i)); c.tabIndex = n === i ? 0 : -1; });
+      cards.forEach((c, n) => { c.setAttribute('aria-selected', String(n === i)); c.tabIndex = n === i ? 0 : -1; c.dataset.pos = POS(n, i); });
       document.getElementById('featStage').setAttribute('aria-labelledby', 'feat' + i);
       layer.eachLayer(l => l.stop?.());
       layer.remove();
       layer = L.layerGroup().addTo(fmap);
       cap.textContent = '';
       scenes[i](my);
-      section.classList.remove('cycling'); void section.offsetWidth;
-      if (started && MOTION) section.classList.add('cycling');
-      clearTimeout(timer);
-      if (started && MOTION && !byUser) timer = setTimeout(() => !section.classList.contains('paused') && show((idx + 1) % cards.length), MS);
-      else if (started && MOTION) timer = setTimeout(() => show((idx + 1) % cards.length), MS * 1.5);
     }
+    cards.forEach((c, n) => { c.dataset.pos = POS(n, 0); });
+    // Where on the page a card is fully "turned to"
+    const yFor = n => wrap.getBoundingClientRect().top + scrollY - pin.offsetTop + (wrap.offsetHeight - pin.offsetHeight) * (n + .5) / cards.length;
+    function goTo(n) {
+      if (stacked()) scrollTo({ top: yFor(n) - 76, behavior: MOTION ? 'smooth' : 'auto' });
+      else cards[n].scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'center' });
+    }
+    // Scrolling decides everything: which card leads, the map scene, and how far each progress bar has run
+    let ticking = false, visible = false;
+    function onScroll() {
+      ticking = false;
+      if (!visible) return;
+      if (stacked()) {
+        const total = wrap.offsetHeight - pin.offsetHeight;
+        const p = Math.min(1, Math.max(0, (76 - wrap.getBoundingClientRect().top) / total)) * cards.length;
+        const i = Math.min(cards.length - 1, Math.floor(p));
+        show(i);
+        cards[i].style.setProperty('--step', p - i >= 1 ? 1 : (p - i).toFixed(3));
+        steps.forEach((el, n) => el.style.setProperty('--fill', Math.min(1, Math.max(0, p - n)).toFixed(3)));
+      } else {
+        // The card nearest the middle of the space below the held map
+        const mid = (document.querySelector('.why-map').getBoundingClientRect().bottom + innerHeight) / 2;
+        let best = idx, gap = Infinity;
+        cards.forEach((c, n) => { const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < gap) { gap = d; best = n; } });
+        show(best);
+      }
+    }
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', () => { fmap.invalidateSize(); queue(); });
     cards.forEach((c, n) => {
-      c.addEventListener('click', () => show(n, true));
-      c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n, true); } });
+      c.addEventListener('click', () => goTo(n));
+      c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(n); } });
     });
     document.getElementById('whyCards').addEventListener('keydown', e => {
       if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
       e.preventDefault();
       const n = (idx + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : cards.length - 1)) % cards.length;
-      show(n, true);
-      cards[n].focus();
+      goTo(n);
+      cards[n].focus({ preventScroll: true });
     });
-    section.addEventListener('mouseenter', () => { section.classList.add('paused'); clearTimeout(timer); });
-    section.addEventListener('mouseleave', () => { section.classList.remove('paused'); if (started && MOTION) show(idx); });
-    new IntersectionObserver((entries, obs) => {
-      if (!entries.some(e => e.isIntersecting)) return;
-      obs.disconnect();
-      started = true;
-      show(0);
-    }, { threshold: 0.25 }).observe(section);
+    new IntersectionObserver(entries => { visible = entries.some(e => e.isIntersecting); if (visible) queue(); }, { threshold: 0 }).observe(wrap);
   })();
 });
 </script>
