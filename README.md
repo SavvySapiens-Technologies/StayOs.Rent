@@ -90,9 +90,11 @@ once per area rather than once per visitor.
   card when there is none).
 - **Blog guides.** The articles live in `content/blog/*.md` (front matter plus Markdown) and their
   covers and figures in `assets/blog/`, drawn by `node tools/blog-art.mjs`.
-  `python3 tools/build_blog_seed.py` turns them into
-  `supabase/migrations/20261108120000_seed_blog_posts.sql`; run that in the SQL Editor to publish
-  them. Posts that already exist are left alone, so later edits belong in the admin console.
+  `python3 tools/build_blog_seed.py` turns them into `assets/blog-posts.js`, which ships them with
+  the site: the blog list, each post page, the RSS feed and the sitemap show them next to the
+  posts written in the admin console, so they go live with the next deploy. It also writes
+  `supabase/migrations/20261108120000_seed_blog_posts.sql`, which copies them into the database
+  if you'd rather edit them in the admin console (a database post with the same slug wins).
 - `robots.txt` welcomes search and AI crawlers and keeps private pages out; `/sitemap.xml`
   lists every page and every live home.
 - After launch, add the site to Google Search Console and Bing Webmaster Tools and submit

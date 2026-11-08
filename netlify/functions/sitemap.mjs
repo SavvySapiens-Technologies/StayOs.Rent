@@ -2,6 +2,7 @@
 // The Supabase URL and publishable key come from assets/config.js (or Netlify env vars).
 
 import areas from '../lib/areas.mjs';
+import '../../assets/blog-posts.js';
 import { supabasePublic } from '../lib/supabase-public.mjs';
 
 // Main pages, the Bengaluru overview and one page per neighbourhood
@@ -37,6 +38,11 @@ export default async request => {
       const posts = await res.json();
       if (Array.isArray(posts)) for (const p of posts) urls.push({ loc: `${origin}/blog/${encodeURIComponent(p.slug)}`, lastmod: p.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'monthly' });
     } catch {}
+  }
+  // The guides that ship with the site, unless the database already listed the same post
+  for (const p of globalThis.STAYOS_POSTS || []) {
+    const loc = `${origin}/blog/${encodeURIComponent(p.slug)}`;
+    if (!urls.some(u => u.loc === loc)) urls.push({ loc, lastmod: p.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'monthly' });
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map(u => `  <url><loc>${u.loc.replace(/&/g, '&amp;')}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${u.changefreq ? `<changefreq>${u.changefreq}</changefreq>` : ''}${u.priority ? `<priority>${u.priority}</priority>` : ''}</url>`)
