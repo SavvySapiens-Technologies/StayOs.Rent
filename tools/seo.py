@@ -3,10 +3,10 @@ alt text, locale and the Bengaluru geo tags. Each page keeps its own title, desc
 canonical and Open Graph tags; this script only fills in the rest, inside a marked block
 (<!-- seo --> … <!-- /seo -->), so it can be run again at any time without duplicating anything.
 
-The keywords follow the phrases Bengaluru renters search for on the big rental sites
-(NoBroker, Housing.com, MagicBricks, 99acres, Zolo, Stanza Living, Colive, FlatX):
-"flats for rent in Bangalore without brokerage", "1 BHK for rent in <area>", "rooms for rent",
-"PG", "coliving", "flatmates", "replacement flatmate", "owner direct", both spellings of the city.
+The keywords follow the phrases Bengaluru renters search for: "1 BHK for rent in <area>",
+"rooms for rent", "PG", "coliving", "flatmates", "replacement flatmate", both spellings of the city.
+They describe what StayOs is. No promise that a home has no brokerage or is let by its owner:
+StayOs charges no fee of its own, and any brokerage is between the renter and the lister.
 
 Run from the repo root after editing a page or rebuilding the area pages:
     python3 tools/seo.py
@@ -22,8 +22,8 @@ CENTRE = (12.9716, 77.5946)  # Bengaluru
 # Phrases every public page shares
 CORE = [
     'rent in Bangalore', 'rent in Bengaluru', 'flats for rent in Bangalore', 'house for rent in Bangalore',
-    'rooms for rent in Bangalore', 'flats for rent in Bangalore without brokerage', 'no brokerage rentals Bengaluru',
-    'owner direct rent Bangalore', '1 BHK for rent in Bangalore', '2 BHK for rent in Bangalore',
+    'rooms for rent in Bangalore', 'free rental listings Bangalore', 'rental map Bengaluru',
+    '1 BHK for rent in Bangalore', '2 BHK for rent in Bangalore',
     'single room for rent Bangalore', 'flatmates Bangalore', 'replacement flatmate Bangalore',
     'lease takeover Bangalore', 'move-out listings', 'StayOs',
 ]
@@ -41,8 +41,8 @@ PAGES = {
                        'post free rental ad Bangalore', 'list my flat for rent'],
     'home.html': ['property for rent in Bangalore', 'flat for rent Bengaluru', 'room for rent Bengaluru',
                   'monthly rent and deposit', 'house rules', 'book a house visit'],
-    'about.html': ['about StayOs', 'free rental platform Bengaluru', 'brokerage free rentals India',
-                   'NoBroker alternative', 'rental site Bangalore', 'how StayOs works'],
+    'about.html': ['about StayOs', 'free rental platform Bengaluru', 'no StayOs fees',
+                   'rental site Bangalore', 'how StayOs works'],
     'legal.html': ['StayOs privacy policy', 'StayOs terms of use', 'rental platform terms India'],
     'login.html': ['StayOs login', 'sign in StayOs', 'manage rental listing Bangalore'],
     'signup.html': ['StayOs sign up', 'list property for rent free Bangalore', 'post rental ad free Bangalore',
@@ -78,7 +78,7 @@ def area_keywords(name, pins):
     k = [f'flats for rent in {name}', f'rooms for rent in {name}', f'house for rent in {name}',
          f'1 BHK for rent in {name}', f'2 BHK for rent in {name}', f'1 RK for rent in {name}',
          f'single room for rent in {name}', f'PG in {name}', f'shared room in {name}', f'flatmates in {name}',
-         f'replacement flatmate {name}', f'no brokerage flats in {name}', f'fully furnished flat in {name}',
+         f'replacement flatmate {name}', f'flats for rent in {name} on a map', f'fully furnished flat in {name}',
          f'{name} Bangalore rent', f'{name} Bengaluru rent']
     return k + [f'rent {p}' for p in pins]
 

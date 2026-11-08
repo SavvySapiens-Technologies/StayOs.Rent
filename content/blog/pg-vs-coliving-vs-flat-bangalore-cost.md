@@ -40,7 +40,7 @@ So we added it all up. The numbers below are **illustrative**: a typical month f
 
 **Monthly extras:** society maintenance, electricity, water (and tankers in summer in some buildings), cooking gas, Wi-Fi, a cook or groceries, and maybe a maid.
 
-**Upfront:** this is the big one. Deposits in Bengaluru are often several months' rent, plus furniture and appliances if the flat is unfurnished, and possibly a broker's fee. Going direct to the owner or the tenant moving out avoids that last one: see [how to find flats without brokerage](/blog/flats-for-rent-in-bangalore-without-brokerage).
+**Upfront:** this is the big one. Deposits in Bengaluru are often several months' rent, plus furniture and appliances if the flat is unfurnished, and possibly a broker's fee. Dealing directly with the owner or the tenant moving out can avoid that last one: see [how to avoid paying brokerage](/blog/flats-for-rent-in-bangalore-without-brokerage).
 
 **Good for:** staying a year or more, cooking your own food, and having guests, pets or a partner over without asking anyone.
 

@@ -1,6 +1,6 @@
 # StayOs
 
-Rooms, flats and move-outs across Bengaluru on one map, straight from the person with the keys.
+Rooms, flats and move-outs across Bengaluru on one map, each showing who listed it.
 Plain HTML, CSS and JavaScript with Leaflet and OpenStreetMap; Supabase for sign-in and data;
 deployed on Netlify from `main`.
 
@@ -83,7 +83,7 @@ once per area rather than once per visitor.
 - `tools/seo.py` adds keywords, Twitter/X cards, image sizes and alt text, locale and Bengaluru
   geo tags to every page, inside a `<!-- seo -->` block (rerun it after editing a page's head;
   `build_areas.py` runs it). The keyword lists there follow what renters search for on the big
-  rental sites (NoBroker, Housing.com, MagicBricks, 99acres, Zolo, Stanza Living, Colive).
+  rental sites.
 - Every property link, `/home?id=…` or the map's `/dashboard?listing=…`, gets the same share
   card from `netlify/lib/listing-meta.mjs`: "1 BHK for rent in Koramangala, Bengaluru · ₹25,000/month",
   the listing title, furnishing, deposit and who listed it, and the first photo (or the StayOs

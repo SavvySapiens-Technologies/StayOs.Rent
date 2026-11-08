@@ -35,14 +35,14 @@ export function preview(l, origin, id) {
   const title = `${kind} for rent in ${area}, Bengaluru · ${rupees(l.rent)}/month${rented ? ' (rented)' : ''}`;
   const facts = [l.furnishing, l.deposit ? `${rupees(l.deposit)} deposit` : '', by ? `listed by ${by}` : ''].filter(Boolean).join(' · ');
   const name = String(l.title || '').trim().replace(/[.!]+$/, '');
-  const desc = `${name ? name + '. ' : ''}${facts ? facts[0].toUpperCase() + facts.slice(1) + '. ' : ''}See the monthly total, house rules, nearby hospitals and visiting hours on StayOs. No brokerage, free to use.`;
+  const desc = `${name ? name + '. ' : ''}${facts ? facts[0].toUpperCase() + facts.slice(1) + '. ' : ''}See the monthly total, house rules, nearby hospitals and visiting hours on StayOs. No StayOs fees, free to use.`;
   const photos = (l.photos || []).filter(p => typeof p === 'string' && p.startsWith('https://'));
   const keywords = [
     `${kind} for rent in ${area}`, `flats for rent in ${area}`, `rooms for rent in ${area}`, `house for rent in ${area}`,
     l.kind === 'Full flat' && l.config ? `${l.config} for rent in Bangalore` : '',
     l.moveOut ? `lease takeover ${area}` : '', l.moveOut ? `replacement flatmate ${area}` : '',
     l.kind && l.kind !== 'Full flat' ? `PG alternative ${area}` : '', l.furnishing ? `${l.furnishing} flat ${area}` : '',
-    l.pincode ? `rent ${l.pincode}` : '', `no brokerage flats ${area}`, 'rent in Bengaluru', 'flats for rent in Bangalore', 'StayOs',
+    l.pincode ? `rent ${l.pincode}` : '', `flats for rent ${area}`, 'rent in Bengaluru', 'flats for rent in Bangalore', 'StayOs',
   ].filter((k, i, all) => k && all.findIndex(o => o.toLowerCase() === k.toLowerCase()) === i);
   return {
     title, desc, kind, by, keywords,

@@ -94,7 +94,7 @@ const ART = {
 
 // ---------- Covers ----------
 const COVERS = {
-  'flats-without-brokerage': { kicker: 'Renting in Bengaluru', h1: 'Flats for rent in Bangalore <em>without brokerage</em>', chips: [['Zero brokerage', C.pink], ['Owner direct', C.mint], ['2026 guide', C.card]], art: ART.brokerage, tint: C.lav },
+  'flats-without-brokerage': { kicker: 'Renting in Bengaluru', h1: 'How to avoid <em>paying brokerage</em> in Bangalore', chips: [['What to ask', C.pink], ['What to check', C.mint], ['2026 guide', C.card]], art: ART.brokerage, tint: C.lav },
   'pg-vs-coliving-vs-flat': { kicker: 'Money', h1: 'PG, coliving or a flat: <em>what a month really costs</em>', chips: [['PG', C.mint], ['Coliving', C.lav], ['1 BHK', C.peach]], art: ART.costs, tint: C.mint, tilt: 2 },
   'replacement-flatmate': { kicker: 'Moving out', h1: 'Leaving early? Find a <em>replacement flatmate</em>', chips: [['Lease takeover', C.yel], ['Landlord consent', C.mint], ['Deposit back', C.card]], art: ART.flatmate, tint: C.peach },
   'areas-near-tech-parks': { kicker: 'Neighbourhoods', h1: 'Where to rent in Bangalore <em>near your tech park</em>', chips: [['ORR', C.yel], ['Whitefield', C.lav], ['E-City', C.mint], ['Manyata', C.pink]], art: ART.techparks, tint: C.yel, tilt: 2 },
@@ -117,13 +117,13 @@ const stack = (label, parts) => {
 };
 
 const FIGURES = {
-  'flats-without-brokerage-cash': figure('Cash to move in: through a broker vs. direct', 'Example · ₹25,000 a month 1 BHK', `
+  'flats-without-brokerage-cash': figure('Cash to move in: with and without brokerage', 'Example · ₹25,000 a month 1 BHK', `
     <div style="padding-top:30px">
-    ${bar('Through a broker', [['first month', 25000, C.yel], ['deposit (6 months)', 150000, C.lav], ['brokerage', 25000, C.pink]], 200000, 200000)}
-    ${bar('Owner direct', [['first month', 25000, C.yel], ['deposit (6 months)', 150000, C.lav]], 175000, 200000)}
+    ${bar('With brokerage', [['first month', 25000, C.yel], ['deposit (6 months)', 150000, C.lav], ['brokerage', 25000, C.pink]], 200000, 200000)}
+    ${bar('Without brokerage', [['first month', 25000, C.yel], ['deposit (6 months)', 150000, C.lav]], 175000, 200000)}
     <div class="sans" style="display:flex;justify-content:space-between;align-items:center;margin-top:40px;border-top:1px solid ${C.ink};padding-top:22px;font-size:18px">
       <span>One month’s brokerage is common in Bengaluru; some brokers ask for two.</span>
-      <span class="chip" style="background:${C.mint}">You keep ₹25,000</span></div></div>`),
+      <span class="chip" style="background:${C.mint}">₹25,000 difference</span></div></div>`),
 
   'pg-vs-coliving-vs-flat-costs': figure('One month, three ways to live', 'Illustrative monthly costs · prices vary by area', `
     <div style="display:flex;justify-content:space-around;align-items:flex-end;height:100%;padding-bottom:10px">

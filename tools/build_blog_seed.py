@@ -36,9 +36,9 @@ def main():
         assert re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', p['slug']) and len(p['slug']) <= 90, p['slug']
         for k, n in LIMITS.items():
             assert len(p[k]) <= n, f'{p["slug"]}: {k} is {len(p[k])} characters (max {n})'
-        assert os.path.exists(f'assets/blog/{p["cover"]}'), p['cover']
+        assert os.path.exists('assets/blog/' + p['cover'].split('?')[0]), p['cover']
         for img in re.findall(r'\]\(https://stayos\.rent/assets/blog/([^)]+)\)', p['body']):
-            assert os.path.exists(f'assets/blog/{img}'), img
+            assert os.path.exists('assets/blog/' + img.split('?')[0]), img
         posts.append({'slug': p['slug'], 'title': p['title'], 'excerpt': p['excerpt'], 'body': p['body'],
                       'cover_url': SITE + '/assets/blog/' + p['cover'], 'cover_alt': p['cover_alt'],
                       'tags': [t.strip() for t in p['tags'].split(',')], 'seo_title': p['seo_title'],
