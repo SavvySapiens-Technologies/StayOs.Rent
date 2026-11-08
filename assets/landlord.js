@@ -66,7 +66,7 @@
     if (!mine.length) {
       main.innerHTML = `
         <section class="vw-hero"><div>
-          <h1 class="mh"><span class="a">Welcome, ${esc(Views.first(user.name))}</span><span class="b">let’s list your home</span></h1>
+          <h1 class="mh"><span class="a">${esc(Views.hello('Welcome', user.name))}</span><span class="b">let’s list your home</span></h1>
           <p class="lead">Pin it on the map, add photos room by room and set your visiting hours. Renters message you directly, and nobody pays brokerage.</p>
           <p style="margin-top:20px"><a class="btn btn-pink" href="dashboard.html?mode=list&new=1" data-icon="plus">List a property</a></p>
         </div></section>
@@ -83,7 +83,7 @@
     main.innerHTML = `
       <section class="vw-hero">
         <div>
-          <h1 class="mh"><span class="a">Hi ${esc(Views.first(user.name))}</span><span class="b">here’s how your homes are doing</span></h1>
+          <h1 class="mh"><span class="a">${esc(Views.hello('Hi', user.name))}</span><span class="b">here’s how your homes are doing</span></h1>
           <p class="lead">${live.length} of ${mine.length} home${mine.length === 1 ? ' is' : 's are'} live on the map.${requests.length ? ` ${requests.length} visit request${requests.length === 1 ? ' needs' : 's need'} an answer.` : ''}</p>
         </div>
         <a class="btn btn-pink" href="dashboard.html?mode=list&new=1" data-icon="plus">List a property</a>

@@ -1,7 +1,10 @@
 // The header shared by the tenant and landlord overviews: role tag, sections, a switch to the
 // other view, notifications count, and the account menu (with Admin for the StayOs team).
 const Views = (() => {
-  const first = n => String(n || '').trim().split(/\s+/)[0] || 'there';
+  // A first name to greet with, or '' when the account name isn't a person's ("My Projects", "Team", an email)
+  const NOT_NAMES = new Set(['my', 'the', 'team', 'admin', 'stayos', 'test', 'user', 'info', 'hello', 'contact', 'support', 'office', 'home', 'projects', 'project', 'mr', 'mrs', 'ms', 'dr']);
+  const first = n => { const w = String(n || '').trim().split(/\s+/)[0] || ''; return /^[\p{L}][\p{L}'.-]+$/u.test(w) && !NOT_NAMES.has(w.toLowerCase()) ? w.charAt(0).toUpperCase() + w.slice(1) : ''; };
+  const hello = (greet, n) => (first(n) ? `${greet}, ${first(n)}` : greet);
   const dayTile = t => { const d = new Date(t); return `<span class="vw-date"><small>${d.toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase()}</small><strong>${d.getDate()}</strong></span>`; };
   const when = t => new Date(t).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
@@ -56,5 +59,5 @@ const Views = (() => {
     return user;
   }
 
-  return { shell, gate, first, dayTile, when };
+  return { shell, gate, first, hello, dayTile, when };
 })();
