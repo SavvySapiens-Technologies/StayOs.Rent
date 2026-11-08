@@ -4,6 +4,15 @@ Data.ready.then(() => {
   injectRoomSymbol();
   hydrateIcons();
   const { name, pins } = window.AREA;
+
+  // Signed-in visitors: the header points to their overview, and list links go straight to the form
+  if (!Auth.isGuest()) {
+    document.querySelector('[data-nav-login]')?.remove();
+    const su = document.querySelector('[data-nav-signup]');
+    if (su) Object.assign(su, { textContent: 'My overview', href: Auth.homeFor() });
+    document.querySelectorAll('[data-signed-in-href]').forEach(a => { a.href = a.dataset.signedInHref; });
+  }
+
   const inArea = l => (l.area || '').toLowerCase().includes(name.toLowerCase()) || pins.includes(l.pincode);
   const all = Data.listings(Auth.current().key).filter(l => Data.isLive(l) && inArea(l));
   const real = all.filter(l => !l.sample);
@@ -19,18 +28,23 @@ Data.ready.then(() => {
       .map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join('');
   }
 
+  // The first card on the board is a placeholder; homes replace it, or it says there are none yet
   const list = document.getElementById('arList');
-  list.innerHTML = homes.length
-    ? homes.slice(0, 12).map(l => `<a class="ar-card" href="/home?id=${encodeURIComponent(l.id)}">
-        <div class="ph">${listingArt(l)}</div>
-        <div class="b">
-          <div class="meta">${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified owner</span>' : ''}</div>
-          <h3>${esc(l.title)}</h3>
-          <div class="r">${icon('bed')}<span>${esc(kindLabel(l))}${l.furnishing ? ' · ' + esc(l.furnishing) : ''}</span></div>
-          <div class="r">${icon('calendar')}<span>${esc(fmtAvail(l.from))}</span></div>
-          <div><span class="price">${fmtRent(l.rent)}</span> <span class="unit">/ month</span></div>
-        </div></a>`).join('')
-    : `<p class="ar-empty">No homes are listed in ${esc(name)} yet. <a href="/dashboard?mode=search&amp;view=saved&amp;stab=alerts">Set an alert</a> and StayOs tells you when one goes live, or <a href="/dashboard?mode=list&amp;new=1">list yours</a>.</p>`;
-  hydrateIcons(list);
+  if (homes.length) {
+    list.insertAdjacentHTML('beforebegin', homes.slice(0, 12).map(l => {
+      const tags = `${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified owner</span>' : ''}`;
+      return `<article class="ar-card">
+        <div class="plate ar-ph">${listingArt(l)}</div>
+        <div class="ar-k">${esc(kindLabel(l))}${l.furnishing ? ' · ' + esc(l.furnishing) : ''}</div>
+        ${tags ? `<div class="ar-tags">${tags}</div>` : ''}
+        <h3><a href="/home?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></h3>
+        <div class="ar-pr"><span><b>${fmtRent(l.rent)}</b> <span class="u">/ month</span></span><span class="w">${esc(fmtAvail(l.from))}</span></div>
+      </article>`;
+    }).join(''));
+    list.remove();
+  } else {
+    list.innerHTML = `<div class="bs-kick">Nothing listed yet</div><p class="ar-empty">No homes are listed in ${esc(name)} yet. <a href="/dashboard?mode=search&amp;view=saved&amp;stab=alerts">Set an alert</a> and StayOs tells you when one goes live, or <a href="${Auth.isGuest() ? '/signup?role=landlord' : '/dashboard?mode=list&amp;new=1&amp;as=landlord'}">list yours</a>.</p>`;
+  }
+  hydrateIcons(document.querySelector('.ar-room'));
   Analytics.track('area_view', { area: name });
 });

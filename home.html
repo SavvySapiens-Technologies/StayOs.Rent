@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bs" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A home on StayOs</title>
 <meta name="description" content="A room, flat or move-out in Bengaluru on StayOs: the monthly total, house rules and visiting hours. Free to use.">
-<meta name="theme-color" content="#131313">
+<meta name="theme-color" content="#F3EEE3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -17,89 +17,286 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/common.css?v=88">
+<link rel="stylesheet" href="assets/common.css?v=89">
+<link rel="stylesheet" href="assets/broadsheet.css?v=89">
 <style>
-  .hp { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
-  .hp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: var(--space-8); }
-  .hp-top .row { display: flex; gap: 10px; align-items: center; }
-  .hp-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
-  .hp-gallery { margin: 0 6px 6px 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 6px 6px 0 0 var(--fg); padding: 8px; }
-  .hp-main { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
-  .hp-main > img, .hp-main > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hp-main .hc-loc { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg); font: 700 12px/1.3 var(--font-sans); }
-  .hp-thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; scrollbar-width: thin; }
-  .hp-thumbs button { flex: none; width: 76px; height: 58px; padding: 0; border: 0; background: var(--surface-2); cursor: pointer; box-shadow: inset 0 0 0 1px var(--stroke); }
-  .hp-thumbs button[aria-current="true"] { box-shadow: inset 0 0 0 3px var(--neon-pink); }
-  .hp-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hp-side { position: sticky; top: var(--space-6); display: grid; gap: var(--space-4); }
-  .hp-card { margin: 0 4px 4px 0; padding: var(--space-6); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg); }
-  .hp-where { display: flex; align-items: center; gap: 6px; font: 700 11px/1.3 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); }
-  .hp h1 { margin: 8px 0 12px; font: 400 clamp(30px, 4vw, 40px)/1.12 var(--font-serif); }
-  .hp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .hp-price .price { font-size: 34px; }
-  .hp-price small { display: block; margin-top: 4px; color: var(--ink-muted); font-size: 13px; }
-  .hp-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px; background: var(--neon); box-shadow: inset 0 0 0 1.5px var(--fg); font-weight: 700; }
-  .hp-ctas { display: grid; gap: 10px; margin-top: 16px; }
-  .hp-share { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-  .hp-sec { margin-top: var(--space-8); }
-  .hp-sec h2 { margin: 0 0 12px; font: 800 20px/1.3 var(--font-sans); }
-  .hp-sec h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent-ink); }
-  .hp-specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .hp-specs li { padding: 12px 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); }
-  .hp-specs small { display: block; font: 700 11px/1.3 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); }
-  .hp-specs b { display: block; margin-top: 4px; font-size: 15px; }
-  .hp-desc { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-70); white-space: pre-line; }
-  .hp-rules { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .hp-rules li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px 6px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--stroke); font: 700 12px/1.2 var(--font-sans); }
-  .hp-rules li.no { color: var(--ink-muted); text-decoration: line-through; }
-  .hp-map { height: 280px; box-shadow: inset 0 0 0 1.5px var(--fg); }
-  .hp-sample { display: flex; gap: 10px; align-items: flex-start; margin-bottom: var(--space-6); padding: 12px 14px; background: var(--neon-yellow); box-shadow: inset 0 0 0 1.5px var(--fg); font: 600 14px/1.45 var(--font-sans); }
-  .hp-missing { max-width: 560px; margin: 12vh auto; text-align: center; }
-  .hp-missing .lead { margin-bottom: var(--space-6); }
-  /* One column: photos, then the title, price and Book a visit, then the details */
-  @media (max-width: 900px) {
-    .hp-grid { grid-template-columns: minmax(0, 1fr); }
-    .hp-grid > div:first-child { display: contents; }
-    .hp-gallery { order: 1; }
-    .hp-side { position: static; order: 2; }
-    .hp-grid > div:first-child > :not(.hp-gallery) { order: 3; }
+  /* Listing artboard: one home as a feature story */
+  .hm-root { min-height: 100vh; background: #F3EEE3; color: #16130F; font: 400 16px/1.4 'Newsreader', Georgia, serif; letter-spacing: normal; }
+  .sheet { max-width: 1280px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3; }
+  .hm-sans { font-family: 'Libre Franklin', sans-serif; }
+  .hm-lbl { font: 700 11px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+  .hm-acc { color: #A3201C; }
+  .hm-mut { color: #5B544B; }
+  .hm-root a.u { text-decoration: underline; }
+
+  .hm-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font: 600 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .hm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 10px; }
+  .hm-head > a.bs-mast { font-size: 56px; line-height: 1; }
+  .hm-nav { display: flex; flex-wrap: wrap; align-items: center; font: 600 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .hm-nav a { padding: 15px 12px; }
+  .hm-nav a.hm-acct { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; border: 1px solid #16130F; }
+  .hm-rule { border-top: 4px solid #16130F; padding-top: 2px; }
+  .hm-rule > div { border-top: 1px solid #16130F; }
+  .hm-crumb { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 12px 0; font: 400 12px/1.4 'Libre Franklin', sans-serif; border-bottom: 1px solid rgba(22,19,15,.35); }
+  .hm-crumb .sp { flex: 1 1 10px; }
+  .hm-crumb .back { font-weight: 600; text-decoration: underline; }
+
+  /* Headline */
+  .hm-top { padding: 26px 0 0; max-width: 980px; }
+  .hm-kick { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .hm-kick .box { border: 1px solid #16130F; padding: 3px 8px; }
+  .hm-h1 { margin: 10px 0 0; font: 600 clamp(42px, 5.6vw, 76px)/1 'Newsreader', Georgia, serif; letter-spacing: -.02em; }
+  .hm-stand { margin: 14px 0 0; font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: #3A342D; }
+  .hm-byline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font: 600 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Photographs as plates */
+  .hm-photos { margin: 22px 0 0; }
+  .hm-plates { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hm-plates .plate { position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin: 0; padding: 10px; box-sizing: border-box; border: 1px solid #16130F; color: #16130F; font: inherit; text-align: left; cursor: zoom-in; -webkit-appearance: none; appearance: none; }
+  .hm-plates .plate > img, .hm-plates .plate > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hm-plates .plate > img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .hm-plates .plate:hover > img { transform: scale(1.03); }
+  .hm-plates .plate > span, .hm-plates .plate > b { position: relative; z-index: 1; }
+  .hm-plates .plate > span { background: #F3EEE3; border: 1px solid #16130F; padding: 3px 8px; font: 700 10px/1.3 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .hm-plates .plate > b { background: #16130F; color: #F3EEE3; padding: 8px 12px; font: 700 11px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .gl .hm-plates .plate > b { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background: rgba(22,19,15,.7); border-radius: 999px; }
+  .hm-cover { flex: 2 1 520px; min-height: 380px; padding: 12px !important; touch-action: pan-y; }
+  .hm-cover.solo { flex-basis: 100%; }
+  .hm-sidep { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
+  .hm-sidep .plate { flex: 1 1 120px; min-height: 120px; }
+  .hm-photos figcaption { margin-top: 8px; font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+
+  /* Lightbox */
+  .hm-lb { position: fixed; inset: 0; z-index: 300; display: none; flex-direction: column; background: rgba(22,19,15,.96); color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; }
+  .hm-lb.open { display: flex; }
+  .hm-lb-top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid rgba(243,238,227,.25); }
+  .hm-lb-cats { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .hm-lb-cats button, .hm-lb-x { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid rgba(243,238,227,.5); background: transparent; color: inherit; font: 700 11px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+  .hm-lb-cats button i { font-style: normal; opacity: .6; margin-left: 6px; }
+  .hm-lb-cats button[aria-pressed="true"] { background: #F3EEE3; color: #16130F; border-color: #F3EEE3; }
+  .hm-lb-x { margin-left: auto; min-height: 44px; }
+  .hm-lb-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; touch-action: pan-y; }
+  .hm-lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; -webkit-user-select: none; user-select: none; }
+  .hm-lb-nav { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(243,238,227,.6); background: rgba(22,19,15,.55); color: #F3EEE3; font: 400 24px/1 'Newsreader', serif; cursor: pointer; }
+  .hm-lb-nav.prev { left: 12px; }
+  .hm-lb-nav.next { right: 12px; }
+  .hm-lb-cap { padding: 10px 16px 14px; text-align: center; font: 600 12px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Body: story column and the visit desk */
+  .hm-body { display: flex; flex-wrap: wrap; margin-top: 30px; }
+  .hm-h2 { margin: 0 0 12px; font-size: 32px; font-weight: 600; line-height: 1.1; }
+  .hm-h2.ruled, .hm-h3 { padding-top: 14px; border-top: 3px solid #16130F; }
+  .hm-h3 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .hm-cols { columns: 2 240px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); font-size: 17.5px; line-height: 1.55; text-align: justify; hyphens: auto; }
+  .hm-cols p { margin: 0 0 12px; }
+  .hm-cols p:last-child { margin-bottom: 0; }
+  .dropcap::first-letter { float: left; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 76px; line-height: .8; padding: 6px 10px 0 0; }
+  .fl-chips { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fl-chips li { border: 1px solid #16130F; padding: 6px 10px; font: 600 12px/1.3 'Libre Franklin', sans-serif; }
+  .hm-cells { display: flex; flex-wrap: wrap; margin-top: 14px; font: 400 13px/1.4 'Libre Franklin', sans-serif; border-top: 2px solid #16130F; border-bottom: 1px solid #16130F; }
+  .hm-cells > div { flex: 1 1 140px; padding: 10px 12px; border-right: 1px solid rgba(22,19,15,.35); }
+  .hm-cells > div:first-child { padding-left: 0; }
+  .hm-cells > div:last-child { border-right: 0; padding-right: 0; }
+  .hm-cells small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
+  .hm-cells b { display: block; margin-top: 2px; font: 600 22px/1.2 'Newsreader', serif; }
+  .hm-dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 17px; }
+  .hm-dl dt { padding: 9px 0; border-bottom: 1px dotted #16130F; color: #5B544B; }
+  .hm-dl dd { margin: 0; padding: 9px 0; border-bottom: 1px dotted #16130F; text-align: right; font-weight: 600; }
+  .hm-dl dt:last-of-type, .hm-dl dd:last-of-type { border-bottom: 0; }
+  .hm-dl dd.no { color: #5B544B; font-weight: 500; }
+  .hm-pair { display: flex; flex-wrap: wrap; gap: 28px; }
+  .hm-pair > div { flex: 1 1 260px; min-width: 0; }
+  .hm-tbl { width: 100%; border-collapse: collapse; font: 400 14px/1.35 'Libre Franklin', sans-serif; font-variant-numeric: tabular-nums; }
+  .hm-tbl thead tr { border-top: 2px solid #16130F; border-bottom: 1px solid #16130F; }
+  .hm-tbl thead th { padding: 8px 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .hm-tbl tbody tr { border-bottom: 1px dotted #16130F; }
+  .hm-tbl tbody tr:last-child { border-bottom: 2px solid #16130F; }
+  .hm-tbl th { text-align: left; padding: 9px 0; font-weight: 500; }
+  .hm-tbl th small { display: block; font-weight: 400; font-size: 12px; color: #5B544B; }
+  .hm-tbl td { text-align: right; padding: 9px 0 9px 10px; vertical-align: top; white-space: nowrap; }
+  .hm-tbl td small { display: block; font-size: 11px; color: #5B544B; }
+  .hm-tbl tr.lead th, .hm-tbl tr.lead td { font-weight: 700; }
+  .hm-tbl tr.lead td { color: #A3201C; }
+  .hm-tbl .wait { color: #5B544B; }
+  .hm-note { margin: 8px 0 0; font: 400 11px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-near { display: flex; flex-wrap: wrap; gap: 24px; }
+  .hm-near > div, .hm-near > figure { flex: 1 1 280px; min-width: 0; margin: 0; }
+  .hm-mapbox { border: 1px solid #16130F; padding: 4px; }
+  .hm-map { height: 300px; background: #F3EEE3; }
+  #home .base-tiles { filter: grayscale(1) sepia(.2) contrast(1.06) brightness(1.03); }
+  .hm-near figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font: 400 12px/1.4 'Libre Franklin', sans-serif; }
+  .hm-near figcaption a { font-weight: 600; text-decoration: underline; }
+  .hm-home-pin { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #A3201C; box-sizing: border-box; }
+  .hm-home-pin::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #A3201C; box-shadow: 0 0 0 1.5px #16130F; }
+  .hm-place-pin { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; display: grid; place-items: center; background: #F3EEE3; border: 1.5px solid #16130F; box-sizing: border-box; color: #A3201C; }
+  .hm-place-pin .ico { width: 12px; height: 12px; }
+  .leaflet-tooltip.hm-tip { padding: 2px 6px; border: 1px solid #16130F; border-radius: 0; background: #F3EEE3; color: #16130F; box-shadow: none; font: 600 11px/1.3 'Libre Franklin', sans-serif; }
+  .leaflet-tooltip.hm-tip::before { display: none; }
+
+  /* Reviews */
+  .hm-gauge { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; background: #0D0D0D; color: rgba(255,255,255,.9); padding: 20px 24px; margin-bottom: 18px; }
+  .hm-gauge p { margin: 6px 0 0; font-size: 18px; line-height: 1.45; }
+  .hm-scores { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
+  .hm-scores > div { flex: 1 1 200px; border: 1px solid #16130F; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+  .hm-scores b { font: 900 44px/1 'Playfair Display', serif; }
+  .hm-scores span { font: 400 12px/1.4 'Libre Franklin', sans-serif; }
+  .hm-scores strong { letter-spacing: .1em; text-transform: uppercase; }
+  .hm-rv { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px dotted #16130F; }
+  .hm-rv:last-of-type { border-bottom: 0; }
+  .hm-rv p { margin: 0; font-size: 19px; line-height: 1.5; font-style: italic; }
+  .hm-rv footer { margin-top: 6px; font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-empty { margin: 0; font-size: 18px; line-height: 1.5; color: #3A342D; }
+  .hm-linkbtn { padding: 10px 0; border: 0; background: none; color: #16130F; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
+
+  /* The visit desk (price box) */
+  .hm-desk { border: 1px solid #16130F; padding: 4px; }
+  .hm-desk > div { border: 1px solid #16130F; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .hm-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hm-total b { font: 900 40px/1 'Playfair Display', serif; }
+  .hm-ledger { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .hm-ledger tr { border-bottom: 1px dotted #16130F; }
+  .hm-ledger tr:first-child { border-top: 2px solid #16130F; }
+  .hm-ledger th { text-align: left; padding: 8px 0; font-weight: 400; }
+  .hm-ledger td { text-align: right; padding: 8px 0 8px 10px; white-space: nowrap; }
+  .hm-ledger tr.tot { border-bottom: 4px double #16130F; }
+  .hm-ledger tr.tot th { font-weight: 700; font-size: 17px; }
+  .hm-ledger tr.tot td { font-weight: 700; font-size: 22px; }
+  .hm-dep { display: flex; justify-content: space-between; gap: 10px; font: 400 13px/1.4 'Libre Franklin', sans-serif; }
+  .hm-dep b { font: 600 18px/1.2 'Newsreader', serif; }
+  .hm-book { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 16px; background: #16130F; color: #F3EEE3 !important; font: 700 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+  .hm-hours { margin: -6px 0 0; font: 400 11px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-lock { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dotted #16130F; font: 400 13px/1.35 'Libre Franklin', sans-serif; }
+  .hm-lock small { color: #5B544B; font-size: 12px; }
+  .hm-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hm-acts > * { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; border: 1px solid #16130F; background: transparent; color: #16130F; font: 700 11px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: center; cursor: pointer; }
+  .hm-free { margin: 0; padding: 10px 12px; border-left: 3px solid #A3201C; background: rgba(163,32,28,.05); font: 400 13px/1.5 'Libre Franklin', sans-serif; }
+  .hm-state { margin: 0; padding: 10px 12px; border: 1px solid #A3201C; color: #A3201C; font: 600 13px/1.45 'Libre Franklin', sans-serif; }
+  .hm-blk { border-top: 3px solid #16130F; padding-top: 12px; }
+  .hm-blk.thin { border-top-width: 1px; }
+  .hm-blk p { margin: 6px 0 0; font-size: 17px; line-height: 1.5; }
+  .hm-blk p.sm { font-size: 15px; line-height: 1.45; color: #3A342D; }
+  .hm-blk a { text-decoration: underline; }
+  .hm-sample { margin: 0; padding: 12px 14px; border: 1px dotted #16130F; font: 500 14px/1.45 'Libre Franklin', sans-serif; }
+
+  /* More homes nearby */
+  .hm-more { margin-top: 48px; border-top: 4px solid #16130F; padding-top: 2px; }
+  .hm-more > div:first-child { border-top: 1px solid #16130F; padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+  .hm-more > div:first-child a { font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 12px 0; }
+  .fl-tilts { display: flex; flex-wrap: wrap; margin-top: 16px; }
+  .fl-tilts > a { flex: 1 1 260px; padding: 0 20px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box; }
+  .fl-tilts > a:first-child { padding-left: 0; }
+  .fl-tilts > a:last-child { padding-right: 0; border-right: 0; }
+  .fl-tilts .plate { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid #16130F; }
+  .fl-tilts .plate > img, .fl-tilts .plate > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fl-tilts .t { font-size: 22px; font-weight: 600; margin-top: 4px; line-height: 1.2; }
+  .fl-tilts .p { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .hm-foot { margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px; }
+  .hm-foot > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-foot a { color: #5B544B; }
+  .hm-missing { max-width: 640px; margin: 10vh auto; text-align: center; }
+  .hm-missing p { font-size: 20px; line-height: 1.45; color: #3A342D; }
+
+  /* Artboard extras (motion, glass) */
+  .gl .hm-desk { background-color: rgba(255,253,247,.4) !important; -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.3), 0 14px 32px -18px rgba(40,25,10,.45); }
+  .an #home > .hm-body > aside > .hm-stick.fits { position: sticky; top: 100px; }
+  .hm-stick { display: flex; flex-direction: column; gap: 22px; }
+  .an .fl-tilts > * { transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s cubic-bezier(.2,.8,.2,1); }
+  .an .fl-tilts > *:hover { transform: rotate(0deg) translateY(-8px) scale(1.02) !important; z-index: 2; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .an #home > figure, .an #home > section, .an .hm-foot, .an #home > .hm-body > article > section, .an #home > .hm-body > aside { animation: np-rv linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+      .an .fl-tilts > *:nth-child(2) { animation-range: entry 6% cover 32%; }
+      .an .fl-tilts > *:nth-child(3) { animation-range: entry 12% cover 38%; }
+    }
   }
-  @media (max-width: 760px) { .hp { padding: var(--space-4) var(--space-4) var(--space-12); } }
+  /* Phones and narrow tablets: one column, the price box straight after the photographs */
+  @media (max-width: 960px) {
+    .hm-body { flex-direction: column; }
+    .hm-body > article { border-right: 0 !important; padding-right: 0 !important; }
+    .hm-body > aside, .hm-body .hm-stick { display: contents; }
+    .hm-body .pk-c { order: -1; margin-bottom: 30px; }
+    .hm-body .hm-stick > :not(.pk-c) { order: 1; margin-top: 28px; }
+  }
+  @media (max-width: 600px) {
+    .hm-cover { min-height: 240px !important; }
+    .hm-sidep { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .hm-sidep .plate { flex: 0 0 62%; min-height: 130px; scroll-snap-align: start; }
+    .hm-head > a.bs-mast { font-size: 46px; }
+    .fl-tilts > a { padding: 0 0 18px !important; border-right: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hm-plates .plate > img { transition: none; } }
 </style>
 </head>
 <body>
-<div class="hp" id="page">
-  <header class="hp-top">
-    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <div class="row"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button><a class="text-link" href="/dashboard">See every home →</a></div>
-  </header>
-  <main id="home" aria-live="polite"></main>
+<div class="hm-root bs np fl pp gl an" id="root">
+<div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
+<div class="leaf-curl" aria-hidden="true"></div>
+<div class="sheet" id="page">
+<div class="sprog" aria-hidden="true"></div>
+
+<div class="hm-folio"><span>The Bengaluru Rental Register</span><span id="today"></span><span>Free to use · ₹0 StayOs fees</span></div>
+<header class="hm-head">
+  <a href="/" class="bs-mast" aria-label="StayOs home">StayOs</a>
+  <nav aria-label="Main" class="hm-nav">
+    <a href="/dashboard?mode=search">Search properties</a>
+    <a href="/rent">Neighbourhoods</a>
+    <a href="/signup?role=landlord" id="navList">List property</a>
+    <a href="/login" class="hm-acct" id="navAcct">Log in</a>
+  </nav>
+</header>
+<div class="hm-rule"><div></div></div>
+
+<main id="home" aria-live="polite"></main>
+
+<footer class="hm-foot"><div><span>© 2026 StayOs · <a href="/legal#privacy">Privacy</a> · <a href="/legal#terms">Terms</a></span><span style="font-style: italic">Rooms, flats and move-outs across Bengaluru · free to use</span></div></footer>
+</div>
+</div>
+
+<div class="hm-lb" id="lb" role="dialog" aria-modal="true" aria-label="Photographs" hidden>
+  <div class="hm-lb-top"><div class="hm-lb-cats" id="lbCats"></div><button type="button" class="hm-lb-x" id="lbX">Close ✕</button></div>
+  <div class="hm-lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button type="button" class="hm-lb-nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <button type="button" class="hm-lb-nav next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+  <div class="hm-lb-cap" id="lbCap" aria-live="polite"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=88"></script>
-<script src="assets/auth.js?v=88"></script>
-<script src="assets/shared.js?v=88"></script>
-<script src="assets/data.js?v=88"></script>
-<script src="assets/analytics.js?v=88"></script>
+<script src="assets/config.js?v=89"></script>
+<script src="assets/auth.js?v=89"></script>
+<script src="assets/shared.js?v=89"></script>
+<script src="assets/data.js?v=89"></script>
+<script src="assets/nearby.js?v=89"></script>
+<script src="assets/analytics.js?v=89"></script>
 <script>
+// The folio date, and the page-turn that opens the paper
+try { document.getElementById('today').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch {}
+setTimeout(() => document.getElementById('root').classList.add('leafdone'), 1800);
+
 // One home, on its own page, so it can be shared and found
 Data.ready.then(() => {
   injectRoomSymbol();
   hydrateIcons();
+  const user = Auth.current();
+  if (user && !user.guest) {
+    document.getElementById('navList').href = '/landlord';
+    Object.assign(document.getElementById('navAcct'), { href: '/dashboard?account=1', textContent: 'Your account' });
+  }
+
   const id = cleanId(new URLSearchParams(location.search).get('id'));
-  const l = Data.listings(Auth.current().key).find(x => x.id === id);
+  const l = Data.listings(user?.key).find(x => x.id === id);
   const box = document.getElementById('home');
 
   if (!l || Data.listingState(l) === 'removed') {
     document.title = 'Home not found — StayOs';
-    box.innerHTML = `<div class="hp-missing"><h1 class="mh"><span class="a">This home isn’t</span><span class="b">on StayOs any more</span></h1>
-      <p class="lead">It may have been rented or taken down. There are plenty more on the map.</p>
-      <a class="btn btn-primary btn-lg" href="/dashboard" data-icon="map">See every home</a></div>`;
-    hydrateIcons(box);
+    box.innerHTML = `<div class="hm-missing"><div class="hm-lbl hm-acc">Gone from the register</div>
+      <h1 class="hm-h1" style="font-size: clamp(36px, 5vw, 60px)">This home isn’t on StayOs any more</h1>
+      <p>It may have been rented or taken down. There are plenty more on the map.</p>
+      <a class="pk shimmer hm-book" style="display: inline-flex; margin-top: 8px" href="/dashboard">See every home →</a></div>`;
     return;
   }
 
@@ -107,65 +304,204 @@ Data.ready.then(() => {
   const open = '/dashboard?listing=' + encodeURIComponent(l.id);
   const photos = l.photos || [];
   const total = monthlyTotal(l);
-  const who = l.moveOut ? 'tenant moving out' : 'owner';
-  const hours = l.visitHours?.on && l.visitHours.days?.length
-    ? `${l.visitHours.days.map(d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]).join(', ')}, ${l.visitHours.from}–${l.visitHours.to}`
-    : '';
-  const specs = [
-    ['Home', kindLabel(l)], ['Furnishing', l.furnishing], ['Bathroom', l.bathroom], ['Balcony', l.balcony],
-    ['Building', l.building === 'Gated' && l.society ? `Gated · ${l.society}` : l.building],
-    ['Deposit', l.deposit ? fmtRent(l.deposit) : ''], ['Notice period', l.notice], ['Lock-in', l.lockIn],
-    ['Visiting hours', hours],
+  const role = l.moveOut ? 'tenant moving out' : 'owner';
+  const name = l.ownerName ? firstName(l.ownerName) : l.managed ? 'StayOs' : '';
+  const listedByTxt = name ? `Listed by ${name}` : `Listed by the ${role}`;
+  const whoShort = name || `the ${role}`;
+  const isSample = String(l.id).startsWith('s') && !l.owner;
+  const catLabel = k => PHOTO_CATS.find(c => c.key === k)?.label || 'Property';
+  const catOf = i => photoCat(l, i);
+  const isNew = st === 'live' && l.created && Date.now() - l.created < 7 * 864e5;
+  const status = st !== 'live' ? { rented: 'Rented', paused: 'Paused', expired: 'Expired', declined: 'Unavailable' }[st] || 'Unavailable'
+    : l.moveOut ? 'Move-out' : isNew ? 'New' : (isAvailableNow(l.from) ? 'Available now' : 'From ' + fmtDate(l.from));
+  const charges = chargesFor(l.kind, l.config).map(c => ({ ...c, v: l.charges?.[c.key] })).filter(c => c.v != null && c.v !== '');
+  const monthly = charges.filter(c => c.money === 'month' && +c.v);
+  const onceC = charges.filter(c => c.money === 'once' && +c.v);
+  const extrasC = charges.filter(c => !c.money);
+  const hours = hoursLabel(l.visitHours);
+  const yesNo = v => (v === 'Yes' || v === 'Allowed' ? 'Allowed' : v === 'No' ? 'Not allowed' : v);
+
+  // Photographs: a room shot as the cover (living room, bedroom or kitchen first), then one of each other room
+  const coverI = (() => { const i = ['living', 'bedroom', 'kitchen'].map(k => photos.findIndex((_, j) => catOf(j) === k)).find(i => i >= 0); return i >= 0 ? i : 0; })();
+  const side = [];
+  for (const c of ['living', 'bedroom', 'kitchen', 'bathroom', 'balcony', 'property']) {
+    const i = photos.findIndex((_, j) => j !== coverI && catOf(j) === c && !side.includes(j));
+    if (i >= 0 && side.length < 3) side.push(i);
+  }
+  for (let j = 0; j < photos.length && side.length < 3; j++) if (j !== coverI && !side.includes(j)) side.push(j);
+  const plate = (i, extra = '') => `<button type="button" class="plate" data-lb="${i}" aria-label="Open ${esc(catLabel(catOf(i)).toLowerCase())} photo ${i + 1} of ${photos.length}"><img src="${esc(photos[i])}" alt="${esc(catLabel(catOf(i)))} photo of ${esc(l.title)}" loading="${i ? 'lazy' : 'eager'}"><span>${esc(catLabel(catOf(i)))}</span>${extra}</button>`;
+  const gallery = photos.length
+    ? `<div class="hm-plates">
+        <button type="button" class="plate hm-cover${side.length ? '' : ' solo'}" id="cover" data-lb="${coverI}" aria-label="Open the photographs"><img src="${esc(photos[coverI])}" alt="${esc(catLabel(catOf(coverI)))} photo of ${esc(l.title)}"><span id="coverTag">${esc(catLabel(catOf(coverI)))} · cover</span></button>
+        ${side.length ? `<div class="hm-sidep">${side.map((i, k) => plate(i, k === side.length - 1 && photos.length > 1 ? `<b>All ${photos.length} photos</b>` : '')).join('')}</div>` : ''}
+      </div>
+      <figcaption>${photos.length} photograph${photos.length === 1 ? '' : 's'}, sorted room by room by the lister.${photos.length > 1 ? ' Tap any to see them all, or swipe the cover.' : ''}</figcaption>`
+    : `<div class="hm-plates"><div class="plate hm-cover solo" style="cursor: default">${roomArt(l)}<span>${esc(kindLabel(l))}</span></div></div>
+      <figcaption>No photographs yet. The drawing stands in until the lister adds some.</figcaption>`;
+
+  // About: the lister's words, then short highlights
+  const paras = String(l.description || '').trim().split(/\n\s*\n/).filter(Boolean);
+  const chips = [];
+  if (l.balcony === 'Yes' && l.balconyBedroom === 'Yes') chips.push('Balcony in the bedroom');
+  if (l.building === 'Gated') chips.push('Gated society');
+  const park = l.charges?.parking;
+  if (park && park !== 'None') chips.push(`${park} parking`);
+  const backup = l.charges?.powerBackup;
+  if (backup && backup !== 'None') chips.push(`Power backup: ${backup.toLowerCase()}`);
+  if (l.extra) String(l.extra).split(/[,;·\n]/).map(s => s.trim()).filter(s => s && s.length <= 40).slice(0, 4).forEach(s => chips.push(s));
+  const chipsU = chips.filter((c, i) => chips.findIndex(d => d.toLowerCase() === c.toLowerCase()) === i);
+
+  const facts = [
+    ['Listing', l.kind], ['Size', l.config], ['Property', l.building === 'Gated' ? 'Gated society' : l.building],
+    ['Society', l.society], ['Furnishing', l.furnishing], ['Bathroom', l.bathroom],
+    ['Balcony', l.balcony ? (l.balcony === 'Yes' ? (l.balconyBedroom === 'Yes' ? 'Yes, in bedroom' : 'Yes') : 'No') : ''],
   ].filter(([, v]) => v);
-  const rules = [];
-  if (l.tenants?.length) rules.push([true, l.tenants.join(' · ')]);
-  if (l.gender && l.gender !== 'Any') rules.push([true, l.gender]);
-  if (l.nonVeg) rules.push([l.nonVeg === 'Allowed', 'Non-veg']);
-  if (l.smoking) rules.push([l.smoking === 'Allowed', 'Smoking']);
-  if (l.pets) rules.push([l.pets === 'Yes', 'Pets']);
+  const rules = [
+    ['Preferred', l.tenants?.length ? l.tenants.join(', ') : ''], ['Gender', l.gender],
+    ['Non-veg', l.nonVeg ? yesNo(l.nonVeg) : ''], ['Smoking', l.smoking ? yesNo(l.smoking) : ''], ['Pets', l.pets ? yesNo(l.pets) : ''],
+  ].filter(([, v]) => v);
+  const dl = rows => `<dl class="hm-dl">${rows.map(([k, v]) => `<dt>${k}</dt><dd class="${v === 'Not allowed' ? 'no' : ''}">${esc(v)}</dd>`).join('')}</dl>`;
+  const cells = [
+    ['Deposit · one-time', l.deposit ? fmtRent(l.deposit) : ''], ['Notice period', l.notice],
+    ['Lock-in', l.lockIn], ['Available from', isAvailableNow(l.from) ? 'Ready now' : fmtDate(l.from)],
+  ].filter(([, v]) => v);
+  const ESS = ['hospital', 'pharmacy', 'grocery', 'food', 'mall', 'police', 'fire'].map(k => Nearby.CATS.find(c => c.key === k)).filter(Boolean);
+
+  // Related: the nearest other live homes
+  const others = Data.listings(user?.key).filter(x => x.id !== l.id && Data.isLive(x) && Number.isFinite(+x.lat))
+    .map(x => ({ x, d: Nearby.distance(l.lat, l.lng, x.lat, x.lng) })).sort((a, b) => a.d - b.d).slice(0, 3).map(o => o.x);
+  const coverOf = x => { const c = x.photoCats || []; const i = ['living', 'bedroom', 'kitchen'].map(k => c.indexOf(k)).find(i => i >= 0); return x.photos[i >= 0 && i < x.photos.length ? i : 0]; };
 
   document.title = `${l.title}, ${l.area} · ${fmtRent(l.rent)}/month — StayOs`;
   box.innerHTML = `
-    ${String(l.id).startsWith('s') && !l.owner ? `<p class="hp-sample">${icon('alert')}<span>This is a sample home that shows how StayOs works. It isn’t available to rent.</span></p>` : ''}
-    <div class="hp-grid">
-      <div>
-        <div class="hp-gallery">
-          <div class="hp-main" id="hpMain">${photos.length ? `<img src="${esc(photos[0])}" alt="Photo of ${esc(l.title)}">` : roomArt(l)}<span class="hc-loc">${icon('pin')}${esc(l.area)}</span></div>
-          ${photos.length > 1 ? `<div class="hp-thumbs">${photos.map((p, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1} of ${photos.length}" aria-current="${i === 0}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>` : ''}
-        </div>
-        ${l.description ? `<section class="hp-sec"><h2>About this <em>home</em></h2><p class="hp-desc">${esc(l.description)}</p></section>` : ''}
-        <section class="hp-sec"><h2>The <em>details</em></h2><ul class="hp-specs">${specs.map(([k, v]) => `<li><small>${k}</small><b>${esc(v)}</b></li>`).join('')}</ul></section>
-        ${rules.length ? `<section class="hp-sec"><h2>Who can <em>stay</em></h2><ul class="hp-rules">${rules.map(([ok, t]) => `<li class="${ok ? '' : 'no'}">${icon(ok ? 'check' : 'x', 14)}${esc(t)}</li>`).join('')}</ul></section>` : ''}
-        <section class="hp-sec"><h2>Where it <em>is</em></h2><div class="hp-map" id="hpMap" role="img" aria-label="Map of ${esc(l.area)}"></div></section>
+    <nav aria-label="Breadcrumb" class="hm-crumb">
+      <a href="/">StayOs</a><span aria-hidden="true">/</span>
+      <a href="/rent">${esc(l.city || 'Bengaluru')}</a><span aria-hidden="true">/</span>
+      <a href="/rent" id="crumbArea">${esc(l.area)}</a><span aria-hidden="true">/</span>
+      <span aria-current="page" class="hm-mut">${esc(l.title)}</span>
+      <span class="sp"></span>
+      <a href="/dashboard" class="back">← Back to results</a>
+    </nav>
+
+    <div class="hm-top">
+      <div class="hm-kick hm-lbl">
+        <span class="tag">● ${esc(status)} · ${esc(kindLabel(l))}</span>
+        ${isSample ? '<span class="box">Sample listing</span>' : ''}
       </div>
-      <aside class="hp-side">
-        <div class="hp-card">
-          <div class="hp-where">${icon('pin', 13)}${esc(l.area)}, ${esc(l.city)}</div>
-          <h1>${esc(l.title)}</h1>
-          <div class="hp-tags">
-            ${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}
-            ${st !== 'live' ? `<span class="tag yellow">${st === 'rented' ? 'Rented' : st === 'paused' ? 'Paused' : 'Expired'}</span>` : `<span class="tag mint">${esc(fmtAvail(l.from))}</span>`}
-            ${l.verified ? '<span class="tag cyan">Verified owner</span>' : ''}
-            ${l.consent?.status === 'approved' ? '<span class="tag cyan">Landlord approved</span>' : ''}
-            ${l.rating ? `<span class="tag">${l.rating.home}★ · ${l.rating.count} review${l.rating.count === 1 ? '' : 's'}</span>` : ''}
+      <h1 class="hm-h1">${esc(l.title)}</h1>
+      <p class="hm-stand">${esc(kindLabel(l))} in ${esc(l.area)}${l.society ? `, at ${esc(l.society)}` : ''}${l.furnishing ? `, ${esc(l.furnishing.toLowerCase())}` : ''}. ${esc(fmtAvail(l.from))}.<span id="standNear"></span></p>
+    </div>
+    <div class="hm-byline">
+      <span>${esc(listedByTxt)}${l.verified ? ' · Verified owner' : ''}${l.consent?.status === 'approved' ? ' · Landlord approved' : ''}</span>
+      <span class="hm-mut">${esc(l.area)}${l.pincode ? ' · ' + esc(l.pincode) : ''}${l.rating ? ` · ★ ${l.rating.home.toFixed(1)} from confirmed visits` : ''}${l.updated ? ' · ' + fmtAgo(l.updated) : ''}</span>
+    </div>
+
+    <figure class="hm-photos" id="photos">${gallery}</figure>
+
+    <div class="hm-body">
+      <article style="flex: 2 1 560px; min-width: 0; padding-right: 32px; border-right: 1px solid #16130F; box-sizing: border-box; display: flex; flex-direction: column; gap: 34px">
+        ${isSample ? '<p class="hm-sample">This is a sample home that shows how StayOs works. It isn’t available to rent.</p>' : ''}
+
+        ${paras.length || chipsU.length ? `<section aria-labelledby="about">
+          <h2 id="about" class="hm-h2 ruled">About this home</h2>
+          ${paras.length ? `<div class="hm-cols">${paras.map((p, i) => `<p${i ? '' : ' class="dropcap"'}>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : ''}
+          ${chipsU.length ? `<ul class="fl-chips">${chipsU.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+        </section>` : ''}
+
+        <section aria-labelledby="terms">
+          <div class="hm-lbl hm-acc">The ledger</div>
+          <h2 id="terms" class="hm-h2" style="margin-top: 4px">The terms, <span class="fl-it">in full</span></h2>
+          ${cells.length ? `<div class="hm-cells">${cells.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+          ${extrasC.length || onceC.length ? `<div style="margin-top: 18px">${dl([...extrasC.map(c => [c.label, String(c.v)]), ...onceC.map(c => [`${c.label} · one-time`, fmtRent(c.v)])])}</div>` : ''}
+        </section>
+
+        <section aria-labelledby="facts" class="hm-pair">
+          <div><h2 id="facts" class="hm-h3">The home</h2>${dl(facts)}</div>
+          ${rules.length ? `<div><h2 class="hm-h3">Who can stay</h2>${dl(rules)}</div>` : ''}
+        </section>
+
+        <section aria-labelledby="measured">
+          <div class="hm-lbl hm-acc">By road, within 5 km</div>
+          <h2 id="measured" class="hm-h2" style="margin: 4px 0 14px">The neighbourhood, <span class="fl-it">measured</span></h2>
+          <div class="hm-near">
+            <div>
+              <table class="hm-tbl" id="essTbl">
+                <thead><tr><th scope="col">Nearest</th><th scope="col" style="text-align: right">By road</th></tr></thead>
+                <tbody>${ESS.map((c, i) => `<tr class="${i ? '' : 'lead'}" data-ess="${c.key}"><th scope="row">${c.label}<small>&nbsp;</small></th><td class="wait">…</td></tr>`).join('')}</tbody>
+              </table>
+              <p class="hm-note" id="essNote">Finding the nearest places…</p>
+            </div>
+            <figure>
+              <div class="hm-mapbox"><div class="hm-map" id="hpMap" role="img" aria-label="Map of ${esc(l.area)} with the home pinned and road routes to the nearest hospital and medical store"></div></div>
+              <figcaption><span class="hm-mut">Pinned on the map by the lister.</span><a href="https://www.openstreetmap.org/?mlat=${+l.lat}&amp;mlon=${+l.lng}#map=17/${+l.lat}/${+l.lng}" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a></figcaption>
+            </figure>
           </div>
-          <div class="hp-price"><span class="price">${fmtRent(l.rent)}</span><small>per month · ${l.managed ? `listed by ${esc(firstName(l.ownerName || 'StayOs'))}` : `listed by the ${who}`}</small></div>
-          ${total > l.rent ? `<div class="hp-total"><span>Monthly total with charges</span><span>${fmtRent(total)}</span></div>` : ''}
-          ${l.flags ? `<p class="flag-note" style="margin-top:12px">${icon('alert')}Flagged by ${l.flags.count} visitor${l.flags.count === 1 ? '' : 's'} · ${esc(l.flags.top)}</p>` : ''}
-          <div class="hp-ctas">
-            <a class="btn btn-brand btn-lg" href="${open}" data-icon="calendar" data-track="home_book">Book a visit</a>
-            <a class="btn btn-blue btn-lg" href="${open}" data-icon="message" data-track="home_message">Message ${l.managed ? esc(firstName(l.ownerName || 'StayOs')) : `the ${who}`}</a>
+        </section>
+
+        <section aria-labelledby="reviews" id="rvBox"></section>
+      </article>
+
+      <aside aria-label="Book a visit" style="flex: 1 1 320px; min-width: 0; padding-left: 32px; box-sizing: border-box">
+        <div class="hm-stick" id="stick">
+        <div class="pk-c hm-desk"><div>
+          <div class="hm-total"><b>${fmtRent(total)}</b><span class="hm-lbl" style="letter-spacing: .12em">${monthly.length ? 'Monthly total' : 'Rent · per month'}</span></div>
+          ${monthly.length ? `<table class="hm-ledger"><tbody>
+            <tr><th scope="row">Rent</th><td>${fmtRent(l.rent)}</td></tr>
+            ${monthly.map(c => `<tr><th scope="row">${esc(c.label)}</th><td>${fmtRent(c.v)}</td></tr>`).join('')}
+            <tr class="tot"><th scope="row">Monthly total</th><td>${fmtRent(total)}</td></tr>
+          </tbody></table>` : ''}
+          ${l.deposit ? `<div class="hm-dep"><span class="hm-lbl" style="font-size: 10px; letter-spacing: .14em; color: #5B544B">Deposit · one-time</span><b>${fmtRent(l.deposit)}</b></div>` : ''}
+          ${st !== 'live' ? `<p class="hm-state">${{ rented: 'This home has been rented. It’s no longer taking visits.', paused: 'The lister has paused this listing for now.', expired: `Not updated in ${Data.EXPIRE_DAYS} days, so it may no longer be available.` }[st] || 'This home isn’t taking visits right now.'}</p>` : ''}
+          ${l.flags ? `<p class="hm-state">Flagged by ${l.flags.count} visitor${l.flags.count === 1 ? '' : 's'} · ${esc(l.flags.top)}</p>` : ''}
+          <a class="pk shimmer hm-book" href="${open}" data-track="home_book">Book a visit</a>
+          ${hours ? `<p class="hm-hours">${esc(name && name !== 'StayOs' ? name : role[0].toUpperCase() + role.slice(1))}’s visiting hours · ${esc(hours)}${l.visitHours?.mins ? ` · ${l.visitHours.mins}-minute visits` : ''}</p>` : ''}
+          <div class="hm-lock">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            <span><strong style="font-variant-numeric: tabular-nums">+91 ••••• •••••</strong><br><small>Unlocks once ${esc(whoShort)} confirms your visit</small></span>
           </div>
-          <div class="hp-share">
-            <button type="button" class="btn btn-sm" id="copy" data-icon="link">Copy link</button>
-            <a class="btn btn-sm btn-green" target="_blank" rel="noopener" data-icon="message" data-track="home_whatsapp"
-               href="https://wa.me/?text=${encodeURIComponent(`${l.title}, ${l.area} · ${fmtRent(l.rent)}/month on StayOs ${location.href}`)}">Share on WhatsApp</a>
+          <div class="hm-acts">
+            <a href="${open}" data-track="home_message" aria-label="Message ${esc(whoShort)}">Message</a>
+            <button type="button" id="copy">Copy link</button>
+            <a target="_blank" rel="noopener" data-track="home_whatsapp" href="https://wa.me/?text=${encodeURIComponent(`${l.title}, ${l.area} · ${fmtRent(l.rent)}/month on StayOs ${location.href}`)}">WhatsApp</a>
           </div>
+          <p class="hm-free">StayOs is free for everyone. We don’t charge for anything. Please discuss individually whether there’s any brokerage applicable to either party.</p>
+        </div></div>
+
+        <div class="hm-blk">
+          <div class="hm-lbl">${esc(listedByTxt)}</div>
+          <p>${name && name !== 'StayOs' ? `${esc(name)} is the ${role}.` : `The ${role} listed this home.`}${l.listerRating ? ` Rated <b>${l.listerRating.avg.toFixed(1)}★</b> as a lister from ${l.listerRating.count} confirmed visit${l.listerRating.count === 1 ? '' : 's'}.` : ''} Pick a slot from the visiting hours and message through StayOs. <a href="${open}">Open it on the map with nearby places →</a></p>
         </div>
-        <a class="btn btn-cyan" href="${open}" data-icon="map">Open on the map with nearby places</a>
+
+        <div class="hm-blk thin">
+          <div class="hm-lbl">Flag this listing?</div>
+          <p class="sm">Only visitors whose visit happened can flag a home. <a href="${open}">Flag it from your visit →</a></p>
+        </div>
+        </div>
       </aside>
-    </div>`;
+    </div>
+
+    ${others.length ? `<section aria-labelledby="more" class="hm-more">
+      <div><h2 id="more" class="hm-h2" style="margin: 0">More homes nearby</h2><a href="${open}">See them on the map →</a></div>
+      <div class="fl-tilts">${others.map(x => `<a href="/home?id=${encodeURIComponent(x.id)}">
+        <div class="plate">${x.photos?.length ? `<img src="${esc(coverOf(x))}" alt="" loading="lazy">` : roomArt(x)}</div>
+        <div class="hm-lbl" style="margin-top: 10px; letter-spacing: .12em">${esc(x.area)}${x.moveOut ? ' · <span class="hm-acc">Move-out</span>' : ''}${x.rating ? ` · ★ ${x.rating.home.toFixed(1)}` : ''}</div>
+        <div class="t">${esc(x.title)}</div>
+        <div class="p">${fmtRent(x.rent)}</div>
+      </a>`).join('')}</div>
+    </section>` : ''}`;
   hydrateIcons(box);
+
+  // The visit desk follows the reader down the page when it fits on screen
+  const stick = document.getElementById('stick');
+  const fit = () => stick.classList.toggle('fits', stick.offsetHeight < innerHeight - 120);
+  fit();
+  addEventListener('resize', fit);
+
+  // The neighbourhood page for this area, when there is one
+  fetch('/rent/areas.json').then(r => r.json()).then(areas => {
+    const a = areas.find(a => a.name.toLowerCase() === String(l.area).toLowerCase() || (l.pincode && a.pins?.includes(String(l.pincode))));
+    if (a) document.getElementById('crumbArea').href = '/rent/' + a.slug;
+  }).catch(() => {});
 
   // Structured data so search engines understand the listing
   const ld = document.createElement('script');
@@ -180,20 +516,184 @@ Data.ready.then(() => {
   });
   document.head.append(ld);
 
-  box.addEventListener('click', e => {
-    const b = e.target.closest('[data-i]');
-    if (!b) return;
-    const i = +b.dataset.i;
-    document.getElementById('hpMain').querySelector('img').src = photos[i];
-    box.querySelectorAll('.hp-thumbs button').forEach(x => x.setAttribute('aria-current', String(x === b)));
+  // Swipe left or right on an element
+  function onSwipe(el, fn) {
+    let x0 = null, y0 = 0, t0 = 0;
+    el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (x0 == null) return;
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - t0 < 800) {
+        el.dataset.swiped = '1';
+        setTimeout(() => delete el.dataset.swiped, 400);
+        fn(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
+  // The cover swipes through every photograph; tapping any plate opens them full screen
+  let coverIdx = coverI;
+  const cover = document.getElementById('cover');
+  if (cover && photos.length > 1) onSwipe(cover, dir => {
+    coverIdx = (coverIdx + dir + photos.length) % photos.length;
+    const img = cover.querySelector('img');
+    img.src = photos[coverIdx];
+    img.alt = `${catLabel(catOf(coverIdx))} photo of ${l.title}`;
+    cover.dataset.lb = coverIdx;
+    document.getElementById('coverTag').textContent = `${catLabel(catOf(coverIdx))} · ${coverIdx + 1} / ${photos.length}`;
   });
+
+  // Lightbox with room sections
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+  const used = PHOTO_CATS.filter(c => photos.some((_, i) => catOf(i) === c.key));
+  let lbIdx = 0, lbCat = 'all', lastFocus = null;
+  const lbList = () => photos.map((_, i) => i).filter(i => lbCat === 'all' || catOf(i) === lbCat);
+  function lbPaint() {
+    const list = lbList(), pos = list.indexOf(lbIdx);
+    lbImg.src = photos[lbIdx];
+    lbImg.alt = `${catLabel(catOf(lbIdx))} photo of ${l.title}`;
+    document.getElementById('lbCap').textContent = `${catLabel(catOf(lbIdx))} · ${pos + 1} of ${list.length}${lbCat === 'all' ? '' : ' in this room'}`;
+    document.getElementById('lbCats').innerHTML = used.length > 1 ? [{ key: 'all', label: 'All' }, ...used].map(c => `<button type="button" data-cat="${c.key}" aria-pressed="${c.key === lbCat}">${c.label}<i>${c.key === 'all' ? photos.length : photos.filter((_, i) => catOf(i) === c.key).length}</i></button>`).join('') : '';
+    const many = list.length > 1;
+    document.getElementById('lbPrev').hidden = !many;
+    document.getElementById('lbNext').hidden = !many;
+  }
+  const lbStep = dir => { const list = lbList(); lbIdx = list[(list.indexOf(lbIdx) + dir + list.length) % list.length]; lbPaint(); };
+  function lbOpen(i) {
+    lastFocus = document.activeElement;
+    lbIdx = i; lbCat = 'all';
+    lbPaint();
+    lb.hidden = false;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lbX').focus();
+  }
+  function lbClose() {
+    lb.classList.remove('open');
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus?.();
+  }
+  box.addEventListener('click', e => {
+    const p = e.target.closest('[data-lb]');
+    if (!p || !photos.length || p.dataset.swiped) return;
+    lbOpen(+p.dataset.lb);
+  });
+  document.getElementById('lbX').addEventListener('click', lbClose);
+  document.getElementById('lbPrev').addEventListener('click', () => lbStep(-1));
+  document.getElementById('lbNext').addEventListener('click', () => lbStep(1));
+  document.getElementById('lbCats').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    lbCat = b.dataset.cat;
+    lbIdx = lbList()[0];
+    lbPaint();
+  });
+  document.getElementById('lbStage').addEventListener('click', e => { if (e.target.id === 'lbStage') lbClose(); });
+  onSwipe(document.getElementById('lbStage'), lbStep);
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lbClose();
+    else if (e.key === 'ArrowLeft') lbStep(-1);
+    else if (e.key === 'ArrowRight') lbStep(1);
+    else if (e.key === 'Tab') {
+      const f = [...lb.querySelectorAll('button:not([hidden])')];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
   document.getElementById('copy').addEventListener('click', () => copyText(location.href)
     .then(() => showToast('Link copied.', 'info'))
     .catch(() => showToast('Couldn’t copy. Copy it from the address bar instead.', 'warning')));
 
+  // Reviews: only real ones, from confirmed visits
+  let rvAll = false;
+  function renderReviews() {
+    const rs = Data.reviewsFor(l.id), sum = l.rating, lr = l.listerRating;
+    const cta = !l.mine && user && Data.canReview(l.id, user.key) ? `<p class="hm-note" style="font-size: 13px; margin: 0 0 14px">You visited this home. <a class="u" href="${open}">Rate your visit →</a></p>` : '';
+    const head = `<h2 id="reviews" class="hm-h2 ruled">Reviews, <span class="fl-it">from confirmed visits</span></h2>`;
+    const rvBox = document.getElementById('rvBox');
+    if (!sum) { rvBox.innerHTML = head + cta + '<p class="hm-empty">No reviews yet. Renters can review a home after a confirmed visit, so every rating comes from someone who’s been there.</p>'; return; }
+    const v = Math.max(0, Math.min(5, sum.home)), th = Math.PI * (1 - v / 5);
+    const x = (110 + 90 * Math.cos(th)).toFixed(1), y = (110 - 90 * Math.sin(th)).toFixed(1);
+    const word = v >= 4.5 ? 'Excellent' : v >= 4 ? 'Very good' : v >= 3 ? 'Good' : v >= 2 ? 'Fair' : 'Poor';
+    const list = rvAll ? rs : rs.slice(0, 3);
+    const stars = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+    rvBox.innerHTML = head + `
+      <div class="npx"><div class="hm-gauge">
+        <svg width="220" height="128" viewBox="0 0 220 128" role="img" aria-label="Home score: ${v.toFixed(1)} out of 5">
+          <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"></path>
+          ${v > 0 ? `<path d="M20 110 A90 90 0 0 1 ${x} ${y}" fill="none" stroke="#E5FE40" stroke-width="14"></path>` : ''}
+          <text x="110" y="100" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="46" fill="#FFFFFF">${v.toFixed(1)}</text>
+          <text x="110" y="122" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="rgba(255,255,255,.65)">OUT OF 5</text>
+        </svg>
+        <div style="flex: 1 1 220px">
+          <div class="hm-sans" style="font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #E5FE40">Home score · ${word}</div>
+          <p>From ${sum.count} review${sum.count === 1 ? '' : 's'} by renters whose visit actually happened: the home against its photos, and the lister.</p>
+        </div>
+      </div></div>
+      <div class="hm-scores">
+        <div><b>${sum.home.toFixed(1)}</b><span><strong>The home</strong><br>${sum.count} review${sum.count === 1 ? '' : 's'} of the home</span></div>
+        ${lr ? `<div><b>${lr.avg.toFixed(1)}</b><span><strong>The lister</strong><br>${lr.count} review${lr.count === 1 ? '' : 's'} as a lister</span></div>` : ''}
+      </div>` + cta +
+      list.map(r => `<blockquote class="hm-rv">${r.text ? `<p>“${esc(r.text)}”</p>` : ''}<footer>${esc(r.by && user && r.by === user.key ? 'You' : firstName(r.byName || 'Renter'))} · Visited ${fmtAgo(r.at, '').trim()} · <span aria-label="${r.home} out of 5">${stars(r.home)}</span>${r.sample ? ' · Sample review' : ''}</footer></blockquote>`).join('') +
+      (rs.length > 3 && !rvAll ? `<button type="button" class="hm-linkbtn" id="rvMore">Show all ${rs.length} reviews</button>` : '');
+    document.getElementById('rvMore')?.addEventListener('click', () => { rvAll = true; renderReviews(); });
+  }
+  renderReviews();
+
+  // Map: the home, then the nearest essentials with road distances
+  const ACC = '#A3201C';
   const map = L.map('hpMap', { ...MAP_OPTS, scrollWheelZoom: false }).setView([l.lat, l.lng], 15);
   addTiles(map);
-  L.marker([l.lat, l.lng], { icon: L.divIcon({ className: 'pin-wrap price-wrap', html: `<div class="pin${l.moveOut ? ' move' : l.kind !== 'Full flat' ? ' room' : ''}">${fmtRentShort(l.rent)}</div>`, iconSize: [0, 0] }) }).addTo(map);
+  L.marker([l.lat, l.lng], { icon: L.divIcon({ className: 'pin-wrap', html: '<div class="hm-home-pin"></div>', iconSize: [0, 0] }), zIndexOffset: 1000, title: l.title }).addTo(map);
+  (async () => {
+    const note = document.getElementById('essNote');
+    let data = null;
+    try { data = await Nearby.places(l.lat, l.lng); } catch { /* shown below */ }
+    const picks = data ? ESS.map(c => ({ c, pl: data.lists?.[c.key]?.[0] })) : [];
+    const row = k => document.querySelector(`#essTbl [data-ess="${k}"]`);
+    if (!data) {
+      ESS.forEach(c => { const r = row(c.key); r.querySelector('td').textContent = '—'; });
+      note.textContent = 'Map services are busy right now. Open it on the map to try again.';
+      return;
+    }
+    picks.forEach(({ c, pl }) => {
+      const r = row(c.key);
+      r.querySelector('small').textContent = pl ? pl.name : 'None within 5 km';
+      r.querySelector('td').innerHTML = pl ? `≈ ${Nearby.fmtDist(pl.dist)}<small>straight line</small>` : '—';
+      r.querySelector('td').classList.remove('wait');
+      if (pl) L.marker([pl.lat, pl.lng], { icon: L.divIcon({ className: 'pin-wrap', html: `<div class="hm-place-pin">${icon(c.icon, 12)}</div>`, iconSize: [0, 0] }), keyboard: false })
+        .bindTooltip(`${esc(pl.name)} · ${c.label}`, { className: 'hm-tip', direction: 'top', offset: [0, -12] }).addTo(map);
+    });
+    const found = picks.filter(p => p.pl);
+    note.textContent = 'Working out road distances…';
+    let roads = null;
+    try { roads = await Nearby.roads(l, found.map(p => p.pl)); } catch { /* straight lines stay */ }
+    const roadBy = {};
+    if (roads) found.forEach(({ c }, i) => {
+      const r = roads[i];
+      if (r) roadBy[c.key] = r.dist;
+      if (r) row(c.key).querySelector('td').innerHTML = `${Nearby.fmtDist(r.dist)}<small>${r.mins} min ${r.mode === 'walk' ? 'walk' : 'drive'}</small>`;
+    });
+    note.textContent = roads ? 'Road distance via OpenStreetMap. Traffic not included.' : 'Straight-line distance via OpenStreetMap; road routes are busy right now.';
+    const hosp = found.findIndex(p => p.c.key === 'hospital');
+    const hd = hosp >= 0 ? (roads?.[hosp]?.dist ?? null) : null;
+    if (hd != null) document.getElementById('standNear').textContent = ` The nearest hospital is ${Nearby.fmtDist(hd)} away by road.`;
+    // Dashed road routes to the hospital and the medical store, as on the printed map
+    const pts = [[l.lat, l.lng]];
+    await Promise.all(found.filter(p => p.c.key === 'hospital' || p.c.key === 'pharmacy').map(async ({ c, pl }) => {
+      let coords = [[l.lat, l.lng], [pl.lat, pl.lng]], label = roadBy[c.key] != null ? `${c.label} · ${Nearby.fmtDist(roadBy[c.key])}` : `${c.label} · ≈ ${Nearby.fmtDist(pl.dist)}`;
+      try { const r = await Nearby.route(l, pl); coords = [[l.lat, l.lng], ...r.coords, [pl.lat, pl.lng]]; label = `${c.label} · ${Nearby.fmtDist(roadBy[c.key] ?? r.dist)}`; } catch {}
+      L.polyline(coords, { color: ACC, weight: c.key === 'hospital' ? 3 : 2.5, dashArray: c.key === 'hospital' ? '6 5' : '3 4', interactive: false }).addTo(map);
+      L.tooltip({ permanent: true, direction: 'right', offset: [12, 0], className: 'hm-tip' }).setLatLng([pl.lat, pl.lng]).setContent(esc(label)).addTo(map);
+      pts.push([pl.lat, pl.lng]);
+    }));
+    if (pts.length > 1) map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 16 });
+  })();
   Analytics.track('home_view', { area: l.area });
 });
 </script>

@@ -1,45 +1,95 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bs" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Approve a move-out — StayOs</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#131313">
+<meta name="theme-color" content="#F3EEE3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/common.css?v=88">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=89">
+<link rel="stylesheet" href="assets/broadsheet.css?v=89">
 <style>
-  .cs { max-width: 600px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); }
-  .cs-top { margin-bottom: var(--space-12); }
-  .cs .mh { text-align: left; }
-  .cs .lead { text-align: left; margin: var(--space-4) 0 var(--space-6); }
-  .cs-home { margin: 0 4px 4px 0; padding: var(--space-6); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), 4px 4px 0 0 var(--fg); }
-  .cs-home h2 { margin: 6px 0 8px; font: 400 26px/1.2 var(--font-serif); }
-  .cs-where { font: 700 10px/1.3 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-muted); }
-  .cs-points { margin: var(--space-6) 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .cs-points li { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-70); }
-  .cs-points li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; background: var(--fg); }
-  .cs-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: var(--space-4); }
-  .cs-done { margin-top: var(--space-6); padding: var(--space-6); box-shadow: inset 0 0 0 1.5px var(--fg); background: var(--neon-green); font: 600 15px/1.5 var(--font-sans); }
-  .cs-done.no { background: var(--neon-yellow); }
+  /* common.css draws its own push-button edges on .pk; let the broadsheet ones win */
+  .np :is(.pk,.pk-l,.pk-a,.pk-y,.pk-c)::before { top: auto; clip-path: none; }
+  .np :is(.pk,.pk-l,.pk-a,.pk-y,.pk-c)::after { left: auto; clip-path: none; }
+  html.bs body { letter-spacing: 0; font-size: 16px; line-height: 1.4; }
+  .bs a { text-decoration: underline; }
+  .pp header > a.bs-mast{text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)}
+  @media (max-width: 760px){ .sheet h1{overflow-wrap:break-word} }
+  .fl .fl-it{font-style:italic;font-weight:400;color:#7F5639}
+  .fl .popband.fl-soft{border-radius:20px;overflow:hidden}
+  .fl .fl-clause{display:inline-block;min-width:34px;text-align:center;padding:2px 8px;border-radius:999px;background:#FFE3EE;color:#15102E!important}
+  .bs a:focus-visible{outline:2px solid #A3201C;outline-offset:2px}
+  .cs { max-width: 680px; margin: 0 auto; padding: 34px 0 8px; }
+  .cs h1 { margin: 10px 0 0; font-weight: 600; font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.02em; }
+  .cs .cs-lead { margin: 16px 0 0; font-style: italic; font-size: 20px; line-height: 1.45; color: #3A342D; }
+  .cs-kick { font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .cs-home { margin: 28px 0 0; border: 1px solid #16130F; padding: 5px; }
+  .cs-home > div { border: 3px solid #16130F; padding: 20px 22px; }
+  .cs-home h2 { margin: 8px 0 6px; font-size: 30px; font-weight: 600; line-height: 1.15; }
+  .cs-where { font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #A3201C; }
+  .cs-meta { font-family: 'Libre Franklin', sans-serif; font-size: 13px; color: #5B544B; }
+  .cs-points { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid #16130F; font-size: 17px; line-height: 1.5; }
+  .cs-points li { padding: 12px 0; border-bottom: 1px dotted #16130F; display: flex; gap: 12px; }
+  .cs-points li::before { content: "§"; flex: none; font-family: 'Playfair Display', serif; font-weight: 900; color: #A3201C; }
+  .cs-done { margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: #CFF0E9; font-size: 17px; line-height: 1.45; }
+  .cs-done.no { background: #FFE98A; }
+  .cs-field { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .cs-field small { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12px; color: #5B544B; }
+  .cs-field textarea { min-height: 84px; resize: vertical; padding: 10px 0; border: 0; border-bottom: 1px solid #16130F; background: transparent; font-family: 'Newsreader', serif; font-size: 18px; letter-spacing: 0; text-transform: none; color: #16130F; }
+  .cs-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+  .cs-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .cs-acts button[disabled] { opacity: .55; cursor: wait; }
+  .cs-acts .cs-yes { background: #16130F; color: #F3EEE3; }
+  .cs-acts .cs-no { background: #FFFFFF; color: #16130F; }
   @media (max-width: 480px) { .cs-acts { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="cs">
-  <header class="cs-top"><a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a></header>
-  <main id="consent" aria-live="polite"></main>
+<div class="bs np fl pp gl an" id="page" style="background: #F3EEE3; color: #16130F; font-family: 'Newsreader', Georgia, serif; min-height: 100vh">
+<div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
+<div class="leaf-curl" aria-hidden="true"></div>
+<div class="sheet" style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3">
+<div class="sprog" aria-hidden="true"></div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">
+<span>Landlord’s desk</span><span data-today></span><span>Free to use · ₹0 StayOs fees</span>
+</div>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 10px">
+<a href="/" class="bs-mast" aria-label="StayOs home" style="font-size: 56px; line-height: 1; text-decoration: none">StayOs</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
+<a href="/dashboard?mode=search" style="padding: 15px 12px; text-decoration: none">Open the map</a>
+<a href="/rent" style="padding: 15px 12px; text-decoration: none">Neighbourhoods</a>
+<a href="/login" data-guest style="padding: 15px 12px; text-decoration: none">Log in</a>
+<a href="/signup" data-guest class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; text-decoration: none">Sign up</a>
+<a href="/tenant?auto=1" data-member hidden class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; text-decoration: none">Your overview</a>
+</nav>
+</header>
+<div style="border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F"></div></div>
+
+<div class="cs"><main id="consent" aria-live="polite"></main></div>
+
+<footer style="margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B"><span>© 2026 StayOs · <a href="/legal#privacy" style="color: #5B544B">Privacy</a> · <a href="/legal#terms" style="color: #5B544B">Terms</a></span><a href="/" style="color: #5B544B">← Back to the front page</a></div></footer>
+</div>
 </div>
 
+<script>
+  // Broadsheet chrome: today's date in the folio, the page-turn clears itself, and a signed-in
+  // visitor sees their overview link instead of Log in / Sign up
+  try { const d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); document.querySelectorAll('[data-today]').forEach(el => { el.textContent = d; }); } catch {}
+  setTimeout(() => document.getElementById('page').classList.add('leafdone'), 1800);
+  try { if (Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) { document.querySelectorAll('[data-guest]').forEach(a => a.remove()); document.querySelectorAll('[data-member]').forEach(a => { a.hidden = false; }); } } catch {}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=88"></script>
-<script src="assets/auth.js?v=88"></script>
-<script src="assets/shared.js?v=88"></script>
-<script src="assets/data.js?v=88"></script>
+<script src="assets/config.js?v=89"></script>
+<script src="assets/auth.js?v=89"></script>
+<script src="assets/shared.js?v=89"></script>
+<script src="assets/data.js?v=89"></script>
 <script>
 // The landlord's side of a move-out: approve or decline the tenant listing the home.
 // The private link is the only key; nobody needs an account.
@@ -50,7 +100,7 @@ Data.ready.then(async () => {
   let info = null;
   try { info = token && await Data.consentInfo(token); } catch {}
   if (!info) {
-    box.innerHTML = `<h1 class="mh"><span class="a">This link</span><span class="b">doesn’t work</span></h1><p class="lead">It may have been mistyped, or the listing was taken down. Ask your tenant to send it again.</p>`;
+    box.innerHTML = `<span class="cs-kick"><span class="fl-pill fl-blush">Landlord’s desk</span></span><h1>This link <span class="fl-it">doesn’t work</span></h1><p class="cs-lead">It may have been mistyped, or the listing was taken down. Ask your tenant to send it again.</p>`;
     return;
   }
   const answered = s => s === 'approved'
@@ -58,23 +108,24 @@ Data.ready.then(async () => {
     : s === 'declined' ? `<p class="cs-done no">You declined, so the move-out is hidden from search. You can still change your answer below.</p>` : '';
   function render(status) {
     box.innerHTML = `
-      <h1 class="mh"><span class="a">${esc(info.tenant)} is moving out</span><span class="b">and asked for your okay</span></h1>
-      <p class="lead">${esc(info.tenant)} listed your property on StayOs to find someone to take over the lease. Nothing changes without your say.</p>
-      <div class="cs-home">
+      <span class="cs-kick"><span class="fl-pill fl-blush">Landlord’s desk</span></span>
+      <h1>${esc(info.tenant)} is moving out <span class="fl-it">and asked for your okay</span></h1>
+      <p class="cs-lead">${esc(info.tenant)} listed your property on StayOs to find someone to take over the lease. Nothing changes without your say.</p>
+      <div class="cs-home pk-c"><div>
         <div class="cs-where">${esc(info.area)}, Bengaluru</div>
         <h2>${esc(info.title)}</h2>
-        <div class="muted">${fmtRent(info.rent)} a month · ${esc(fmtAvail(info.from))}</div>
-      </div>
+        <div class="cs-meta">${fmtRent(info.rent)} a month · ${esc(fmtAvail(info.from))}</div>
+      </div></div>
       <ul class="cs-points">
         <li>Approving only lets the listing show as “Landlord approved”. You still meet and choose the new tenant, and the rent agreement stays between you.</li>
         <li>Declining hides the listing from search straight away.</li>
         <li>StayOs charges no brokerage to you or anyone else.</li>
       </ul>
       ${answered(status)}
-      <div class="field"><label for="note">A note for ${esc(info.tenant)} <small>Optional</small></label><div class="input"><textarea id="note" maxlength="500" rows="2" placeholder="e.g. Fine by me, but the new tenant must sign a fresh agreement."></textarea></div></div>
+      <label class="cs-field" for="note">A note for ${esc(info.tenant)} <small>Optional</small><textarea id="note" maxlength="500" rows="2" placeholder="e.g. Fine by me, but the new tenant must sign a fresh agreement."></textarea></label>
       <div class="cs-acts">
-        <button class="btn btn-green btn-lg" data-answer="approved" data-icon="check">Approve</button>
-        <button class="btn btn-red btn-lg" data-answer="declined" data-icon="x">Decline</button>
+        <button class="cs-yes pk shimmer" data-answer="approved" data-icon="check">Approve</button>
+        <button class="cs-no pk" data-answer="declined" data-icon="x">Decline</button>
       </div>`;
     hydrateIcons(box);
   }

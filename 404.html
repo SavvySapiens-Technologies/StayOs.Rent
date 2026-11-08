@@ -1,37 +1,85 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bs" data-theme="light">
 <head>
-<script>try { if (localStorage.getItem('stayos.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — StayOs</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#131313">
+<meta name="theme-color" content="#F3EEE3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/common.css?v=88">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/common.css?v=89">
+<link rel="stylesheet" href="/assets/broadsheet.css?v=89">
 <style>
-  .nf { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: var(--space-6); }
-  .nf-box { max-width: 560px; text-align: center; }
-  .nf-code { display: inline-block; margin-bottom: var(--space-6); padding: 10px 18px; background: var(--neon-pink); box-shadow: inset 0 0 0 1.5px var(--fg), 5px 5px 0 0 var(--fg); font: 400 56px/1 var(--font-serif); ; color: var(--black)}
-  .nf .lead { margin: var(--space-4) auto var(--space-8); }
-  .nf-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  /* common.css draws its own push-button edges on .pk; let the broadsheet ones win */
+  .np :is(.pk,.pk-l,.pk-a,.pk-y,.pk-c)::before { top: auto; clip-path: none; }
+  .np :is(.pk,.pk-l,.pk-a,.pk-y,.pk-c)::after { left: auto; clip-path: none; }
+  html.bs body { letter-spacing: 0; font-size: 16px; line-height: 1.4; }
+  .bs a { text-decoration: underline; }
+  .pp header > a.bs-mast{text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)}
+  @media (max-width: 760px){ .sheet h1{overflow-wrap:break-word} }
+  .fl .fl-it{font-style:italic;font-weight:400;color:#7F5639}
+  .fl .popband.fl-soft{border-radius:20px;overflow:hidden}
+  .fl .fl-clause{display:inline-block;min-width:34px;text-align:center;padding:2px 8px;border-radius:999px;background:#FFE3EE;color:#15102E!important}
+  .bs a:focus-visible{outline:2px solid #A3201C;outline-offset:2px}
+  .nf { max-width: 760px; margin: 0 auto; padding: 48px 0 12px; text-align: center; }
+  .nf-code { display: inline-block; padding: 6px 26px; border-radius: 999px; background: #FFE3EE; border: 1px solid #15102E; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(64px, 10vw, 112px); line-height: 1; color: #15102E; transform: rotate(-2deg); }
+  .nf h1 { margin: 22px auto 0; font-weight: 600; font-size: clamp(42px, 5.6vw, 76px); line-height: 1; letter-spacing: -.02em; }
+  .nf p { margin: 16px auto 0; max-width: 560px; font-style: italic; font-size: 20px; line-height: 1.45; color: #3A342D; }
+  .nf-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+  .nf-ctas a { display: inline-flex; align-items: center; min-height: 54px; padding: 0 22px; border: 1px solid #16130F; text-decoration: none; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .nf-ctas .nf-go { background: #16130F; color: #F3EEE3; }
+  .nf-ctas .nf-go:hover { color: #E5FE40; }
+  .nf-ctas .nf-home { background: #FFFFFF; }
+  @media (prefers-reduced-motion: no-preference) { .an .nf > * { animation: nf-in .9s cubic-bezier(.2,.8,.2,1) both; } .an .nf > *:nth-child(2) { animation-delay: .12s; } .an .nf > *:nth-child(3) { animation-delay: .2s; } .an .nf > *:nth-child(4) { animation-delay: .28s; } }
+  @keyframes nf-in { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
 </style>
 </head>
 <body>
+<div class="bs np fl pp gl an" id="page" style="background: #F3EEE3; color: #16130F; font-family: 'Newsreader', Georgia, serif; min-height: 100vh">
+<div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
+<div class="leaf-curl" aria-hidden="true"></div>
+<div class="sheet" style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3">
+<div class="sprog" aria-hidden="true"></div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">
+<span>Corrections desk</span><span data-today></span><span>Free to use · ₹0 StayOs fees</span>
+</div>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 10px">
+<a href="/" class="bs-mast" aria-label="StayOs home" style="font-size: 56px; line-height: 1; text-decoration: none">StayOs</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
+<a href="/dashboard?mode=search" style="padding: 15px 12px; text-decoration: none">Open the map</a>
+<a href="/rent" style="padding: 15px 12px; text-decoration: none">Neighbourhoods</a>
+<a href="/login" data-guest style="padding: 15px 12px; text-decoration: none">Log in</a>
+<a href="/signup" data-guest class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; text-decoration: none">Sign up</a>
+<a href="/tenant?auto=1" data-member hidden class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; text-decoration: none">Your overview</a>
+</nav>
+</header>
+<div style="border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F"></div></div>
+
 <main class="nf">
-  <div class="nf-box">
-    <span class="nf-code" aria-hidden="true">404</span>
-    <h1 class="mh"><span class="a">This pin points</span><span class="b">nowhere</span></h1>
-    <p class="lead">The page you followed doesn’t exist or has moved. The homes are still where they were.</p>
-    <div class="nf-ctas">
-      <a class="btn btn-primary btn-lg" href="/dashboard">See every home</a>
-      <a class="btn btn-lg" href="/">Back to the homepage</a>
-    </div>
-  </div>
+<span class="nf-code" aria-hidden="true">404</span>
+<h1>This pin points <span class="fl-it">nowhere</span></h1>
+<p>The page you followed doesn’t exist or has moved. The homes are still where they were.</p>
+<div class="nf-ctas">
+<a class="nf-go pk shimmer" href="/dashboard">See every home</a>
+<a class="nf-home pk" href="/">Back to the homepage</a>
+</div>
 </main>
+
+<footer style="margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B"><span>© 2026 StayOs · <a href="/legal#privacy" style="color: #5B544B">Privacy</a> · <a href="/legal#terms" style="color: #5B544B">Terms</a></span><a href="/" style="color: #5B544B">← Back to the front page</a></div></footer>
+</div>
+</div>
+
+<script>
+  // Broadsheet chrome: today's date in the folio, the page-turn clears itself, and a signed-in
+  // visitor sees their overview link instead of Log in / Sign up
+  try { const d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); document.querySelectorAll('[data-today]').forEach(el => { el.textContent = d; }); } catch {}
+  setTimeout(() => document.getElementById('page').classList.add('leafdone'), 1800);
+  try { if (Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) { document.querySelectorAll('[data-guest]').forEach(a => a.remove()); document.querySelectorAll('[data-member]').forEach(a => { a.hidden = false; }); } } catch {}
+</script>
 </body>
 </html>

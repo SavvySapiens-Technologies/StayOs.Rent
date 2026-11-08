@@ -291,7 +291,7 @@ const firstName = name => String(name).trim().split(/\s+/)[0];
 function listedBy(l) {
   if (l.mine) return 'Listed by you';
   const role = l.moveOut ? 'outgoing tenant' : 'owner';
-  return l.ownerName ? `Listed by ${esc(firstName(l.ownerName))}, ${role}` : `Listed by the ${role}`;
+  return l.ownerName ? `Listed by ${esc(firstName(l.ownerName))}` : `Listed by the ${role}`;
 }
 
 function fmtTime(ts) {

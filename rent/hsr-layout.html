@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bs" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,10 @@
 <meta name="description" content="Find rooms, flats and lease takeovers in HSR Layout (560102) on one map. See the monthly total, house rules and nearest hospital. Free to use.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://stayos.rent/rent/hsr-layout">
-<meta name="theme-color" content="#131313">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
@@ -21,70 +21,145 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/common.css?v=88">
-<link rel="stylesheet" href="../assets/area.css?v=88">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/common.css?v=89">
+<link rel="stylesheet" href="/assets/area.css?v=89">
+<link rel="stylesheet" href="/assets/broadsheet.css?v=89">
+<style>
+.pp header > a.bs-mast{text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)}
+.gl header:has(nav){position:relative!important}
+header nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header nav > a{white-space:nowrap;flex:none}
+.sprog{display:none}
+.gl header:has(nav){position:sticky;top:0;z-index:30;background:rgba(255,252,244,.58);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);margin-left:calc(-1 * clamp(16px,3vw,40px));margin-right:calc(-1 * clamp(16px,3vw,40px));padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 12px 28px -20px rgba(40,25,10,.55)}
+.sheet > section:first-of-type > figure{margin-top:24px!important}
+.an.fl .fl-tilts > *{top:16px!important;grid-template-columns:52px 1fr;padding:22px 18px!important;min-height:0;column-gap:14px}
+.an.fl .fl-tilts > *:nth-child(2){top:30px!important}
+.an.fl .fl-tilts > *:nth-child(3){top:44px!important}
+.an.fl .fl-tilts > *:nth-child(4){top:58px!important}
+.an.fl .fl-tilts > *:nth-child(5){top:72px!important}
+.an.fl .fl-tilts > * > div:first-child{font-size:44px!important}
+.an .fl-room > *,.an .fl-tilts > *{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1)}
+.an.fl .fl-tilts{flex-direction:column;gap:26px;padding:14px 0 30px}
+.an.fl .fl-tilts > *{position:sticky;top:110px;flex:none!important;min-height:160px;padding:30px 40px!important;display:grid;grid-template-columns:90px 1fr;column-gap:24px;align-content:center}
+.an.fl .fl-tilts > *:nth-child(2){top:132px}
+.an.fl .fl-tilts > *:nth-child(3){top:154px}
+.an.fl .fl-tilts > *:nth-child(4){top:176px}
+.an.fl .fl-tilts > *:nth-child(5){top:198px}
+.an.fl .fl-tilts > * > div:first-child{grid-row:span 2;font-size:64px!important}
+.pp .fl-tilts > *{background-color:#FBF7EC!important;background-image:url(/assets/paper-fibre.png),linear-gradient(180deg,rgba(255,255,255,.6),transparent 40%)!important;background-size:512px 512px,100% 100%!important}
+.an .sheet > section,.an .sheet > footer,.an .fl-room > *,.an .fl-tilts > *{animation:np-rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+.an .fl-room > *:nth-child(2){animation-range:entry 6% cover 32%}
+.an .fl-room > *:nth-child(3){animation-range:entry 12% cover 38%}
+.fl .fl-nb > a{border-radius:999px;padding-left:18px!important;padding-right:18px!important;margin-top:8px;border:1px solid #15102E!important}
+.fl .fl-nb > a:nth-of-type(5n+1){background:#FFE98A}
+.fl .fl-nb > a:nth-of-type(5n+2){background:#DAD7F4}
+.fl .fl-nb > a:nth-of-type(5n+3){background:#FFE3EE}
+.fl .fl-nb > a:nth-of-type(5n+4){background:#CFF0E9}
+.fl .fl-nb > a:nth-of-type(5n){background:#FFE2D8}
+.pp .fl-room > *:nth-child(3n+1){transform:rotate(-1.2deg)}
+.pp .fl-room > *:nth-child(3n+2){transform:rotate(.9deg) translateY(6px)}
+.pp .fl-room > *:nth-child(3n){transform:rotate(-.5deg) translateY(-2px)}
+.dropcap::first-letter{float:left;font-family:'Playfair Display',serif;font-weight:900;font-size:80px;line-height:.8;padding:6px 10px 0 0}
+</style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StayOs", "item": "https://stayos.rent/"}, {"@type": "ListItem", "position": 2, "name": "Bengaluru", "item": "https://stayos.rent/rent/"}, {"@type": "ListItem", "position": 3, "name": "HSR Layout", "item": "https://stayos.rent/rent/hsr-layout"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there brokerage on homes in HSR Layout on StayOs?", "acceptedAnswer": {"@type": "Answer", "text": "StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay."}}, {"@type": "Question", "name": "Which pincodes does HSR Layout cover?", "acceptedAnswer": {"@type": "Answer", "text": "HSR Layout homes on StayOs are in pincode 560102. Each listing is pinned on the building itself, so you see exactly where it is."}}, {"@type": "Question", "name": "Can I see how far hospitals and grocery stores are from a home in HSR Layout?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open any home on the map and StayOs shows the road distance to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km."}}, {"@type": "Question", "name": "How do I visit a home in HSR Layout?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a slot from the owner’s visiting hours on the listing. Once they confirm, their phone number unlocks and you can meet at the home."}}]}, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Homes for rent in HSR Layout, Bengaluru", "url": "https://stayos.rent/rent/hsr-layout", "description": "Find rooms, flats and lease takeovers in HSR Layout (560102) on one map. See the monthly total, house rules and nearest hospital. Free to use.", "about": {"@type": "Place", "name": "HSR Layout, Bengaluru", "address": {"@type": "PostalAddress", "addressLocality": "HSR Layout", "addressRegion": "Karnataka", "addressCountry": "IN", "postalCode": "560102"}}}]</script>
 </head>
 <body>
-<div class="ar">
-  <header class="ar-top">
-    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <a class="btn btn-primary" href="/dashboard?q=HSR Layout&amp;city=Bengaluru" data-icon="map">Open the map</a>
-  </header>
-  <nav class="ar-crumbs" aria-label="Breadcrumb"><a href="/">StayOs</a> / <a href="/rent/">Bengaluru</a> / <span>HSR Layout</span></nav>
-  <main>
-    <section class="ar-hero">
-      <div>
-        <span class="tag butter">South-east Bengaluru · 560102</span>
-        <h1 class="mh mh-left"><span class="a">Homes for rent in</span><span class="b">HSR Layout</span></h1>
-        <p class="lead">HSR Layout is a planned residential layout in south-east Bengaluru, divided into seven sectors. It lies between Koramangala and the Outer Ring Road, close to Silk Board junction and the tech parks along Sarjapur Road and Bellandur.</p>
-        <p class="lead">Every room, flat and move-out in HSR Layout is free to browse, message and visit on StayOs: we don’t charge renters or owners anything. You see the full monthly cost, the house rules and the road distance to the nearest hospital before you visit.</p>
-        <div class="ar-stats" id="arStats" aria-live="polite"></div>
-        <div class="ar-ctas">
-          <a class="btn btn-primary btn-lg" href="/dashboard?q=HSR Layout&amp;city=Bengaluru" data-icon="map">See HSR Layout on the map</a>
-          <a class="btn btn-pink btn-lg" href="/dashboard?mode=list&amp;new=1">List a home here</a>
-        </div>
-      </div>
-      <img class="ar-art" src="../assets/hoods/hsr-layout.webp" alt="Illustration of HSR Layout" width="560" height="785">
-    </section>
+<div class="bs-root bs np fl pp gl an">
+<div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
+<div class="leaf-curl" aria-hidden="true"></div>
+<div class="sheet">
+<div class="sprog" aria-hidden="true"></div>
+<div class="bs-folio"><span>The HSR Layout Edition</span><span><span data-today></span></span><span>Pincode 560102</span></div>
+<header class="bs-head">
+<a href="/" class="bs-mast" aria-label="StayOs home">StayOs</a>
+<nav aria-label="Main" class="bs-nav">
+<a href="/dashboard?mode=search">Open the map</a>
+<a href="/rent/">Neighbourhoods</a>
+<a href="/login" data-nav-login>Log in</a>
+<a href="/signup" class="pk" data-nav-signup>Sign up</a>
+</nav>
+</header>
+<div class="bs-rule2"><div></div></div>
+<script>(function(){try{var t=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.querySelectorAll('[data-today]').forEach(function(e){e.textContent=t})}catch(e){}setTimeout(function(){var r=document.querySelector('.bs-root');if(r)r.classList.add('leafdone')},1800)})();</script>
 
-    <section class="ar-sec">
-      <h2 class="ar-h">Homes in <em>HSR Layout</em> right now</h2>
-      <div class="ar-list" id="arList"><p class="ar-empty">Loading homes…</p></div>
-    </section>
+<nav aria-label="Breadcrumb" class="ar-crumbs"><a href="/">StayOs</a><span aria-hidden="true">/</span><a href="/rent/">Bengaluru</a><span aria-hidden="true">/</span><span aria-current="page">HSR Layout</span></nav>
 
-    <section class="ar-sec">
-      <h2 class="ar-h">What you can check <em>before you visit</em></h2>
-      <ul class="ar-points">
-        <li><b>The real monthly cost.</b> Rent plus maintenance and every other charge the owner fills in, added up for you.</li>
-        <li><b>The neighbourhood, measured.</b> Road distance to the nearest hospital, medical store, grocery, food, mall, police and fire station within 5 km.</li>
-        <li><b>Who can stay.</b> Family, bachelors, women only, pets, food and smoking rules, shown upfront.</li>
-        <li><b>Visiting hours.</b> Book a slot the owner has opened; their number unlocks once they confirm.</li>
-        <li><b>Reviews and warnings.</b> Only people whose visit happened can rate a home or flag it as fake.</li>
-      </ul>
-    </section>
+<section class="ar-lead">
+<article>
+<span class="bs-kick">South-east Bengaluru · 560102</span>
+<h1>Homes for rent <span class="fl-it">in HSR Layout</span></h1>
+<p class="ar-dek">Seven planned sectors between Koramangala and the Outer Ring Road, a short hop from Silk Board junction.</p>
+<div class="ar-cols">
+<p class="dropcap">HSR Layout is a planned residential layout in south-east Bengaluru, divided into seven sectors. It lies between Koramangala and the Outer Ring Road, close to Silk Board junction and the tech parks along Sarjapur Road and Bellandur.</p>
+<p>Browsing, messaging and visiting homes in HSR Layout is free: StayOs never charges renters or listers a fee. If any brokerage applies, it’s between you and the lister — agree on it before you pay. Every listing shows the full monthly cost, the house rules and the road distance to the nearest hospital.</p>
+</div>
+<div class="ar-stats" id="arStats" aria-live="polite"></div>
+<div class="ar-ctas">
+<a href="/dashboard?q=HSR Layout&amp;city=Bengaluru" class="pk shimmer bs-btn ink">See HSR Layout on the map</a>
+<a href="/signup?role=landlord" data-signed-in-href="/dashboard?mode=list&amp;new=1&amp;as=landlord" class="pk-l bs-btn line">List a home here</a>
+</div>
+</article>
+<figure>
+<div class="fl-photo ar-photo"><img src="/assets/hoods/hsr-layout.webp" alt="Sketch card of HSR Layout, South-east Bengaluru" width="560" height="785"></div>
+<figcaption>HSR Layout, sketched. Every home is pinned to its exact building.</figcaption>
+</figure>
+</section>
 
-    <section class="ar-sec">
-      <h2 class="ar-h">Questions about renting in <em>HSR Layout</em></h2>
-      <div class="faq"><details><summary>Is there brokerage on homes in HSR Layout on StayOs?</summary><p>StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.</p></details><details><summary>Which pincodes does HSR Layout cover?</summary><p>HSR Layout homes on StayOs are in pincode 560102. Each listing is pinned on the building itself, so you see exactly where it is.</p></details><details><summary>Can I see how far hospitals and grocery stores are from a home in HSR Layout?</summary><p>Yes. Open any home on the map and StayOs shows the road distance to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km.</p></details><details><summary>How do I visit a home in HSR Layout?</summary><p>Pick a slot from the owner’s visiting hours on the listing. Once they confirm, their phone number unlocks and you can meet at the home.</p></details></div>
-    </section>
+<section aria-labelledby="now" class="bs-sec">
+<div class="bs-sec-h ar-now-h">
+<h2 id="now">Homes in HSR Layout <span class="fl-it">right now</span></h2>
+<a href="/dashboard?q=HSR Layout&amp;city=Bengaluru" class="ar-all">All on the map →</a>
+</div>
+<div class="fl-room ar-room">
+<article class="ar-card ar-none" id="arList"><p class="ar-empty">Loading homes…</p></article>
+<div class="ar-promo"><div class="ar-alert">
+<div class="bs-kick">Missed a home?</div>
+<p>Get told the day a new HSR Layout home appears.</p>
+<a href="/dashboard?mode=search&amp;view=saved&amp;stab=alerts" class="pk bs-btn ink sm">Alert me</a>
+</div></div>
+<div class="ar-promo"><div class="popband ar-move">
+<div class="bs-kick"><span class="np-y">Moving out of HSR Layout?</span></div>
+<p>Hand your lease over to the next tenant — your move-out shows up on this page.</p>
+<a href="/signup?role=tenant" data-signed-in-href="/dashboard?mode=list&amp;new=1&amp;as=tenant" class="pk-y bd bs-btn line sm">List my move-out</a>
+</div></div>
+</div>
+</section>
 
-    <section class="ar-sec">
-      <h2 class="ar-h">Nearby <em>neighbourhoods</em></h2>
-      <div class="chips-row"><a class="chip" href="/rent/koramangala">Koramangala</a><a class="chip" href="/rent/btm-layout">BTM Layout</a><a class="chip" href="/rent/bellandur">Bellandur</a><a class="chip" href="/rent/sarjapura-road">Sarjapura Road</a><a class="chip" href="/rent/">All of Bengaluru</a></div>
-    </section>
-  </main>
-  <footer class="ar-foot"><a href="/">StayOs</a> · Rooms, flats and move-outs across Bengaluru, free to use · <a href="/legal">Privacy and terms</a></footer>
+<section aria-labelledby="check" class="bs-sec">
+<div class="bs-sec-h">
+<span class="bs-kick">Before you leave the house</span>
+<h2 id="check">What you can check <span class="fl-it">before you visit</span></h2>
+</div>
+<div class="fl-tilts ar-tilts"><div><div class="ar-num">I</div><h3>Monthly cost</h3><p>Rent plus maintenance and any other charges the owner enters, added up for you.</p></div><div><div class="ar-num">II</div><h3>Distances</h3><p>By road, within 5 km: hospital, medical store, grocery, food, mall, police and fire station.</p></div><div><div class="ar-num">III</div><h3>House rules</h3><p>Family, bachelors, women only, pets, food and smoking — shown upfront, not at the door.</p></div><div><div class="ar-num">IV</div><h3>Visiting</h3><p>Book a slot the owner has opened. Their phone number unlocks once they confirm.</p></div><div><div class="ar-num">V</div><h3>Reviews</h3><p>Only people whose visit took place can rate a home — or flag it as fake.</p></div></div>
+</section>
+
+<section class="ar-end">
+<div class="ar-faq">
+<div class="bs-sec-h">
+<h2>Questions about renting in HSR Layout</h2>
+<div class="ar-qas"><div class="ar-qa"><h3>Is there brokerage on homes in HSR Layout on StayOs?</h3><p>StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.</p></div><div class="ar-qa"><h3>Which pincodes does HSR Layout cover?</h3><p>HSR Layout homes on StayOs are in pincode 560102. Each listing is pinned on the building itself, so you see exactly where it is.</p></div><div class="ar-qa"><h3>Can I see how far hospitals and grocery stores are from a home in HSR Layout?</h3><p>Yes. Open any home on the map and StayOs shows the road distance to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km.</p></div><div class="ar-qa"><h3>How do I visit a home in HSR Layout?</h3><p>Pick a slot from the owner’s visiting hours on the listing. Once they confirm, their phone number unlocks and you can meet at the home.</p></div></div>
+</div>
+</div>
+<nav aria-label="Nearby neighbourhoods" class="ar-near">
+<div class="fl-nb bs-sec-h">
+<h2><span class="fl-pill fl-butter">Nearby neighbourhoods</span></h2>
+<a href="/rent/koramangala">Koramangala<span aria-hidden="true">→</span></a><a href="/rent/btm-layout">BTM Layout<span aria-hidden="true">→</span></a><a href="/rent/bellandur">Bellandur<span aria-hidden="true">→</span></a><a href="/rent/sarjapura-road">Sarjapura Road<span aria-hidden="true">→</span></a><a href="/rent/" class="ar-allb">All of Bengaluru<span aria-hidden="true">→</span></a>
+</div>
+</nav>
+</section>
+
+<footer class="bs-colophon"><div><span>StayOs · Rooms, flats and move-outs across Bengaluru, free to use</span><a href="/legal">Privacy and terms</a></div></footer>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../assets/config.js?v=88"></script>
-<script src="../assets/analytics.js?v=88"></script>
-<script src="../assets/auth.js?v=88"></script>
-<script src="../assets/shared.js?v=88"></script>
-<script src="../assets/data.js?v=88"></script>
+<script src="/assets/config.js?v=89"></script>
+<script src="/assets/analytics.js?v=89"></script>
+<script src="/assets/auth.js?v=89"></script>
+<script src="/assets/shared.js?v=89"></script>
+<script src="/assets/data.js?v=89"></script>
 <script>window.AREA = {"name": "HSR Layout", "pins": ["560102"]};</script>
-<script src="../assets/area.js?v=88"></script>
+<script src="/assets/area.js?v=89"></script>
 </body>
 </html>

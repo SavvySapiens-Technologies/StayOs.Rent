@@ -8,7 +8,7 @@ Run from the repo root:  python3 tools/build_areas.py
 import html, json, os
 
 SITE = 'https://stayos.rent'
-V = '74'
+V = '89'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -49,6 +49,21 @@ AREAS = [
          about='Hebbal is in north Bengaluru around the Hebbal flyover and Hebbal Lake, on the main road to the airport. Manyata Tech Park is nearby, making it a common choice for people working in the north of the city.',
          near=['mg-road', 'indiranagar']),
 ]
+# One-line standfirst under each headline, drawn from the facts above
+DEK = {
+    'koramangala': 'Numbered blocks, startup offices, cafés and restaurants — with HSR Layout, BTM Layout and the Sony World junction next door.',
+    'indiranagar': '100 Feet Road, 12th Main and a Purple Line metro station, in a dense mix of homes, shops and restaurants.',
+    'hsr-layout': 'Seven planned sectors between Koramangala and the Outer Ring Road, a short hop from Silk Board junction.',
+    'whitefield': 'The ITPL tech park, gated communities and the Purple Line out to Kadugodi, on the city’s eastern edge.',
+    'bellandur': 'On the Outer Ring Road, beside some of the city’s largest tech parks, minutes from Sarjapur Road and HSR Layout.',
+    'sarjapura-road': 'Tech campuses, gated communities and new apartment projects, running out from the Outer Ring Road towards Sarjapura.',
+    'mg-road': 'The central business district, beside Brigade Road and Church Street, with a station on the Purple Line.',
+    'btm-layout': '1st and 2nd Stage, paying-guest homes and shared flats, between Jayanagar, Koramangala and Silk Board junction.',
+    'electronic-city': 'Phase 1 and Phase 2 tech campuses on Hosur Road, linked to Silk Board by the elevated expressway.',
+    'jayanagar': 'Tree-lined blocks, the 4th Block shopping complex and its parks — mostly residential and family-oriented.',
+    'marathahalli': 'Where the Outer Ring Road meets Old Airport Road, between Whitefield, Bellandur and Indiranagar.',
+    'hebbal': 'The flyover, the lake and the main road to the airport, with Manyata Tech Park nearby.',
+}
 BY = {a['slug']: a for a in AREAS}
 esc = lambda s: html.escape(s, quote=True)
 
@@ -66,6 +81,134 @@ def faq(a):
     ]
 
 
+# ---- Broadsheet chrome shared by the area pages and the directory ----
+FONTS = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap'
+
+# Page-only CSS from the design artboards (beyond assets/broadsheet.css)
+EXTRA_COMMON = '''.pp header > a.bs-mast{text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)}
+.gl header:has(nav){position:relative!important}
+header nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header nav > a{white-space:nowrap;flex:none}
+.sprog{display:none}
+.gl header:has(nav){position:sticky;top:0;z-index:30;background:rgba(255,252,244,.58);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);margin-left:calc(-1 * clamp(16px,3vw,40px));margin-right:calc(-1 * clamp(16px,3vw,40px));padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 12px 28px -20px rgba(40,25,10,.55)}'''
+
+EXTRA_AREA = EXTRA_COMMON + '''
+.sheet > section:first-of-type > figure{margin-top:24px!important}
+.an.fl .fl-tilts > *{top:16px!important;grid-template-columns:52px 1fr;padding:22px 18px!important;min-height:0;column-gap:14px}
+.an.fl .fl-tilts > *:nth-child(2){top:30px!important}
+.an.fl .fl-tilts > *:nth-child(3){top:44px!important}
+.an.fl .fl-tilts > *:nth-child(4){top:58px!important}
+.an.fl .fl-tilts > *:nth-child(5){top:72px!important}
+.an.fl .fl-tilts > * > div:first-child{font-size:44px!important}
+.an .fl-room > *,.an .fl-tilts > *{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1)}
+.an.fl .fl-tilts{flex-direction:column;gap:26px;padding:14px 0 30px}
+.an.fl .fl-tilts > *{position:sticky;top:110px;flex:none!important;min-height:160px;padding:30px 40px!important;display:grid;grid-template-columns:90px 1fr;column-gap:24px;align-content:center}
+.an.fl .fl-tilts > *:nth-child(2){top:132px}
+.an.fl .fl-tilts > *:nth-child(3){top:154px}
+.an.fl .fl-tilts > *:nth-child(4){top:176px}
+.an.fl .fl-tilts > *:nth-child(5){top:198px}
+.an.fl .fl-tilts > * > div:first-child{grid-row:span 2;font-size:64px!important}
+.pp .fl-tilts > *{background-color:#FBF7EC!important;background-image:url(/assets/paper-fibre.png),linear-gradient(180deg,rgba(255,255,255,.6),transparent 40%)!important;background-size:512px 512px,100% 100%!important}
+.an .sheet > section,.an .sheet > footer,.an .fl-room > *,.an .fl-tilts > *{animation:np-rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+.an .fl-room > *:nth-child(2){animation-range:entry 6% cover 32%}
+.an .fl-room > *:nth-child(3){animation-range:entry 12% cover 38%}
+.fl .fl-nb > a{border-radius:999px;padding-left:18px!important;padding-right:18px!important;margin-top:8px;border:1px solid #15102E!important}
+.fl .fl-nb > a:nth-of-type(5n+1){background:#FFE98A}
+.fl .fl-nb > a:nth-of-type(5n+2){background:#DAD7F4}
+.fl .fl-nb > a:nth-of-type(5n+3){background:#FFE3EE}
+.fl .fl-nb > a:nth-of-type(5n+4){background:#CFF0E9}
+.fl .fl-nb > a:nth-of-type(5n){background:#FFE2D8}
+.pp .fl-room > *:nth-child(3n+1){transform:rotate(-1.2deg)}
+.pp .fl-room > *:nth-child(3n+2){transform:rotate(.9deg) translateY(6px)}
+.pp .fl-room > *:nth-child(3n){transform:rotate(-.5deg) translateY(-2px)}
+.dropcap::first-letter{float:left;font-family:'Playfair Display',serif;font-weight:900;font-size:80px;line-height:.8;padding:6px 10px 0 0}'''
+
+EXTRA_INDEX = EXTRA_COMMON + '''
+section[aria-label="Neighbourhood directory"] > div{padding-left:0!important;padding-right:0!important}
+section[aria-label="Neighbourhood directory"] a > span:first-child{font-size:24px!important}
+.gl .fl-arch-col > a{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gl figure svg.fl-compass{box-shadow:inset 0 0 0 10px rgba(255,255,255,.35),0 18px 40px -20px rgba(40,25,10,.5)}
+.an .fl-arch-col > a{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.an .fl-arch-col > a:hover{transform:translateX(6px)!important}
+.an .sheet > section,.an .sheet > footer,.an .fl-arch-col > a{animation:np-rv linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+.fl .fl-arch-col > a{border-radius:999px;padding-left:18px!important;padding-right:18px!important;margin-top:8px;border:1px solid #15102E!important;transition:transform 200ms cubic-bezier(0,0,.2,1)}
+.fl .fl-arch-col > a:hover{transform:translateY(-3px)}
+.fl .fl-arch-col > a:nth-of-type(4n+1){background:#FFE98A}
+.fl .fl-arch-col > a:nth-of-type(4n+2){background:#DAD7F4}
+.fl .fl-arch-col > a:nth-of-type(4n+3){background:#FFE3EE}
+.fl .fl-arch-col > a:nth-of-type(4n){background:#CFF0E9}
+.fl .fl-compass{background:#FFE98A;border-radius:50%}'''
+
+# Fills the folio date and ends the page-turn intro, as the design does
+CHROME_JS = '''<script>(function(){try{var t=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.querySelectorAll('[data-today]').forEach(function(e){e.textContent=t})}catch(e){}setTimeout(function(){var r=document.querySelector('.bs-root');if(r)r.classList.add('leafdone')},1800)})();</script>'''
+
+
+def head_links(extra_css):
+    return f'''<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{FONTS}" rel="stylesheet">
+<link rel="stylesheet" href="/assets/common.css?v={V}">
+<link rel="stylesheet" href="/assets/area.css?v={V}">
+<link rel="stylesheet" href="/assets/broadsheet.css?v={V}">
+<style>
+{extra_css}
+</style>'''
+
+
+def masthead(folio, current=''):
+    """Folio line, blackletter masthead with the main nav, and the double rule under it."""
+    cur = lambda k: ' aria-current="page"' if k == current else ''
+    spans = ''.join(f'<span>{s}</span>' for s in folio)
+    return f'''<div class="bs-root bs np fl pp gl an">
+<div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
+<div class="leaf-curl" aria-hidden="true"></div>
+<div class="sheet">
+<div class="sprog" aria-hidden="true"></div>
+<div class="bs-folio">{spans}</div>
+<header class="bs-head">
+<a href="/" class="bs-mast" aria-label="StayOs home">StayOs</a>
+<nav aria-label="Main" class="bs-nav">
+<a href="/dashboard?mode=search"{cur('map')}>Open the map</a>
+<a href="/rent/"{cur('rent')}>Neighbourhoods</a>
+<a href="/login" data-nav-login>Log in</a>
+<a href="/signup" class="pk" data-nav-signup>Sign up</a>
+</nav>
+</header>
+<div class="bs-rule2"><div></div></div>'''
+
+
+def colophon(left, right):
+    return f'''<footer class="bs-colophon"><div>{left}{right}</div></footer>
+</div>
+</div>'''
+
+
+def plate_svg(a):
+    """For areas without a sketch card: an engraved name plate with the area's own facts."""
+    pins = ' · '.join(a['pins'])
+    return f'''<svg viewBox="0 0 420 420" role="img" aria-label="{esc(a['name'])}, {esc(a['zone'])}, pincode {esc(', '.join(a['pins']))}" style="display:block;width:100%;height:auto;background:#F3EEE3">
+<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(22,19,15,.35)" stroke-width=".7"></line></pattern></defs>
+<rect x="20" y="20" width="380" height="380" fill="url(#hat)" stroke="#16130F" stroke-width="1.2"></rect>
+<rect x="56" y="110" width="308" height="200" fill="#F3EEE3" stroke="#16130F" stroke-width="1.2"></rect>
+<rect x="64" y="118" width="292" height="184" fill="none" stroke="#16130F" stroke-width=".6"></rect>
+<text x="210" y="160" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#A3201C">{esc(a['zone'].upper())}</text>
+<text x="210" y="222" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="{40 if len(a['name']) < 12 else 32}" fill="#16130F">{esc(a['name'])}</text>
+<line x1="150" y1="244" x2="270" y2="244" stroke="#16130F" stroke-width=".8"></line>
+<text x="210" y="272" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="15" fill="#16130F">{esc(pins)}</text>
+<path d="M210 40 L216 54 L210 51 L204 54 Z" fill="#16130F"></path>
+<text x="210" y="74" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#16130F">N</text>
+</svg>'''
+
+
+TILTS = [
+    ('I', 'Monthly cost', 'Rent plus maintenance and any other charges the owner enters, added up for you.'),
+    ('II', 'Distances', 'By road, within 5 km: hospital, medical store, grocery, food, mall, police and fire station.'),
+    ('III', 'House rules', 'Family, bachelors, women only, pets, food and smoking — shown upfront, not at the door.'),
+    ('IV', 'Visiting', 'Book a slot the owner has opened. Their phone number unlocks once they confirm.'),
+    ('V', 'Reviews', 'Only people whose visit took place can rate a home — or flag it as fake.'),
+]
+
+
 def page(a):
     url = f'{SITE}/rent/{a["slug"]}'
     title = f'Rooms, flats and move-outs for rent in {a["name"]}, Bengaluru — StayOs'
@@ -81,12 +224,22 @@ def page(a):
         {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'Homes for rent in {a["name"]}, Bengaluru', 'url': url, 'description': desc,
          'about': {'@type': 'Place', 'name': f'{a["name"]}, Bengaluru', 'address': {'@type': 'PostalAddress', 'addressLocality': a['name'], 'addressRegion': 'Karnataka', 'addressCountry': 'IN', 'postalCode': a['pins'][0]}}},
     ]
+    n, z = esc(a['name']), esc(a['zone'])
+    pins_txt = esc(', '.join(a['pins']))
     img = f'{SITE}/assets/hoods/{a["img"]}.webp' if a['img'] else f'{SITE}/assets/og.png'
-    near = ''.join(f'<a class="chip" href="{n}.html">{esc(BY[n]["name"])}</a>' for n in a['near'] if n in BY)
-    art = f'<img class="ar-art" src="../assets/hoods/{a["img"]}.webp" alt="Illustration of {esc(a["name"])}" width="560" height="785">' if a['img'] else ''
-    faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>' for q, ans in qa)
+    map_href = f'/dashboard?q={esc(a["name"])}&amp;city=Bengaluru'
+    alert_href = '/dashboard?mode=search&amp;view=saved&amp;stab=alerts'
+    near = ''.join(f'<a href="/rent/{s}">{esc(BY[s]["name"])}<span aria-hidden="true">→</span></a>' for s in a['near'] if s in BY)
+    if a['img']:
+        art = f'<img src="/assets/hoods/{a["img"]}.webp" alt="Sketch card of {n}, {z}" width="560" height="785">'
+        cap = f'{n}, sketched. Every home is pinned to its exact building.'
+    else:
+        art = plate_svg(a)
+        cap = f'{n}, {"pincodes" if len(a["pins"]) > 1 else "pincode"} {esc(" and ".join(a["pins"]))}. Every home is pinned to its exact building.'
+    tilts = ''.join(f'<div><div class="ar-num">{r}</div><h3>{t}</h3><p>{p}</p></div>' for r, t, p in TILTS)
+    faq_html = ''.join(f'<div class="ar-qa"><h3>{esc(q)}</h3><p>{esc(ans)}</p></div>' for q, ans in qa)
     return f'''<!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bs" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -94,10 +247,10 @@ def page(a):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F6F5EF">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
@@ -106,76 +259,125 @@ def page(a):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/common.css?v={V}">
-<link rel="stylesheet" href="../assets/area.css?v={V}">
+{head_links(EXTRA_AREA)}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="ar">
-  <header class="ar-top">
-    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <a class="btn btn-primary" href="/dashboard?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">Open the map</a>
-  </header>
-  <nav class="ar-crumbs" aria-label="Breadcrumb"><a href="/">StayOs</a> / <a href="/">Bengaluru</a> / <span>{esc(a['name'])}</span></nav>
-  <main>
-    <section class="ar-hero">
-      <div>
-        <span class="tag butter">{esc(a['zone'])} · {esc(', '.join(a['pins']))}</span>
-        <h1 class="mh mh-left"><span class="a">Homes for rent in</span><span class="b">{esc(a['name'])}</span></h1>
-        <p class="lead">{esc(a['about'])}</p>
-        <p class="lead">Every room, flat and move-out in {esc(a['name'])} is free to browse, message and visit on StayOs: we don’t charge renters or owners anything. You see the full monthly cost, the house rules and the road distance to the nearest hospital before you visit.</p>
-        <div class="ar-stats" id="arStats" aria-live="polite"></div>
-        <div class="ar-ctas">
-          <a class="btn btn-primary btn-lg" href="/dashboard?q={esc(a['name'])}&amp;city=Bengaluru" data-icon="map">See {esc(a['name'])} on the map</a>
-          <a class="btn btn-pink btn-lg" href="/dashboard?mode=list&amp;new=1">List a home here</a>
-        </div>
-      </div>
-      {art}
-    </section>
+{masthead([f'The {n} Edition', '<span data-today></span>', f'{"Pincodes" if len(a["pins"]) > 1 else "Pincode"} {esc(" · ".join(a["pins"]))}'])}
+{CHROME_JS}
 
-    <section class="ar-sec">
-      <h2 class="ar-h">Homes in <em>{esc(a['name'])}</em> right now</h2>
-      <div class="ar-list" id="arList"><p class="ar-empty">Loading homes…</p></div>
-    </section>
+<nav aria-label="Breadcrumb" class="ar-crumbs"><a href="/">StayOs</a><span aria-hidden="true">/</span><a href="/rent/">Bengaluru</a><span aria-hidden="true">/</span><span aria-current="page">{n}</span></nav>
 
-    <section class="ar-sec">
-      <h2 class="ar-h">What you can check <em>before you visit</em></h2>
-      <ul class="ar-points">
-        <li><b>The real monthly cost.</b> Rent plus maintenance and every other charge the owner fills in, added up for you.</li>
-        <li><b>The neighbourhood, measured.</b> Road distance to the nearest hospital, medical store, grocery, food, mall, police and fire station within 5 km.</li>
-        <li><b>Who can stay.</b> Family, bachelors, women only, pets, food and smoking rules, shown upfront.</li>
-        <li><b>Visiting hours.</b> Book a slot the owner has opened; their number unlocks once they confirm.</li>
-        <li><b>Reviews and warnings.</b> Only people whose visit happened can rate a home or flag it as fake.</li>
-      </ul>
-    </section>
-
-    <section class="ar-sec">
-      <h2 class="ar-h">Questions about renting in <em>{esc(a['name'])}</em></h2>
-      <div class="faq">{faq_html}</div>
-    </section>
-
-    <section class="ar-sec">
-      <h2 class="ar-h">Nearby <em>neighbourhoods</em></h2>
-      <div class="chips-row">{near}<a class="chip" href="/">All of Bengaluru</a></div>
-    </section>
-  </main>
-  <footer class="ar-foot"><a href="/">StayOs</a> · Rooms, flats and move-outs across Bengaluru, free to use · <a href="/legal">Privacy and terms</a></footer>
+<section class="ar-lead">
+<article>
+<span class="bs-kick">{z} · {pins_txt}</span>
+<h1>Homes for rent <span class="fl-it">in {n}</span></h1>
+<p class="ar-dek">{esc(DEK[a['slug']])}</p>
+<div class="ar-cols">
+<p class="dropcap">{esc(a['about'])}</p>
+<p>Browsing, messaging and visiting homes in {n} is free: StayOs never charges renters or listers a fee. If any brokerage applies, it’s between you and the lister — agree on it before you pay. Every listing shows the full monthly cost, the house rules and the road distance to the nearest hospital.</p>
 </div>
+<div class="ar-stats" id="arStats" aria-live="polite"></div>
+<div class="ar-ctas">
+<a href="{map_href}" class="pk shimmer bs-btn ink">See {n} on the map</a>
+<a href="/signup?role=landlord" data-signed-in-href="/dashboard?mode=list&amp;new=1&amp;as=landlord" class="pk-l bs-btn line">List a home here</a>
+</div>
+</article>
+<figure>
+<div class="fl-photo ar-photo">{art}</div>
+<figcaption>{cap}</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="now" class="bs-sec">
+<div class="bs-sec-h ar-now-h">
+<h2 id="now">Homes in {n} <span class="fl-it">right now</span></h2>
+<a href="{map_href}" class="ar-all">All on the map →</a>
+</div>
+<div class="fl-room ar-room">
+<article class="ar-card ar-none" id="arList"><p class="ar-empty">Loading homes…</p></article>
+<div class="ar-promo"><div class="ar-alert">
+<div class="bs-kick">Missed a home?</div>
+<p>Get told the day a new {n} home appears.</p>
+<a href="{alert_href}" class="pk bs-btn ink sm">Alert me</a>
+</div></div>
+<div class="ar-promo"><div class="popband ar-move">
+<div class="bs-kick"><span class="np-y">Moving out of {n}?</span></div>
+<p>Hand your lease over to the next tenant — your move-out shows up on this page.</p>
+<a href="/signup?role=tenant" data-signed-in-href="/dashboard?mode=list&amp;new=1&amp;as=tenant" class="pk-y bd bs-btn line sm">List my move-out</a>
+</div></div>
+</div>
+</section>
+
+<section aria-labelledby="check" class="bs-sec">
+<div class="bs-sec-h">
+<span class="bs-kick">Before you leave the house</span>
+<h2 id="check">What you can check <span class="fl-it">before you visit</span></h2>
+</div>
+<div class="fl-tilts ar-tilts">{tilts}</div>
+</section>
+
+<section class="ar-end">
+<div class="ar-faq">
+<div class="bs-sec-h">
+<h2>Questions about renting in {n}</h2>
+<div class="ar-qas">{faq_html}</div>
+</div>
+</div>
+<nav aria-label="Nearby neighbourhoods" class="ar-near">
+<div class="fl-nb bs-sec-h">
+<h2><span class="fl-pill fl-butter">Nearby neighbourhoods</span></h2>
+{near}<a href="/rent/" class="ar-allb">All of Bengaluru<span aria-hidden="true">→</span></a>
+</div>
+</nav>
+</section>
+
+{colophon('<span>StayOs · Rooms, flats and move-outs across Bengaluru, free to use</span>', '<a href="/legal">Privacy and terms</a>')}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../assets/config.js?v={V}"></script>
-<script src="../assets/analytics.js?v={V}"></script>
-<script src="../assets/auth.js?v={V}"></script>
-<script src="../assets/shared.js?v={V}"></script>
-<script src="../assets/data.js?v={V}"></script>
+<script src="/assets/config.js?v={V}"></script>
+<script src="/assets/analytics.js?v={V}"></script>
+<script src="/assets/auth.js?v={V}"></script>
+<script src="/assets/shared.js?v={V}"></script>
+<script src="/assets/data.js?v={V}"></script>
 <script>window.AREA = {json.dumps({'name': a['name'], 'pins': a['pins']})};</script>
-<script src="../assets/area.js?v={V}"></script>
+<script src="/assets/area.js?v={V}"></script>
 </body>
 </html>
 '''
+
+
+# Where each part of the city sits on the directory's compass: label, area-line position, spoke
+COMPASS = {
+    'Central Bengaluru': ('CENTRAL', 170, 174, 10, None),
+    'North Bengaluru': ('NORTH', 104, 76, 11, (170, 20, 170, 126)),
+    'East Bengaluru': ('EAST', 262, 160, 11, (208, 148, 300, 96)),
+    'South-east Bengaluru': ('SOUTH-EAST', 226, 270, 11, (210, 186, 312, 216)),
+    'South Bengaluru': ('SOUTH', 80, 226, 11, (160, 213, 128, 314)),
+}
+PILL = {'South-east Bengaluru': 'fl-butter', 'East Bengaluru': 'fl-lav', 'Central Bengaluru': 'fl-blush', 'South Bengaluru': 'fl-mint', 'North Bengaluru': 'fl-peach'}
+COLUMNS = [['South-east Bengaluru'], ['East Bengaluru', 'Central Bengaluru'], ['South Bengaluru', 'North Bengaluru']]
+
+
+def compass(zones):
+    parts = ['<circle cx="170" cy="170" r="150" fill="none" stroke="#16130F" stroke-width="1.5"></circle>',
+             '<circle cx="170" cy="170" r="142" fill="none" stroke="#16130F" stroke-width=".6"></circle>',
+             '<circle cx="170" cy="170" r="44" fill="#F3EEE3" stroke="#16130F" stroke-width="1.2"></circle>',
+             '<line x1="130" y1="150" x2="34" y2="110" stroke="#16130F" stroke-width=".8"></line>']
+    for z, (label, x, y, fs, spoke) in COMPASS.items():
+        items = zones.get(z, [])
+        if not items:
+            continue
+        if spoke:
+            parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#16130F" stroke-width=".8"></line>' % spoke)
+        sub = items[0]['name'] if len(items) == 1 else f'{len(items)} areas'
+        fill = '#A3201C' if z == 'South-east Bengaluru' else '#16130F'
+        parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="{fs}" font-weight="700" letter-spacing="2" fill="{fill}">{label}</text>')
+        parts.append(f'<text x="{x}" y="{y + fs + 2}" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="{fs}" fill="#16130F">{esc(sub)}</text>')
+    parts.append('<path d="M170 2 L176 16 L170 13 L164 16 Z" fill="#16130F"></path>')
+    names = ', '.join(l for z, (l, *_r) in COMPASS.items() if zones.get(z)).title()
+    return (f'<svg class="fl-compass" viewBox="0 0 340 340" role="img" aria-label="Compass diagram of Bengaluru divided into {names} sectors">'
+            + ''.join(parts) + '</svg>')
 
 
 def index_page():
@@ -183,48 +385,76 @@ def index_page():
     zones = {}
     for a in AREAS:
         zones.setdefault(a['zone'], []).append(a)
-    groups = ''.join(f'<section class="ar-sec"><h2 class="ar-h">{esc(z)}</h2><div class="ar-areas">' + ''.join(
-        f'<a class="ar-area" href="{a["slug"]}.html"><b>{esc(a["name"])}</b><span>{esc(", ".join(a["pins"]))}</span></a>' for a in items) + '</div></section>'
-        for z, items in zones.items())
+    cols = []
+    for i, col in enumerate(COLUMNS):
+        body = ''
+        for j, z in enumerate(col):
+            items = zones.get(z, [])
+            if not items:
+                continue
+            body += f'<h2{" class=\"later\"" if j else ""}><span class="fl-pill {PILL[z]}">{esc(z)}</span></h2>'
+            body += ''.join(f'<a href="/rent/{a["slug"]}"><span>{esc(a["name"])}</span><span>{esc(" · ".join(a["pins"]))}</span></a>' for a in items)
+        cols.append(f'<div class="fl-arch-col ar-col">{body}</div>')
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Homes for rent across Bengaluru', 'url': url,
           'hasPart': [{'@type': 'WebPage', 'name': f'Homes for rent in {a["name"]}', 'url': f'{SITE}/rent/{a["slug"]}'} for a in AREAS]}
+    alert_href = '/dashboard?mode=search&amp;view=saved&amp;stab=alerts'
+    parts = len([z for z in zones if zones[z]])
+    words = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}
     return f'''<!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="bs" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rooms and flats for rent in Bengaluru by neighbourhood — StayOs</title>
 <meta name="description" content="Browse rooms, flats and move-outs for rent across Bengaluru by neighbourhood: Koramangala, Indiranagar, HSR Layout, Whitefield, Bellandur and more. Free to use.">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F6F5EF">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="StayOs">
 <meta property="og:title" content="Homes for rent in Bengaluru, by neighbourhood · StayOs">
 <meta property="og:description" content="Rooms, flats and move-outs across Bengaluru, on one map. Free to use.">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/common.css?v={V}">
-<link rel="stylesheet" href="../assets/area.css?v={V}">
+{head_links(EXTRA_INDEX)}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="ar">
-  <header class="ar-top">
-    <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-    <a class="btn btn-primary" href="/dashboard">Open the map</a>
-  </header>
-  <main>
-    <h1 class="mh mh-left"><span class="a">Homes for rent in Bengaluru,</span><span class="b">by neighbourhood</span></h1>
-    <p class="lead ar-intro">Rooms, flats and lease takeovers across Bengaluru, listed by owners and by tenants moving out. Pick a neighbourhood to see what’s available, the pincodes it covers and what to check before you visit.</p>
-    {groups}
-  </main>
-  <footer class="ar-foot"><a href="/">StayOs</a> · Free to use · <a href="/legal">Privacy and terms</a></footer>
+{masthead(['The Bengaluru Rental Register', '<span data-today></span>', 'Free to use · ₹0 StayOs fees'], current='rent')}
+{CHROME_JS}
+
+<section class="ar-intro">
+<div>
+<span class="bs-kick">Section H · Local Editions</span>
+<h1>Homes for rent in Bengaluru, <span class="fl-it">by neighbourhood</span></h1>
+<p class="ar-dek">Rooms, flats and lease takeovers across Bengaluru, all on one map and free to use. Pick a neighbourhood to see what’s available, the pincodes it covers, and what to check before you visit.</p>
+<div class="ar-ctas">
+<a href="/dashboard?mode=search" class="pk shimmer bs-btn ink">Open the map</a>
+<a href="{alert_href}" class="pk-l bs-btn line">Alert me for an area</a>
 </div>
+</div>
+<figure>
+{compass(zones)}
+<figcaption>{len(AREAS)} neighbourhoods across {words.get(parts, parts)} parts of the city.</figcaption>
+</figure>
+</section>
+
+<section aria-label="Neighbourhood directory" class="ar-dir">
+{''.join(cols)}
+</section>
+
+<section class="popband ar-notlisted">
+<div>
+<div class="ar-nl-text">
+<div class="bs-kick"><span class="np-y">Not listed yet?</span></div>
+<p>If your area isn’t here yet, set an alert — StayOs tells you the day a home appears there.</p>
+</div>
+<a href="{alert_href}" class="pk-y bs-btn ink">Set an area alert</a>
+</div>
+</section>
+
+{colophon('<span>StayOs · Free to use · <a href="/legal">Privacy and terms</a></span>', '<span class="it">Live in Bengaluru</span>')}
 </body>
 </html>
 '''
@@ -234,7 +464,7 @@ if __name__ == '__main__':
     os.makedirs('rent', exist_ok=True)
     for a in AREAS:
         open(f'rent/{a["slug"]}.html', 'w').write(page(a))
-    open('/rent/', 'w').write(index_page())
+    open('rent/index.html', 'w').write(index_page())
     listing = [{'slug': a['slug'], 'name': a['name'], 'zone': a['zone'], 'pins': a['pins']} for a in AREAS]
     json.dump(listing, open('rent/areas.json', 'w'), ensure_ascii=False, indent=1)
     # The sitemap function reads the same list

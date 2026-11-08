@@ -1,53 +1,66 @@
-// The header shared by the tenant and landlord overviews: role tag, sections, a switch to the
-// other view, notifications count, and the account menu (with Admin for the StayOs team).
+// The broadsheet chrome shared by the tenant and landlord overviews: folio strip, masthead, the
+// Renting / Listing switch, section links with counts, and the account menu (Admin for the StayOs team).
 const Views = (() => {
   // A first name to greet with, or '' when the account name isn't a person's ("My Projects", "Team", an email)
   const NOT_NAMES = new Set(['my', 'the', 'team', 'admin', 'stayos', 'test', 'user', 'info', 'hello', 'contact', 'support', 'office', 'home', 'projects', 'project', 'mr', 'mrs', 'ms', 'dr']);
   const first = n => { const w = String(n || '').trim().split(/\s+/)[0] || ''; return /^[\p{L}][\p{L}'.-]+$/u.test(w) && !NOT_NAMES.has(w.toLowerCase()) ? w.charAt(0).toUpperCase() + w.slice(1) : ''; };
   const hello = (greet, n) => (first(n) ? `${greet}, ${first(n)}` : greet);
-  const dayTile = t => { const d = new Date(t); return `<span class="vw-date"><small>${d.toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase()}</small><strong>${d.getDate()}</strong></span>`; };
+  // The greeting as a headline: "Good morning, <i>Anwesh.</i>"
+  const headline = (greet, n) => (first(n) ? `${esc(greet)}, <span class="fl-it">${esc(first(n))}.</span>` : `${esc(greet)}.`);
+  const dayTile = t => { const d = new Date(t); return `<span class="vw-date"><small class="np-y">${d.toLocaleDateString('en-IN', { weekday: 'short' })}</small><strong>${d.getDate()}</strong><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small></span>`; };
   const when = t => new Date(t).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const today = () => { try { return new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch { return ''; } };
 
+  // The page-turn on arrival plays once, then gets out of the way
+  setTimeout(() => document.getElementById('vwRoot')?.classList.add('leafdone'), 1800);
+
+  let closeMenu = null;
   function shell(view, user, counts = {}) {
     const tenant = view === 'tenant';
     const nav = tenant
       ? [['/tenant', 'Overview'], ['/dashboard?mode=search', 'Find homes'], ['/dashboard?mode=search&view=saved', 'Saved'], ['/dashboard?mode=search&view=visits', 'My visits', counts.visits], ['/dashboard?mode=search&view=messages', 'Messages', counts.messages], ['/blog/', 'Guides']]
       : [['/landlord', 'Overview'], ['/dashboard?mode=list&view=mine', 'My listings'], ['/dashboard?mode=list&view=visits', 'Visit requests', counts.visits], ['/dashboard?mode=list&view=messages', 'Messages', counts.messages], ['/dashboard?mode=list&new=1', 'List a property']];
     const here = location.pathname.replace(/\.html$/, '') || '/tenant';
-    const top = document.createElement('header');
-    top.className = 'vw-top';
-    top.style.setProperty('--rc', tenant ? 'var(--neon-lime)' : 'var(--neon-pink)');
-    top.innerHTML = `
-      <a href="/" class="logo-capsule wordmark pk" aria-label="StayOs home">Stay<i>Os</i></a>
-      <span class="vw-role">${tenant ? 'Renting' : 'Listing'}</span>
-      <nav class="vw-nav" aria-label="${tenant ? 'Renting' : 'Listing'}">${nav.map(([href, label, n]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}${href === '/blog/' ? ' data-blog-link hidden' : ''}>${label}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>
-      <div class="vw-right">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"></button>
-        <a class="vw-switch" href="${tenant ? '/landlord' : '/tenant'}">${tenant ? 'Switch to listing →' : 'Switch to renting →'}</a>
+    const box = document.getElementById('vwChrome') || document.body.insertBefore(Object.assign(document.createElement('div'), { id: 'vwChrome' }), document.body.firstChild);
+    box.className = 'vw-top';
+    box.innerHTML = `
+      <div class="vw-folio"><span>The Bengaluru Rental Register</span><span>${esc(today())}</span><span>Free to use · ₹0 StayOs fees</span></div>
+      <header class="vw-head">
+        <a href="/" class="bs-mast" aria-label="StayOs home">StayOs</a>
+        <nav aria-label="Main">
+          <a href="/dashboard?mode=search">Search properties</a>
+          <a href="/rent">Neighbourhoods</a>
+          <a href="/landlord">List property</a>
+        </nav>
         <div class="vw-me">
-          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"${user.avatar ? ` style="background-image:url('${String(user.avatar).replace(/['"()\\]/g, '')}')"` : ''}>${user.avatar ? '' : esc((user.name || 'G').trim()[0].toUpperCase())}</button>
+          <button type="button" aria-haspopup="true" aria-expanded="false"><span class="av"${user.avatar ? ` style="background-image:url('${String(user.avatar).replace(/['"()\\]/g, '')}')"` : ''}>${user.avatar ? '' : esc((user.name || 'G').trim()[0].toUpperCase())}</span>Your account</button>
           <div class="vw-menu" hidden>
             <strong>${esc(user.name)}</strong><small>${esc(user.email || '')}</small>
-            <a href="${tenant ? '/landlord' : '/tenant'}">${tenant ? 'Listing view' : 'Renting view'}</a>
             <a href="/dashboard?account=1">Your account</a>
+            <a href="${tenant ? '/landlord' : '/tenant'}">${tenant ? 'Listing view' : 'Renting view'}</a>
             ${user.isAdmin ? '<a href="/admin">Admin console</a>' : ''}
             <a href="/">StayOs home</a>
             <button type="button" data-logout>Log out</button>
           </div>
         </div>
+      </header>
+      <div class="vw-rule" aria-hidden="true"><div></div></div>
+      <div class="vw-bar">
+        <div role="group" aria-label="Mode" class="vw-mode">
+          <a href="/tenant"${tenant ? ' aria-current="page"' : ''}>Renting</a>
+          <a href="/landlord"${tenant ? '' : ' aria-current="page"'}>Listing</a>
+        </div>
+        <nav class="vw-nav" aria-label="${tenant ? 'Renting' : 'Listing'}">${nav.map(([href, label, n]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}${href === '/blog/' ? ' data-blog-link hidden' : ''}>${label}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>
       </div>`;
-    document.body.prepend(top);
-    paintThemeToggles(top);
-    showBlogLinks(top);
-    // Phones: keep the current tab in view, and drop the edge fade once you've scrolled to the end
-    const navEl = top.querySelector('.vw-nav');
-    const fade = () => navEl.classList.toggle('at-end', navEl.scrollLeft + navEl.clientWidth >= navEl.scrollWidth - 4);
-    navEl.addEventListener('scroll', fade, { passive: true });
-    requestAnimationFrame(() => { navEl.querySelector('[aria-current]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); fade(); });
-    const btn = top.querySelector('.vw-me > button'), menu = top.querySelector('.vw-menu');
+    showBlogLinks(box);
+    const navEl = box.querySelector('.vw-nav');
+    requestAnimationFrame(() => navEl.querySelector('[aria-current]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
+    const btn = box.querySelector('.vw-me > button'), menu = box.querySelector('.vw-menu');
     btn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); });
-    document.addEventListener('click', e => { if (!menu.contains(e.target)) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
-    top.querySelector('[data-logout]').addEventListener('click', async () => { await Auth.logout(); location.href = '/'; });
+    if (closeMenu) document.removeEventListener('click', closeMenu);
+    closeMenu = e => { if (!menu.contains(e.target)) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); } };
+    document.addEventListener('click', closeMenu);
+    box.querySelector('[data-logout]').addEventListener('click', async () => { await Auth.logout(); location.href = '/'; });
   }
 
   // Signed-out visitors sign in first; the demo build has no accounts, so it opens the map
@@ -59,5 +72,5 @@ const Views = (() => {
     return user;
   }
 
-  return { shell, gate, first, hello, dayTile, when };
+  return { shell, gate, first, hello, headline, dayTile, when };
 })();
