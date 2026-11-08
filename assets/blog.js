@@ -10,23 +10,26 @@
       <div class="b"><div class="bl-meta"><span>${date(p.published_at)}</span>${p.body ? `<span>${Markdown.readingMins(p.body)} min read</span>` : ''}</div>
         <h2>${esc(p.title)}</h2>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}
         ${p.tags?.length ? `<div class="bl-tags">${p.tags.slice(0, 3).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></a>`;
-  if (!sb) {
-    if (list) list.innerHTML = '<p class="bl-empty">The blog runs on the live site.</p>';
-    if (postBox) postBox.innerHTML = '<p class="bl-empty">The blog runs on the live site. <a href="/blog/">See all posts</a>.</p>';
-    return;
-  }
+  // Posts from the database plus the guides that ship with the site (a database post with the same slug wins)
+  const SHIPPED = window.STAYOS_POSTS || [];
+  const withShipped = (rows, limit = 60) => {
+    const db = rows || [], have = new Set(db.map(p => p.slug));
+    return [...db, ...SHIPPED.filter(p => !have.has(p.slug))].sort((a, b) => new Date(b.published_at) - new Date(a.published_at)).slice(0, limit);
+  };
   const COLS = 'slug, title, excerpt, cover_url, cover_alt, tags, published_at, body';
 
   if (list) {
-    const { data, error } = await sb.from('blog_posts').select(COLS).eq('status', 'published').order('published_at', { ascending: false }).limit(60);
-    list.innerHTML = error ? '<p class="bl-empty">Couldn’t load the blog. Try again in a moment.</p>'
-      : data.length ? data.map(card).join('') : '<p class="bl-empty">The first posts are on their way.</p>';
+    const { data, error } = sb ? await sb.from('blog_posts').select(COLS).eq('status', 'published').order('published_at', { ascending: false }).limit(60) : { data: [] };
+    const posts = withShipped(data);
+    list.innerHTML = posts.length ? posts.map(card).join('')
+      : error ? '<p class="bl-empty">Couldn’t load the blog. Try again in a moment.</p>' : '<p class="bl-empty">The first posts are on their way.</p>';
     return;
   }
 
   // One post: /blog/<slug>, or /blog/post.html?slug=<slug>
   const slug = (new URLSearchParams(location.search).get('slug') || location.pathname.replace(/^\/blog\/?/, '').replace(/\/$/, '').replace(/\.html$/, '')).replace(/[^a-z0-9-]/g, '');
-  const { data: p } = slug && slug !== 'post' ? await sb.from('blog_posts').select('*').eq('slug', slug).eq('status', 'published').maybeSingle() : { data: null };
+  const { data: fromDb } = sb && slug && slug !== 'post' ? await sb.from('blog_posts').select('*').eq('slug', slug).eq('status', 'published').maybeSingle() : { data: null };
+  const p = fromDb || SHIPPED.find(x => x.slug === slug);
   if (!p) {
     document.title = 'Post not found — StayOs';
     postBox.innerHTML = `<h1 class="mh mh-left"><span class="a">This post</span><span class="b">isn’t here</span></h1><p class="lead" style="text-align:left">It may have been moved or unpublished.</p><p><a class="btn btn-primary" href="/blog/">All posts</a></p>`;
@@ -45,6 +48,7 @@
   hydrateIcons(postBox);
   Analytics.track('blog_view', { slug });
 
-  const { data: more } = await sb.from('blog_posts').select(COLS).eq('status', 'published').neq('slug', slug).order('published_at', { ascending: false }).limit(3);
-  if (more?.length) { document.getElementById('more').hidden = false; document.getElementById('moreList').innerHTML = more.map(card).join(''); }
+  const { data: moreDb } = sb ? await sb.from('blog_posts').select(COLS).eq('status', 'published').neq('slug', slug).order('published_at', { ascending: false }).limit(3) : { data: [] };
+  const more = withShipped(moreDb).filter(x => x.slug !== slug).slice(0, 3);
+  if (more.length) { document.getElementById('more').hidden = false; document.getElementById('moreList').innerHTML = more.map(card).join(''); }
 })();

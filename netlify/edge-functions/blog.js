@@ -2,6 +2,7 @@
 // /blog/<slug> gets the post itself (title, description, cover image, structured data and
 // the article), and /blog/rss.xml is the feed. Visitors' browsers then draw the live page.
 import '../../assets/markdown.js';
+import '../../assets/blog-posts.js';
 import { supabasePublic } from '../lib/supabase-public.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,9 +11,17 @@ const date = t => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', mont
 async function query(origin, qs) {
   const { url, key } = await supabasePublic(origin);
   if (!url || !key) return null;
-  const res = await fetch(`${url}/rest/v1/blog_posts?${qs}`, { headers: { apikey: key } });
-  return res.ok ? res.json() : null;
+  try {
+    const res = await fetch(`${url}/rest/v1/blog_posts?${qs}`, { headers: { apikey: key } });
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
 }
+// Posts from the database plus the guides that ship with the site (a database post with the same slug wins)
+const withShipped = (rows, limit) => {
+  const db = Array.isArray(rows) ? rows : [], have = new Set(db.map(p => p.slug));
+  return [...db, ...globalThis.STAYOS_POSTS.filter(p => !have.has(p.slug))]
+    .sort((a, b) => new Date(b.published_at) - new Date(a.published_at)).slice(0, limit);
+};
 const swap = (html, re, tag) => (re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>'));
 const respond = (html, page, status = 200, ttl = 300) => {
   const headers = new Headers(page.headers);
@@ -30,7 +39,7 @@ export default async (request, context) => {
 
   // RSS feed
   if (path === '/blog/rss.xml') {
-    const posts = (await query(origin, 'select=slug,title,excerpt,published_at,cover_url&status=eq.published&order=published_at.desc&limit=50')) || [];
+    const posts = withShipped(await query(origin, 'select=slug,title,excerpt,published_at,cover_url&status=eq.published&order=published_at.desc&limit=50'), 50);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>The StayOs blog</title><link>${origin}/blog/</link><description>Renting in Bengaluru, made simpler.</description><language>en-in</language>\n${posts.map(p => `<item><title>${esc(p.title)}</title><link>${origin}/blog/${esc(p.slug)}</link><guid>${origin}/blog/${esc(p.slug)}</guid><pubDate>${new Date(p.published_at).toUTCString()}</pubDate>${p.excerpt ? `<description>${esc(p.excerpt)}</description>` : ''}</item>`).join('\n')}\n</channel></rss>\n`;
     return new Response(xml, { headers: { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=600' } });
   }
@@ -38,8 +47,7 @@ export default async (request, context) => {
   // The list
   if (path === '/blog' || path === '/blog/index.html') {
     const page = await context.next();
-    const posts = await query(origin, 'select=slug,title,excerpt,cover_url,cover_alt,tags,published_at&status=eq.published&order=published_at.desc&limit=60');
-    if (!posts) return page;
+    const posts = withShipped(await query(origin, 'select=slug,title,excerpt,cover_url,cover_alt,tags,published_at&status=eq.published&order=published_at.desc&limit=60'), 60);
     let html = await page.text();
     const cards = posts.map(p => `<a class="bl-card" href="/blog/${esc(p.slug)}"><div class="cover">${p.cover_url ? `<img src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}" loading="lazy">` : ''}</div><div class="b"><div class="bl-meta"><span>${date(p.published_at)}</span></div><h2>${esc(p.title)}</h2>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}</div></a>`).join('');
     html = html.replace(/<div class="bl-grid" id="blogList"([^>]*)><\/div>/, `<div class="bl-grid" id="blogList"$1>${cards || '<p class="bl-empty">The first posts are on their way.</p>'}</div>`);
@@ -57,7 +65,7 @@ export default async (request, context) => {
     query(origin, `select=*&slug=eq.${slug}&status=eq.published&limit=1`),
   ]);
   let html = await template.text();
-  const p = rows?.[0];
+  const p = rows?.[0] || globalThis.STAYOS_POSTS.find(x => x.slug === slug);
   if (!p) return respond(html.replace('<title>The StayOs blog</title>', '<title>Post not found — StayOs</title>').replace('</head>', '<meta name="robots" content="noindex">\n</head>'), template, 404, 60);
 
   const canonical = `${origin}/blog/${p.slug}`;
@@ -70,6 +78,13 @@ export default async (request, context) => {
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}">`);
   html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(desc)}">`);
   html = swap(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(image)}">`);
+  html = swap(html, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc(p.cover_alt || title)}">`);
+  if (p.cover_url) html = html.replace(/<meta property="og:image:(?:width|height)"[^>]*>/g, '');
+  html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(title)}">`);
+  html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(desc)}">`);
+  html = swap(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${esc(image)}">`);
+  html = swap(html, /<meta name="twitter:image:alt"[^>]*>/, `<meta name="twitter:image:alt" content="${esc(p.cover_alt || title)}">`);
+  if (p.tags?.length) html = swap(html, /<meta name="keywords"[^>]*>/, `<meta name="keywords" content="${esc([...p.tags, 'renting in Bangalore', 'Bengaluru rentals', 'StayOs'].join(', '))}">`);
   html = html.replace('</head>', [
     `<meta property="og:url" content="${esc(canonical)}">`,
     `<meta property="article:published_time" content="${esc(p.published_at)}">`,
