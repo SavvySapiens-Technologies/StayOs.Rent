@@ -107,7 +107,10 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
   async function nominatimPlaces(lat, lng) {
     const rows = [];
     let ok = 0;
+    // Better to show most of the list now than make someone wait for the last few kinds of place
+    const stopAt = Date.now() + 16000;
     for (const n of NOMI) {
+      if (ok && Date.now() > stopAt) return rows;
       // Results are capped, so look close by first and widen to the full radius only if needed
       for (const r of [1500, RADIUS]) {
         const [w, s, e, nn] = box(lat, lng, r).split(',');
@@ -145,12 +148,15 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
     return [lng - dLng, lat - dLat, lng + dLng, lat + dLat].map(v => v.toFixed(5)).join(',');
   }
   // One query at a time, a little apart: Photon refuses bursts
-  let photonQueue = Promise.resolve();
+  let photonQueue = Promise.resolve(), photonLatest = 0;
   async function photon(lat, lng) {
+    // Clicking through homes shouldn't queue up searches for the ones already left behind
+    const mine = ++photonLatest;
     const run = photonQueue.then(async () => {
       const rows = [];
       let ok = 0;
       for (const p of PHOTON) {
+        if (mine !== photonLatest) throw new Error('A newer search took over');
         const r = CATS.find(c => c.key === p.key).radius;
         try {
           const res = await fetchWithin(`https://photon.komoot.io/api/?q=${p.q}&lat=${lat}&lon=${lng}&location_bias_scale=0&zoom=16&bbox=${box(lat, lng, r)}&osm_tag=${p.tag}&limit=15&lang=en`, {}, 8000);
@@ -202,14 +208,19 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
     const cached = Store.get(key, null);
     if (!fresh && cached && Date.now() - cached.at < (cached.data.approx ? 36e5 : 7 * 864e5)) return Promise.resolve(cached.data);
     if (inflight.has(key)) return inflight.get(key);
-    const toData = json => ({ ...group(lat, lng, (json.elements || []).map(el => ({ tags: el.tags || {}, lat: el.lat ?? el.center?.lat, lng: el.lon ?? el.center?.lon }))), approx: false });
+    // Overpass can answer "OK" with an error note and nothing in it: that isn't an answer
+    const toData = json => {
+      if (json.remark || !(json.elements || []).length) throw new Error('Overpass gave no data');
+      return { ...group(lat, lng, json.elements.map(el => ({ tags: el.tags || {}, lat: el.lat ?? el.center?.lat, lng: el.lon ?? el.center?.lon }))), approx: false };
+    };
     const save = data => { Store.set(key, { at: Date.now(), data }); return data; };
     // The public Overpass servers are often busy for minutes at a time, so a failure is remembered in this browser
     const busy = () => Date.now() < (+Store.get('stayos.overpass.busyUntil', 0) || 0);
-    const full = busy() ? Promise.reject(new Error('Overpass busy')) : Promise.any([
-      viaProxy({ svc: 'places', lat: lat.toFixed(3), lng: lng.toFixed(3) }),
-      overpass(query(lat.toFixed(5), lng.toFixed(5))),
-    ]).then(toData);
+    // The cached copy on our own server is always worth asking; the public servers only when they aren't resting
+    const full = Promise.any([
+      viaProxy({ svc: 'places', lat: lat.toFixed(3), lng: lng.toFixed(3) }).then(toData),
+      busy() ? Promise.reject(new Error('Overpass busy')) : overpass(query(lat.toFixed(5), lng.toFixed(5))).then(toData),
+    ]);
     let shownQuick = false;
     full.then(data => {
       save(data);
@@ -226,7 +237,7 @@ nwr${a(RADIUS)}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];
         return data;
       })
       .catch(async () => ({ ...group(lat, lng, await nominatimPlaces(lat, lng)), approx: true }));
-    const limit = new Promise((_, no) => setTimeout(() => no(new Error('Nearby timed out')), 20000));
+    const limit = new Promise((_, no) => setTimeout(() => no(new Error('Nearby timed out')), 30000));
     const job = Promise.race([Promise.any([full, quick]), limit])
       .then(data => { shownQuick = !!data.approx; return data.approx === false || !Store.get(key, null) ? save(data) : data; })
       .finally(() => inflight.delete(key));

@@ -26,12 +26,14 @@ export default async (request, context) => {
 
   const kind = l.kind === 'Full flat' ? l.config || 'Full flat' : l.config ? `${l.kind} in a ${l.config}` : l.kind;
   const title = `${l.title}${String(l.title).toLowerCase().includes(String(l.area).toLowerCase()) ? '' : ', ' + l.area} · ${rupees(l.rent)}/month`;
-  const desc = `${kind} in ${l.area}, Bengaluru, listed by ${l.managed ? (l.ownerName || 'StayOs') : l.moveOut ? 'the tenant moving out' : 'the owner'}. ${rupees(l.rent)} a month, free to use. See the monthly total, house rules and visiting hours on StayOs.`;
+  const who = l.ownerName ? String(l.ownerName).trim().split(/\s+/)[0] : '';
+  const desc = `${kind} in ${l.area}, Bengaluru${who ? `, listed by ${who}` : ''}. ${rupees(l.rent)} a month, free to use. See the monthly total, house rules and visiting hours on StayOs.`;
   const photo = (l.photos || []).find(p => typeof p === 'string' && p.startsWith('https://'));
   const url = new URL(request.url);
 
   let html = await page.text();
-  const set = (re, tag) => { html = re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>'); };
+  // Function replacers: a listing's text must never be read as a replacement pattern ($&, $`)
+  const set = (re, tag) => { html = re.test(html) ? html.replace(re, () => tag) : html.replace('</head>', () => tag + '\n</head>'); };
   set(/<title>[^<]*<\/title>/, `<title>${esc(title)} — StayOs</title>`);
   set(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`);
   set(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}">`);
@@ -55,8 +57,8 @@ export default async (request, context) => {
       { '@type': 'ListItem', position: 2, name: l.area || 'Bengaluru', item: url.origin + '/rent/' },
       { '@type': 'ListItem', position: 3, name: l.title, item: canonical } ] },
   ];
-  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
-  html = html.replace(/<main id="home"([^>]*)><\/main>/, `<main id="home"$1><h1>${esc(l.title)}</h1><p>${esc(kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · listed by ${l.managed ? (l.ownerName || 'StayOs') : l.moveOut ? 'the tenant moving out' : 'the owner'} · free to use.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
+  html = html.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+  html = html.replace(/<main id="home"([^>]*)><\/main>/, (_, attrs) => `<main id="home"${attrs}><h1>${esc(l.title)}</h1><p>${esc(kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · ${who ? `listed by ${esc(who)} · ` : ''}free to use.</p>${l.description ? `<p>${esc(l.description)}</p>` : ''}</main>`);
 
   const headers = new Headers(page.headers);
   headers.delete('content-length');

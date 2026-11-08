@@ -33,7 +33,7 @@ Data.ready.then(() => Data.loadNamed(window.AREA.name, window.AREA.pins)).catch(
   const list = document.getElementById('arList');
   if (homes.length) {
     list.insertAdjacentHTML('beforebegin', homes.slice(0, 12).map(l => {
-      const tags = `${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified owner</span>' : ''}`;
+      const tags = `${sampleTag(l)}${l.moveOut ? '<span class="tag blush">Move-out</span>' : ''}${l.verified ? '<span class="tag cyan">Verified</span>' : ''}`;
       return `<article class="ar-card">
         <div class="plate ar-ph">${listingArt(l)}</div>
         <div class="ar-k">${esc(kindLabel(l))}${l.furnishing ? ' · ' + esc(l.furnishing) : ''}</div>

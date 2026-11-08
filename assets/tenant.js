@@ -54,7 +54,7 @@
     const n = (k, one, many) => (k === 1 ? one : `${k} ${many}`);
     const summary = [
       fresh.size ? `${n(fresh.size, 'One new home matches', 'new homes match')} your alert${alerts.length === 1 ? '' : 's'}` : alerts.length ? 'Nothing new for your alerts yet' : '',
-      confirmed.length ? `${n(confirmed.length, 'one visit is', 'visits are')} confirmed${confirmed.length === 1 ? ` for ${new Date(confirmed[0].start).toLocaleDateString('en-IN', { weekday: 'long' })}` : ''}` : upcoming.length ? `${n(upcoming.length, 'one visit is', 'visits are')} waiting on the owner` : '',
+      confirmed.length ? `${n(confirmed.length, 'one visit is', 'visits are')} confirmed${confirmed.length === 1 ? ` for ${new Date(confirmed[0].start).toLocaleDateString('en-IN', { weekday: 'long' })}` : ''}` : upcoming.length ? `${n(upcoming.length, 'one visit is', 'visits are')} waiting on the lister` : '',
       unread ? `${n(unread, 'one message is', 'messages are')} unread` : '',
     ].filter(Boolean);
     const lead = summary.length ? summary.join(', ').replace(/^./, c => c.toUpperCase()) + '.' : 'Every room, flat and move-out in Bengaluru, on one map. StayOs never charges a fee.';
@@ -110,13 +110,13 @@
             <div class="popband fl-ticket vw-ticket"><div class="in">
               ${Views.dayTile(next.start)}
               <div class="b">
-                <div class="k">${esc(new Date(next.start).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }))} · ${next.status === 'accepted' ? 'Confirmed' : 'Waiting for the owner'}</div>
+                <div class="k">${esc(new Date(next.start).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }))} · ${next.status === 'accepted' ? 'Confirmed' : 'Waiting for the lister'}</div>
                 <div class="t"><a href="${nextL ? home(nextL) : '/dashboard?mode=search&view=visits'}">${esc(next.listingTitle || 'A home')}</a></div>
                 <div class="s">${esc(next.area || '')}${next.ownerName ? ` · with ${esc(Views.first(next.ownerName) || next.ownerName)}` : ''}${next.status === 'accepted' ? ' <span>· number unlocked</span>' : ''}</div>
                 <div class="acts">${nextL && nextL.lat ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${nextL.lat},${nextL.lng}" target="_blank" rel="noopener">Route</a>` : ''}<a href="/dashboard?mode=search&view=messages">Message</a><a href="/dashboard?mode=search&view=visits">Details</a></div>
               </div></div></div>
             ${upcoming.slice(1, 5).map(v => `<a class="vw-line" href="/dashboard?mode=search&view=visits"><span class="d">${esc(new Date(v.start).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' }))} · ${esc(new Date(v.start).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }))}</span><span class="x">${esc(v.listingTitle || 'A home')} <small>· ${v.status === 'accepted' ? 'Confirmed' : 'Awaiting owner'}</small></span></a>`).join('')}`
-            : empty('No visits booked yet. Open any home and pick a time the owner is free.', '/dashboard?mode=search', 'Find a home'))}
+            : empty('No visits booked yet. Open any home and pick a time the lister is free.', '/dashboard?mode=search', 'Find a home'))}
 
           ${sec('messages', 'Messages', more('/dashboard?mode=search&view=messages', 'Inbox →'), threads.length ? `<div class="vw-panel">${threads.slice(0, 5).map(t => { const last = t.messages[t.messages.length - 1]; const u = Data.isUnread(t, user.key); return `
               <a class="vw-row" href="/dashboard?mode=search&view=messages&thread=${encodeURIComponent(t.id)}"><span class="vw-ph">${byId.get(t.listingId) ? listingArt(byId.get(t.listingId)) : ''}</span>

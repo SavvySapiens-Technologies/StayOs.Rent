@@ -267,11 +267,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=90"></script>
-<script src="assets/auth.js?v=90"></script>
-<script src="assets/shared.js?v=97"></script>
+<script src="assets/auth.js?v=98"></script>
+<script src="assets/shared.js?v=98"></script>
 <script>window.STAYOS_FIRST_LOAD = 0; // this page loads just its own home and its neighbours</script>
-<script src="assets/data.js?v=97"></script>
-<script src="assets/nearby.js?v=96"></script>
+<script src="assets/data.js?v=98"></script>
+<script src="assets/nearby.js?v=98"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script>
 // The folio date, and the page-turn that opens the paper
@@ -311,10 +311,9 @@ Data.ready.then(async () => {
   const open = '/dashboard?listing=' + encodeURIComponent(l.id);
   const photos = l.photos || [];
   const total = monthlyTotal(l);
-  const role = l.moveOut ? 'tenant moving out' : 'owner';
-  const name = l.ownerName ? firstName(l.ownerName) : l.managed ? 'StayOs' : '';
-  const listedByTxt = name ? `Listed by ${name}` : `Listed by the ${role}`;
-  const whoShort = name || `the ${role}`;
+  const name = l.ownerName ? firstName(l.ownerName) : '';
+  const listedByTxt = name ? `Listed by ${name}` : 'Listed on StayOs';
+  const whoShort = name || 'the lister';
   const isSample = String(l.id).startsWith('s') && !l.owner;
   const catLabel = k => PHOTO_CATS.find(c => c.key === k)?.label || 'Property';
   const catOf = i => photoCat(l, i);
@@ -399,7 +398,7 @@ Data.ready.then(async () => {
       <p class="hm-stand">${esc(kindLabel(l))} in ${esc(l.area)}${l.society ? `, at ${esc(l.society)}` : ''}${l.furnishing ? `, ${esc(l.furnishing.toLowerCase())}` : ''}. ${esc(fmtAvail(l.from))}.<span id="standNear"></span></p>
     </div>
     <div class="hm-byline">
-      <span>${esc(listedByTxt)}${l.verified ? ' · Verified owner' : ''}${l.consent?.status === 'approved' ? ' · Landlord approved' : ''}</span>
+      <span>${esc(listedByTxt)}${l.verified ? ' · Verified' : ''}${l.consent?.status === 'approved' ? ' · Landlord approved' : ''}</span>
       <span class="hm-mut">${esc(l.area)}${l.pincode ? ' · ' + esc(l.pincode) : ''}${l.rating ? ` · ★ ${l.rating.home.toFixed(1)} from confirmed visits` : ''}${l.updated ? ' · ' + fmtAgo(l.updated) : ''}</span>
     </div>
 
@@ -461,7 +460,7 @@ Data.ready.then(async () => {
           ${st !== 'live' ? `<p class="hm-state">${{ rented: 'This home has been rented. It’s no longer taking visits.', paused: 'The lister has paused this listing for now.', expired: `Not updated in ${Data.EXPIRE_DAYS} days, so it may no longer be available.` }[st] || 'This home isn’t taking visits right now.'}</p>` : ''}
           ${l.flags ? `<p class="hm-state">Flagged by ${l.flags.count} visitor${l.flags.count === 1 ? '' : 's'} · ${esc(l.flags.top)}</p>` : ''}
           <a class="pk shimmer hm-book" href="${open}" data-track="home_book">Book a visit</a>
-          ${hours ? `<p class="hm-hours">${esc(name && name !== 'StayOs' ? name : role[0].toUpperCase() + role.slice(1))}’s visiting hours · ${esc(hours)}${l.visitHours?.mins ? ` · ${l.visitHours.mins}-minute visits` : ''}</p>` : ''}
+          ${hours ? `<p class="hm-hours">${esc(name || 'Lister')}’s visiting hours · ${esc(hours)}${l.visitHours?.mins ? ` · ${l.visitHours.mins}-minute visits` : ''}</p>` : ''}
           <div class="hm-lock">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
             <span><strong style="font-variant-numeric: tabular-nums">+91 ••••• •••••</strong><br><small>Unlocks once ${esc(whoShort)} confirms your visit</small></span>
@@ -476,7 +475,7 @@ Data.ready.then(async () => {
 
         <div class="hm-blk">
           <div class="hm-lbl">${esc(listedByTxt)}</div>
-          <p>${name && name !== 'StayOs' ? `${esc(name)} is the ${role}.` : `The ${role} listed this home.`}${l.listerRating ? ` Rated <b>${l.listerRating.avg.toFixed(1)}★</b> as a lister from ${l.listerRating.count} confirmed visit${l.listerRating.count === 1 ? '' : 's'}.` : ''} Pick a slot from the visiting hours and message through StayOs. <a href="${open}">Open it on the map with nearby places →</a></p>
+          <p>${l.listerRating ? `Rated <b>${l.listerRating.avg.toFixed(1)}★</b> as a lister from ${l.listerRating.count} confirmed visit${l.listerRating.count === 1 ? '' : 's'}.` : ''} Pick a slot from the visiting hours and message through StayOs. <a href="${open}">Open it on the map with nearby places →</a></p>
         </div>
 
         <div class="hm-blk thin">
@@ -658,11 +657,14 @@ Data.ready.then(async () => {
   addTiles(map);
   L.marker([l.lat, l.lng], { icon: L.divIcon({ className: 'pin-wrap', html: '<div class="hm-home-pin"></div>', iconSize: [0, 0] }), zIndexOffset: 1000, title: l.title }).addTo(map);
   let essLayer = L.layerGroup().addTo(map);
+  let drawRun = 0;
   const drawEssentials = async () => {
+    const my = ++drawRun;
     const note = document.getElementById('essNote');
     essLayer.clearLayers();
     let data = null;
     try { data = await Nearby.places(l.lat, l.lng); } catch { /* shown below */ }
+    if (my !== drawRun) return;
     const picks = data ? ESS.map(c => ({ c, pl: data.lists?.[c.key]?.[0] })) : [];
     const row = k => document.querySelector(`#essTbl [data-ess="${k}"]`);
     if (!data) {
@@ -682,6 +684,7 @@ Data.ready.then(async () => {
     note.textContent = 'Working out road distances…';
     let roads = null;
     try { roads = await Nearby.roads(l, found.map(p => p.pl)); } catch { /* straight lines stay */ }
+    if (my !== drawRun) return;
     const roadBy = {};
     if (roads) found.forEach(({ c }, i) => {
       const r = roads[i];
@@ -697,6 +700,7 @@ Data.ready.then(async () => {
     await Promise.all(found.filter(p => p.c.key === 'hospital' || p.c.key === 'pharmacy').map(async ({ c, pl }) => {
       let coords = [[l.lat, l.lng], [pl.lat, pl.lng]], label = roadBy[c.key] != null ? `${c.label} · ${Nearby.fmtDist(roadBy[c.key])}` : `${c.label} · ≈ ${Nearby.fmtDist(pl.dist)}`;
       try { const r = await Nearby.route(l, pl); coords = [[l.lat, l.lng], ...r.coords, [pl.lat, pl.lng]]; label = `${c.label} · ${Nearby.fmtDist(roadBy[c.key] ?? r.dist)}`; } catch {}
+      if (my !== drawRun) return;
       L.polyline(coords, { color: ACC, weight: c.key === 'hospital' ? 3 : 2.5, dashArray: c.key === 'hospital' ? '6 5' : '3 4', interactive: false }).addTo(essLayer);
       L.tooltip({ permanent: true, direction: 'right', offset: [12, 0], className: 'hm-tip' }).setLatLng([pl.lat, pl.lng]).setContent(esc(label)).addTo(essLayer);
       pts.push([pl.lat, pl.lng]);

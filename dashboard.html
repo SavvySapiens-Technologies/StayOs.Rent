@@ -30,7 +30,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=90"></script>
 <script src="assets/analytics.js?v=90"></script>
-<script src="assets/auth.js?v=90"></script>
+<script src="assets/auth.js?v=98"></script>
 <style>
   body { height: 100vh; height: 100dvh; overflow: hidden; }
   /* Broadsheet app shell: folio strip, compact masthead, an app bar, then the classifieds beside the map plate */
@@ -1970,10 +1970,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="assets/shared.js?v=97"></script>
-<script src="assets/data.js?v=97"></script>
-<script src="assets/nearby.js?v=96"></script>
-<script src="assets/community.js?v=90"></script>
+<script src="assets/shared.js?v=98"></script>
+<script src="assets/data.js?v=98"></script>
+<script src="assets/nearby.js?v=98"></script>
+<script src="assets/community.js?v=98"></script>
 <script>
   // Start once we know who's signed in and their data has loaded
   let user;
@@ -1994,7 +1994,7 @@
     const VIEWS = {
       explore: { title: 'Explore', unit: 'place', suffix: 'in this area', emptyA: 'Nothing pinned', emptyB: 'in this part of the map', empty: 'Zoom out, drag the map, or pick another city.' },
       saved: { title: 'Saved', unit: 'place', suffix: 'you saved', emptyA: 'No saved places', emptyB: 'just yet', empty: 'Tap the heart on any home to keep it here for later.' },
-      messages: { title: 'Messages', unit: 'conversation', suffix: '', emptyA: 'No messages', emptyB: 'just yet', empty: 'Open any home and tap Message Owner to start a conversation.' },
+      messages: { title: 'Messages', unit: 'conversation', suffix: '', emptyA: 'No messages', emptyB: 'just yet', empty: 'Open any home and tap Message to start a conversation.' },
       visits: { title: 'Visits', unit: 'visit', suffix: '', emptyA: 'No visits', emptyB: 'just yet', empty: 'Open any home and pick a slot under “Book a visit”. Requests for your own homes show up here too.' },
       mine: { title: 'Your listings', unit: 'place', suffix: 'pinned by you', emptyA: 'Nothing pinned', emptyB: 'by you yet', empty: 'Drop a pin on the map to list your room or flat. It takes a few minutes.' },
     };
@@ -2509,7 +2509,7 @@
       $('visitsLabel').textContent = m === 'list' ? 'Visit requests' : 'My visits';
       VIEWS.visits.title = m === 'list' ? 'Visit requests' : 'My visits';
       VIEWS.visits.empty = m === 'list' ? 'When renters book a slot from your visiting hours, the requests show up here.' : 'Open any home and pick a slot under “Book a visit”.';
-      VIEWS.messages.empty = m === 'list' ? 'Renters who message you about your homes show up here.' : 'Open any home and tap Message Owner to start a conversation.';
+      VIEWS.messages.empty = m === 'list' ? 'Renters who message you about your homes show up here.' : 'Open any home and tap Message to start a conversation.';
       $('newBtn').querySelector('span').textContent = m === 'list' ? 'New listing' : 'List a property';
       app.classList.remove('mode-in');
       void app.offsetWidth;
@@ -4168,7 +4168,7 @@
         ['Deposit', l => (l.deposit ? fmtRent(l.deposit) : '<span class="muted">Not given</span>'), l => l.deposit || null, 'low'],
         ['Available', l => (isAvailableNow(l.from) ? 'Now' : fmtDate(l.from)), l => (isAvailableNow(l.from) ? 0 : new Date(l.from).getTime()), 'low'],
         ['Rating', l => (l.rating ? `${starsHTML(l.rating.home)} <b>${l.rating.home.toFixed(1)}</b><small>${l.rating.count} review${l.rating.count === 1 ? '' : 's'}</small>` : '<span class="muted">No reviews yet</span>'), l => l.rating?.home ?? null, 'high'],
-        ['Lister', l => `${l.moveOut ? 'Outgoing tenant' : 'Owner'}${l.listerRating ? ` · ${l.listerRating.avg.toFixed(1)}★` : ''}`],
+        ['Listed by', l => `${l.ownerName ? esc(firstName(l.ownerName)) : 'StayOs'}${l.listerRating ? ` · ${l.listerRating.avg.toFixed(1)}★` : ''}`],
         anchor && ['From ' + anchorShort(), l => Nearby.fmtDist(distTo(l)), l => distTo(l), 'low'],
         ['Home', l => esc(kindLabel(l))],
         ['Furnishing', l => yn(l.furnishing)],
@@ -4296,7 +4296,7 @@
       const used = PHOTO_CATS.filter(c => photos.some((_, i) => catOf(i) === c.key));
       const gcats = used.length > 1 ? `<div class="gcats" role="tablist" aria-label="Photo sections">${[{ key: 'all', label: 'All images' }, ...used].map(c => `<button type="button" role="tab" class="ptab" data-gcat="${c.key}" aria-selected="${c.key === gcat}">${c.label}<i>${c.key === 'all' ? photos.length : photos.filter((_, i) => catOf(i) === c.key).length}</i></button>`).join('')}</div>` : '';
       const thumbIdx = photos.map((_, i) => i).filter(i => gcat === 'all' || catOf(i) === gcat);
-      const who = l.mine ? 'You' : l.ownerName ? esc(firstName(l.ownerName)) : l.moveOut ? 'Outgoing tenant' : 'Owner';
+      const who = l.mine ? 'You' : l.ownerName ? esc(firstName(l.ownerName)) : 'StayOs';
       $('detailTop').innerHTML = `
         <div class="ph gallery">${main}${locPill(l.area, l.moveOut ? 'blush' : '')}</div>
         ${gcats}

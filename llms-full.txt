@@ -78,7 +78,7 @@ The rent plus every monthly charge the lister adds, such as maintenance, a cook�
 
 We look for the nearest hospital, medical store, grocery store, restaurant, mall, police station and fire station within 5 km, using OpenStreetMap, and measure the distance by road. Drive times don’t include traffic.
 
-### When do I see the owner’s phone number?
+### When do I see the lister’s phone number?
 
 Once they confirm your visit. Until then their number is masked, like +91 98••• •••45, and you talk through StayOs messages. Phone numbers typed into chat stay hidden too, until a visit is confirmed.
 
@@ -96,7 +96,7 @@ Mark it rented and it leaves search straight away; anyone with an upcoming visit
 
 ### How do I know where the home is?
 
-The owner or tenant pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.
+The lister pins the building on the map when they list it. You can open the pin in OpenStreetMap and check the street before you visit.
 
 ### Which cities are you in?
 
