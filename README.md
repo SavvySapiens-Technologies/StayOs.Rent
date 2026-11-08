@@ -88,6 +88,11 @@ once per area rather than once per visitor.
   card from `netlify/lib/listing-meta.mjs`: "1 BHK for rent in Koramangala, Bengaluru · ₹25,000/month",
   the listing title, furnishing, deposit and who listed it, and the first photo (or the StayOs
   card when there is none).
+- **Blog guides.** The articles live in `content/blog/*.md` (front matter plus Markdown) and their
+  covers and figures in `assets/blog/`, drawn by `node tools/blog-art.mjs`.
+  `python3 tools/build_blog_seed.py` turns them into
+  `supabase/migrations/20261108120000_seed_blog_posts.sql`; run that in the SQL Editor to publish
+  them. Posts that already exist are left alone, so later edits belong in the admin console.
 - `robots.txt` welcomes search and AI crawlers and keeps private pages out; `/sitemap.xml`
   lists every page and every live home.
 - After launch, add the site to Google Search Console and Bing Webmaster Tools and submit
