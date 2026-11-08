@@ -70,6 +70,13 @@ export default async (request, context) => {
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}">`);
   html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(desc)}">`);
   html = swap(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(image)}">`);
+  html = swap(html, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc(p.cover_alt || title)}">`);
+  if (p.cover_url) html = html.replace(/<meta property="og:image:(?:width|height)"[^>]*>/g, '');
+  html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(title)}">`);
+  html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(desc)}">`);
+  html = swap(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${esc(image)}">`);
+  html = swap(html, /<meta name="twitter:image:alt"[^>]*>/, `<meta name="twitter:image:alt" content="${esc(p.cover_alt || title)}">`);
+  if (p.tags?.length) html = swap(html, /<meta name="keywords"[^>]*>/, `<meta name="keywords" content="${esc([...p.tags, 'renting in Bangalore', 'Bengaluru rentals', 'StayOs'].join(', '))}">`);
   html = html.replace('</head>', [
     `<meta property="og:url" content="${esc(canonical)}">`,
     `<meta property="article:published_time" content="${esc(p.published_at)}">`,
