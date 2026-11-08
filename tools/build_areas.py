@@ -9,7 +9,7 @@ import html, json, os
 from masthead import BLOCK
 
 SITE = 'https://stayos.rent'
-V = '108'
+V = '110'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
