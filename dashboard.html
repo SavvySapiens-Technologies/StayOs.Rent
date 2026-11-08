@@ -1970,8 +1970,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="assets/shared.js?v=96"></script>
-<script src="assets/data.js?v=96"></script>
+<script src="assets/shared.js?v=97"></script>
+<script src="assets/data.js?v=97"></script>
 <script src="assets/nearby.js?v=96"></script>
 <script src="assets/community.js?v=90"></script>
 <script>
@@ -2957,6 +2957,8 @@
         : anchor ? [anchor.lat, anchor.lng]
         : [Math.round(c.lat * 100) / 100, Math.round(c.lng * 100) / 100];
       const req = ++amenReq;
+      // Zoomed out over the city there's no single nearby to show: wait until someone zooms in or picks a home
+      if (!home && !anchor && map.getZoom() < 13) { hint.hidden = true; return; }
       hint.textContent = 'Finding places…';
       hint.hidden = false;
       try {

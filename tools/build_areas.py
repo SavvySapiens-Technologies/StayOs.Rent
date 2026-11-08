@@ -8,7 +8,7 @@ Run from the repo root:  python3 tools/build_areas.py
 import html, json, os
 
 SITE = 'https://stayos.rent'
-V = '96'
+V = '97'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -210,7 +210,8 @@ def page(a):
     n, z = esc(a['name']), esc(a['zone'])
     pins_txt = esc(', '.join(a['pins']))
     img = f'{SITE}/assets/hoods/{a["img"]}.webp' if a['img'] else f'{SITE}/assets/og.png'
-    map_href = f'/dashboard?q={esc(a["name"])}&amp;city=Bengaluru'
+    map_q = {'sarjapura-road': 'Sarjapur', 'hsr-layout': 'HSR', 'btm-layout': 'BTM'}.get(a['slug'], a['name'])
+    map_href = f'/dashboard?q={esc(map_q)}&amp;city=Bengaluru'
     alert_href = '/dashboard?mode=search&amp;view=saved&amp;stab=alerts'
     near = ''.join(f'<a href="/rent/{s}">{esc(BY[s]["name"])}<span aria-hidden="true">→</span></a>' for s in a['near'] if s in BY)
     if a['img']:

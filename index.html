@@ -1160,8 +1160,8 @@
 <script src="assets/config.js?v=90"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script src="assets/auth.js?v=90"></script>
-<script src="assets/shared.js?v=96"></script>
-<script src="assets/data.js?v=96"></script>
+<script src="assets/shared.js?v=97"></script>
+<script src="assets/data.js?v=97"></script>
 <script src="assets/nearby.js?v=96"></script>
 <script src="assets/community.js?v=90"></script>
 <script>
@@ -1469,9 +1469,8 @@ Data.ready.then(() => {
   // ---- H · Neighbourhoods: live counts on each arch, the arrows scroll the row ----
   const hoodRow = document.getElementById('hoodRow');
   const countHoods = () => hoodRow.querySelectorAll('[data-hood]').forEach(a => {
-    const name = a.dataset.hood.toLowerCase();
     const real = LISTINGS.filter(l => !l.sample && Data.isLive(l));
-    const n = (real.length ? real : LISTINGS).filter(l => l.city === 'Bengaluru' && l.area.toLowerCase().includes(name)).length;
+    const n = (real.length ? real : LISTINGS).filter(l => l.city === 'Bengaluru' && inHood(l.area, a.dataset.hood)).length;
     a.querySelector('.hood-n').textContent = n ? plural(n, 'home', 'homes') : 'No homes yet';
     a.setAttribute('aria-label', `${a.dataset.hood}, Bengaluru: ${n ? plural(n, 'home', 'homes') : 'no homes yet'}`);
   });
@@ -1510,7 +1509,7 @@ Data.ready.then(() => {
   (() => {
     const jump = document.getElementById('mapJump'), tally = document.getElementById('mapTally');
     const areas = [...hoodRow.querySelectorAll('[data-hood]')].map(a => a.dataset.hood);
-    const inArea = name => LISTINGS.filter(l => l.city === activeCity && l.area.toLowerCase().includes(name.toLowerCase()));
+    const inArea = name => LISTINGS.filter(l => l.city === activeCity && inHood(l.area, name));
     let opts = [];
     const buildJump = () => {
       const on = jump.querySelector('[aria-pressed="true"]')?.dataset.area || '';
@@ -1650,6 +1649,7 @@ Data.ready.then(() => {
     ];
     const wrap = document.getElementById('whyWrap'), pin = document.getElementById('whyPin'), steps = [...document.querySelectorAll('.why-steps i')];
     const stacked = () => matchMedia('(min-width: 901px)').matches;
+    let holdUntil = 0;
     const POS = (n, i) => (n < i ? 'past' : n === i ? 'active' : n === i + 1 ? 'next' : 'after');
     function show(i) {
       if (started && i === idx) return;
@@ -1669,7 +1669,13 @@ Data.ready.then(() => {
     const yFor = n => wrap.getBoundingClientRect().top + scrollY - pin.offsetTop + (wrap.offsetHeight - pin.offsetHeight) * (n + .5) / cards.length;
     function goTo(n) {
       if (stacked()) scrollTo({ top: yFor(n) - 76, behavior: MOTION ? 'smooth' : 'auto' });
-      else cards[n].scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'center' });
+      else {
+        // Phones: bring the card into the space below the held map, and keep it chosen while the page scrolls
+        holdUntil = Date.now() + 900;
+        show(n);
+        const r = cards[n].getBoundingClientRect(), mid = (document.querySelector('.why-map').getBoundingClientRect().bottom + innerHeight) / 2;
+        scrollBy({ top: (r.top + r.bottom) / 2 - mid, behavior: MOTION ? 'smooth' : 'auto' });
+      }
     }
     // Scrolling decides everything: which card leads, the map scene, and how far each progress bar has run
     let ticking = false, visible = false;
@@ -1684,6 +1690,7 @@ Data.ready.then(() => {
         cards[i].style.setProperty('--step', p - i >= 1 ? 1 : (p - i).toFixed(3));
         steps.forEach((el, n) => el.style.setProperty('--fill', Math.min(1, Math.max(0, p - n)).toFixed(3)));
       } else {
+        if (Date.now() < holdUntil) return;
         // The card nearest the middle of the space below the held map
         const mid = (document.querySelector('.why-map').getBoundingClientRect().bottom + innerHeight) / 2;
         let best = idx, gap = Infinity;

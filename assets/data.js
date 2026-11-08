@@ -106,8 +106,8 @@ const Data = (() => {
   // Every home in a neighbourhood, for its own page
   async function loadNamed(name, pins = []) {
     if (!sb || !name) return 0;
-    const safe = String(name).replace(/[%,()"]/g, '');
-    const or = [`data->>area.ilike."%${safe}%"`, ...(pins.length ? [`data->>pincode.in.(${pins.map(p => String(p).replace(/\D/g, '')).join(',')})`] : [])].join(',');
+    const clean = t => String(t).replace(/[%,()"]/g, '');
+    const or = [...hoodTerms(name).map(t => `data->>area.ilike."%${clean(t)}%"`), ...(pins.length ? [`data->>pincode.in.(${pins.map(p => String(p).replace(/\D/g, '')).join(',')})`] : [])].join(',');
     return addListings(sb.from('listings').select(LISTING_COLS).or(or).limit(1000));
   }
   // Homes someone has saved, is visiting or is talking about must load even if they're older than the first ones

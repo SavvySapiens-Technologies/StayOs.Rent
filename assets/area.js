@@ -14,7 +14,7 @@ Data.ready.then(() => Data.loadNamed(window.AREA.name, window.AREA.pins)).catch(
     document.querySelectorAll('[data-signed-in-href]').forEach(a => { a.href = a.dataset.signedInHref; });
   }
 
-  const inArea = l => (l.area || '').toLowerCase().includes(name.toLowerCase()) || pins.includes(l.pincode);
+  const inArea = l => inHood(l.area, name) || pins.includes(l.pincode);
   const all = Data.listings(Auth.current().key).filter(l => Data.isLive(l) && inArea(l));
   const real = all.filter(l => !l.sample);
   const homes = real.length ? real : all;
