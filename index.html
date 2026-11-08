@@ -138,8 +138,12 @@
   .marquee { padding: var(--space-8) 0 var(--space-16); overflow: hidden; }
   .line { white-space: nowrap; font: 800 34px/1.25 var(--font-sans); letter-spacing: .2px; }
   .line em { font-family: var(--font-serif); font-style: normal; font-weight: 400; letter-spacing: 0; }
-  .them { color: var(--ink-faint); padding-bottom: var(--space-4); }
-  .us { background: var(--neon-violet); color: var(--neo-paccha-500); padding: 22px 0; transform: rotate(-1deg); margin: 0 -12px; border-bottom: 3px solid var(--fg); border-top: 3px solid var(--fg); }
+  /* The old way on a muted striped ribbon, tilted against the violet one so the two cross */
+  .them { position: relative; z-index: 0; margin: 0 -12px -10px; padding: 16px 0; transform: rotate(1.4deg); color: var(--ink-muted);
+    background: repeating-linear-gradient(-45deg, var(--surface-2) 0 14px, var(--surface) 14px 28px);
+    border-top: 3px solid var(--ink-faint); border-bottom: 3px solid var(--ink-faint); }
+  .them em { text-decoration: line-through; text-decoration-color: var(--neon-red); text-decoration-thickness: 3px; }
+  .us { position: relative; z-index: 1; background: var(--neon-violet); color: var(--neo-paccha-500); padding: 22px 0; transform: rotate(-1deg); margin: 0 -12px; border-bottom: 3px solid var(--fg); border-top: 3px solid var(--fg); }
   .track { display: inline-flex; }
   .track span { padding-right: 64px; }
   @media (prefers-reduced-motion: no-preference) {
@@ -264,8 +268,20 @@
   .fb-h { display: block; margin-bottom: var(--space-3); font: 700 11px/1.25 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); }
   .fb-cols a { display: block; padding: 6px 0; font: 600 15px/1.3 var(--font-sans); color: var(--ink); transition: color .2s var(--ease), transform .2s var(--ease); }
   .fb-cols a:hover { color: var(--accent-ink); transform: translateX(3px); }
-  .fb-mark { margin: var(--space-12) 0 -0.12em; font: 900 clamp(90px, 21vw, 300px)/0.85 var(--font-sans); letter-spacing: -.04em; text-align: center; user-select: none; background: linear-gradient(180deg, rgba(229,254,64,.85) 0%, rgba(106,53,255,.65) 55%, rgba(106,53,255,0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .55; }
+  /* Footer wordmark: a soft lime-to-violet fade at rest; on hover a spotlight follows the pointer,
+     a colour sheen slides through the letters and the word lifts */
+  .fb-mark { --mx: 50%; --my: 40%; margin: var(--space-12) 0 -0.12em; font: 900 clamp(90px, 21vw, 300px)/0.85 var(--font-sans); letter-spacing: -.04em; text-align: center; user-select: none; cursor: default;
+    background-image: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0), transparent 70%), linear-gradient(100deg, #D4FF1F 0%, #7B3BFF 30%, #7B3BFF 45%, #D4FF1F 60%, #00E1FF 72%, #FF2E93 86%, #D4FF1F 100%);
+    background-size: 100% 100%, 250% 100%; background-position: 0 0, 0 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .15) 100%); mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .15) 100%);
+    opacity: .6; transition: opacity .5s var(--ease), transform .7s var(--ease-spring), letter-spacing .7s var(--ease-out-expo); }
   .fb-mark i { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+  .fb-mark:hover { opacity: 1; transform: translateY(-6px); letter-spacing: -.03em;
+    background-image: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, .95), transparent 70%), linear-gradient(100deg, #D4FF1F 0%, #7B3BFF 30%, #7B3BFF 45%, #D4FF1F 60%, #00E1FF 72%, #FF2E93 86%, #D4FF1F 100%); }
+  @media (prefers-reduced-motion: no-preference) { .fb-mark:hover { animation: fb-sheen 5s linear infinite; } }
+  @keyframes fb-sheen { to { background-position: 0 0, -250% 0; } }
+  @media (prefers-reduced-motion: reduce) { .fb-mark { transition: opacity .3s; } .fb-mark:hover { transform: none; } }
   .foot-big .foot-bottom { position: relative; margin-top: 0; align-items: center; background: transparent; }
   .foot-big .foot-bottom .live { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--accent-ink); }
   .foot-big .foot-bottom .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--neo-paccha-500); }
@@ -714,6 +730,7 @@
   :root:not([data-theme="light"]) .hero-stats b, :root:not([data-theme="light"]) .annc-cta { color: var(--black); }
   :root:not([data-theme="light"]) .annc-cta { box-shadow: 2px 2px 0 0 var(--fg); }
   :root:not([data-theme="light"]) .fcard { background: rgba(26, 26, 26, 0.78); }
+  :root:not([data-theme="light"]) .fcard[aria-selected="true"] { background: var(--fc); color: var(--fc-ink); }
   :root:not([data-theme="light"]) .fcard:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
   :root:not([data-theme="light"]) .fcard[aria-selected="true"] .fc-txt small { color: inherit; opacity: .8; }
   :root:not([data-theme="light"]) .wait, :root:not([data-theme="light"]) .wait .mh .a { color: var(--black); }
@@ -721,7 +738,7 @@
   :root:not([data-theme="light"]) .wait-facts li::before { background: var(--black); }
   :root:not([data-theme="light"]) .ptile { color: var(--pk, var(--black)); }
   :root:not([data-theme="light"]) .uc-row b.best { color: var(--black); }
-  :root:not([data-theme="light"]) .fb-h { color: var(--black); }
+  :root:not([data-theme="light"]) .fb-cols .fb-h { color: var(--black); }
   /* Phones: tool cards swipe sideways instead of stacking into a very long page */
   @media (max-width: 760px) {
     .tools-grid, .tools-grid.three { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 4px 10px; margin: 0 -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
@@ -955,7 +972,7 @@
         <p class="lead feat-lead">Three things StayOs shows you before you spend a Saturday on visits.</p>
         <div class="feat-cards" id="featCards" role="tablist" aria-label="What StayOs shows you">
           <button type="button" class="fcard" role="tab" id="feat0" aria-controls="featStage" aria-selected="true" data-feat="0" style="--fc: var(--poli-purple-500); --fc-ink: var(--white); --er: var(--fg); --eb: var(--fg)">
-            <span class="fc-txt"><b>Every pin is a real home</b><small>Dropped by the owner or tenant on the building itself, with the rent and the day it’s free.</small></span>
+            <span class="fc-txt"><b>Every pin is a real home</b><small>Pinned on the building itself, with the rent and the day it’s free.</small></span>
             <span class="fc-ico" aria-hidden="true" data-icons="home home home home"></span>
             <i class="fc-bar" aria-hidden="true"></i>
           </button>
@@ -1206,6 +1223,9 @@
 Data.ready.then(() => {
   injectRoomSymbol();
   hydrateIcons();
+  // Footer wordmark: the spotlight follows the pointer
+  const fbMark = document.querySelector('.fb-mark');
+  fbMark?.addEventListener('pointermove', e => { const r = fbMark.getBoundingClientRect(); fbMark.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); fbMark.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); });
   // Spot it, share it: the buttons open the camera or the rent form right here
   document.getElementById('spot')?.addEventListener('click', e => {
     const b = e.target.closest('[data-spot]');
