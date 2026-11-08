@@ -10,6 +10,8 @@ window.STAYOS_CONFIG = {
   // Google sign-in button: the OAuth client ID (public). With it, Google's sign-in shows
   // this site's address instead of the Supabase project's.
   googleClientId: '384270048007-obssp5jqdupphus8jrfm993od01b6863.apps.googleusercontent.com',
+  // Shown on the Contact Us page. Leave empty to hide the "Write to us" card.
+  contactEmail: '',
   // Usage counts (Plausible or a compatible host): the site name as registered there
   analyticsDomain: '',
   analyticsHost: 'https://plausible.io',

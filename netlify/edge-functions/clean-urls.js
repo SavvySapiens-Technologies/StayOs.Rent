@@ -14,6 +14,6 @@ export default async (request) => {
 export const config = {
   path: [
     '/index.html', '/dashboard.html', '/home.html', '/tenant.html', '/landlord.html', '/admin.html',
-    '/login.html', '/signup.html', '/legal.html', '/consent.html', '/about.html', '/rent/*.html',
+    '/login.html', '/signup.html', '/legal.html', '/consent.html', '/about.html', '/contact.html', '/resources.html', '/rent/*.html',
   ],
 };
