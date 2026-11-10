@@ -52,12 +52,16 @@ const Data = (() => {
   };
 
   // Rows come from other people: IDs and listing fields are cleaned before any page renders them
-  const fromListing = (r, phones) => cleanListing({
+  // Exact pins this person may see (their own homes, and homes where their visit is confirmed).
+  // Everyone else gets the public pin, which the database rounds to about 110 m.
+  let exactPins = {};
+  const withExactPin = l => (exactPins[l.id] ? { ...l, ...exactPins[l.id], exactPin: true } : (({ exactPin, ...rest }) => rest)(l));
+  const fromListing = (r, phones) => withExactPin(cleanListing({
     ...r.data, id: r.id, owner: r.owner_id, verified: !!r.owner_verified,
     consent: r.consent_status ? { status: r.consent_status } : undefined,
     status: r.removed_at ? 'removed' : r.data?.status, removedReason: r.removed_reason || undefined,
     ...(phones[r.id] ? { phone: phones[r.id] } : {}),
-  });
+  }));
   const LISTING_COLS = 'id, owner_id, data, owner_verified, consent_status, removed_at, removed_reason';
   const fromVisit = r => ({ ...r.data, id: cleanId(r.id), listingId: cleanId(r.listing_id), owner: r.owner_id, visitor: r.visitor_id, status: r.status, start: ms(r.start_at), mins: r.mins, created: +r.data?.created || 0, updated: +r.data?.updated || 0 });
   const fromReview = r => ({ ...r.data, listingId: cleanId(r.listing_id), owner: r.owner_id, by: r.by_id, home: Math.min(5, Math.max(1, +r.data?.home || 1)), lister: Math.min(5, Math.max(1, +r.data?.lister || 1)), at: ms(r.at) });
@@ -65,7 +69,7 @@ const Data = (() => {
 
   // What only signed-in people see: their visits, conversations and the numbers they've unlocked
   async function loadPrivate() {
-    const [v, c, t, m, rd, mc, nt] = await Promise.all([
+    const [v, c, t, m, rd, mc, nt, loc] = await Promise.all([
       sb.from('visits').select('*'),
       sb.from('listing_contacts').select('listing_id, phone'),
       sb.from('threads').select('*'),
@@ -73,7 +77,11 @@ const Data = (() => {
       sb.from('thread_reads').select('thread_id, user_id, at'),
       sb.from('move_out_consents').select('listing_id, token, landlord_name, landlord_contact, status, note'),
       sb.from('notifications').select('id, kind, title, body, link, read_at, created_at').order('created_at', { ascending: false }).limit(50),
+      sb.from('listing_locations').select('listing_id, lat, lng'),
     ]);
+    // Exact pins are a nice-to-have here: if they can't load, the rounded public pins still work
+    if (loc.error) console.warn('Loading exact pins failed', loc.error);
+    else exactPins = Object.fromEntries((loc.data || []).filter(x => Number.isFinite(+x.lat) && Number.isFinite(+x.lng)).map(x => [x.listing_id, { lat: +x.lat, lng: +x.lng }]));
     // A failed read must not look like "you have none": keep what's on screen and try again next time
     const failed = [v, c, t, m, rd, mc, nt].find(r => r.error);
     if (failed) { console.error('Loading private data failed', failed.error); return; }
@@ -82,7 +90,7 @@ const Data = (() => {
     db.consents = Object.fromEntries((mc.data || []).map(r => [cleanId(r.listing_id), { token: r.token, name: r.landlord_name || '', contact: r.landlord_contact || '', status: r.status, note: r.note || '' }]));
     db.notifications = (nt.data || []).map(n => ({ ...n, at: ms(n.created_at), read: !!n.read_at }));
     const phones = Object.fromEntries((c.data || []).map(x => [x.listing_id, x.phone]));
-    db.listings = db.listings.map(l => (phones[l.id] ? { ...l, phone: phones[l.id] } : (({ phone, ...rest }) => rest)(l)));
+    db.listings = db.listings.map(l => withExactPin(phones[l.id] ? { ...l, phone: phones[l.id] } : (({ phone, ...rest }) => rest)(l)));
     db.threads = (t.data || []).map(r => {
       const messages = (m.data || []).filter(x => x.thread_id === r.id).map(x => ({ from: x.from_id, text: x.text, at: ms(x.at) }));
       const read = Object.fromEntries((rd.data || []).filter(x => x.thread_id === r.id).map(x => [x.user_id, ms(x.at)]));
@@ -228,7 +236,7 @@ const Data = (() => {
     const photos = await uploadPhotos(l);
     const cached = db.listings.find(x => x.id === l.id);
     if (cached) cached.photos = photos;
-    const { phone, owner, ...data } = { ...l, photos };
+    const { phone, owner, exactPin, ...data } = { ...l, photos };
     const r = await sb.from('listings').upsert({ id: l.id, data });
     if (r.error) return r;
     // Only an explicitly cleared number removes it; a save that simply doesn't carry one (pausing, renewing) leaves it alone

@@ -9,7 +9,7 @@ import html, json, os
 from masthead import BLOCK
 
 SITE = 'https://stayos.rent'
-V = '110'
+V = '111'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -74,7 +74,7 @@ def faq(a):
         (f'Is there brokerage on homes in {a["name"]} on StayOs?',
          f'StayOs itself is free: it doesn’t charge renters or owners anything. Some homes may involve a brokerage between the two parties, so ask about it before you visit or pay.'),
         (f'Which pincodes does {a["name"]} cover?',
-         f'{a["name"]} homes on StayOs are in pincode{"s" if len(a["pins"]) > 1 else ""} {", ".join(a["pins"])}. Each listing is pinned on the building itself, so you see exactly where it is.'),
+         f'{a["name"]} homes on StayOs are in pincode{"s" if len(a["pins"]) > 1 else ""} {", ".join(a["pins"])}. Each listing is pinned by its lister and shown on the map to within about 100 m; the exact pin is shared once the lister confirms your visit.'),
         (f'Can I see how far hospitals and grocery stores are from a home in {a["name"]}?',
          'Yes. Open any home on the map and StayOs shows the road distance to the nearest hospital, medical store, grocery store, food, mall, police station and fire station within 5 km.'),
         (f'How do I visit a home in {a["name"]}?',
@@ -109,7 +109,7 @@ EXTRA_AREA = EXTRA_COMMON + '''
 .an.fl .fl-tilts > *:nth-child(4){top:176px}
 .an.fl .fl-tilts > *:nth-child(5){top:198px}
 .an.fl .fl-tilts > * > div:first-child{grid-row:span 2;font-size:64px!important}
-.pp .fl-tilts > *{background-color:#FBF7EC!important;background-image:url(/assets/paper-fibre.png),linear-gradient(180deg,rgba(255,255,255,.6),transparent 40%)!important;background-size:512px 512px,100% 100%!important}
+.pp .fl-tilts > *{background-color:#FBF7EC!important;background-image:url(/assets/paper-fibre.webp),linear-gradient(180deg,rgba(255,255,255,.6),transparent 40%)!important;background-size:512px 512px,100% 100%!important}
 .an .sheet > section,.an .sheet > footer,.an .fl-room > *,.an .fl-tilts > *{animation:np-rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
 .an .fl-room > *:nth-child(2){animation-range:entry 6% cover 32%}
 .an .fl-room > *:nth-child(3){animation-range:entry 12% cover 38%}
@@ -203,8 +203,12 @@ def page(a):
             {'@type': 'ListItem', 'position': 3, 'name': a['name'], 'item': url}]},
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in qa]},
-        {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'Homes for rent in {a["name"]}, Bengaluru', 'url': url, 'description': desc,
-         'about': {'@type': 'Place', 'name': f'{a["name"]}, Bengaluru', 'address': {'@type': 'PostalAddress', 'addressLocality': a['name'], 'addressRegion': 'Karnataka', 'addressCountry': 'IN', 'postalCode': a['pins'][0]}}},
+        {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': f'{url}#page', 'name': f'Homes for rent in {a["name"]}, Bengaluru', 'url': url, 'description': desc,
+         'inLanguage': 'en-IN', 'isPartOf': {'@id': f'{SITE}/#website'}, 'publisher': {'@id': f'{SITE}/#org'},
+         # The live homes are added at the edge as an ItemList with this @id (netlify/edge-functions/rent-area.js)
+         'mainEntity': {'@id': f'{url}#homes'},
+         'about': {'@type': 'Place', 'name': f'{a["name"]}, Bengaluru', 'containedInPlace': {'@type': 'City', 'name': 'Bengaluru'},
+                   'address': {'@type': 'PostalAddress', 'addressLocality': f'{a["name"]}, Bengaluru', 'addressRegion': 'Karnataka', 'addressCountry': 'IN', **({'postalCode': a['pins'][0]} if len(a['pins']) == 1 else {})}}},
     ]
     n, z = esc(a['name']), esc(a['zone'])
     pins_txt = esc(', '.join(a['pins']))
@@ -215,10 +219,10 @@ def page(a):
     near = ''.join(f'<a href="/rent/{s}">{esc(BY[s]["name"])}<span aria-hidden="true">→</span></a>' for s in a['near'] if s in BY)
     if a['img']:
         art = f'<img src="/assets/hoods/{a["img"]}.webp" alt="Sketch card of {n}, {z}" width="560" height="785">'
-        cap = f'{n}, sketched. Every home is pinned to its exact building.'
+        cap = f'{n}, sketched. Every home is pinned on the map by its lister.'
     else:
         art = f'<img src="/assets/hoods/{a["slug"]}.svg?v=90" alt="Sketch of {n}, {z}" width="560" height="420" style="display:block;width:100%;height:auto;background:#FFE98A">'
-        cap = f'{n}, sketched. Every home is pinned to its exact building.'
+        cap = f'{n}, sketched. Every home is pinned on the map by its lister.'
     tilts = ''.join(f'<div><div class="ar-num">{r}</div><h3>{t}</h3><p>{p}</p></div>' for r, t, p in TILTS)
     faq_html = ''.join(f'<div class="ar-qa"><h3>{esc(q)}</h3><p>{esc(ans)}</p></div>' for q, ans in qa)
     return f'''<!doctype html>
@@ -426,6 +430,11 @@ def index_page():
 
 <section aria-label="Neighbourhood directory" class="ar-dir">
 {''.join(cols)}
+</section>
+
+<section class="bs-sec ar-rents" id="arRents" aria-labelledby="rentsH">
+<h2 id="rentsH">What homes cost, <span class="fl-it">by neighbourhood</span></h2>
+<p class="ar-summary">Each neighbourhood page shows its live homes and what they cost.</p>
 </section>
 
 <section class="popband ar-notlisted">

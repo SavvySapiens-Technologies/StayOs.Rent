@@ -128,3 +128,16 @@
 .ar-notlisted > div { border: 1px solid #16130F; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; }
 .ar-nl-text { flex: 2 1 420px; }
 .ar-nl-text p { margin: 6px 0 0; font: italic 700 clamp(22px, 2.4vw, 30px)/1.2 'Playfair Display', serif; }
+
+/* Server-rendered for crawlers (netlify/edge-functions/rent-area.js): the dated rent summary and every live home as a link */
+.ar-summary { margin: 14px 0 0; max-width: 720px; font: 400 14px/1.55 'Libre Franklin', sans-serif; color: #3A342D; }
+.ar-all-list { margin: 14px 0 0; padding: 0; list-style: none; columns: 2 320px; column-gap: 32px; font: 400 14px/1.5 'Libre Franklin', sans-serif; }
+.ar-all-list li { break-inside: avoid; padding: 6px 0; border-bottom: 1px dotted #16130F; }
+.bs .ar-all-list a { text-decoration: underline; }
+.ar-rent-tbl { width: 100%; margin-top: 14px; border-collapse: collapse; font: 400 14px/1.4 'Libre Franklin', sans-serif; }
+.ar-rent-tbl caption { text-align: left; padding-bottom: 8px; color: #5B544B; font-size: 13px; }
+.ar-rent-tbl th, .ar-rent-tbl td { padding: 8px 10px 8px 0; border-bottom: 1px dotted #16130F; text-align: right; white-space: nowrap; }
+.ar-rent-tbl th:first-child, .ar-rent-tbl td:first-child { text-align: left; white-space: normal; }
+.ar-rent-tbl thead th { font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid #16130F; }
+.ar-rent-tbl tfoot td { font-weight: 700; border-top: 1px solid #16130F; }
+.ar-rent-wrap { overflow-x: auto; }

@@ -29,6 +29,9 @@ Data.ready.then(() => Data.loadNamed(window.AREA.name, window.AREA.pins)).catch(
       .map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join('');
   }
 
+  // Cards the server put in the HTML for crawlers (netlify/edge-functions/rent-area.js) give way to the live board.
+  // The dated summary and the full list of links stay: they're useful to people too.
+  document.querySelectorAll('article.ar-ssr').forEach(el => el.remove());
   // The first card on the board is a placeholder; homes replace it, or it says there are none yet
   const list = document.getElementById('arList');
   if (homes.length) {

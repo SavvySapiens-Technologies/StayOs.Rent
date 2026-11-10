@@ -7,10 +7,13 @@ cover: flats-without-brokerage.jpg?v=2
 cover_alt: A sketched house and key beside a crossed-out fee tag
 tags: brokerage, renting in Bangalore, flats for rent
 published_at: 2026-11-02T09:00:00+05:30
+updated_at: 2026-11-10T09:00:00+05:30
 ---
 Ask anyone who has rented in Bengaluru about brokers and you'll hear the same number: **one month's rent**, and sometimes two. On a ₹25,000 flat that's ₹25,000 to ₹50,000 gone before you've unpacked a box, on top of a deposit that's often several months' rent already.
 
 You can't always avoid it, but you can often find out early. Some homes are let by the owner or by the tenant who is moving out, and no listing site can promise a home is free of brokerage. So look in the right places and ask before you travel.
+
+This is a practical guide, not legal advice. Rules on deposits, agreements and transfers can change; for anything unusual, or a dispute that has already started, talk to a lawyer.
 
 ![Cash to move in with and without brokerage, for a ₹25,000 a month flat](https://stayos.rent/assets/blog/flats-without-brokerage-cash.jpg?v=2)
 

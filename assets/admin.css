@@ -123,7 +123,7 @@ details.ed-seo[open] summary { margin-bottom: 10px; }
 .ad-pager span { margin-right: auto; }
 
 /* The sign-in wall wears the same paper and green as the rest of StayOs */
-.ad-gate { position: fixed; inset: 0; max-width: none; margin: 0; z-index: 50; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; background: #F3EEE3 url('/assets/paper-grain.png'); color: #16130F; }
+.ad-gate { position: fixed; inset: 0; max-width: none; margin: 0; z-index: 50; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; background: #F3EEE3 url('/assets/paper-grain.webp'); color: #16130F; }
 .ad-gate[hidden] { display: none; }
 .ad-gate-logo { display: block; height: clamp(110px, 18vh, 150px); width: auto; }
 .ad-gate .mh, .ad-gate .mh .a { color: #16130F; margin: 0; }

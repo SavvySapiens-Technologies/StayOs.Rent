@@ -22,8 +22,9 @@ This is the long version of {SITE}/llms.txt. It explains what StayOs is, how ren
 ## What StayOs is
 
 - A website for finding a room, a flat or a lease takeover ("move-out") in Bengaluru, India.
+- Not property-management, PG, hostel or hotel software, and not related to other products called StayOS (for example stayos.in, mystayos.com or the StayOS PG tool by Autobot360).
 - Listings cover rooms and flats to let, and leases from tenants who are leaving early and want someone to take over.
-- Every listing is pinned on a map at the building itself.
+- Every listing is pinned on the map by its lister. The public map shows it to within about 100 m; the exact pin is shared with a renter once the lister confirms their visit.
 - StayOs charges no fee to anyone. If any brokerage applies to a home, it is between the renter and the lister. StayOs is not a party to any rental agreement.
 - Live in Bengaluru only (pincodes beginning 560). Other cities are planned but not live.
 - Website: {SITE}/
@@ -34,7 +35,7 @@ This is the long version of {SITE}/llms.txt. It explains what StayOs is, how ren
 2. Filter by budget, move-in date, furnishing, home type (room, flat, move-out) and who listed it; open any home for its full details.
 3. Compare up to three homes side by side: rent, monthly total, deposit, rules, ratings and distance to the nearest hospital.
 4. Save homes, or set an alert (for example "1 BHK under ₹25,000 in HSR Layout") to be told when a matching home goes live.
-5. Book a visit from the owner's visiting hours. When the owner accepts, their phone number is shown to you.
+5. Book a visit from the lister's visiting hours. When the lister accepts, their phone number is shown to you.
 6. After the visit you can review the home and the lister, or flag the listing if something was wrong.
 
 ## How listing works
@@ -93,7 +94,10 @@ out.append(f'''
 - Map of every home: {SITE}/dashboard
 - Neighbourhoods: {SITE}/rent/
 - One home: {SITE}/home?id=<listing id> (linked from the map and neighbourhood pages)
-- Sign up: {SITE}/signup
+- Blog (guides for renting in Bengaluru): {SITE}/blog/ (feed: {SITE}/blog/rss.xml)
+- About: {SITE}/about
+- Resources: {SITE}/resources
+- Contact: {SITE}/contact
 - Privacy and terms: {SITE}/legal
 - Sitemap: {SITE}/sitemap.xml
 ''')
