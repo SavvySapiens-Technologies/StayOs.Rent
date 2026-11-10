@@ -99,3 +99,10 @@
 .bs .post .lead { margin: 16px 0 0; font: italic 400 21px/1.45 'Newsreader', Georgia, serif; color: #3A342D; letter-spacing: 0; }
 .bs .post .btn-primary { margin-top: 18px; background: #16130F; color: #F3EEE3; --er: #8A8A8A; --eb: #3D3D3D; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 @media (max-width: 760px) { .bs .bl-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Tables in posts (assets/markdown.js): figures that crawlers and screen readers can read, not just a chart */
+.md-table { overflow-x: auto; margin: 1.4em 0; }
+.md-table table { width: 100%; border-collapse: collapse; font: 400 15px/1.45 'Libre Franklin', sans-serif; }
+.md-table th, .md-table td { padding: 8px 12px 8px 0; border-bottom: 1px dotted #16130F; text-align: left; vertical-align: top; }
+.md-table td { min-width: 6.5em; }
+.md-table thead th { font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #16130F; }

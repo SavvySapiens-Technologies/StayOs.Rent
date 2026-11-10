@@ -76,6 +76,22 @@ Most of the city's office jobs cluster in four places. Start with yours, then pi
 
 ![Schematic map of Bengaluru's tech hubs and the neighbourhoods around them](https://stayos.rent/assets/blog/areas-near-tech-parks-map.jpg)
 
+## What homes near the tech parks cost
+
+Median monthly total (rent plus maintenance and other monthly charges) for homes live on StayOs on 10 November 2026. Neighbourhoods with fewer than ten live homes are left out.
+
+| Neighbourhood | Near | Homes | Room in a shared flat | Whole flat |
+|---|---|---|---|---|
+| [Sarjapura Road](/rent/sarjapura-road) | Outer Ring Road, Sarjapur Road parks | 87 | ₹22,750 | ₹36,500 |
+| [Bellandur](/rent/bellandur) | Outer Ring Road | 51 | ₹23,790 | ₹42,000 |
+| [HSR Layout](/rent/hsr-layout) | Outer Ring Road, Silk Board | 55 | ₹23,000 | ₹32,500 |
+| [Marathahalli](/rent/marathahalli) | Outer Ring Road, Whitefield | 26 | ₹22,600 | ₹17,000 |
+| [Whitefield](/rent/whitefield) | ITPL and around | 64 | ₹18,275 | ₹29,500 |
+| [Electronic City](/rent/electronic-city) | Electronic City Phase 1 and 2 | 32 | ₹16,000 | ₹28,000 |
+| [Koramangala](/rent/koramangala) | Central, Outer Ring Road | 28 | ₹21,250 | ₹25,000 |
+
+"Whole flat" covers everything from a 1 RK to a 4 BHK, so where most of the flats listed are small, a whole flat can cost less than a room in a large shared flat, as in Marathahalli. Small samples move a lot, so treat these as a guide. The [live table](/rent/) updates as homes are listed and rented.
+
 ## Outer Ring Road (Bellandur, Marathahalli, Sarjapur Road)
 
 The stretch of the Outer Ring Road between Silk Board and Marathahalli is lined with some of the city's largest tech parks.
@@ -130,6 +146,8 @@ $md$,
 ('flats-for-rent-in-bangalore-without-brokerage', 'How to avoid paying brokerage on a flat in Bangalore (2026 guide)', 'A broker''s fee in Bengaluru is usually one month''s rent, sometimes two. Here''s where to look, what to ask before you visit, and what to get in writing if you''re dealing with an owner or a tenant moving out.', $md$Ask anyone who has rented in Bengaluru about brokers and you'll hear the same number: **one month's rent**, and sometimes two. On a ₹25,000 flat that's ₹25,000 to ₹50,000 gone before you've unpacked a box, on top of a deposit that's often several months' rent already.
 
 You can't always avoid it, but you can often find out early. Some homes are let by the owner or by the tenant who is moving out, and no listing site can promise a home is free of brokerage. So look in the right places and ask before you travel.
+
+This is a practical guide, not legal advice. Rules on deposits, agreements and transfers can change; for anything unusual, or a dispute that has already started, talk to a lawyer.
 
 ![Cash to move in with and without brokerage, for a ₹25,000 a month flat](https://stayos.rent/assets/blog/flats-without-brokerage-cash.jpg?v=2)
 
@@ -242,6 +260,17 @@ So we added it all up. The numbers below are **illustrative**: a typical month f
 
 ![Illustrative monthly costs for a shared PG room, a coliving private room and your own 1 BHK](https://stayos.rent/assets/blog/pg-vs-coliving-vs-flat-costs.jpg)
 
+| Illustrative month for one person | Shared PG room | Coliving private room | Own 1 BHK |
+|---|---|---|---|
+| Rent | ₹11,000 (with food, Wi-Fi and cleaning) | ₹18,000 (with Wi-Fi and cleaning) | ₹22,000 |
+| Society maintenance | Included | Included | ₹2,500 |
+| Food | Included | ₹5,000 | ₹7,000 (groceries and a cook) |
+| Electricity, water and gas | ₹1,000 (electricity share) | ₹1,500 (electricity) | ₹2,500 |
+| Wi-Fi | Included | Included | ₹800 |
+| **Total a month** | **₹12,000** | **₹24,500** | **₹34,800** |
+
+These are examples to show how the costs stack up, not quotes. For real numbers, the [rents by neighbourhood](/rent/) table is worked out from every home live on StayOs and updates as homes are listed and rented. On 10 November 2026, across 895 live homes, the median monthly total (rent plus maintenance and other monthly charges) was ₹20,251 for a room in a shared flat and ₹29,000 for a whole flat.
+
 ## A shared PG room
 
 **What's included:** usually the bed, meals, Wi-Fi, housekeeping and laundry. Electricity is sometimes shared on top.
@@ -290,10 +319,12 @@ So we added it all up. The numbers below are **illustrative**: a typical month f
 Whatever you pick, compare the **monthly total**, not the headline rent. StayOs adds rent and every monthly charge into one number on each listing, so you can [compare homes on the map](/dashboard) side by side.
 $md$,
  'https://stayos.rent/assets/blog/pg-vs-coliving-vs-flat.jpg', 'Three sketched buildings labelled PG, coliving and flat', array['PG in Bangalore', 'coliving', 'cost of living Bangalore', '1 BHK'],
- 'PG vs Coliving vs Flat in Bangalore: Real Monthly Cost', 'Comparing a PG, a coliving room and a 1 BHK in Bangalore: rent, food, bills, deposit and the hidden costs, so you can pick what fits your budget.', 'published', '2026-11-03T09:00:00+05:30', 'The StayOs team'),
+ 'PG vs Coliving vs Flat in Bangalore: Monthly Cost Compared', 'Comparing a PG, a coliving room and a 1 BHK in Bangalore: rent, food, bills, deposit and the hidden costs, so you can pick what fits your budget.', 'published', '2026-11-03T09:00:00+05:30', 'The StayOs team'),
 ('replacement-flatmate-bangalore-lease-takeover', 'Moving out early? How to find a replacement flatmate in Bangalore', 'A new job, a transfer or a move home, and your lease still has months to run. Here''s how to find someone to take over your room or flat, keep your landlord on side and get your deposit back.', $md$Plans change. You've landed a job in another city, your company is moving you, or you've found a place closer to work, and your agreement still has months to run. In Bengaluru the usual way out is simple: **find a replacement** who takes over your room or the whole flat, so your landlord isn't left with an empty home.
 
 Done well, everyone wins. Your landlord keeps rent coming in, the new tenant often gets a furnished room at last year's rent, and you leave without paying out your lock-in.
+
+This is a practical guide, not legal advice. Rules on deposits, agreements and transfers can change; for anything unusual, or a dispute that has already started, talk to a lawyer.
 
 ![Handing over your room in five steps](https://stayos.rent/assets/blog/replacement-flatmate-steps.jpg)
 

@@ -7,10 +7,13 @@ cover: replacement-flatmate.jpg
 cover_alt: A sketched moving box, a key and a new tenant with an approval tag
 tags: replacement flatmate, lease takeover, moving out, landlord consent
 published_at: 2026-11-04T09:00:00+05:30
+updated_at: 2026-11-10T09:00:00+05:30
 ---
 Plans change. You've landed a job in another city, your company is moving you, or you've found a place closer to work, and your agreement still has months to run. In Bengaluru the usual way out is simple: **find a replacement** who takes over your room or the whole flat, so your landlord isn't left with an empty home.
 
 Done well, everyone wins. Your landlord keeps rent coming in, the new tenant often gets a furnished room at last year's rent, and you leave without paying out your lock-in.
+
+This is a practical guide, not legal advice. Rules on deposits, agreements and transfers can change; for anything unusual, or a dispute that has already started, talk to a lawyer.
 
 ![Handing over your room in five steps](https://stayos.rent/assets/blog/replacement-flatmate-steps.jpg)
 

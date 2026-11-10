@@ -35,7 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/common.css?v=90">
-<link rel="stylesheet" href="assets/broadsheet.css?v=110">
+<link rel="stylesheet" href="assets/broadsheet.css?v=111">
 <style>
   /* Listing artboard: one home as a feature story */
   .hm-root { min-height: 100vh; background: #F3EEE3; color: #16130F; font: 400 16px/1.4 'Newsreader', Georgia, serif; letter-spacing: normal; }
@@ -290,7 +290,7 @@
 <script src="assets/auth.js?v=98"></script>
 <script src="assets/shared.js?v=98"></script>
 <script>window.STAYOS_FIRST_LOAD = 0; // this page loads just its own home and its neighbours</script>
-<script src="assets/data.js?v=98"></script>
+<script src="assets/data.js?v=111"></script>
 <script src="assets/nearby.js?v=98"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script>
@@ -459,7 +459,7 @@ Data.ready.then(async () => {
             </div>
             <figure>
               <div class="hm-mapbox"><div class="hm-map" id="hpMap" role="img" aria-label="Map of ${esc(l.area)} with the home pinned and road routes to the nearest hospital and medical store"></div></div>
-              <figcaption><span class="hm-mut">Pinned on the map by the lister.</span><a href="https://www.openstreetmap.org/?mlat=${+l.lat}&amp;mlon=${+l.lng}#map=17/${+l.lat}/${+l.lng}" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a></figcaption>
+              <figcaption><span class="hm-mut">${l.exactPin ? 'Pinned on the map by the lister.' : 'Shown to within about 100 m. The exact pin appears once the lister confirms your visit.'}</span><a href="https://www.openstreetmap.org/?mlat=${+l.lat}&amp;mlon=${+l.lng}#map=17/${+l.lat}/${+l.lng}" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a></figcaption>
             </figure>
           </div>
         </section>
@@ -529,18 +529,26 @@ Data.ready.then(async () => {
     if (a) document.getElementById('crumbArea').href = '/rent/' + a.slug;
   }).catch(() => {});
 
-  // Structured data so search engines understand the listing
+  // Structured data so search engines understand the listing. The edge function
+  // (netlify/edge-functions/home-meta.js) normally sends a fuller RealEstateListing in the HTML;
+  // this is only the fallback for when it couldn't.
+  if (![...document.querySelectorAll('script[type="application/ld+json"]')].some(s => s.textContent.includes('"RealEstateListing"'))) {
   const ld = document.createElement('script');
   ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Accommodation', name: l.title,
+    '@context': 'https://schema.org', '@type': 'RealEstateListing', name: l.title, url: location.origin + '/home?id=' + encodeURIComponent(l.id),
     description: l.description || `${kindLabel(l)} in ${l.area}, ${l.city}`,
-    address: { '@type': 'PostalAddress', addressLocality: l.area, addressRegion: 'Karnataka', addressCountry: 'IN', postalCode: l.pincode || undefined },
-    geo: { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lng },
     image: photos.filter(p => p.startsWith('https://')).slice(0, 4),
+    mainEntity: {
+      '@type': l.kind === 'Full flat' ? 'Apartment' : 'Room',
+      address: { '@type': 'PostalAddress', addressLocality: l.area, addressRegion: 'Karnataka', addressCountry: 'IN', postalCode: l.pincode || undefined },
+      // Never the exact pin, even when this viewer may see it: crawlers only ever get ~110 m
+      geo: { '@type': 'GeoCoordinates', latitude: Math.round(l.lat * 1000) / 1000, longitude: Math.round(l.lng * 1000) / 1000 },
+    },
     offers: { '@type': 'Offer', price: l.rent, priceCurrency: 'INR', availability: st === 'live' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' },
   });
   document.head.append(ld);
+  }
 
   // Swipe left or right on an element
   function onSwipe(el, fn) {

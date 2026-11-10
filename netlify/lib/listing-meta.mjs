@@ -14,6 +14,23 @@ const FALLBACK_ALT = 'StayOs: your next home is someone’s move-out. Bengaluru,
 
 export const cleanId = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 40);
 
+// The monthly charges that count towards a home's monthly total, by kind of home. This mirrors
+// CHARGES (money: 'month') and monthlyTotal in assets/shared.js, which the edge can't import
+// because it touches the page; change both together.
+const MONTHLY = [
+  { key: 'maintenance', label: 'Maintenance', for: ['room', 'rk', 'flat', 'large', 'penthouse'] },
+  { key: 'cook', label: 'Cook & cleaning share', for: ['room'] },
+  { key: 'parkingFee', label: 'Parking charge', for: ['flat', 'large', 'penthouse'] },
+  { key: 'club', label: 'Club & amenities', for: ['large', 'penthouse'] },
+];
+const homeGroup = l => l.kind !== 'Full flat' ? 'room' : l.config === '1 RK' ? 'rk' : l.config === 'Penthouse' ? 'penthouse' : l.config === '3 BHK' || l.config === '4 BHK' ? 'large' : 'flat';
+// Rent, each monthly charge with an amount, and their sum
+export function monthlyCost(l) {
+  const g = homeGroup(l);
+  const lines = MONTHLY.filter(c => c.for.includes(g) && +l.charges?.[c.key]).map(c => ({ label: c.label, amount: +l.charges[c.key] }));
+  return { rent: +l.rent || 0, lines, total: (+l.rent || 0) + lines.reduce((t, c) => t + c.amount, 0) };
+}
+
 export async function fetchListing(origin, id) {
   const { url: base, key } = await supabasePublic(origin);
   if (!base || !key) return { error: `missing:${base ? '' : 'url '}${key ? '' : 'key'}`.trim() };

@@ -22,6 +22,8 @@ const withShipped = (rows, limit) => {
   return [...db, ...globalThis.STAYOS_POSTS.filter(p => !have.has(p.slug))]
     .sort((a, b) => new Date(b.published_at) - new Date(a.published_at)).slice(0, limit);
 };
+// StayOs as publisher: the same @id as the Organization on the home page, with enough to stand alone
+const ORG = origin => ({ '@type': 'Organization', '@id': `${origin}/#org`, name: 'StayOs', url: `${origin}/`, logo: { '@type': 'ImageObject', url: `${origin}/assets/apple-touch-icon.png`, width: 180, height: 180 } });
 const swap = (html, re, tag) => (re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>'));
 const respond = (html, page, status = 200, ttl = 300) => {
   const headers = new Headers(page.headers);
@@ -36,6 +38,9 @@ export default async (request, context) => {
   // Edge functions run before netlify.toml redirects, so forward the netlify.app names here too
   if (url.hostname === 'stayosrent.netlify.app' || url.hostname === 'stayos-rent.netlify.app') return Response.redirect('https://stayos.rent' + url.pathname + url.search, 301);
   if (path === '/blog/post.html') return context.next();
+  // /blog without the slash: a real permanent redirect. Passing Netlify's own redirect through the
+  // list branch below turned it into a 200 with a Location header, which crawlers don't follow.
+  if (url.pathname === '/blog') return Response.redirect(`${origin}/blog/${url.search}`, 301);
 
   // RSS feed
   if (path === '/blog/rss.xml') {
@@ -51,7 +56,7 @@ export default async (request, context) => {
     let html = await page.text();
     const cards = posts.map(p => `<a class="bl-card" href="/blog/${esc(p.slug)}"><div class="cover">${p.cover_url ? `<img src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}" loading="lazy">` : ''}</div><div class="b"><div class="bl-meta"><span>${date(p.published_at)}</span></div><h2>${esc(p.title)}</h2>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}</div></a>`).join('');
     html = html.replace(/<div class="bl-grid" id="blogList"([^>]*)><\/div>/, `<div class="bl-grid" id="blogList"$1>${cards || '<p class="bl-empty">The first posts are on their way.</p>'}</div>`);
-    const ld = { '@context': 'https://schema.org', '@type': 'Blog', name: 'The StayOs blog', url: `${origin}/blog/`, inLanguage: 'en-IN',
+    const ld = { '@context': 'https://schema.org', '@type': 'Blog', '@id': `${origin}/blog/#blog`, name: 'The StayOs blog', url: `${origin}/blog/`, inLanguage: 'en-IN', publisher: ORG(origin),
       blogPost: posts.slice(0, 20).map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${origin}/blog/${p.slug}`, datePublished: p.published_at, image: p.cover_url || undefined })) };
     html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
     return respond(html, page);
@@ -94,8 +99,9 @@ export default async (request, context) => {
     `<script type="application/ld+json">${JSON.stringify([
       { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: desc, image, url: canonical, mainEntityOfPage: canonical,
         datePublished: p.published_at, dateModified: p.updated_at, inLanguage: 'en-IN', keywords: (p.tags || []).join(', ') || undefined,
-        author: { '@type': 'Organization', name: p.author_name ? `${p.author_name}, StayOs` : 'StayOs' },
-        publisher: { '@type': 'Organization', name: 'StayOs', logo: { '@type': 'ImageObject', url: `${origin}/assets/apple-touch-icon.png` } } },
+        // A team byline is StayOs itself; a named writer is a Person who works for it
+        author: !p.author_name || /\bteam\b|\bdesk\b|^stayos$/i.test(p.author_name) ? { '@id': `${origin}/#org` } : { '@type': 'Person', name: p.author_name, worksFor: { '@id': `${origin}/#org` } },
+        publisher: ORG(origin), isPartOf: { '@id': `${origin}/blog/#blog` } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'StayOs', item: `${origin}/` },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog/` },

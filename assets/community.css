@@ -89,7 +89,7 @@
 @media (prefers-reduced-motion: reduce) { .cm-pulse { animation: none; } }
 
 /* Broadsheet Edition: newsprint versions of the sheets, markers, popups and map controls */
-.bs .cm-card { background-color: #F3EEE3; background-image: url(/assets/paper-fibre.png); background-size: 512px 512px; border: 1px solid #16130F; outline: 1px solid #16130F; outline-offset: -6px; box-shadow: 0 30px 60px -20px rgba(40, 25, 10, .55); }
+.bs .cm-card { background-color: #F3EEE3; background-image: url(/assets/paper-fibre.webp); background-size: 512px 512px; border: 1px solid #16130F; outline: 1px solid #16130F; outline-offset: -6px; box-shadow: 0 30px 60px -20px rgba(40, 25, 10, .55); }
 .bs .cm-card h3 { font: 600 26px/1.15 'Newsreader', Georgia, serif; letter-spacing: -.01em; }
 .bs .cm-card h3 em { font-family: 'Newsreader', Georgia, serif; color: #7F5639; }
 .bs .cm-card > p.cm-sub { font: italic 400 16px/1.45 'Newsreader', Georgia, serif; color: #3A342D; }

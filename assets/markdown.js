@@ -1,5 +1,5 @@
 // A small Markdown renderer for blog posts: headings, paragraphs, bold, italic, links,
-// images, lists, quotes, code and rules. All text is escaped first, so a post can never
+// images, lists, quotes, code, rules and simple tables (| a | b | rows, the second row of dashes). All text is escaped first, so a post can never
 // carry its own HTML or scripts; links and images must be http(s).
 // Works as a page script (window.Markdown) and when imported by Netlify's edge function.
 globalThis.Markdown = (() => {
@@ -23,11 +23,21 @@ globalThis.Markdown = (() => {
   function render(md) {
     const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
     const out = [];
-    let para = [], list = null, quote = [], code = null;
+    let para = [], list = null, quote = [], code = null, table = [];
     const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
     const flushList = () => { if (list) { out.push(`<${list.tag}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`); list = null; } };
     const flushQuote = () => { if (quote.length) { out.push(`<blockquote><p>${inline(quote.join(' '))}</p></blockquote>`); quote = []; } };
-    const flushAll = () => { flushPara(); flushList(); flushQuote(); };
+    // A table: header row, a row of dashes, then body rows; cells are inline Markdown like any text
+    const cells = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    const flushTable = () => {
+      if (!table.length) return;
+      if (table.length >= 2 && /^[\s|:-]+$/.test(table[1])) {
+        const head = cells(table[0]), body = table.slice(2).map(cells);
+        out.push(`<div class="md-table"><table><thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => (i ? `<td>${inline(c)}</td>` : `<th scope="row">${inline(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
+      } else table.forEach(r => para.push(r.trim()));
+      table = [];
+    };
+    const flushAll = () => { flushPara(); flushList(); flushQuote(); flushTable(); };
     for (const line of lines) {
       if (code !== null) {
         if (/^```/.test(line)) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = null; } else code.push(line);
@@ -38,6 +48,7 @@ globalThis.Markdown = (() => {
       else if ((m = line.match(/^(#{2,4})\s+(.+)$/))) { flushAll(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); }
       else if (/^#\s+/.test(line)) { flushAll(); out.push(`<h2>${inline(line.replace(/^#\s+/, ''))}</h2>`); }
       else if (/^(-{3,}|\*{3,})$/.test(line.trim())) { flushAll(); out.push('<hr>'); }
+      else if (/^\s*\|.*\|\s*$/.test(line)) { flushPara(); flushList(); flushQuote(); table.push(line); }
       else if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); quote.push(m[1]); }
       else if ((m = line.match(/^\s*[-*]\s+(.+)$/))) { flushPara(); flushQuote(); if (!list || list.tag !== 'ul') { flushList(); list = { tag: 'ul', items: [] }; } list.items.push(m[1]); }
       else if ((m = line.match(/^\s*\d+[.)]\s+(.+)$/))) { flushPara(); flushQuote(); if (!list || list.tag !== 'ol') { flushList(); list = { tag: 'ol', items: [] }; } list.items.push(m[1]); }

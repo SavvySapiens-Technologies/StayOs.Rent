@@ -1,18 +1,30 @@
 ---
 title: PG, coliving or your own flat in Bengaluru: what a month really costs
-seo_title: PG vs Coliving vs Flat in Bangalore: Real Monthly Cost
+seo_title: PG vs Coliving vs Flat in Bangalore: Monthly Cost Compared
 seo_description: Comparing a PG, a coliving room and a 1 BHK in Bangalore: rent, food, bills, deposit and the hidden costs, so you can pick what fits your budget.
 excerpt: The rent on the listing is only part of the story. We add up food, bills, deposit and the things nobody mentions, for a shared PG room, a coliving private room and your own 1 BHK.
 cover: pg-vs-coliving-vs-flat.jpg
 cover_alt: Three sketched buildings labelled PG, coliving and flat
 tags: PG in Bangalore, coliving, cost of living Bangalore, 1 BHK
 published_at: 2026-11-03T09:00:00+05:30
+updated_at: 2026-11-10T09:00:00+05:30
 ---
 New job in Bengaluru, a few weeks to find somewhere to live, and three very different options: a **PG** (paying guest), a **coliving** room, or a **flat** of your own, alone or with flatmates. The listed rents aren't comparable, because each one bundles different things.
 
 So we added it all up. The numbers below are **illustrative**: a typical month for one person in a mid-priced area. Your area, the season and the building will move them up or down, but the shape stays the same.
 
 ![Illustrative monthly costs for a shared PG room, a coliving private room and your own 1 BHK](https://stayos.rent/assets/blog/pg-vs-coliving-vs-flat-costs.jpg)
+
+| Illustrative month for one person | Shared PG room | Coliving private room | Own 1 BHK |
+|---|---|---|---|
+| Rent | ₹11,000 (with food, Wi-Fi and cleaning) | ₹18,000 (with Wi-Fi and cleaning) | ₹22,000 |
+| Society maintenance | Included | Included | ₹2,500 |
+| Food | Included | ₹5,000 | ₹7,000 (groceries and a cook) |
+| Electricity, water and gas | ₹1,000 (electricity share) | ₹1,500 (electricity) | ₹2,500 |
+| Wi-Fi | Included | Included | ₹800 |
+| **Total a month** | **₹12,000** | **₹24,500** | **₹34,800** |
+
+These are examples to show how the costs stack up, not quotes. For real numbers, the [rents by neighbourhood](/rent/) table is worked out from every home live on StayOs and updates as homes are listed and rented. On 10 November 2026, across 895 live homes, the median monthly total (rent plus maintenance and other monthly charges) was ₹20,251 for a room in a shared flat and ₹29,000 for a whole flat.
 
 ## A shared PG room
 

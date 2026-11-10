@@ -41,5 +41,7 @@ Disallow: /landlord
 Disallow: /blog/post.html
 Disallow: /consent
 Disallow: /api/
+Disallow: /supabase/
+Disallow: /tools/
 
 Sitemap: https://stayos.rent/sitemap.xml

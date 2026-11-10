@@ -2,7 +2,9 @@
 
 > StayOs is a map of rooms, flats and lease takeovers for rent in Bengaluru, on one map. Free to use.
 
-StayOs helps people in Bengaluru find a home on one map. Every listing is pinned on the building itself and shows the full monthly cost, the house rules, visiting hours and the road distance to the nearest hospital, grocery store and other essentials. Owners and tenants who are moving out list for free and talk to renters directly.
+StayOs (stayos.rent) is a rental listings site for people looking for a home. It is not property-management, PG, hostel or hotel software, and it is not related to other products called StayOS (for example stayos.in, mystayos.com or the StayOS PG tool by Autobot360).
+
+StayOs helps people in Bengaluru find a home on one map. Every listing is pinned by its lister (shown publicly to within about 100 m; the exact pin is shared once a visit is confirmed) and shows the full monthly cost, the house rules, visiting hours and the road distance to the nearest hospital, grocery store and other essentials. Owners and tenants who are moving out list for free and talk to renters directly.
 
 ## Main pages
 
@@ -29,12 +31,16 @@ StayOs helps people in Bengaluru find a home on one map. Every listing is pinned
 ## Blog
 
 - [The StayOs blog](https://stayos.rent/blog/): Guides for renters, owners and tenants moving out in Bengaluru: what to check before renting, how move-out handovers work, and neighbourhood guides. Feed: https://stayos.rent/blog/rss.xml
+- [House visit checklist](https://stayos.rent/blog/house-visit-checklist-bangalore): 18 things to check when visiting a flat in Bengaluru: water, power, monsoon damp, gas, parking, commute and signal.
+- [Bangalore rental agreements explained](https://stayos.rent/blog/bangalore-rental-agreement-deposit-lock-in-notice): Why agreements run 11 months, and the clauses that cost money: deposit, lock-in, notice, painting deductions and renewal.
+- [Best areas near tech parks](https://stayos.rent/blog/best-areas-to-rent-in-bangalore-near-tech-parks): Where to rent for the Outer Ring Road, Whitefield, Electronic City and Manyata Tech Park.
+- [Finding a replacement flatmate](https://stayos.rent/blog/replacement-flatmate-bangalore-lease-takeover): How to hand over a room or lease when moving out early, keep the landlord on side and get the deposit back.
+- [PG vs coliving vs a flat](https://stayos.rent/blog/pg-vs-coliving-vs-flat-bangalore-cost): What's included in each, the upfront costs, and which suits a short or long stay.
+- [Avoiding brokerage](https://stayos.rent/blog/flats-for-rent-in-bangalore-without-brokerage): Where to look for homes let by owners or outgoing tenants, and what to ask before visiting.
 
 ## For owners and tenants moving out
 
 - [List a home](https://stayos.rent/dashboard?mode=list&new=1): Pin a room or flat on the map, add photos room by room, set rent, charges, house rules and visiting hours. Free.
-- [Join StayOs](https://stayos.rent/signup): Sign up with Google as a renter, an owner, or a tenant moving out.
-
 ## Key facts
 
 - Service area: Bengaluru, India (pincodes beginning 560). More cities are planned but not live.
