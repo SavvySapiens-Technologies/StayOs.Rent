@@ -49,6 +49,37 @@ AREAS = [
     dict(slug='hebbal', name='Hebbal', zone='North Bengaluru', pins=['560024'], img=None,
          about='Hebbal is in north Bengaluru around the Hebbal flyover and Hebbal Lake, on the main road to the airport. Manyata Tech Park is nearby, making it a common choice for people working in the north of the city.',
          near=['mg-road', 'indiranagar']),
+    # Added 10 Nov 2026 from where homes are actually listed; facts kept to location, roads, metro and well-known landmarks
+    dict(slug='kadubeesanahalli', name='Kadubeesanahalli', zone='South-east Bengaluru', pins=['560103'], img=None,
+         about='Kadubeesanahalli is on the Outer Ring Road in south-east Bengaluru, between Marathahalli and Bellandur. Large tech parks, including Prestige Tech Park and RMZ Ecospace, sit along this stretch of the road.',
+         near=['bellandur', 'marathahalli', 'doddanekkundi', 'sarjapura-road']),
+    dict(slug='kasavanahalli', name='Kasavanahalli', zone='South-east Bengaluru', pins=['560035'], img=None,
+         about='Kasavanahalli is a residential area in south-east Bengaluru between Sarjapur Road and Haralur Road, made up largely of gated apartment communities within reach of the Outer Ring Road tech parks.',
+         near=['haralur', 'sarjapura-road', 'hsr-layout', 'bellandur']),
+    dict(slug='haralur', name='Haralur', zone='South-east Bengaluru', pins=['560102'], img=None,
+         about='Haralur is a residential area along Haralur Road in south-east Bengaluru, which links HSR Layout with Sarjapur Road. The road is lined with gated apartment communities.',
+         near=['hsr-layout', 'kasavanahalli', 'sarjapura-road', 'bellandur']),
+    dict(slug='varthur', name='Varthur', zone='East Bengaluru', pins=['560087'], img=None,
+         about='Varthur is in east Bengaluru beside Varthur Lake, on the road between Whitefield and Sarjapur. Many newer apartment projects have come up around it.',
+         near=['whitefield', 'kadugodi', 'marathahalli', 'kadubeesanahalli']),
+    dict(slug='mahadevapura', name='Mahadevapura', zone='East Bengaluru', pins=['560048'], img=None,
+         about='Mahadevapura is in east Bengaluru near KR Puram, on Whitefield Main Road and the Outer Ring Road. It is home to Phoenix Marketcity mall and is close to ITPL and the Whitefield tech parks.',
+         near=['hoodi', 'whitefield', 'doddanekkundi', 'marathahalli']),
+    dict(slug='doddanekkundi', name='Doddanekkundi', zone='East Bengaluru', pins=['560037'], img=None,
+         about='Doddanekkundi is on the Outer Ring Road in east Bengaluru, between Marathahalli and Mahadevapura, with several tech parks close by.',
+         near=['marathahalli', 'mahadevapura', 'kadubeesanahalli', 'indiranagar']),
+    dict(slug='hoodi', name='Hoodi', zone='East Bengaluru', pins=['560048'], img=None,
+         about='Hoodi is in east Bengaluru between KR Puram and Whitefield, close to ITPL, with a station on the Purple Line of Namma Metro.',
+         near=['mahadevapura', 'whitefield', 'kadugodi']),
+    dict(slug='kadugodi', name='Kadugodi', zone='East Bengaluru', pins=['560067'], img=None,
+         about='Kadugodi is on the eastern edge of Bengaluru, beyond Whitefield, at the end of the Purple Line of Namma Metro, whose last station is Whitefield (Kadugodi).',
+         near=['whitefield', 'hoodi', 'varthur']),
+    dict(slug='bannerghatta-road', name='Bannerghatta Road', zone='South Bengaluru', pins=['560076', '560083'], img=None,
+         about='Bannerghatta Road runs south from Dairy Circle towards Bannerghatta, through residential areas such as Arekere and Hulimavu. IIM Bangalore is along the road.',
+         near=['jp-nagar', 'btm-layout', 'jayanagar']),
+    dict(slug='jp-nagar', name='JP Nagar', zone='South Bengaluru', pins=['560078'], img=None,
+         about='JP Nagar is a large residential area in south Bengaluru, laid out in numbered phases next to Jayanagar and Bannerghatta Road, with a station on the Green Line of Namma Metro.',
+         near=['jayanagar', 'bannerghatta-road', 'btm-layout']),
 ]
 # One-line standfirst under each headline, drawn from the facts above
 DEK = {
@@ -64,6 +95,16 @@ DEK = {
     'jayanagar': 'Tree-lined blocks, the 4th Block shopping complex and its parks — mostly residential and family-oriented.',
     'marathahalli': 'Where the Outer Ring Road meets Old Airport Road, between Whitefield, Bellandur and Indiranagar.',
     'hebbal': 'The flyover, the lake and the main road to the airport, with Manyata Tech Park nearby.',
+    'kadubeesanahalli': 'On the Outer Ring Road between Marathahalli and Bellandur, beside some of the city’s biggest tech parks.',
+    'kasavanahalli': 'Gated apartment communities between Sarjapur Road and Haralur Road, a short drive from the Outer Ring Road.',
+    'haralur': 'One long road of apartment communities, linking HSR Layout with Sarjapur Road.',
+    'varthur': 'Beside Varthur Lake, between Whitefield and Sarjapur, with many newer apartment projects.',
+    'mahadevapura': 'Near KR Puram on the Outer Ring Road, with Phoenix Marketcity and the Whitefield tech parks close by.',
+    'doddanekkundi': 'On the Outer Ring Road between Marathahalli and Mahadevapura, close to several tech parks.',
+    'hoodi': 'Between KR Puram and Whitefield, close to ITPL, with a Purple Line metro station.',
+    'kadugodi': 'Beyond Whitefield at the end of the Purple Line, on the city’s eastern edge.',
+    'bannerghatta-road': 'South from Dairy Circle through Arekere and Hulimavu, past IIM Bangalore.',
+    'jp-nagar': 'Numbered phases next to Jayanagar and Bannerghatta Road, with a Green Line metro station.',
 }
 BY = {a['slug']: a for a in AREAS}
 esc = lambda s: html.escape(s, quote=True)
@@ -207,6 +248,8 @@ def page(a):
          'inLanguage': 'en-IN', 'isPartOf': {'@id': f'{SITE}/#website'}, 'publisher': {'@id': f'{SITE}/#org'},
          # The live homes are added at the edge as an ItemList with this @id (netlify/edge-functions/rent-area.js)
          'mainEntity': {'@id': f'{url}#homes'},
+         # The standfirst and the dated summary are the parts worth reading aloud
+         'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['.ar-dek', '.ar-summary']},
          'about': {'@type': 'Place', 'name': f'{a["name"]}, Bengaluru', 'containedInPlace': {'@type': 'City', 'name': 'Bengaluru'},
                    'address': {'@type': 'PostalAddress', 'addressLocality': f'{a["name"]}, Bengaluru', 'addressRegion': 'Karnataka', 'addressCountry': 'IN', **({'postalCode': a['pins'][0]} if len(a['pins']) == 1 else {})}}},
     ]

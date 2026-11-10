@@ -329,10 +329,84 @@ def hebbal(s):
     s.tree(30, 170, 12)
 
 
+def kadubeesanahalli(s):
+    # Glass tech parks along the Outer Ring Road, traffic at their feet
+    s.cloud(40, 34, .8)
+    s.glass(8, 140, 58, 92, 5, 7); s.glass(70, 140, 46, 70, 4, 5); s.floors(122, 140, 40, 104, 10); s.glass(168, 140, 56, 80, 5, 6); s.floors(228, 140, 46, 60, 6)
+    s.road(178); s.bus(40, 200, .8); s.car(150, 204, .75); s.auto(222, 204, 1)
+
+
+def kasavanahalli(s):
+    # Gated towers behind a compound wall, trees at the gate
+    s.block(10, 160, 50, 118, 3, 9, 2); s.block(64, 160, 40, 86, 3, 6, 1); s.block(176, 160, 44, 104, 3, 8, 1); s.block(224, 160, 48, 76, 3, 5, 1)
+    s.line(-4, 160, 284, 160, sw=1.8); s.box(120, 136, 40, 24); s.line(140, 136, 140, 160, sw=1)
+    s.tree(112, 184, 12); s.tree(170, 186, 11); s.road(196); s.car(60, 208, .7)
+
+
+def haralur(s):
+    # One long road of apartment blocks running to the horizon
+    s.block(6, 168, 40, 104, 3, 8, 1); s.block(48, 168, 32, 76, 2, 6, 1); s.block(84, 168, 24, 52, 2, 4, 0)
+    s.block(176, 168, 26, 58, 2, 4, 1); s.block(204, 168, 32, 84, 2, 6, 1); s.block(238, 168, 38, 110, 3, 8, 2)
+    s.perspective(142, 120); s.auto(118, 200, .9); s.car(170, 204, .7)
+
+
+def varthur(s):
+    # Varthur Lake in front, new apartment towers across the water
+    s.birds([(196, 40), (214, 32), (232, 44)]); s.cloud(40, 36, .8)
+    s.block(10, 124, 44, 84, 3, 7, 1); s.block(58, 124, 34, 60, 2, 5, 1); s.block(170, 124, 40, 96, 3, 8, 2); s.block(214, 124, 56, 70, 4, 5, 1)
+    s.line(-4, 124, 284, 124, sw=2); s.water(136, 6, 274, rows=9, gap=8); s.tree(250, 196, 13)
+
+
+def mahadevapura(s):
+    # A big mall front and office towers beside the main road
+    s.floors(8, 132, 44, 96, 9); s.glass(214, 132, 58, 84, 5, 6)
+    s.box(62, 92, 146, 40); s.line(62, 104, 208, 104, sw=1); s.box(118, 112, 34, 20, fill=RED, sw=1)
+    s.road(176); s.bus(30, 198, .8); s.car(176, 202, .75)
+
+
+def doddanekkundi(s):
+    # Offices and apartments where the Outer Ring Road curves past
+    s.glass(10, 130, 54, 76, 4, 6); s.block(70, 130, 40, 92, 3, 7, 1); s.floors(164, 130, 44, 84, 8); s.block(214, 130, 58, 64, 4, 4, 1)
+    s.path([(-4, 170), (120, 150), (284, 156), (284, 172), (120, 166), (-4, 186)], fill=PAPER, close=True)
+    s.car(70, 160, .7); s.tree(130, 196, 12); s.auto(200, 206, 1)
+
+
+def hoodi(s):
+    # The Purple Line on its viaduct above homes and a few towers
+    s.block(10, 150, 46, 74, 3, 5, 1); s.floors(60, 150, 38, 98, 9); s.block(200, 150, 40, 64, 3, 4, 1); s.floors(244, 150, 32, 84, 8)
+    s.viaduct(-6, 104, 286, 112, pier=4, ground=H)
+    s.tree(130, 196, 12); s.road(200)
+
+
+def kadugodi(s):
+    # The end of the metro line, with low homes and trees on the city's edge
+    s.cloud(200, 34, .9)
+    s.viaduct(-6, 96, 200, 102, pier=3, ground=H)
+    s.box(196, 84, 40, 24); s.line(196, 92, 236, 92, sw=1)
+    s.block(14, 172, 40, 46, 3, 3, 1); s.block(60, 172, 34, 36, 2, 2, 0); s.block(214, 172, 52, 54, 3, 3, 1)
+    s.tree(120, 176, 14); s.tree(160, 178, 11); s.road(184)
+
+
+def bannerghatta_road(s):
+    # A long arterial road south, apartments on both sides, a bus heading out
+    s.block(8, 164, 44, 96, 3, 7, 1); s.block(54, 164, 30, 64, 2, 5, 1); s.block(196, 164, 32, 70, 2, 5, 1); s.block(232, 164, 42, 102, 3, 8, 2)
+    s.perspective(140, 120); s.tree(96, 168, 10); s.tree(186, 170, 10); s.bus(100, 204, .75)
+
+
+def jp_nagar(s):
+    # Tree-lined residential streets with a metro line at the edge
+    s.viaduct(-6, 86, 286, 92, pier=4, ground=120)
+    s.block(10, 170, 44, 50, 3, 3, 1); s.block(58, 170, 40, 40, 3, 2, 1); s.block(178, 170, 44, 56, 3, 4, 1); s.block(226, 170, 48, 44, 3, 3, 0)
+    s.rain_tree(130, 176, 26); s.road(190); s.auto(40, 210, 1)
+
+
 SCENES = {
     'koramangala': koramangala, 'indiranagar': indiranagar, 'hsr-layout': hsr, 'whitefield': whitefield,
     'bellandur': bellandur, 'sarjapura-road': sarjapura, 'mg-road': mg_road, 'btm-layout': btm,
     'electronic-city': electronic_city, 'jayanagar': jayanagar, 'marathahalli': marathahalli, 'hebbal': hebbal,
+    'kadubeesanahalli': kadubeesanahalli, 'kasavanahalli': kasavanahalli, 'haralur': haralur, 'varthur': varthur,
+    'mahadevapura': mahadevapura, 'doddanekkundi': doddanekkundi, 'hoodi': hoodi, 'kadugodi': kadugodi,
+    'bannerghatta-road': bannerghatta_road, 'jp-nagar': jp_nagar,
 }
 
 if __name__ == '__main__':

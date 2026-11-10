@@ -110,6 +110,24 @@ export default async (request, context) => {
   const all = `<section class="bs-sec ar-ssr" aria-labelledby="allHomes"><h2 id="allHomes">All ${homes.length} ${homes.length === 1 ? 'home' : 'homes'} in ${name}</h2><ul class="ar-all-list">${homes.map(item).join('')}</ul><p class="ar-summary"><a href="/rent/all">Every home in Bengaluru, by locality →</a></p></section>`;
   html = html.replace(/(<section aria-labelledby="now" class="bs-sec">[\s\S]*?<\/section>)/, m => m + '\n' + all);
 
+  // One FAQ answer from this area's own live numbers, in the visible FAQ and in its FAQPage markup alike,
+  // so the questions aren't the same template on every neighbourhood page
+  if (homes.length >= MIN) {
+    const q = `What does it cost to rent in ${area.name} right now?`;
+    const parts = [rooms.length >= MIN ? `${rupees(median(rooms.map(l => monthlyCost(l).total)))} for a room in a shared flat (${rooms.length} homes)` : '', flats.length >= MIN ? `${rupees(median(flats.map(l => monthlyCost(l).total)))} for a whole flat (${flats.length} homes)` : ''].filter(Boolean);
+    const ans = `On ${today()}, ${homes.length} homes were listed in ${area.name} on StayOs, with a median monthly total of ${rupees(median(totals))}${parts.length ? `: ${parts.join(' and ')}` : ''}. The monthly total is the rent plus maintenance and any other monthly charge the lister adds; the deposit is separate.${moves ? ` ${moves} of them are move-outs from tenants leaving before their lease ends.` : ''}`;
+    html = html.replace('<div class="ar-qas">', () => `<div class="ar-qas"><div class="ar-qa"><h3>${esc(q)}</h3><p>${esc(ans)}</p></div>`);
+    html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, json) => {
+      if (!json.includes('"FAQPage"')) return m;
+      try {
+        const data = JSON.parse(json), nodes = Array.isArray(data) ? data : [data];
+        const faq = nodes.find(n => n['@type'] === 'FAQPage');
+        faq.mainEntity.unshift({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } });
+        return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+      } catch { return m; }
+    });
+  }
+
   html = html.replace('</head>', () => ldTag(itemList(url, `${canonical}#homes`, `Homes for rent in ${area.name}, Bengaluru`, homes)));
   return respond(page, html, `ok:${homes.length}`);
 };

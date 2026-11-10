@@ -286,9 +286,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=99"></script>
+<script src="assets/config.js?v=112"></script>
 <script src="assets/auth.js?v=98"></script>
-<script src="assets/shared.js?v=98"></script>
+<script src="assets/shared.js?v=112"></script>
 <script>window.STAYOS_FIRST_LOAD = 0; // this page loads just its own home and its neighbours</script>
 <script src="assets/data.js?v=111"></script>
 <script src="assets/nearby.js?v=98"></script>
@@ -470,7 +470,7 @@ Data.ready.then(async () => {
       <aside aria-label="Book a visit" style="flex: 1 1 320px; min-width: 0; padding-left: 32px; box-sizing: border-box">
         <div class="hm-stick" id="stick">
         <div class="pk-c hm-desk"><div>
-          <div class="hm-total"><b>${fmtRent(total)}</b><span class="hm-lbl" style="letter-spacing: .12em">${monthly.length ? 'Monthly total' : 'Rent · per month'}</span></div>
+          <div class="hm-total"><b>${fmtRent(total)}</b><span class="hm-lbl" style="letter-spacing: .12em">${monthly.length ? 'Monthly total' : l.charges?.maintenance === 0 ? 'Rent · maintenance included' : 'Rent · per month'}</span></div>
           ${monthly.length ? `<table class="hm-ledger"><tbody>
             <tr><th scope="row">Rent</th><td>${fmtRent(l.rent)}</td></tr>
             ${monthly.map(c => `<tr><th scope="row">${esc(c.label)}</th><td>${fmtRent(c.v)}</td></tr>`).join('')}

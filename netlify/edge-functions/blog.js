@@ -101,14 +101,15 @@ export default async (request, context) => {
         datePublished: p.published_at, dateModified: p.updated_at, inLanguage: 'en-IN', keywords: (p.tags || []).join(', ') || undefined,
         // A team byline is StayOs itself; a named writer is a Person who works for it
         author: !p.author_name || /\bteam\b|\bdesk\b|^stayos$/i.test(p.author_name) ? { '@id': `${origin}/#org` } : { '@type': 'Person', name: p.author_name, worksFor: { '@id': `${origin}/#org` } },
-        publisher: ORG(origin), isPartOf: { '@id': `${origin}/blog/#blog` } },
+        publisher: ORG(origin), isPartOf: { '@id': `${origin}/blog/#blog` },
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.post h1', '.post-excerpt'] } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'StayOs', item: `${origin}/` },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog/` },
         { '@type': 'ListItem', position: 3, name: p.title, item: canonical }] },
     ]).replace(/</g, '\\u003c')}</script>`,
   ].join('\n') + '\n</head>');
-  html = html.replace(/<main class="post" id="post"([^>]*)><\/main>/, `<main class="post" id="post"$1><nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">StayOs</a> / <a href="/blog/">Blog</a></nav><div class="bl-meta"><span>${date(p.published_at)}</span>${p.author_name ? `<span>By ${esc(p.author_name)}</span>` : ''}</div><h1>${esc(p.title)}</h1>${p.excerpt ? `<p class="post-excerpt">${esc(p.excerpt)}</p>` : ''}${p.cover_url ? `<figure class="post-cover"><img src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}"></figure>` : ''}<article class="prose">${Markdown.render(p.body)}</article></main>`);
+  html = html.replace(/<main class="post" id="post"([^>]*)><\/main>/, `<main class="post" id="post"$1><nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">StayOs</a> / <a href="/blog/">Blog</a></nav><div class="bl-meta"><span>${date(p.published_at)}</span>${p.updated_at && Date.parse(p.updated_at) - Date.parse(p.published_at) > 864e5 ? `<span>Updated ${date(p.updated_at)}</span>` : ''}${p.author_name ? `<span>By ${esc(p.author_name)}</span>` : ''}</div><h1>${esc(p.title)}</h1>${p.excerpt ? `<p class="post-excerpt">${esc(p.excerpt)}</p>` : ''}${p.cover_url ? `<figure class="post-cover"><img src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}"></figure>` : ''}<article class="prose">${Markdown.render(p.body)}</article></main>`);
   return respond(html, template);
 };
 

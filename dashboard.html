@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="assets/community.css?v=111">
 <link rel="stylesheet" href="assets/broadsheet.css?v=111">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js?v=99"></script>
+<script src="assets/config.js?v=112"></script>
 <script src="assets/analytics.js?v=90"></script>
 <script src="assets/auth.js?v=98"></script>
 <style>
@@ -1986,7 +1986,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="assets/shared.js?v=98"></script>
+<script src="assets/shared.js?v=112"></script>
 <script src="assets/data.js?v=111"></script>
 <script src="assets/nearby.js?v=98"></script>
 <script src="assets/community.js?v=98"></script>
@@ -3200,6 +3200,8 @@
       chargesFor(f.kind.value, f.config.value).forEach(c => {
         const v = f['ch_' + c.key]?.value;
         if (c.money ? +v > 0 : v) out[c.key] = c.money ? Math.round(+v) : v;
+        // An explicit 0 for maintenance means "included in the rent", which renters want to know
+        else if (c.key === 'maintenance' && String(v).trim() === '0') out[c.key] = 0;
       });
       return out;
     }
@@ -3222,9 +3224,9 @@
       $('chargesBox').innerHTML = `<div class="charges-h">Other charges<small>For a ${esc(what)} · leave blank if none</small></div>` + list.map((c, i) => {
         const v = chargeDraft[c.key] ?? '';
         const input = c.money
-          ? `<input id="ch_${c.key}" name="ch_${c.key}" type="number" inputmode="numeric" min="0" step="100" placeholder="0" value="${esc(String(v))}">`
+          ? `<input id="ch_${c.key}" name="ch_${c.key}" type="number" inputmode="numeric" min="0" step="100" placeholder="${c.key === 'maintenance' ? 'e.g. 2500, or 0 if included' : '0'}" value="${esc(String(v))}">`
           : `<select id="ch_${c.key}" name="ch_${c.key}"><option value="">Choose</option>${c.options.map(o => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
-        return `<div class="field" style="--n:${i}${animate ? '' : ';animation:none'}"><label for="ch_${c.key}">${c.label}${c.money ? ` <small>${c.money === 'month' ? '₹ / month' : '₹ one-time'}</small>` : ''}</label><div class="input">${input}</div></div>`;
+        return `<div class="field" style="--n:${i}${animate ? '' : ';animation:none'}"><label for="ch_${c.key}">${c.label}${c.money ? ` <small>${c.money === 'month' ? '₹ / month' : '₹ one-time'}</small>` : ''}</label><div class="input">${input}</div>${c.key === 'maintenance' ? '<small class="hint" style="display:block;margin-top:4px;color:#5B544B">Renters compare the monthly total. Type 0 if maintenance is included in the rent.</small>' : ''}</div>`;
       }).join('');
       enhanceSelects($('chargesBox'));
       updateTotal();

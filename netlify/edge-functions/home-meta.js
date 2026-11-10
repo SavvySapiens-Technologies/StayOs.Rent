@@ -35,7 +35,9 @@ export default async (request, context) => {
   // The monthly total, spelled out, so assistants that don't run JavaScript can quote the real cost
   const costText = cost.lines.length
     ? `Monthly total ${rupees(cost.total)}: rent ${rupees(cost.rent)}${cost.lines.map(c => ` + ${c.label.toLowerCase()} ${rupees(c.amount)}`).join('')}.`
-    : `Monthly total ${rupees(cost.total)} (rent only, no other monthly charges listed).`;
+    : l.charges?.maintenance === 0
+      ? `Monthly total ${rupees(cost.total)}, with maintenance included in the rent.`
+      : `Monthly total ${rupees(cost.total)} (rent only, no other monthly charges listed).`;
 
   let html = applyPreview(await page.text(), p);
   const area = areaFor(l);

@@ -27,6 +27,17 @@ StayOs helps people in Bengaluru find a home on one map. Every listing is pinned
 - [Jayanagar](https://stayos.rent/rent/jayanagar): Family homes for rent in Jayanagar (560041, 560011, 560069), south Bengaluru.
 - [Marathahalli](https://stayos.rent/rent/marathahalli): Homes on the Outer Ring Road in Marathahalli (560037), east Bengaluru.
 - [Hebbal](https://stayos.rent/rent/hebbal): Homes for rent in Hebbal (560024), north Bengaluru, near Manyata Tech Park and the airport road.
+- [Kadubeesanahalli](https://stayos.rent/rent/kadubeesanahalli): Homes on the Outer Ring Road between Marathahalli and Bellandur (560103), beside large tech parks.
+- [Kasavanahalli](https://stayos.rent/rent/kasavanahalli): Gated apartment communities between Sarjapur Road and Haralur Road (560035).
+- [Haralur](https://stayos.rent/rent/haralur): Apartments along Haralur Road, linking HSR Layout and Sarjapur Road (560102).
+- [Varthur](https://stayos.rent/rent/varthur): Homes beside Varthur Lake, between Whitefield and Sarjapur (560087).
+- [Mahadevapura](https://stayos.rent/rent/mahadevapura): Near KR Puram on the Outer Ring Road, close to the Whitefield tech parks (560048).
+- [Doddanekkundi](https://stayos.rent/rent/doddanekkundi): On the Outer Ring Road between Marathahalli and Mahadevapura (560037).
+- [Hoodi](https://stayos.rent/rent/hoodi): Between KR Puram and Whitefield, near ITPL, with a Purple Line metro station (560048).
+- [Kadugodi](https://stayos.rent/rent/kadugodi): Beyond Whitefield at the end of the Purple Line (560067).
+- [Bannerghatta Road](https://stayos.rent/rent/bannerghatta-road): South from Dairy Circle through Arekere and Hulimavu (560076, 560083).
+- [JP Nagar](https://stayos.rent/rent/jp-nagar): Residential phases next to Jayanagar, with a Green Line metro station (560078).
+- [Every home, by locality](https://stayos.rent/rent/all): Every live home on StayOs as a link, grouped by the locality its lister gave.
 
 ## Blog
 

@@ -38,7 +38,7 @@
   document.title = `${p.seo_title || p.title} — StayOs`;
   postBox.innerHTML = `
     <nav class="post-crumbs" aria-label="Breadcrumb"><a href="/">StayOs</a> / <a href="/blog/">Blog</a></nav>
-    <div class="bl-meta"><span>${date(p.published_at)}</span><span>${Markdown.readingMins(p.body)} min read</span>${p.author_name ? `<span>By ${esc(p.author_name)}</span>` : ''}</div>
+    <div class="bl-meta"><span>${date(p.published_at)}</span>${p.updated_at && Date.parse(p.updated_at) - Date.parse(p.published_at) > 864e5 ? `<span>Updated ${date(p.updated_at)}</span>` : ''}<span>${Markdown.readingMins(p.body)} min read</span>${p.author_name ? `<span>By ${esc(p.author_name)}</span>` : ''}</div>
     <h1>${esc(p.title)}</h1>
     ${p.excerpt ? `<p class="post-excerpt">${esc(p.excerpt)}</p>` : ''}
     ${p.tags?.length ? `<div class="bl-tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}

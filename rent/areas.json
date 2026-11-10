@@ -98,5 +98,86 @@
   "pins": [
    "560024"
   ]
+ },
+ {
+  "slug": "kadubeesanahalli",
+  "name": "Kadubeesanahalli",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560103"
+  ]
+ },
+ {
+  "slug": "kasavanahalli",
+  "name": "Kasavanahalli",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560035"
+  ]
+ },
+ {
+  "slug": "haralur",
+  "name": "Haralur",
+  "zone": "South-east Bengaluru",
+  "pins": [
+   "560102"
+  ]
+ },
+ {
+  "slug": "varthur",
+  "name": "Varthur",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560087"
+  ]
+ },
+ {
+  "slug": "mahadevapura",
+  "name": "Mahadevapura",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560048"
+  ]
+ },
+ {
+  "slug": "doddanekkundi",
+  "name": "Doddanekkundi",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560037"
+  ]
+ },
+ {
+  "slug": "hoodi",
+  "name": "Hoodi",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560048"
+  ]
+ },
+ {
+  "slug": "kadugodi",
+  "name": "Kadugodi",
+  "zone": "East Bengaluru",
+  "pins": [
+   "560067"
+  ]
+ },
+ {
+  "slug": "bannerghatta-road",
+  "name": "Bannerghatta Road",
+  "zone": "South Bengaluru",
+  "pins": [
+   "560076",
+   "560083"
+  ]
+ },
+ {
+  "slug": "jp-nagar",
+  "name": "JP Nagar",
+  "zone": "South Bengaluru",
+  "pins": [
+   "560078"
+  ]
  }
 ]

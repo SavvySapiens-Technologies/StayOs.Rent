@@ -433,7 +433,7 @@ function flyToBounds(map, bounds, opts = {}) {
 
 // Round zoom buttons, "show all", optional locate, and pins that shrink to dots when zoomed far out.
 // A neighbourhood's page and counts must find its homes however the listing spells the area
-const HOOD_TERMS = { 'sarjapura road': ['sarjapur'], 'hsr layout': ['hsr'], 'btm layout': ['btm'], 'mg road': ['mg road', 'm g road', 'm.g. road', 'mahatma gandhi road'], 'electronic city': ['electronic city', 'electronics city'] };
+const HOOD_TERMS = { 'sarjapura road': ['sarjapur'], 'hsr layout': ['hsr'], 'btm layout': ['btm'], 'mg road': ['mg road', 'm g road', 'm.g. road', 'mahatma gandhi road'], 'electronic city': ['electronic city', 'electronics city'], 'kadubeesanahalli': ['kadubeesanahalli', 'kadubisanahalli'], 'doddanekkundi': ['doddanekkundi', 'doddanekundi'], 'mahadevapura': ['mahadevapura', 'mahadevpura'], 'bannerghatta road': ['bannerghatta'], 'jp nagar': ['jp nagar', 'j p nagar', 'j.p. nagar', 'j. p. nagar'] };
 const hoodTerms = name => HOOD_TERMS[String(name).toLowerCase()] || [String(name).toLowerCase()];
 const inHood = (area, name) => { const a = String(area || '').toLowerCase(); return hoodTerms(name).some(t => a.includes(t)); };
 
