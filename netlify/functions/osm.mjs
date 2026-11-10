@@ -12,14 +12,16 @@ const ROUTERS = {
 };
 const GROCERY = ['supermarket', 'convenience', 'greengrocer', 'grocery'];
 const DAY = 86400;
+// Netlify stops a function after about 10 s and answers 504, so every lookup finishes inside this budget
+const BUDGET = 8000;
 
 const coord = v => (Number.isFinite(+v) && Math.abs(+v) <= 180 ? (+v).toFixed(3) : null);
-const json = (body, status = 200, ttl = 0) => new Response(typeof body === 'string' ? body : JSON.stringify(body), {
+const json = (body, status = 200, ttl = 0, stale = DAY) => new Response(typeof body === 'string' ? body : JSON.stringify(body), {
   status,
   headers: {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': ttl ? 'public, max-age=3600' : 'no-store',
-    ...(ttl ? { 'netlify-cdn-cache-control': `public, durable, s-maxage=${ttl}, stale-while-revalidate=${DAY}` } : {}),
+    ...(ttl ? { 'netlify-cdn-cache-control': `public, durable, s-maxage=${ttl}, stale-while-revalidate=${stale}` } : {}),
   },
 });
 async function within(url, opts, ms) {
@@ -27,6 +29,20 @@ async function within(url, opts, ms) {
   const t = setTimeout(() => ctl.abort(), ms);
   try { return await fetch(url, { ...opts, signal: ctl.signal, headers: { 'User-Agent': UA, ...(opts.headers || {}) } }); }
   finally { clearTimeout(t); }
+}
+// Ask every server at once and take the first good answer, all inside one time budget
+async function first(urls, opts, ms, ok) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    return await Promise.any(urls.map(async url => {
+      const res = await fetch(url, { ...opts, signal: ctl.signal, headers: { 'User-Agent': UA, ...(opts.headers || {}) } });
+      if (!res.ok) throw new Error(String(res.status));
+      const text = await res.text();
+      if (!ok(text)) throw new Error('no data');
+      return text;
+    }));
+  } finally { clearTimeout(t); ctl.abort(); }
 }
 
 export default async request => {
@@ -40,15 +56,12 @@ export default async request => {
     const a = `(around:5000,${lat},${lng})`;
     const q = `[out:json][timeout:25];(nwr${a}["amenity"~"^(hospital|pharmacy|restaurant|cafe|police|fire_station)$"];nwr${a}["shop"~"^(chemist|mall|${GROCERY.join('|')})$"];);out center tags;`;
     try {
-      const body = await Promise.any(OVERPASS.map(async url => {
-        const res = await within(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 9000);
-        if (!res.ok) throw new Error(String(res.status));
-        const text = await res.text();
-        // Overpass can answer OK with an error note and no places: never keep that for two weeks
-        if (/"remark"/.test(text) || !/"elements"\s*:\s*\[\s*\{/.test(text)) throw new Error('no data');
-        return text;
-      }));
-      return json(body, 200, 14 * DAY);
+      // Overpass can answer OK with an error note and no places: never keep that
+      const body = await first(OVERPASS, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, BUDGET,
+        text => !/"remark"/.test(text) && /"elements"\s*:\s*\[\s*\{/.test(text));
+      // Shops and hospitals rarely move: keep a found area for 30 days, and serve the old copy for a week
+      // while it refreshes, so a busy Overpass doesn't reach visitors (warm-nearby.mjs keeps it filled)
+      return json(body, 200, 30 * DAY, 7 * DAY);
     } catch { return json({ error: 'Overpass busy' }, 503); }
   }
 
@@ -56,7 +69,7 @@ export default async request => {
   if (svc === 'nominatim') {
     const path = p.get('path') || '';
     if (!/^(search|reverse)\?[\w=&%.,+:-]{1,600}$/.test(path)) return json({ error: 'path' }, 400);
-    const res = await within('https://nominatim.openstreetmap.org/' + path + '&format=jsonv2&accept-language=en', {}, 8000).catch(() => null);
+    const res = await within('https://nominatim.openstreetmap.org/' + path + '&format=jsonv2&accept-language=en', {}, BUDGET).catch(() => null);
     if (!res?.ok) return json({ error: 'Nominatim busy' }, 503);
     return json(await res.text(), 200, path.startsWith('reverse') ? 30 * DAY : 7 * DAY);
   }
@@ -67,13 +80,10 @@ export default async request => {
     if (!ROUTERS[mode] || !['route', 'table'].includes(service) || !/^(-?\d{1,3}\.\d{1,6},-?\d{1,3}\.\d{1,6};?){2,26}$/.test(points) || !/^[\w=&,%.-]{0,200}$/.test(qs)) {
       return json({ error: 'route' }, 400);
     }
-    for (const base of ROUTERS[mode]) {
-      const res = await within(base.replace('%s', service) + points + '?' + qs, {}, 9000).catch(() => null);
-      if (!res?.ok) continue;
-      const body = await res.text();
-      if (/"code"\s*:\s*"Ok"/.test(body)) return json(body, 200, 7 * DAY);
-    }
-    return json({ error: 'Routing busy' }, 503);
+    try {
+      const body = await first(ROUTERS[mode].map(base => base.replace('%s', service) + points + '?' + qs), {}, BUDGET, text => /"code"\s*:\s*"Ok"/.test(text));
+      return json(body, 200, 7 * DAY);
+    } catch { return json({ error: 'Routing busy' }, 503); }
   }
 
   return json({ error: 'svc' }, 400);
