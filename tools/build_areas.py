@@ -5,11 +5,11 @@ JavaScript: a factual introduction to the area, its pincodes, a short FAQ and li
 nearby areas, with structured data. The homes themselves load live from StayOs.
 Run from the repo root:  python3 tools/build_areas.py
 """
-import html, json, os
+import html, json, os, re
 from masthead import BLOCK
 
 SITE = 'https://stayos.rent'
-V = '111'
+V = '112'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -383,8 +383,10 @@ def index_page():
             body += f'<h2{" class=\"later\"" if j else ""}><span class="fl-pill {PILL[z]}">{esc(z)}</span></h2>'
             body += ''.join(f'<a href="/rent/{a["slug"]}"><span>{esc(a["name"])}</span><span>{esc(" · ".join(a["pins"]))}</span></a>' for a in items)
         cols.append(f'<div class="fl-arch-col ar-col">{body}</div>')
-    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Homes for rent across Bengaluru', 'url': url,
-          'hasPart': [{'@type': 'WebPage', 'name': f'Homes for rent in {a["name"]}', 'url': f'{SITE}/rent/{a["slug"]}'} for a in AREAS]}
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': f'{url}#page', 'name': 'Homes for rent across Bengaluru', 'url': url,
+          'inLanguage': 'en-IN', 'isPartOf': {'@id': f'{SITE}/#website'}, 'publisher': {'@id': f'{SITE}/#org'},
+          'hasPart': [{'@type': 'CollectionPage', '@id': f'{SITE}/rent/{a["slug"]}#page', 'name': f'Homes for rent in {a["name"]}', 'url': f'{SITE}/rent/{a["slug"]}'} for a in AREAS]
+                     + [{'@type': 'CollectionPage', '@id': f'{SITE}/rent/all#page', 'name': 'Every home for rent in Bengaluru', 'url': f'{SITE}/rent/all'}]}
     alert_href = '/dashboard?mode=search&amp;view=saved&amp;stab=alerts'
     parts = len([z for z in zones if zones[z]])
     words = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}
@@ -437,6 +439,11 @@ def index_page():
 <p class="ar-summary">Each neighbourhood page shows its live homes and what they cost.</p>
 </section>
 
+<section class="bs-sec ar-rents" aria-labelledby="everyH">
+<h2 id="everyH">Every home, <span class="fl-it">in one list</span></h2>
+<p class="ar-summary">Homes outside these neighbourhoods are listed too. <a href="/rent/all">See every home for rent in Bengaluru, by locality →</a></p>
+</section>
+
 <section class="popband ar-notlisted">
 <div>
 <div class="ar-nl-text">
@@ -453,11 +460,37 @@ def index_page():
 '''
 
 
+def all_page():
+    """/rent/all: every live home as a link, grouped by locality (filled in at the edge by
+    netlify/edge-functions/rent-area.js). Built from the index page so the chrome matches."""
+    url = f'{SITE}/rent/all'
+    html = index_page()
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': f'{url}#page', 'name': 'Every home for rent on StayOs in Bengaluru', 'url': url,
+          'inLanguage': 'en-IN', 'isPartOf': {'@id': f'{SITE}/#website'}, 'publisher': {'@id': f'{SITE}/#org'}, 'mainEntity': {'@id': f'{url}#homes'}}
+    swaps = [
+        (r'<title>[^<]*</title>', '<title>Every home for rent in Bengaluru, by locality — StayOs</title>'),
+        (r'<meta name="description" content="[^"]*">', '<meta name="description" content="Every room, flat and move-out live on StayOs in Bengaluru, grouped by locality, with the rent for each. Free to use.">'),
+        (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">'),
+        (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
+        (r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Every home for rent in Bengaluru · StayOs">'),
+        (r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'),
+        (r'<h1>.*?</h1>', '<h1>Every home for rent <span class="fl-it">in Bengaluru</span></h1>'),
+        (r'<p class="ar-dek">.*?</p>', '<p class="ar-dek">Every room, flat and lease takeover live on StayOs, grouped by locality. For photos and what homes cost, open a <a href="/rent/">neighbourhood page</a> or the map.</p>'),
+        (r'<section aria-label="Neighbourhood directory".*?(<section class="popband ar-notlisted">)',
+         '<section class="bs-sec" id="arAll" aria-labelledby="allH">\n<h2 id="allH">All homes, <span class="fl-it">by locality</span></h2>\n<p class="ar-summary">The full list is on the <a href="/dashboard?mode=search">map</a>.</p>\n</section>\n\n\\1'),
+    ]
+    for pat, rep in swaps:
+        html, n = re.subn(pat, rep, html, count=1, flags=re.S)
+        assert n == 1, pat
+    return html
+
+
 if __name__ == '__main__':
     os.makedirs('rent', exist_ok=True)
     for a in AREAS:
         open(f'rent/{a["slug"]}.html', 'w').write(page(a))
     open('rent/index.html', 'w').write(index_page())
+    open('rent/all.html', 'w').write(all_page())
     listing = [{'slug': a['slug'], 'name': a['name'], 'zone': a['zone'], 'pins': a['pins']} for a in AREAS]
     json.dump(listing, open('rent/areas.json', 'w'), ensure_ascii=False, indent=1)
     # The sitemap function reads the same list

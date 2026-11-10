@@ -77,7 +77,8 @@ export default async (request, context) => {
           { '@type': 'UnitPriceSpecification', name: 'Monthly total (rent plus maintenance and other monthly charges)', price: cost.total, priceCurrency: 'INR', unitCode: 'MON' },
         ],
         availabilityStarts: fromDate,
-        validThrough: state === 'live' && updated ? iso(updated + EXPIRE_DAYS * 864e5) : undefined,
+        // The 30-day listing expiry; left out when it would end before the home is even available
+        validThrough: state === 'live' && updated && (!fromDate || updated + EXPIRE_DAYS * 864e5 > Date.parse(fromDate)) ? iso(updated + EXPIRE_DAYS * 864e5) : undefined,
         itemOffered: { '@id': `${p.canonical}#home` },
       },
     },
@@ -91,7 +92,8 @@ export default async (request, context) => {
   const deposit = l.deposit ? `<p>Deposit (one-time): ${rupees(l.deposit)}.</p>` : '';
   const cover = p.photos[0] ? `<img src="${esc(p.photos[0])}" alt="${esc(p.imageAlt)}" width="800" height="600" fetchpriority="high">` : '';
   const dates = created ? `<p>Listed ${esc(day(created))}${updated > created + 864e5 ? `, updated ${esc(day(updated))}` : ''}.${fromDate ? ` Available from ${esc(day(Date.parse(fromDate)))}.` : ''}${state === 'rented' ? ' This home has been rented.' : state !== 'live' ? ' This listing isn’t taking visits right now.' : ''}</p>` : '';
-  const more = `<p><a href="${area ? `/rent/${esc(area.slug)}` : '/rent/'}">More homes for rent in ${esc(area ? area.name : 'Bengaluru')}</a></p>`;
+  // Homes outside the neighbourhood pages link to the full list, which links every live home
+  const more = `<p><a href="${area ? `/rent/${esc(area.slug)}` : '/rent/all'}">More homes for rent in ${esc(area ? area.name : 'Bengaluru')}</a></p>`;
   html = html.replace(/<main id="home"([^>]*)><\/main>/, (_, attrs) => `<main id="home"${attrs}><h1>${esc(l.title)}</h1>${cover}<p>${esc(p.kind)} in ${esc(l.area)}, Bengaluru · ${esc(rupees(l.rent))} a month · ${p.by ? `listed by ${esc(p.by)} · ` : ''}free to use.</p>${dates}<p>${esc(costText)}</p>${costRows}${deposit}${l.description ? `<p>${esc(l.description)}</p>` : ''}${more}</main>`);
 
   const headers = new Headers(page.headers);

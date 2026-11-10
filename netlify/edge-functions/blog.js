@@ -23,7 +23,7 @@ const withShipped = (rows, limit) => {
     .sort((a, b) => new Date(b.published_at) - new Date(a.published_at)).slice(0, limit);
 };
 // StayOs as publisher: the same @id as the Organization on the home page, with enough to stand alone
-const ORG = origin => ({ '@type': 'Organization', '@id': `${origin}/#org`, name: 'StayOs', url: `${origin}/`, logo: { '@type': 'ImageObject', url: `${origin}/assets/apple-touch-icon.png`, width: 180, height: 180 } });
+const ORG = origin => ({ '@type': 'Organization', '@id': `${origin}/#org`, name: 'StayOs', url: `${origin}/`, logo: { '@type': 'ImageObject', url: `${origin}/assets/apple-touch-icon.png?v=90`, width: 180, height: 180 } });
 const swap = (html, re, tag) => (re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>'));
 const respond = (html, page, status = 200, ttl = 300) => {
   const headers = new Headers(page.headers);

@@ -754,7 +754,7 @@
 <div style="columns: 3 260px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); margin-top: 22px; font-size: 17.5px; line-height: 1.55; text-align: justify; hyphens: auto">
 <p class="dropcap" style="margin: 0 0 12px">Every month, somewhere in this city, a tenant packs up before the lease runs out — and a broker starts calling it a “hot property”. We skip that bit. StayOs puts move-out leases on the same map as rooms and flats listed by the people letting them, and you talk to the lister directly.</p>
 <p style="margin: 0 0 12px">Every listing shows what you’ll actually pay each month — rent plus charges, not rent plus surprises — the house rules, and how far the nearest hospital is by road. Like it? Book a visit. That’s the whole process.</p>
-<p style="margin: 0">StayOs never charges a fee. Searching, messaging and listing are free for renters and listers. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay. Every pin marks the actual building.</p>
+<p style="margin: 0">StayOs never charges a fee. Searching, messaging and listing are free for renters and listers. If any brokerage applies to a home, it’s between you and the lister, so agree on it before you pay. Every pin shows the street; you get the exact building once your visit is confirmed.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px">
 <a href="/dashboard?mode=search" class="pk shimmer b-ink">Search properties</a>
@@ -827,7 +827,7 @@
 <section id="map" class="sec">
 <div class="sec-h">
 <span class="k acc">Section C · The Map</span>
-<h2 class="sh2">Every home, <span class="fl-it">pinned where it is</span></h2>
+<h2 class="sh2">Every home, <span class="fl-it">pinned to its street</span></h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 24px">
 <figure style="flex: 3 1 560px; min-width: 0; margin: 0">
@@ -842,7 +842,7 @@
 <figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Every pin is a live listing, labelled with its rent. Open a home to see road routes to its nearest essentials. Map data: OpenStreetMap. Distances by road, traffic not included.</figcaption>
 </figure>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 19px; line-height: 1.5"><span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Bengaluru — </span>Listers pin the actual building — not “just 5 minutes from Koramangala” (on a Sunday, at 6 am). Open a home and we draw the road route to the nearest hospital, medical store and grocer.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5"><span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Bengaluru — </span>Listers pin the building, so you see the street before you go — not “just 5 minutes from Koramangala” (on a Sunday, at 6 am). Open a home and we draw the road route to the nearest hospital, medical store and grocer.</p>
 <div style="border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; padding: 14px 0">
 <div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px">Key to the map</div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
@@ -908,7 +908,7 @@
 <div class="fl-tilts" id="whyCards" role="tablist" aria-label="What StayOs shows you" style="display: flex; flex-wrap: wrap; margin-top: 24px">
 <article role="tab" tabindex="0" id="feat0" aria-controls="featStage" aria-selected="true" data-feat="0" style="flex: 1 1 300px; min-width: 0; padding: 0 24px 16px 0; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box">
 <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #A3201C">I.</div>
-<h3 style="margin: 6px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.12">Every pin is a real home</h3>
+<h3 style="margin: 6px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.12">Every pin has a lister behind it</h3>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.55">Listers pin the building, with the rent and the day it’s free. If visitors find something off, the listing gets flagged — in public. No “property sold out, but come see another one”.</p>
 <i class="fc-bar" aria-hidden="true"></i>
 </article>
@@ -1257,15 +1257,28 @@ Data.ready.then(() => {
   const bestShot = l => l.photos[coverIndex(l)];
   const showcase = l => (l.furnishing === 'Fully furnished' ? 3 : l.furnishing === 'Semi-furnished' ? 1 : 0) + Math.min(3, (l.photos || []).length / 3) + ((l.photoCats || []).includes('living') ? 2 : 0) + (l.rent >= 30000 ? 2 : l.rent >= 20000 ? 1 : 0) + (l.building === 'Gated' ? 1 : 0);
   const kindShort = l => (l.kind === 'Full flat' ? l.config || 'Full flat' : l.kind);
-  (() => {
+  (async () => {
+    // The edge put a hero home's photo in the HTML; if that home isn't among the first homes loaded, load it,
+    // so the page picks the same home and keeps the photo instead of swapping it
+    const servedId = document.querySelector('#leadPlate [data-lead]')?.dataset.lead;
+    if (servedId && !LISTINGS.some(l => l.id === servedId)) {
+      await Data.loadOne(servedId).catch(() => 0);
+      const x = Data.listings(user?.key).find(l => l.id === servedId);
+      if (x && showable(x)) LISTINGS.push(x);
+    }
     let homes = HERO_PICKS.map(id => LISTINGS.find(l => l.id === id && Data.isLive(l) && l.photos?.length)).filter(Boolean);
     if (homes.length < 4) homes = [...homes, ...LISTINGS.filter(l => Data.isLive(l) && l.photos?.length && !homes.includes(l)).sort((a, b) => showcase(b) - showcase(a))];
     homes = homes.slice(0, 4);
     if (!homes.length) { document.getElementById('heroTiles').innerHTML = ''; return; } // the engraving stays
     const [lead, ...more] = homes;
     const plate = document.getElementById('leadPlate');
-    plate.querySelector('svg').remove();
-    plate.insertAdjacentHTML('afterbegin', `<a href="/home?id=${encodeURIComponent(lead.id)}" aria-label="${esc(lead.title)}, ${esc(lead.area)}"><img src="${esc(bestShot(lead))}" alt="${esc(lead.title)}, ${esc(lead.area)}" loading="eager" fetchpriority="high"></a>`);
+    // The edge (netlify/edge-functions/home-hero.js) may already have put this home's photo in the HTML;
+    // keep it when it's the same home, otherwise swap in this one
+    const served = plate.querySelector('[data-lead]');
+    if (!served || served.dataset.lead !== lead.id) {
+      plate.querySelector('svg, [data-lead]')?.remove();
+      plate.insertAdjacentHTML('afterbegin', `<a href="/home?id=${encodeURIComponent(lead.id)}" data-lead="${esc(lead.id)}" aria-label="${esc(lead.title)}, ${esc(lead.area)}"><img src="${esc(bestShot(lead))}" alt="${esc(lead.title)}, ${esc(lead.area)}" loading="eager" fetchpriority="high"></a>`);
+    }
     const where = lead.title.toLowerCase().includes(lead.area.toLowerCase()) ? '' : ', ' + esc(lead.area);
     document.getElementById('leadCap').innerHTML = `<span>${esc(lead.title)}${where}. ${fmtRent(monthlyTotal(lead))} a month, all in. ${listedBy(lead)}.</span><span style="font-style: italic">Photograph: the listing</span>`;
     document.getElementById('heroTiles').innerHTML = more.map(l => `<a href="/home?id=${encodeURIComponent(l.id)}" aria-label="${esc(l.title)}, ${esc(l.area)}, ${fmtRent(l.rent)} a month"><div class="ph"><img src="${esc(bestShot(l))}" alt="" loading="lazy" decoding="async"></div><span><span>${esc(l.area)}</span><b>${fmtRentShort(l.rent)}/mo</b></span></a>`).join('');

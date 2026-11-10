@@ -2,6 +2,7 @@
 // The Supabase URL and publishable key come from assets/config.js (or Netlify env vars).
 
 import areas from '../lib/areas.mjs';
+import { areaFor } from '../lib/area-match.mjs';
 import '../../assets/blog-posts.js';
 import { supabasePublic } from '../lib/supabase-public.mjs';
 
@@ -12,6 +13,7 @@ const PAGES = [
   { loc: '/', priority: '1.0', changefreq: 'daily', live: true },
   { loc: '/rent/', priority: '0.9', changefreq: 'daily', live: true },
   ...areas.map(a => ({ loc: `/rent/${a.slug}`, priority: '0.8', changefreq: 'daily', live: true })),
+  { loc: '/rent/all', priority: '0.7', changefreq: 'daily', live: true },
   { loc: '/blog/', priority: '0.7', changefreq: 'weekly', blog: true },
   { loc: '/dashboard', priority: '0.5', changefreq: 'daily', live: true },
   { loc: '/about', priority: '0.5', changefreq: 'monthly' },
@@ -29,7 +31,7 @@ export default async request => {
   let db = base && key ? `pending,from:${from}` : 'missing';
   if (base && key) {
     try {
-      const res = await fetch(`${base}/rest/v1/listings?select=id,updated_at,consent_status,status:data->>status,updated:data->>updated,created:data->>created,sample:data->>sample,moveOut:data->>moveOut&limit=5000`, { headers: { apikey: key } });
+      const res = await fetch(`${base}/rest/v1/listings?select=id,updated_at,consent_status,status:data->>status,updated:data->>updated,created:data->>created,sample:data->>sample,moveOut:data->>moveOut,area:data->>area,pincode:data->>pincode&limit=5000`, { headers: { apikey: key } });
       db = `status:${res.status},from:${from}`;
       const rows = await res.json();
       if (Array.isArray(rows)) db += `,rows:${rows.length}`;
@@ -39,8 +41,14 @@ export default async request => {
       const live = (Array.isArray(rows) ? rows : []).filter(r => (!r.status || r.status === 'live') && r.sample !== 'true'
         && !(r.moveOut === 'true' && r.consent_status === 'declined') && (+r.updated || +r.created || Date.parse(r.updated_at) || 0) > cutoff);
       db += `,live:${live.length}`;
-      for (const r of live) urls.push({ loc: `${origin}/home?id=${encodeURIComponent(r.id)}`, lastmod: r.updated_at?.slice(0, 10), priority: '0.6', changefreq: 'weekly' });
-      newestListing = live.map(r => r.updated_at?.slice(0, 10)).filter(Boolean).sort().pop();
+      // lastmod is when the lister last changed the home (data.updated), not the database row's
+      // updated_at, which bulk maintenance can touch for every row at once
+      const day = r => { const t = +r.updated || +r.created || Date.parse(r.updated_at); return Number.isFinite(t) && t > 0 ? new Date(t).toISOString().slice(0, 10) : undefined; };
+      for (const r of live) urls.push({ loc: `${origin}/home?id=${encodeURIComponent(r.id)}`, lastmod: day(r), priority: '0.6', changefreq: 'weekly' });
+      newestListing = live.map(day).filter(Boolean).sort().pop();
+      // A neighbourhood page with no live homes is noindex (rent-area.js), so it leaves the sitemap too
+      const busy = new Set(live.map(r => areaFor(r)?.slug).filter(Boolean));
+      for (let i = urls.length - 1; i >= 0; i--) { const m = urls[i].loc.match(/\/rent\/([a-z-]+)$/); if (m && m[1] !== 'all' && !busy.has(m[1])) urls.splice(i, 1); }
     } catch (e) { db = 'error:' + String(e.message || e).slice(0, 60); }
     // Published blog posts
     try {

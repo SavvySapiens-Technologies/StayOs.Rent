@@ -141,3 +141,8 @@
 .ar-rent-tbl thead th { font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid #16130F; }
 .ar-rent-tbl tfoot td { font-weight: 700; border-top: 1px solid #16130F; }
 .ar-rent-wrap { overflow-x: auto; }
+.ar-locality { margin-top: 22px; }
+.ar-locality h3 { margin: 0; font-size: 22px; font-weight: 600; }
+.ar-locality h3 small { font: 400 13px/1.4 'Libre Franklin', sans-serif; color: #5B544B; margin-left: 6px; }
+.bs .ar-locality h3 a { text-decoration: underline; }
+.ar-rent-tbl small { color: #5B544B; font-size: 11px; }

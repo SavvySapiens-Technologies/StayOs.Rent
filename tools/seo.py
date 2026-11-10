@@ -58,6 +58,7 @@ PAGES = {
                         'best areas to rent in Bangalore', 'moving to Bangalore', 'rent vs PG Bangalore',
                         'cost of living Bangalore'],
     'blog/post.html': ['renting guide Bangalore', 'tenant tips Bengaluru', 'rental agreement Bangalore'],
+    'rent/all.html': ['all homes for rent in Bangalore', 'rooms for rent in Bangalore by locality', 'flats for rent in Bangalore list'],
     'rent/index.html': ['areas to rent in Bangalore', 'best areas to live in Bangalore', 'flats for rent by area Bangalore',
                         'Koramangala rent', 'Indiranagar rent', 'HSR Layout rent', 'Whitefield rent', 'Bellandur rent',
                         'Sarjapur Road rent', 'BTM Layout rent', 'Electronic City rent', 'Marathahalli rent',
@@ -125,7 +126,7 @@ def process(path):
     noindex = 'noindex' in attr(head, r'<meta name="robots" content="([^"]*)"')
 
     rel = path.replace('\\', '/')
-    if rel.startswith('rent/') and rel != 'rent/index.html':
+    if rel.startswith('rent/') and rel not in ('rent/index.html', 'rent/all.html'):
         name = re.search(r'Homes for rent in ([^,]+), Bengaluru', og_title).group(1)
         pins = re.findall(r'\b560\d{3}\b', desc)
         keys = area_keywords(name, pins) + CORE
