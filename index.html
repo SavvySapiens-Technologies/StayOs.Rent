@@ -63,15 +63,15 @@
 <link rel="stylesheet" href="assets/broadsheet.css?v=111">
 <style>
   /* ---- Base: the newspaper sheet sits on common.css, so reset what it sets on body ---- */
-  #top { font-size: 16px; line-height: normal; letter-spacing: normal; }
+  #top { font-size: 18px; line-height: normal; letter-spacing: normal; }
   #top button { letter-spacing: inherit; }
   .u { text-decoration: underline; }
-  .k { font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .k { font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
   .k.acc { color: #A3201C; }
   .sec { margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px; }
   .sec-h { border-top: 1px solid #16130F; padding-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
   .sh2 { margin: 0; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.01em; }
-  .b-ink, .b-line, .b-acc { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+  .b-ink, .b-line, .b-acc { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
   .b-ink { border: 0; background: #16130F; }
   .bs .b-ink, .bs .b-ink:hover { color: #F3EEE3; }
   .b-line { border: 1px solid #16130F; background: transparent; }
@@ -81,12 +81,12 @@
   .nav-a { padding: 15px 12px; text-decoration: none; }
   .nav-a[aria-current="page"] { color: #A3201C; }
   .rule-dot { border-bottom: 1px dotted #16130F; }
-  .muted-s { font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B; }
+  .muted-s { font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #5B544B; }
 
   /* Stop press: the one announcement, dismissible */
-  .annc { display: flex; align-items: center; justify-content: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 6px; padding: 8px 44px; position: relative; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  .annc { display: flex; align-items: center; justify-content: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 6px; padding: 8px 44px; position: relative; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .06em; }
   .annc[hidden] { display: none; }
-  .annc b { letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
+  .annc b { letter-spacing: .16em; text-transform: uppercase; font-size: 13px; }
   .annc a { font-weight: 700; text-decoration: underline; }
   .annc-x { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border: 0; background: none; font: 400 20px/1 'Libre Franklin', sans-serif; cursor: pointer; }
 
@@ -101,19 +101,19 @@
   #leadPlate > a { display: block; }
   /* E + F: small drawings that move while they're on screen; everything shows in full with motion off */
   .ft-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 26px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; }
-  .ft-head h3, .hw-side h3 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-  .ft-head a { font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .ft-head h3, .hw-side h3 { margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .ft-head a { font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .ft-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
   .ft-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ft { border: 1.5px solid #16130F; border-radius: 14px; box-shadow: 3px 3px 0 #16130F; padding: 14px; min-width: 0; }
   .ft-art { height: 120px; display: flex; align-items: center; justify-content: center; }
   .ft-art svg { display: block; width: 100%; height: 100%; }
-  .ft h4 { margin: 10px 0 2px; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; line-height: 1.2; }
-  .ft p { margin: 0; font-size: 15px; line-height: 1.3; color: #3A342D; }
-  .ft-t { font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
-  .ft-t-s { font-size: 10.5px; }
+  .ft h4 { margin: 10px 0 2px; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; line-height: 1.2; }
+  .ft p { margin: 0; font-size: 17px; line-height: 1.3; color: #3A342D; }
+  .ft-t { font-family: 'Libre Franklin', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: .08em; }
+  .ft-t-s { font-size: 13px; }
   .cmp-bars { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-  .cmp-bars a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; text-decoration: none; font: 700 11px/1.2 'Libre Franklin', sans-serif; color: #16130F; }
+  .cmp-bars a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; text-decoration: none; font: 700 13px/1.2 'Libre Franklin', sans-serif; color: #16130F; }
   .cmp-bars a span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .cmp-bars a b { grid-column: 2; grid-row: 1; }
   .cmp-bars a i { grid-column: 1 / -1; display: block; height: 10px; width: var(--w); border: 1.5px solid #16130F; border-radius: 5px; background: #F3EEE3; transform-origin: 0 50%; }
@@ -127,8 +127,8 @@
   .hw li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
   .hw-ic { position: relative; z-index: 2; display: grid; place-items: center; width: var(--c); height: var(--c); border: 2.5px solid #16130F; border-radius: 50%; background: #F3EEE3; }
   .hw-ic svg { width: 62%; height: 62%; }
-  .hw-t { font: 600 18px/1.2 'Playfair Display', serif; max-width: 16ch; }
-  .hw-t b { display: block; font: 800 11px/1.4 'Libre Franklin', sans-serif; color: #A3201C; }
+  .hw-t { font: 600 20px/1.2 'Playfair Display', serif; max-width: 16ch; }
+  .hw-t b { display: block; font: 800 13px/1.4 'Libre Franklin', sans-serif; color: #A3201C; }
   .hw-dot { position: absolute; z-index: 1; top: calc(var(--c) / 2 - 8px); left: 16.66%; width: 16px; height: 16px; margin-left: -8px; border: 2.5px solid #16130F; border-radius: 50%; background: #A3201C; display: none; }
   .fq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; margin-top: 18px; }
   .fq { border-bottom: 1px dotted #16130F; }
@@ -137,8 +137,8 @@
   .fq summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid #16130F; border-bottom: 2px solid #16130F; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
   .fq[open] summary::after { transform: translateY(2px) rotate(-135deg); }
   .fq summary:hover h3 { color: #A3201C; }
-  .fq h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.25; }
-  .fq p { margin: 0; padding: 0 0 14px; font-size: 17px; line-height: 1.5; }
+  .fq h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.25; }
+  .fq p { margin: 0; padding: 0 0 14px; font-size: 19px; line-height: 1.5; }
   @media (max-width: 1000px) {
     .ft-grid, .ft-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .ft-grid-3 > :last-child { grid-column: 1 / -1; }
@@ -147,8 +147,8 @@
   }
   @media (max-width: 700px) { .fq-list { grid-template-columns: 1fr; } }
   @media (max-width: 480px) {
-    .ft { padding: 10px; } .ft-art { height: 92px; } .ft h4 { font-size: 16px; } .ft p { font-size: 14px; }
-    .hw { --c: 60px; } .hw-t { font-size: 15px; }
+    .ft { padding: 10px; } .ft-art { height: 92px; } .ft h4 { font-size: 18px; } .ft p { font-size: 16px; }
+    .hw { --c: 60px; } .hw-t { font-size: 17px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .ft-sec .ft-a { transform-box: fill-box; transform-origin: center; animation-duration: 6s; animation-iteration-count: infinite; animation-fill-mode: both; animation-play-state: paused; }
@@ -181,7 +181,7 @@
   .lead-strip .ph { border: 1px solid #16130F; overflow: hidden; border-radius: 10px; }
   .lead-strip img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
   .lead-strip a:hover img { transform: scale(1.05); }
-  .lead-strip span { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .lead-strip span { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .lead-strip span b { font-weight: 700; letter-spacing: 0; }
   @media (max-width: 520px) { .lead-strip { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; } .lead-strip a { scroll-snap-align: start; } }
 
@@ -205,14 +205,14 @@
   #grid h3 a { text-decoration: none; }
   #grid h3 a:hover { text-decoration: underline; }
   .ph-next { position: absolute; right: 10px; bottom: 10px; z-index: 1; width: 34px !important; height: 34px !important; box-shadow: 0 3px 0 #15102E !important; }
-  .card-map { margin-top: 10px; padding: 0; border: 0; background: none; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A3201C; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  #gridEmpty { margin-top: 26px; padding: 28px; border: 1px dashed #16130F; text-align: center; font-style: italic; font-size: 18px; }
+  .card-map { margin-top: 10px; padding: 0; border: 0; background: none; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A3201C; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  #gridEmpty { margin-top: 26px; padding: 28px; border: 1px dashed #16130F; text-align: center; font-style: italic; font-size: 20px; }
 
   /* C · The map: live Leaflet map in the engraved frame, pins drawn to the key */
   .map-shell { position: relative; height: 480px; overflow: hidden; background: #EFE8D9; }
   #lmap, #featMap { position: absolute; inset: 0; }
   .map-frame .gchip { z-index: 1001; pointer-events: none; }
-  .map-hint { position: absolute; top: 14px; right: 14px; z-index: 1000; padding: 6px 10px; background: #16130F; color: #F3EEE3; font: 700 10px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; pointer-events: none; transition: opacity .4s, transform .4s; }
+  .map-hint { position: absolute; top: 14px; right: 14px; z-index: 1000; padding: 6px 10px; background: #16130F; color: #F3EEE3; font: 700 12.5px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; pointer-events: none; transition: opacity .4s, transform .4s; }
   .map-hint.gone, .pop-open .map-hint { opacity: 0; transform: translateY(-8px); }
   :is(#lmap, #featMap) .leaflet-tile-pane { filter: sepia(.35) saturate(.75) contrast(.96) brightness(1.02); }
   :is(#lmap, #featMap) .pin { background: #F3EEE3; color: #16130F; box-shadow: inset 0 0 0 2.5px #16130F; font: 700 12px/1.2 'Libre Franklin', sans-serif; --er: #16130F; --eb: #16130F; }
@@ -221,9 +221,9 @@
   :is(#lmap, #featMap) .pin.flagged { box-shadow: inset 0 0 0 2px #16130F, 0 0 0 2px #A3201C; }
   :is(#lmap, #featMap) .pin-flag { background: #A3201C; box-shadow: 0 0 0 2px #F3EEE3; }
   .mcl-wrap { background: none; border: 0; }
-  .mcl { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 50%; background: #F3EEE3; color: #16130F; box-shadow: inset 0 0 0 2px #16130F, 3px 3px 0 0 #16130F; font: 700 13px/1 'Libre Franklin', sans-serif; cursor: pointer; }
-  .mcl.mid { min-width: 40px; height: 40px; background: #E5FE40; font-size: 14px; }
-  .mcl.big { min-width: 48px; height: 48px; background: #A3201C; color: #FFFFFF; font-size: 15px; }
+  .mcl { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 50%; background: #F3EEE3; color: #16130F; box-shadow: inset 0 0 0 2px #16130F, 3px 3px 0 0 #16130F; font: 700 15px/1 'Libre Franklin', sans-serif; cursor: pointer; }
+  .mcl.mid { min-width: 40px; height: 40px; background: #E5FE40; font-size: 16px; }
+  .mcl.big { min-width: 48px; height: 48px; background: #A3201C; color: #FFFFFF; font-size: 17px; }
   @media (max-width: 760px) { .map-shell { height: 380px; } }
 
   /* D · Why: the three sticky cards drive a small live map beside them */
@@ -233,7 +233,7 @@
   #why .fl-tilts > article[aria-selected="true"] { box-shadow: 0 0 0 2px #A3201C, 0 20px 25px -5px rgba(0,0,0,.1) !important; }
   #why .fl-tilts > article:focus-visible { outline: 2px solid #A3201C; outline-offset: 4px; }
   .fc-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #A3201C; transform: scaleX(0); transform-origin: left; border-radius: 0 0 18px 18px; }
-  .feat-cap { position: absolute; left: 12px; bottom: 12px; z-index: 500; max-width: calc(100% - 24px); padding: 6px 10px; background: #F3EEE3; box-shadow: inset 0 0 0 1px #16130F; font: 600 11px/1.35 'Libre Franklin', sans-serif; letter-spacing: .04em; color: #16130F; }
+  .feat-cap { position: absolute; left: 12px; bottom: 12px; z-index: 500; max-width: calc(100% - 24px); padding: 6px 10px; background: #F3EEE3; box-shadow: inset 0 0 0 1px #16130F; font: 600 13px/1.35 'Libre Franklin', sans-serif; letter-spacing: .04em; color: #16130F; }
   .feat-cap:empty { display: none; }
   .leaflet-tooltip.ftag { padding: 6px 10px 5px; border: 0; border-radius: 0; background: var(--tc, #A3201C); color: var(--tk, #FFFFFF); box-shadow: 2px 2px 0 0 #16130F; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .02em; white-space: nowrap; }
   .leaflet-tooltip.ftag::before { display: none; }
@@ -259,10 +259,10 @@
   .rail-list { display: flex; flex-direction: column; margin-top: 8px; }
   .rail-home { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dotted #16130F; text-decoration: none; }
   .rail-home img, .rail-home i { display: block; width: 64px; height: 50px; object-fit: cover; background: rgba(22,19,15,.08); }
-  .rail-home b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; }
-  .rail-home small { display: block; margin-top: 2px; font: 600 11px/1.3 'Libre Franklin', sans-serif; color: #5B544B; }
-  .rail-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dotted #16130F; font-size: 15.5px; text-decoration: none; }
-  .rail-row span:last-child { font: 700 12px/1.6 'Libre Franklin', sans-serif; white-space: nowrap; }
+  .rail-home b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; }
+  .rail-home small { display: block; margin-top: 2px; font: 600 13px/1.3 'Libre Franklin', sans-serif; color: #5B544B; }
+  .rail-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dotted #16130F; font-size: 17.5px; text-decoration: none; }
+  .rail-row span:last-child { font: 700 14px/1.6 'Libre Franklin', sans-serif; white-space: nowrap; }
   /* Section links land with the heading clear of the sticky menu */
   #top .sec { scroll-margin-top: 84px; }
   @media (max-width: 760px) { #top .sec { scroll-margin-top: 12px; } }
@@ -289,7 +289,7 @@
   /* C · The map, redrawn: a printed city plan with soft pins and smooth moves */
   .map-jump { display: flex; gap: 6px; padding: 8px 8px 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #16130F; }
   .map-jump::-webkit-scrollbar { display: none; }
-  .map-jump button { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid #16130F; border-radius: 999px; background: transparent; color: #16130F; font: 700 11px/1 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
+  .map-jump button { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid #16130F; border-radius: 999px; background: transparent; color: #16130F; font: 700 13px/1 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
   .map-jump button:hover { transform: translateY(-2px); background: #FBF7EC; }
   .map-jump button[aria-pressed="true"] { background: #16130F; color: #F3EEE3; }
   .map-jump small { margin-left: 5px; font: inherit; opacity: .6; }
@@ -307,19 +307,19 @@
   #lmap .pin:hover { transform: none; scale: 1.14; z-index: 2; }
   #lmap .pin.active { background: #E5FE40; color: #0D0D0D; transform: none; scale: 1.14; animation: pin-ring 1.8s ease-out infinite; }
   @keyframes pin-ring { 0% { box-shadow: inset 0 0 0 1.5px #16130F, 0 0 0 0 rgba(163,32,28,.55); } 100% { box-shadow: inset 0 0 0 1.5px #16130F, 0 0 0 16px rgba(163,32,28,0); } }
-  #lmap .mcl { min-width: 36px; height: 36px; background: #FBF7EC; box-shadow: inset 0 0 0 1.5px #16130F, 0 8px 16px -8px rgba(40,25,10,.7); font: 700 13px/1 'Libre Franklin', sans-serif; transition: scale .25s cubic-bezier(.2,.8,.2,1); animation: mcl-in .45s cubic-bezier(.2,.9,.25,1.2) backwards; }
+  #lmap .mcl { min-width: 36px; height: 36px; background: #FBF7EC; box-shadow: inset 0 0 0 1.5px #16130F, 0 8px 16px -8px rgba(40,25,10,.7); font: 700 15px/1 'Libre Franklin', sans-serif; transition: scale .25s cubic-bezier(.2,.8,.2,1); animation: mcl-in .45s cubic-bezier(.2,.9,.25,1.2) backwards; }
   #lmap .mcl::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(22,19,15,.55); transition: inset .25s; pointer-events: none; }
   #lmap .mcl:hover { scale: 1.14; }
   #lmap .mcl:hover::after { inset: -8px; }
-  #lmap .mcl.mid { min-width: 44px; height: 44px; background: #16130F; color: #F3EEE3; font-size: 14px; box-shadow: 0 8px 16px -8px rgba(40,25,10,.8); }
-  #lmap .mcl.big { min-width: 50px; height: 50px; background: #A3201C; color: #FFFFFF; font: 900 16px/1 'Playfair Display', serif; box-shadow: 0 10px 20px -8px rgba(90,20,10,.8); }
+  #lmap .mcl.mid { min-width: 44px; height: 44px; background: #16130F; color: #F3EEE3; font-size: 16px; box-shadow: 0 8px 16px -8px rgba(40,25,10,.8); }
+  #lmap .mcl.big { min-width: 50px; height: 50px; background: #A3201C; color: #FFFFFF; font: 900 18px/1 'Playfair Display', serif; box-shadow: 0 10px 20px -8px rgba(90,20,10,.8); }
   #lmap .mcl.big::after { border-color: rgba(163,32,28,.7); }
   @keyframes mcl-in { from { opacity: 0; scale: .4; } }
   @media (prefers-reduced-motion: reduce) { #lmap .mcl { animation: none; } #lmap .pin.active { animation: none; } }
   #lmap .leaflet-marker-icon.leaflet-zoom-animated, #lmap .leaflet-cluster-anim .leaflet-marker-icon { transition-timing-function: cubic-bezier(.2,.8,.2,1); }
   #lmap .leaflet-popup-content-wrapper { border-radius: 4px; box-shadow: inset 0 0 0 1px #16130F, 0 22px 36px -16px rgba(40,25,10,.65); transform-origin: 50% 100%; animation: map-pop .36s cubic-bezier(.2,.9,.25,1.15); }
   @keyframes map-pop { from { opacity: 0; transform: translateY(10px) scale(.92); } }
-  .map-tally { position: absolute; left: 12px; bottom: 12px; z-index: 1000; padding: 7px 12px; border-radius: 999px; background: rgba(255,253,247,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px #16130F; font: 700 11px/1.2 'Libre Franklin', sans-serif; letter-spacing: .06em; pointer-events: none; }
+  .map-tally { position: absolute; left: 12px; bottom: 12px; z-index: 1000; padding: 7px 12px; border-radius: 999px; background: rgba(255,253,247,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px #16130F; font: 700 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .06em; pointer-events: none; }
   .map-tally:empty { display: none; }
   .map-hint { top: auto; bottom: 12px; right: auto; left: 50%; translate: -50% 0; padding: 7px 12px; border-radius: 999px; background: rgba(22,19,15,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); white-space: nowrap; }
   @media (max-width: 760px) { #mapFrame .map-shell { height: 420px; } .map-hint { display: none; } .map-jump button { min-height: 34px; padding: 0 12px; } }
@@ -363,24 +363,24 @@
   .flag-demo s { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; }
 
   /* H · Neighbourhood arches */
-  .fl-arches .hood-n { font-family: 'Libre Franklin', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
+  .fl-arches .hood-n { font-family: 'Libre Franklin', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
   .hood-stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: 18px; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; }
   .hood-stats:empty { display: none; }
   .hood-stats div { flex: 1 1 200px; padding: 14px 18px; text-align: center; }
   .hood-stats div + div { border-left: 1px solid rgba(22,19,15,.35); }
   .hood-stats b { display: block; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 40px; line-height: 1; }
-  .hood-stats span { display: block; margin-top: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
+  .hood-stats span { display: block; margin-top: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
   @media (max-width: 600px) { .hood-stats div + div { border-left: 0; border-top: 1px dotted rgba(22,19,15,.35); } }
 
   /* I · Alerts coupon */
-  .cp-label { display: flex; flex-direction: column; gap: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-  .cp-field { height: 48px; box-sizing: border-box; border: 0; border-bottom: 1px solid #16130F; border-radius: 0; background: transparent; padding: 0 2px; font-family: 'Newsreader', serif; font-size: 19px; letter-spacing: 0; text-transform: none; color: #16130F; }
-  .bs .bs-input input.cp-field { font-family: 'Newsreader', serif; font-size: 19px; font-weight: 400; letter-spacing: 0; padding: 0 2px; }
+  .cp-label { display: flex; flex-direction: column; gap: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .cp-field { height: 48px; box-sizing: border-box; border: 0; border-bottom: 1px solid #16130F; border-radius: 0; background: transparent; padding: 0 2px; font-family: 'Newsreader', serif; font-size: 21px; letter-spacing: 0; text-transform: none; color: #16130F; }
+  .bs .bs-input input.cp-field { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 400; letter-spacing: 0; padding: 0 2px; }
   .cp-field::placeholder { color: rgba(22,19,15,.4); }
-  .cp-err { margin: 0; color: #A3201C; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 600; }
+  .cp-err { margin: 0; color: #A3201C; font-family: 'Libre Franklin', sans-serif; font-size: 15px; font-weight: 600; }
   .cp-done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .cp-done b { font-size: 26px; font-weight: 600; line-height: 1.15; }
-  .cp-done p { margin: 0; font-size: 18px; line-height: 1.45; font-style: italic; }
+  .cp-done p { margin: 0; font-size: 20px; line-height: 1.45; font-style: italic; }
 
   /* Footer: blog link stays hidden until there are posts */
   footer a[hidden] { display: none !important; }
@@ -390,7 +390,7 @@
 
   /* ---- The jacket: a full-page ad shown on every visit, peeled away to reveal the paper ---- */
   html.cover-on { overflow: hidden; }
-  #bs-cover { position: fixed; inset: 0; z-index: 3000; overflow: hidden; overscroll-behavior: none; box-sizing: border-box; display: flex; padding: calc(var(--u) * 1.6); color: #16130F; font-family: 'Newsreader', Georgia, serif; font-size: 16px; line-height: normal; letter-spacing: normal; cursor: pointer; transform-origin: 0 50%; }
+  #bs-cover { position: fixed; inset: 0; z-index: 3000; overflow: hidden; overscroll-behavior: none; box-sizing: border-box; display: flex; padding: calc(var(--u) * 1.6); color: #16130F; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: normal; letter-spacing: normal; cursor: pointer; transform-origin: 0 50%; }
   #bs-cover.desk { background-color: #CFC5B2; background-image: url(/assets/paper-fibre.webp), radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.22), rgba(60,40,20,.25)); background-size: 512px 512px, 100% 100%; -webkit-font-smoothing: antialiased; }
   #bs-cover a { color: #16130F; text-underline-offset: 3px; }
   #bs-cover a:focus-visible, #bs-cover button:focus-visible { outline: 2px solid #005410; outline-offset: 3px; }
@@ -419,38 +419,38 @@
   #bs-cover { --k: 1; --u: calc(min(1vh, 1.75vw) * var(--k)); --u: calc(min(1dvh, 1.75vw) * var(--k)); }
   #bs-cover .cv-wrap { flex: 1; min-width: 0; min-height: 0; max-width: 1320px; margin: 0 auto; display: flex; }
   #bs-cover .cover { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--u) * 1) clamp(12px, calc(var(--u) * 3), 40px) calc(var(--u) * 1.2); background-color: #F3EEE3; transform-origin: 0 50%; }
-  #bs-cover .cv-folio { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; padding-bottom: calc(var(--u) * .7); border-bottom: 1px solid #16130F; font: 600 max(9.5px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  #bs-cover .cv-folio { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; padding-bottom: calc(var(--u) * .7); border-bottom: 1px solid #16130F; font: 600 max(12.5px, calc(var(--u) * 1.62))/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
   #bs-cover .skip { position: relative; z-index: 6; flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(255,253,247,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(22,19,15,.25); text-decoration: none; font-weight: 700; letter-spacing: .12em; }
   #bs-cover .cv-head { flex: none; display: flex; align-items: center; justify-content: center; gap: 16px; padding: calc(var(--u) * .9) 0 calc(var(--u) * .6); }
-  #bs-cover .cv-box { flex: 0 0 clamp(150px, 18%, 210px); box-sizing: border-box; border: 1px solid #16130F; padding: calc(var(--u) * .7) 10px; font: 400 max(10px, calc(var(--u) * 1.25))/1.4 'Libre Franklin', sans-serif; }
+  #bs-cover .cv-box { flex: 0 0 clamp(150px, 18%, 210px); box-sizing: border-box; border: 1px solid #16130F; padding: calc(var(--u) * .7) 10px; font: 400 max(13px, calc(var(--u) * 1.56))/1.4 'Libre Franklin', sans-serif; }
   #bs-cover .cv-box-k { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D7263D; }
   #bs-cover .cv-box-n { font: 700 calc(var(--u) * 2.6)/1 'Newsreader', serif; }
   #bs-cover .cv-mast { flex: 1; min-width: 0; text-align: center; font-size: calc(var(--u) * 10); line-height: .92; text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 0 .9px rgba(22,19,15,.65); }
   #bs-cover .cv-rule { flex: none; border-top: 4px solid #16130F; padding-top: 2px; }
   #bs-cover .cv-rule div { border-top: 1px solid #16130F; }
-  #bs-cover .cv-strip { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: calc(var(--u) * .5) 0; font: 700 max(8.5px, calc(var(--u) * 1.1))/1.2 'Libre Franklin', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #5B544B; white-space: nowrap; }
+  #bs-cover .cv-strip { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: calc(var(--u) * .5) 0; font: 700 max(11.5px, calc(var(--u) * 1.38))/1.2 'Libre Franklin', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #5B544B; white-space: nowrap; }
   #bs-cover .cv-foot { padding-bottom: 0; }
   #bs-cover .adface { position: relative; flex: 1; min-height: 0; display: flex; box-sizing: border-box; background-color: #D7263D; color: #FFFFFF; padding: calc(var(--u) * 1.2); overflow: hidden; }
   #bs-cover .rise { flex: 1; min-width: 0; min-height: 0; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,.55); padding: calc(var(--u) * 1.6) clamp(10px, calc(var(--u) * 4), 64px); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center; gap: calc(var(--u) * .6); }
-  #bs-cover .cv-kick { font: 800 max(9.5px, calc(var(--u) * 1.35))/1.2 'Libre Franklin', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #FFE98A; }
+  #bs-cover .cv-kick { font: 800 max(12.5px, calc(var(--u) * 1.69))/1.2 'Libre Franklin', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #FFE98A; }
   #bs-cover .cv-lead h1 { margin: 0 auto; max-width: 1040px; font: 800 calc(var(--u) * 7.2)/1.02 'Libre Franklin', sans-serif; letter-spacing: -.025em; text-shadow: 1.5px 1px 0 rgba(0,0,0,.18); color: #FFFFFF; text-wrap: balance; }
-  #bs-cover .cv-lead p { margin: calc(var(--u) * 1.4) auto 0; max-width: 62ch; font: 500 max(12px, calc(var(--u) * 2))/1.4 'Libre Franklin', sans-serif; text-wrap: balance; }
+  #bs-cover .cv-lead p { margin: calc(var(--u) * 1.4) auto 0; max-width: 62ch; font: 500 max(15px, calc(var(--u) * 2.5))/1.4 'Libre Franklin', sans-serif; text-wrap: balance; }
   #bs-cover .cv-sale { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1); }
   #bs-cover .cv-sale-t { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); font: italic 900 calc(var(--u) * 4.2)/1 'Playfair Display', serif; letter-spacing: .02em; color: #FFE98A; text-shadow: 2px 2px 0 rgba(0,0,0,.25); }
   #bs-cover .cv-sale-t svg { display: block; height: calc(var(--u) * 4.2); width: auto; }
   #bs-cover .cv-pill { background: #FBF3E4; color: #D7263D; border-radius: 999px; padding: calc(var(--u) * .9) calc(var(--u) * 4); font: 900 calc(var(--u) * 4)/1.05 'Libre Franklin', sans-serif; letter-spacing: .01em; box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.18); white-space: nowrap; }
-  #bs-cover .cv-valid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: calc(var(--u) * .3); background: rgba(0,0,0,.28); padding: calc(var(--u) * .7) 16px; font: 800 max(9px, calc(var(--u) * 1.3))/1.25 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #FFE98A; }
-  #bs-cover .cv-ps { margin: 0; max-width: 64ch; font: italic 400 max(12px, calc(var(--u) * 1.95))/1.35 'Newsreader', serif; text-wrap: balance; }
+  #bs-cover .cv-valid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: calc(var(--u) * .3); background: rgba(0,0,0,.28); padding: calc(var(--u) * .7) 16px; font: 800 max(12px, calc(var(--u) * 1.62))/1.25 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #FFE98A; }
+  #bs-cover .cv-ps { margin: 0; max-width: 64ch; font: italic 400 max(15px, calc(var(--u) * 2.44))/1.35 'Newsreader', serif; text-wrap: balance; }
   #bs-cover .cv-sign { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   #bs-cover .cv-sign-m { font-size: calc(var(--u) * 5.4); line-height: 1; }
-  #bs-cover .cv-sign-s { font: 600 max(10px, calc(var(--u) * 1.45))/1.2 'Libre Franklin', sans-serif; letter-spacing: .04em; }
-  #bs-cover .hint { flex: none; pointer-events: none; display: inline-flex; align-items: center; gap: 10px; padding: calc(var(--u) * .9) 16px; border-radius: 999px; background: rgba(255,253,247,.55); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -12px rgba(0,0,0,.5); font: 700 max(10px, calc(var(--u) * 1.3))/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #16130F; white-space: nowrap; }
+  #bs-cover .cv-sign-s { font: 600 max(13px, calc(var(--u) * 1.81))/1.2 'Libre Franklin', sans-serif; letter-spacing: .04em; }
+  #bs-cover .hint { flex: none; pointer-events: none; display: inline-flex; align-items: center; gap: 10px; padding: calc(var(--u) * .9) 16px; border-radius: 999px; background: rgba(255,253,247,.55); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -12px rgba(0,0,0,.5); font: 700 max(13px, calc(var(--u) * 1.62))/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #16130F; white-space: nowrap; }
   #bs-cover .hint svg { display: block; width: 16px; height: 16px; flex: none; }
   #bs-cover .curl { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
   #bs-cover .cover:hover .curl { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
   @media (max-width: 1100px) { #bs-cover .cv-vol { display: none; } }
   @media (max-width: 860px) { #bs-cover .cv-count, #bs-cover .cv-box { display: none; } #bs-cover .cv-foot span:first-child { display: none; } #bs-cover .cv-foot { justify-content: flex-end; } }
-  @media (max-width: 480px) { #bs-cover .cv-date { white-space: normal; letter-spacing: .08em; } #bs-cover .skip { letter-spacing: .06em; padding: 0 10px; } #bs-cover .cv-strip { letter-spacing: .12em; } #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; } #bs-cover .rise { padding-left: 8px; padding-right: 8px; } #bs-cover .curl, #bs-cover .cover:hover .curl { width: 34px; height: 34px; } #bs-cover .hint { letter-spacing: .05em; padding-left: 12px; padding-right: 12px; gap: 6px; } }
+  @media (max-width: 480px) { #bs-cover .cv-date { white-space: normal; letter-spacing: .08em; } #bs-cover .skip { letter-spacing: .06em; padding: 0 10px; } #bs-cover .cv-strip { letter-spacing: .04em; } #bs-cover .cv-pill { padding-left: 22px; padding-right: 22px; } #bs-cover .rise { padding-left: 8px; padding-right: 8px; } #bs-cover .curl, #bs-cover .cover:hover .curl { width: 34px; height: 34px; } #bs-cover .hint { letter-spacing: .05em; padding-left: 12px; padding-right: 12px; gap: 6px; } }
   /* Full bleed in the brand's colours: yellow from edge to edge, everything printed in green */
   #bs-cover, #bs-cover.desk { padding: 0; background-color: #FFFE56; background-image: none; color: #005410; }
   #bs-cover .cv-wrap { max-width: none; margin: 0; }
@@ -484,13 +484,13 @@
   #bs-cover .cv-door { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * 1.4) calc(var(--u) * 2.4); text-align: center; }
   #bs-cover .cv-door + .cv-door { border-left: 1px solid #005410; }
   #bs-cover .cv-door h2 { margin: 0; font: 800 calc(var(--u) * 3)/1.08 'Libre Franklin', sans-serif; letter-spacing: -.015em; color: #005410; }
-  #bs-cover .cv-door p { margin: 0; flex: 1; font: 500 max(12px, calc(var(--u) * 1.7))/1.36 'Libre Franklin', sans-serif; text-wrap: balance; }
-  #bs-cover a.cv-go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 calc(var(--u) * 2.2); border-radius: 999px; background: #005410; color: #FFFE56; text-decoration: none; font: 800 max(11px, calc(var(--u) * 1.4))/1.1 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; box-shadow: 0 5px 0 rgba(0,84,16,.28); }
+  #bs-cover .cv-door p { margin: 0; flex: 1; font: 500 max(15px, calc(var(--u) * 2.12))/1.36 'Libre Franklin', sans-serif; text-wrap: balance; }
+  #bs-cover a.cv-go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 calc(var(--u) * 2.2); border-radius: 999px; background: #005410; color: #FFFE56; text-decoration: none; font: 800 max(14px, calc(var(--u) * 1.75))/1.1 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; box-shadow: 0 5px 0 rgba(0,84,16,.28); }
   #bs-cover a.cv-go:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(0,84,16,.28); color: #FFFE56; }
   #bs-cover a.cv-go svg { display: block; width: 16px; height: 16px; flex: none; }
   #bs-cover a.cv-go svg path { stroke: #FFFE56; }
   #bs-cover .curl { z-index: 7; }
-  @media (max-width: 560px) { #bs-cover .cv-kick { letter-spacing: .05em; white-space: nowrap; font-size: 9.5px; } #bs-cover .cv-door { padding: 10px 8px; } #bs-cover .cv-door h2 { font-size: max(15px, calc(var(--u) * 2.4)); } #bs-cover a.cv-go { padding: 0 10px; letter-spacing: .03em; font-size: 11px; gap: 5px; } #bs-cover a.cv-go svg { width: 13px; } }
+  @media (max-width: 560px) { #bs-cover .cv-kick { letter-spacing: .05em; white-space: nowrap; font-size: 12px; } #bs-cover .cv-door { padding: 10px 8px; } #bs-cover .cv-door h2 { font-size: max(18px, calc(var(--u) * 3)); } #bs-cover a.cv-go { padding: 0 10px; letter-spacing: .03em; font-size: 13px; gap: 5px; } #bs-cover a.cv-go svg { width: 13px; } }
   @media (max-height: 700px) { #bs-cover .cv-valid { display: none; } }
   @media (max-height: 620px) { #bs-cover .cv-door p, #bs-cover .cv-ps { display: none; } }
   /* Short screens: the signature and strip go first, so the headline stays big */
@@ -508,7 +508,7 @@
     .navrow > div .pk { padding: 10px 12px !important; }
     #top .sheet { padding-bottom: 104px !important; }
     #top.gl .dock { left: 16px; right: 16px; bottom: 12px; transform: none; gap: 2px; padding: 4px; justify-content: stretch; }
-    #top.gl .dock a { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 0 8px; font-size: 10.5px; letter-spacing: .06em; }
+    #top.gl .dock a { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 0 8px; font-size: 13px; letter-spacing: .06em; }
     #top.gl .dock a:last-child { flex: 0 0 auto; }
     .dock-t { display: none; }
   }
@@ -651,17 +651,15 @@
 <!-- ===== Section nav ===== -->
 <div class="glassnav" style="border-top: 4px solid #16130F; padding-top: 2px">
 <div class="navrow" style="border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px">
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
 <a href="/" class="nav-a" aria-current="page">StayOs</a>
 <a href="/about" class="nav-a">About Us</a>
 <a href="/signup?role=seeker" class="nav-a" data-role-link="seeker">Looking for a Home</a>
 <a href="/signup?role=landlord" class="nav-a" data-role-link="landlord">Looking for a Tenant</a>
-<a href="#homes" class="nav-a">Homes</a>
-<a href="#map" class="nav-a">The Map</a>
 <a href="#neighbourhoods" class="nav-a">Neighbourhoods</a>
 <a href="#faq" class="nav-a">FAQ</a>
 </nav>
-<div style="display: flex; align-items: center; gap: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
+<div style="display: flex; align-items: center; gap: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
 <a href="/login" class="nav-a" id="navLogin">Log in</a>
 <a href="/signup" class="pk" id="navPrimary" style="padding: 12px 18px; background: #16130F; color: #F3EEE3; text-decoration: none">Sign up</a>
 </div>
@@ -676,9 +674,9 @@
 <form id="heroSearch" role="search" style="display: flex; flex-direction: column; gap: 12px; border-top: 3px solid #16130F; padding-top: 12px">
 <span class="k acc">The Search</span>
 <label for="loc" style="font-family: 'Newsreader', serif; font-size: 22px; font-weight: 600; line-height: 1.15">Where would you like to live?</label>
-<span class="input bs-input"><input id="loc" type="text" placeholder="Area, society or landmark" autocomplete="off" style="height: 48px; box-sizing: border-box; border: 1px solid #16130F; background: transparent; padding: 0 14px; font-family: 'Newsreader', serif; font-size: 17px; font-weight: 400; letter-spacing: 0; color: #16130F"></span>
-<button type="submit" class="pk" style="height: 48px; border: 0; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer">Search properties</button>
-<a href="/dashboard?mode=search&amp;near=1" class="u" style="font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; line-height: 1.4">Or sort homes by distance from your office or college →</a>
+<span class="input bs-input"><input id="loc" type="text" placeholder="Area, society or landmark" autocomplete="off" style="height: 48px; box-sizing: border-box; border: 1px solid #16130F; background: transparent; padding: 0 14px; font-family: 'Newsreader', serif; font-size: 19px; font-weight: 400; letter-spacing: 0; color: #16130F"></span>
+<button type="submit" class="pk" style="height: 48px; border: 0; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer">Search properties</button>
+<a href="/dashboard?mode=search&amp;near=1" class="u" style="font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; line-height: 1.4">Or sort homes by distance from your office or college →</a>
 </form>
 <div style="border-top: 1px solid #16130F; padding-top: 12px"><span class="k">Typical rents by area</span><div id="railRents" class="rail-list"></div></div>
 </aside>
@@ -688,7 +686,7 @@
 <span class="k acc">Front Page · Renting in Bengaluru</span>
 <h1 style="margin: 10px 0 0; font-family: 'Newsreader', serif; font-weight: 600; font-size: clamp(44px, 5.4vw, 124px); line-height: .98; letter-spacing: -.02em">Renting in Bengaluru, <span class="hl fl-it">minus the surprises.</span></h1>
 <p style="margin: 18px 0 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: #3A342D">Rooms, flats and move-outs on one map, with the real monthly total and the nearest hospital. Free for renters and listers.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase">
 <span>By the StayOs Desk</span>
 <span style="color: #5B544B" id="bylineCount">Bengaluru · homes on the map</span>
 </div>
@@ -722,11 +720,11 @@
 <line x1="626" y1="264" x2="626" y2="278" stroke="#16130F" stroke-width="1.5"></line>
 </svg>
 </div>
-<figcaption id="leadCap" style="margin-top: 8px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B"><span>Homes for rent in Bengaluru.</span><span style="font-style: italic">Illustration: StayOs</span></figcaption>
+<figcaption id="leadCap" style="margin-top: 8px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #5B544B"><span>Homes for rent in Bengaluru.</span><span style="font-style: italic">Illustration: StayOs</span></figcaption>
 <div class="lead-strip" id="heroTiles" aria-label="A few homes on StayOs"><div class="skel" aria-hidden="true"><div class="ph"></div><span>&nbsp;</span></div><div class="skel" aria-hidden="true"><div class="ph"></div><span>&nbsp;</span></div><div class="skel" aria-hidden="true"><div class="ph"></div><span>&nbsp;</span></div></div>
 </figure>
 
-<p style="margin: 22px 0 0; max-width: 680px; font-size: 18px; line-height: 1.55">Each listing shows what you’ll pay every month, the house rules and how far the nearest hospital is by road. Like it? Book a visit. If any brokerage applies, it’s between you and the lister, so agree on it before you pay.</p>
+<p style="margin: 22px 0 0; max-width: 680px; font-size: 20px; line-height: 1.55">Each listing shows what you’ll pay every month, the house rules and how far the nearest hospital is by road. Like it? Book a visit. If any brokerage applies, it’s between you and the lister, so agree on it before you pay.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px">
 <a href="/dashboard?mode=search" class="pk shimmer b-ink">Search properties</a>
 <a href="/signup?role=landlord" class="pk-l b-line" id="listLink">List property</a>
@@ -744,8 +742,8 @@
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 12px">
-<p style="margin: 0; font-style: italic; font-size: 19px; line-height: 1.4; max-width: 640px">Rooms, flats and move-outs, with photos sorted by room.</p>
-<div role="group" aria-label="Filter listings" id="filters" style="display: flex; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">
+<p style="margin: 0; font-style: italic; font-size: 21px; line-height: 1.4; max-width: 640px">Rooms, flats and move-outs, with photos sorted by room.</p>
+<div role="group" aria-label="Filter listings" id="filters" style="display: flex; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">
 <button type="button" aria-pressed="true" data-filter="all">All</button>
 <button type="button" aria-pressed="false" data-filter="room">Rooms</button>
 <button type="button" aria-pressed="false" data-filter="flat">Flats</button>
@@ -762,7 +760,7 @@
 <div id="gridEmpty" hidden>No homes of this type yet. Try another filter, or <a href="#alerts" class="u">set an alert</a>.</div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; margin-top: 18px">
 <span class="muted-s" id="viewCount"></span>
-<a href="/dashboard?mode=search" id="seeAll" class="u" style="font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">See every home on the map →</a>
+<a href="/dashboard?mode=search" id="seeAll" class="u" style="font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">See every home on the map →</a>
 </div>
 </section>
 
@@ -782,13 +780,13 @@
 <div class="map-hint" id="mapHint">Click the map, then scroll to zoom</div>
 </div>
 </div>
-<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">Pins show the monthly rent. Map data: OpenStreetMap.</figcaption>
+<figcaption style="margin-top: 8px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #5B544B">Pins show the monthly rent. Map data: OpenStreetMap.</figcaption>
 </figure>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 19px; line-height: 1.5">Listers pin the building, so you see the street before you go. Not “just 5 minutes from Koramangala”.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.5">Listers pin the building, so you see the street before you go. Not “just 5 minutes from Koramangala”.</p>
 <div style="border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; padding: 14px 0">
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px">Key to the map</div>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
+<div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px">Key to the map</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 19px">
 <li style="display: flex; align-items: center; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#A3201C" stroke="#16130F" stroke-width="1.5"></circle></svg>Move-out lease</li>
 <li style="display: flex; align-items: center; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="#16130F" stroke-width="2.5"></circle></svg>Room in a shared flat</li>
 <li style="display: flex; align-items: center; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="#16130F"></rect></svg>Full flat</li>
@@ -845,18 +843,18 @@
 <section id="moving-out" style="margin-top: 56px; border: 1px solid #16130F; padding: 5px">
 <div style="border: 3px solid #16130F; padding: clamp(20px, 3vw, 40px)">
 <div style="text-align: center">
-<span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #A3201C">Public notice</span>
+<span style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #A3201C">Public notice</span>
 <h2 style="margin: 10px auto 0; max-width: 820px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05">Moving out early? Hand over the lease.</h2>
-<p style="margin: 14px auto 0; max-width: 640px; font-style: italic; font-size: 19px; line-height: 1.45">Put your home on the map, find the next tenant and agree the handover with your landlord.</p>
+<p style="margin: 14px auto 0; max-width: 640px; font-style: italic; font-size: 21px; line-height: 1.45">Put your home on the map, find the next tenant and agree the handover with your landlord.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; margin-top: 30px; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F">
-<div style="flex: 1 1 220px; padding: 18px 18px 18px 0; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 1</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Your move-out goes on the map</div></div>
-<div style="flex: 1 1 220px; padding: 18px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 2</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Renters message you</div></div>
-<div style="flex: 1 1 220px; padding: 18px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 3</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">They visit, your landlord agrees</div></div>
-<div style="flex: 1 1 220px; padding: 18px 0 18px 18px; box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 4</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Keys handed over</div></div>
+<div style="flex: 1 1 220px; padding: 18px 18px 18px 0; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 1</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Your move-out goes on the map</div></div>
+<div style="flex: 1 1 220px; padding: 18px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 2</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Renters message you</div></div>
+<div style="flex: 1 1 220px; padding: 18px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 3</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">They visit, your landlord agrees</div></div>
+<div style="flex: 1 1 220px; padding: 18px 0 18px 18px; box-sizing: border-box"><div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Clause 4</div><div style="font-size: 21px; font-weight: 600; margin-top: 6px; line-height: 1.2">Keys handed over</div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px">
-<p style="margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B; max-width: 520px">Check with your landlord before you list.</p>
+<p style="margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #5B544B; max-width: 520px">Check with your landlord before you list.</p>
 <a href="/signup?role=tenant" class="pk-a b-acc" id="moveLink">List my move-out</a>
 </div>
 </div>
@@ -864,7 +862,7 @@
 
 <!-- ===== Contribute ===== -->
 <section id="spot" aria-label="Contribute" style="margin-top: 56px; border-top: 3px solid #16130F; padding-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
-<p style="flex: 1 1 320px; margin: 0; font-size: 19px; line-height: 1.45"><strong>Help the next renter.</strong> Post a To-Let board you spot, or share what you pay. Rents are shown blurred, with no name.</p>
+<p style="flex: 1 1 320px; margin: 0; font-size: 21px; line-height: 1.45"><strong>Help the next renter.</strong> Post a To-Let board you spot, or share what you pay. Rents are shown blurred, with no name.</p>
 <button type="button" class="pk-l b-line" data-spot="tolet">Post a To-Let board</button>
 <button type="button" class="pk-l b-line" data-spot="rent">Pin my rent</button>
 </section>
@@ -884,20 +882,20 @@
 </div>
 </div>
 <div class="fl-arches" id="hoodRow" aria-label="Neighbourhoods" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; border-top: 1px solid #16130F">
-<a href="/rent/koramangala" data-hood="Koramangala" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/koramangala.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Koramangala<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/indiranagar" data-hood="Indiranagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/indiranagar.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Indiranagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/hsr-layout" data-hood="HSR Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/hsr-layout.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>HSR Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/whitefield" data-hood="Whitefield" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/whitefield.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Whitefield<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/bellandur" data-hood="Bellandur" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/bellandur.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Bellandur<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/sarjapura-road" data-hood="Sarjapura Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/sarjapura-road.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Sarjapura Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/mg-road" data-hood="MG Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/mg-road.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>MG Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/btm-layout" data-hood="BTM Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/btm-layout.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>BTM Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/electronic-city" data-hood="Electronic City" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/electronic-city.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Electronic City<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/jayanagar" data-hood="Jayanagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/jayanagar.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Jayanagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/marathahalli" data-hood="Marathahalli" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/marathahalli.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Marathahalli<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
-<a href="/rent/hebbal" data-hood="Hebbal" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/hebbal.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Hebbal<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 14px">→</span></a>
+<a href="/rent/koramangala" data-hood="Koramangala" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/koramangala.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Koramangala<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/indiranagar" data-hood="Indiranagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/indiranagar.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Indiranagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/hsr-layout" data-hood="HSR Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/hsr-layout.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>HSR Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/whitefield" data-hood="Whitefield" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/whitefield.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Whitefield<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/bellandur" data-hood="Bellandur" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/bellandur.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Bellandur<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/sarjapura-road" data-hood="Sarjapura Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/sarjapura-road.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Sarjapura Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/mg-road" data-hood="MG Road" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/mg-road.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>MG Road<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/btm-layout" data-hood="BTM Layout" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/btm-layout.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>BTM Layout<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/electronic-city" data-hood="Electronic City" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/electronic-city.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Electronic City<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/jayanagar" data-hood="Jayanagar" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/jayanagar.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Jayanagar<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/marathahalli" data-hood="Marathahalli" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/marathahalli.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Marathahalli<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
+<a href="/rent/hebbal" data-hood="Hebbal" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 12px 16px 0; border-bottom: 1px solid rgba(22,19,15,.35); text-decoration: none; font-size: 24px; font-weight: 500"><span class="hood-sk" aria-hidden="true"><img src="/assets/hoods/hebbal.svg?v=90" alt="" loading="lazy" decoding="async" width="280" height="210"></span>Hebbal<span class="hood-n"></span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 16px">→</span></a>
 </div>
-<p style="margin: 18px 0 0; font-size: 17px">Area not here? <a href="/rent" class="u">See every neighbourhood</a>.</p>
+<p style="margin: 18px 0 0; font-size: 19px">Area not here? <a href="/rent" class="u">See every neighbourhood</a>.</p>
 </section>
 
 <!-- ===== I · Alerts (coupon) ===== -->
@@ -906,13 +904,13 @@
 <div style="border-top: 1px solid #16130F; padding-top: 14px">
 <span class="k acc">Alerts</span>
 <h2 style="margin: 8px 0 0; font-weight: 600; font-size: clamp(32px, 4vw, 54px); line-height: 1.02; letter-spacing: -.01em">Didn’t find it? <span class="fl-it">We’ll tell you first.</span></h2>
-<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.5">We check every new listing against your alert. No phone number needed.</p>
+<p style="margin: 18px 0 0; font-size: 20px; line-height: 1.5">We check every new listing against your alert. No phone number needed.</p>
 </div>
 </div>
 <form id="waitForm" novalidate style="flex: 1 1 440px; min-width: 0; border: 2px dashed #16130F; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid #16130F; padding-bottom: 10px">
 <span style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 26px">Rent Alert Coupon</span>
-<span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Free · No phone</span>
+<span style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Free · No phone</span>
 </div>
 <label for="wArea" class="cp-label">Area, society or pincode
 <span class="input bs-input"><input id="wArea" name="area" type="text" maxlength="40" autocomplete="off" placeholder="e.g. HSR Layout" class="cp-field" style="width: 100%"></span>
@@ -925,7 +923,7 @@
 <input id="wRent" name="maxRent" type="number" inputmode="numeric" min="1000" step="500" placeholder="25,000" class="cp-field">
 </label>
 </div>
-<button type="submit" class="pk" style="min-height: 52px; margin-top: 6px; border: 0; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; cursor: pointer">Alert me</button>
+<button type="submit" class="pk" style="min-height: 52px; margin-top: 6px; border: 0; background: #16130F; color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; cursor: pointer">Alert me</button>
 <p class="cp-err" id="wErr" role="alert" hidden></p>
 </form>
 </section>
@@ -960,30 +958,30 @@
 <div style="border-top: 1px solid #16130F; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 32px">
 <div style="flex: 2 1 280px; min-width: 0">
 <a href="#top" class="bs-mast bs-mast-arch" aria-label="StayOs home" style="--arch-h: 118px; text-align: left"><img src="/assets/logo.svg?v=90" alt="StayOs" width="210" height="300"></a>
-<p style="margin: 10px 0 0; font-style: italic; font-size: 17px; max-width: 320px; line-height: 1.45">The Bengaluru Rental Register. Free for renters and listers.</p>
-<p style="margin: 10px 0 0; font-family: 'Libre Franklin', sans-serif; font-size: 12px; max-width: 320px; line-height: 1.5; color: #5B544B">StayOs (stayos.rent) is a map of homes for rent. It isn’t PG or hotel software, and isn’t related to other products called StayOS.</p>
+<p style="margin: 10px 0 0; font-style: italic; font-size: 19px; max-width: 320px; line-height: 1.45">The Bengaluru Rental Register. Free for renters and listers.</p>
+<p style="margin: 10px 0 0; font-family: 'Libre Franklin', sans-serif; font-size: 14px; max-width: 320px; line-height: 1.5; color: #5B544B">StayOs (stayos.rent) is a map of homes for rent. It isn’t PG or hotel software, and isn’t related to other products called StayOS.</p>
 </div>
-<nav aria-label="Get started" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; font-size: 16px">
-<span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px"><span class="fl-pill fl-butter">Get started</span></span>
+<nav aria-label="Get started" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; font-size: 18px">
+<span style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px"><span class="fl-pill fl-butter">Get started</span></span>
 <a href="/dashboard?mode=search" style="padding: 5px 0; text-decoration: none">Search homes</a>
 <a href="/signup?role=landlord" data-role-link="landlord" id="footList" style="padding: 5px 0; text-decoration: none">List a property</a>
 <a href="/rent" style="padding: 5px 0; text-decoration: none">Neighbourhoods</a>
 <a href="/login" data-guest-only style="padding: 5px 0; text-decoration: none">Log in</a>
 </nav>
-<nav aria-label="Help" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; font-size: 16px">
-<span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px"><span class="fl-pill fl-lav">Help</span></span>
+<nav aria-label="Help" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; font-size: 18px">
+<span style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px"><span class="fl-pill fl-lav">Help</span></span>
 <a href="/about" style="padding: 5px 0; text-decoration: none">About Us</a>
 <a href="#faq" style="padding: 5px 0; text-decoration: none">FAQs</a>
 <a href="/resources" style="padding: 5px 0; text-decoration: none">Resources</a>
 <a href="/contact" style="padding: 5px 0; text-decoration: none">Contact Us</a>
 </nav>
-<nav aria-label="Legal" style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px; font-size: 16px">
-<span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px"><span class="fl-pill fl-mint">Legal</span></span>
+<nav aria-label="Legal" style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px; font-size: 18px">
+<span style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px"><span class="fl-pill fl-mint">Legal</span></span>
 <a href="/legal#terms" style="padding: 5px 0; text-decoration: none">Terms &amp; Conditions</a>
 <a href="/legal#privacy" style="padding: 5px 0; text-decoration: none">Privacy Policy</a>
 </nav>
 </div>
-<div style="margin-top: 28px; padding: 14px 0; border-top: 1px solid #16130F; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; color: #5B544B">
+<div style="margin-top: 28px; padding: 14px 0; border-top: 1px solid #16130F; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #5B544B">
 <span>© 2026 StayOs</span>
 <span style="font-style: italic">Live in Bengaluru · more cities soon</span>
 </div>
@@ -1229,18 +1227,18 @@ Data.ready.then(() => {
     return `<article data-id="${esc(l.id)}">
       <div class="plate" data-i="${ci}" style="aspect-ratio: 4 / 3; border: 1px solid #16130F; display: flex; align-items: flex-end; padding: 10px">
         ${photos ? `<img src="${esc(photos[ci])}" alt="" loading="lazy" decoding="async">` : roomArt(l)}
-        ${!photos || l.sample ? `<span style="background: #F3EEE3; border: 1px solid #16130F; padding: 3px 7px; ${LF}; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">${photos ? 'Sample' : 'No photos yet' + (l.sample ? ' · Sample' : '')}</span>` : ''}
+        ${!photos || l.sample ? `<span style="background: #F3EEE3; border: 1px solid #16130F; padding: 3px 7px; ${LF}; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">${photos ? 'Sample' : 'No photos yet' + (l.sample ? ' · Sample' : '')}</span>` : ''}
         ${photos && photos.length > 1 ? `<button type="button" class="fl-arrow ph-next" data-next aria-label="Next photo of ${esc(l.title)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>` : ''}
       </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; ${LF}; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; ${LF}; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase">
         <span>${esc(l.area)}</span>${tag}
       </div>
       <h3 style="margin: 6px 0 0; font-size: 24px; font-weight: 600; line-height: 1.15"><a href="/home?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></h3>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dotted #16130F">
         <span style="font-size: 26px; font-weight: 700">${fmtRent(monthlyTotal(l))}</span>
-        <span style="${LF}; font-size: 12px; color: #5B544B">monthly total</span>
+        <span style="${LF}; font-size: 14px; color: #5B544B">monthly total</span>
       </div>
-      <div style="${LF}; font-size: 12px; color: #5B544B; margin-top: 6px">${listedBy(l)} · ${esc(fmtAvail(l.from))}</div>
+      <div style="${LF}; font-size: 14px; color: #5B544B; margin-top: 6px">${listedBy(l)} · ${esc(fmtAvail(l.from))}</div>
     </article>`;
   }
   let lastIds = '';

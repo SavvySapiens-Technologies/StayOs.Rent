@@ -1,9 +1,9 @@
 /* Article typography, shared by the editor preview and the public blog */
-.prose { font-size: 17px; line-height: 1.75; color: var(--ink); }
+.prose { font-size: 19px; line-height: 1.75; color: var(--ink); }
 .prose > * + * { margin-top: 1em; }
 .prose h2 { margin-top: 1.6em; font: 800 26px/1.25 var(--font-sans); }
 .prose h3 { margin-top: 1.4em; font: 800 20px/1.3 var(--font-sans); }
-.prose h4 { margin-top: 1.2em; font: 800 17px/1.3 var(--font-sans); }
+.prose h4 { margin-top: 1.2em; font: 800 19px/1.3 var(--font-sans); }
 .prose p, .prose ul, .prose ol { margin-bottom: 0; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: .35em; }
@@ -12,9 +12,9 @@
 .prose blockquote p { margin: 0; }
 .prose img { display: block; max-width: 100%; height: auto; box-shadow: inset 0 0 0 1px var(--stroke); }
 .prose figure { margin: 1.6em 0; }
-.prose figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-muted); text-align: center; }
+.prose figcaption { margin-top: 8px; font-size: 15px; color: var(--ink-muted); text-align: center; }
 .prose code { padding: 1px 5px; background: var(--surface-2); font-size: .9em; }
-.prose pre { overflow-x: auto; padding: 14px 16px; background: var(--black); color: var(--white); box-shadow: inset 0 0 0 1px var(--stroke); font-size: 14px; line-height: 1.5; }
+.prose pre { overflow-x: auto; padding: 14px 16px; background: var(--black); color: var(--white); box-shadow: inset 0 0 0 1px var(--stroke); font-size: 16px; line-height: 1.5; }
 .prose pre code { padding: 0; background: none; }
 .prose hr { border: 0; border-top: 1.5px solid var(--stroke); margin: 2em 0; }
 
@@ -22,23 +22,23 @@
 /* ---- Public blog pages: Broadsheet Edition (everything below is scoped to .bs, so the editor preview keeps the rules above) ---- */
 
 /* Page chrome: folio, masthead, nav, rules, colophon (same as the neighbourhood pages) */
-.bs-root { background: #F3EEE3; color: #16130F; font-family: 'Newsreader', Georgia, serif; min-height: 100vh; letter-spacing: normal; font-size: 16px; line-height: 1.4; }
+.bs-root { background: #F3EEE3; color: #16130F; font-family: 'Newsreader', Georgia, serif; min-height: 100vh; letter-spacing: normal; font-size: 18px; line-height: 1.4; }
 .bs-root .sheet { max-width: 1280px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3; }
-.bs-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font: 600 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.bs-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font: 600 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .bs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 10px; }
 .bs-head > a.bs-mast { font-size: 56px; line-height: 1; }
-.bs-nav { display: flex; flex-wrap: wrap; align-items: center; font: 600 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.bs-nav { display: flex; flex-wrap: wrap; align-items: center; font: 600 14px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .bs-nav > a { padding: 15px 12px; text-decoration: none; }
 .bs-nav > a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 .bs .bs-nav > a.pk { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; }
 .bs-rule2 { border-top: 4px solid #16130F; padding-top: 2px; }
 .bs-rule2 > div { border-top: 1px solid #16130F; }
-.bs-kick { font: 700 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A3201C; }
+.bs-kick { font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A3201C; }
 .bs-sec { margin-top: 40px; border-top: 4px solid #16130F; padding-top: 2px; }
 .bs-sec-h { border-top: 1px solid #16130F; padding-top: 14px; }
 .bs-sec-h h2 { margin: 0; font-weight: 600; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; }
 .bs-colophon { margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px; }
-.bs-colophon > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 12px/1.5 'Libre Franklin', sans-serif; color: #5B544B; }
+.bs-colophon > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 14px/1.5 'Libre Franklin', sans-serif; color: #5B544B; }
 .bs .bs-colophon a { color: #5B544B; text-decoration: underline; }
 /* common.css draws its own 3D edges on .pk with clip-paths; let broadsheet.css's NeoPOP edges win */
 .np :is(.pk, .pk-l, .pk-a, .pk-y, .pk-c)::before { top: auto; clip-path: none; opacity: 1; }
@@ -55,11 +55,11 @@
 .bs .bl-card .b { display: grid; gap: 8px; padding-top: 12px; }
 .bs .bl-card h2 { margin: 0; font: 600 26px/1.15 'Newsreader', Georgia, serif; text-wrap: balance; }
 .bs .bl-card:hover h2 { color: #A3201C; }
-.bs .bl-card p { margin: 0; font-size: 16.5px; line-height: 1.5; color: #3A342D; }
-.bs .bl-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 700 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5B544B; }
+.bs .bl-card p { margin: 0; font-size: 18.5px; line-height: 1.5; color: #3A342D; }
+.bs .bl-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5B544B; }
 .bs .bl-meta span + span::before { content: "·"; margin-right: 12px; }
 .bs .bl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.bs .bl-tags span { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #15102E; background: #FFE98A; font: 700 10px/1.4 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #15102E; }
+.bs .bl-tags span { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #15102E; background: #FFE98A; font: 700 12.5px/1.4 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #15102E; }
 .bs .bl-tags span:nth-child(3n+2) { background: #DAD7F4; }
 .bs .bl-tags span:nth-child(3n) { background: #CFF0E9; }
 .bs .bl-empty { grid-column: 1 / -1; margin: 0; padding: 40px 24px; border: 2px dashed #16130F; text-align: center; font: italic 700 22px/1.3 'Playfair Display', serif; color: #16130F; }
@@ -67,29 +67,29 @@
 
 /* One post */
 .bs .post { max-width: 760px; margin: 0 auto; padding-top: 4px; }
-.bs .post-crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 24px; padding: 12px 0; border-bottom: 1px solid rgba(22,19,15,.35); font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+.bs .post-crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 24px; padding: 12px 0; border-bottom: 1px solid rgba(22,19,15,.35); font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
 .bs .post-crumbs a { text-decoration: none; }
 .bs .post h1 { margin: 12px 0 0; font: 600 clamp(40px, 5.5vw, 68px)/1 'Newsreader', Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
 .bs .post-excerpt { margin: 16px 0 0; font: italic 400 clamp(19px, 1.8vw, 23px)/1.4 'Newsreader', Georgia, serif; color: #3A342D; }
 .bs .post > .bl-tags { margin-top: 16px; }
 .bs .post-cover { margin: 28px 0 0; border: 1px solid #16130F; padding: 4px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
 .bs .post-cover img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.bs .post .prose { margin-top: 28px; padding-top: 22px; border-top: 4px double #16130F; font: 400 19px/1.6 'Newsreader', Georgia, serif; color: #16130F; hyphens: auto; }
+.bs .post .prose { margin-top: 28px; padding-top: 22px; border-top: 4px double #16130F; font: 400 21px/1.6 'Newsreader', Georgia, serif; color: #16130F; hyphens: auto; }
 .bs .prose > p:first-child::first-letter { float: left; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 84px; line-height: .8; padding: 6px 10px 0 0; }
 .bs .prose h2 { margin-top: 1.5em; font: 600 32px/1.1 'Newsreader', Georgia, serif; }
 .bs .prose h3 { margin-top: 1.3em; font: 600 24px/1.2 'Newsreader', Georgia, serif; }
-.bs .prose h4 { margin-top: 1.2em; font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.bs .prose h4 { margin-top: 1.2em; font: 700 15px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .bs .prose a { color: #16130F; text-decoration: underline; text-decoration-color: #A3201C; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .bs .prose a:hover { color: #A3201C; }
 .bs .prose blockquote { margin: 1.4em 0; padding: 6px 0 6px 20px; box-shadow: none; border-left: 4px solid #A3201C; font: italic 700 25px/1.3 'Playfair Display', serif; color: #16130F; }
 .bs .prose img { box-shadow: none; border: 1px solid #16130F; }
-.bs .prose figcaption { font: 400 12px/1.5 'Libre Franklin', sans-serif; color: #5B544B; text-align: left; }
+.bs .prose figcaption { font: 400 14px/1.5 'Libre Franklin', sans-serif; color: #5B544B; text-align: left; }
 .bs .prose code { background: rgba(22,19,15,.07); }
 .bs .prose pre { background: #16130F; color: #F3EEE3; box-shadow: none; }
 .bs .prose hr { border-top: 1px solid #16130F; }
 .bs .post-foot { margin-top: 40px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #0D0D0D; color: rgba(255,255,255,.9); border: 1px solid #0D0D0D; outline: 1px solid #0D0D0D; outline-offset: 4px; box-shadow: none; }
 .bs .post-foot b { font: italic 700 clamp(20px, 2.2vw, 26px)/1.2 'Playfair Display', serif; color: #fff; }
-.bs .post-foot .btn { --er: #A5B72E; --eb: #727F20; min-height: 44px; padding: 0 18px; background: #E5FE40; color: #0D0D0D; border-radius: 0; box-shadow: none; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.bs .post-foot .btn { --er: #A5B72E; --eb: #727F20; min-height: 44px; padding: 0 18px; background: #E5FE40; color: #0D0D0D; border-radius: 0; box-shadow: none; font: 700 14px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .bs .post-more { max-width: 1280px; margin-top: 56px; }
 .bs .post-more h2 { margin: 0; }
 /* The "post isn't here" state reuses the site's two-line headline */
@@ -97,12 +97,12 @@
 .bs .post .mh .a, .bs .post .mh .b { font: 600 clamp(40px, 5.5vw, 68px)/1.02 'Newsreader', Georgia, serif; letter-spacing: -.02em; color: #16130F; text-decoration: none; }
 .bs .post .mh .b { font-style: italic; font-weight: 400; color: #7F5639; }
 .bs .post .lead { margin: 16px 0 0; font: italic 400 21px/1.45 'Newsreader', Georgia, serif; color: #3A342D; letter-spacing: 0; }
-.bs .post .btn-primary { margin-top: 18px; background: #16130F; color: #F3EEE3; --er: #8A8A8A; --eb: #3D3D3D; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.bs .post .btn-primary { margin-top: 18px; background: #16130F; color: #F3EEE3; --er: #8A8A8A; --eb: #3D3D3D; font: 700 14px/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 @media (max-width: 760px) { .bs .bl-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Tables in posts (assets/markdown.js): figures that crawlers and screen readers can read, not just a chart */
 .md-table { overflow-x: auto; margin: 1.4em 0; }
-.md-table table { width: 100%; border-collapse: collapse; font: 400 15px/1.45 'Libre Franklin', sans-serif; }
+.md-table table { width: 100%; border-collapse: collapse; font: 400 17px/1.45 'Libre Franklin', sans-serif; }
 .md-table th, .md-table td { padding: 8px 12px 8px 0; border-bottom: 1px dotted #16130F; text-align: left; vertical-align: top; }
 .md-table td { min-width: 6.5em; }
-.md-table thead th { font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #16130F; }
+.md-table thead th { font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #16130F; }

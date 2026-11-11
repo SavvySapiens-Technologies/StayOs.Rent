@@ -38,23 +38,23 @@
 <link rel="stylesheet" href="assets/broadsheet.css?v=111">
 <style>
   /* Listing artboard: one home as a feature story */
-  .hm-root { min-height: 100vh; background: #F3EEE3; color: #16130F; font: 400 16px/1.4 'Newsreader', Georgia, serif; letter-spacing: normal; }
+  .hm-root { min-height: 100vh; background: #F3EEE3; color: #16130F; font: 400 18px/1.4 'Newsreader', Georgia, serif; letter-spacing: normal; }
   .sheet { max-width: 1280px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3; }
   .hm-sans { font-family: 'Libre Franklin', sans-serif; }
-  .hm-lbl { font: 700 11px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+  .hm-lbl { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
   .hm-acc { color: #A3201C; }
   .hm-mut { color: #5B544B; }
   .hm-root a.u { text-decoration: underline; }
 
-  .hm-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font: 600 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .hm-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font: 600 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
   .hm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 0 10px; }
   .hm-head > a.bs-mast { font-size: 56px; line-height: 1; }
-  .hm-nav { display: flex; flex-wrap: wrap; align-items: center; font: 600 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .hm-nav { display: flex; flex-wrap: wrap; align-items: center; font: 600 14px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
   .hm-nav a { padding: 15px 12px; }
   .hm-nav a.hm-acct { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; border: 1px solid #16130F; }
   .hm-rule { border-top: 4px solid #16130F; padding-top: 2px; }
   .hm-rule > div { border-top: 1px solid #16130F; }
-  .hm-crumb { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 12px 0; font: 400 12px/1.4 'Libre Franklin', sans-serif; border-bottom: 1px solid rgba(22,19,15,.35); }
+  .hm-crumb { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 12px 0; font: 400 14px/1.4 'Libre Franklin', sans-serif; border-bottom: 1px solid rgba(22,19,15,.35); }
   .hm-crumb .sp { flex: 1 1 10px; }
   .hm-crumb .back { font-weight: 600; text-decoration: underline; }
 
@@ -64,7 +64,7 @@
   .hm-kick .box { border: 1px solid #16130F; padding: 3px 8px; }
   .hm-h1 { margin: 10px 0 0; font: 600 clamp(42px, 5.6vw, 76px)/1 'Newsreader', Georgia, serif; letter-spacing: -.02em; }
   .hm-stand { margin: 14px 0 0; font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: #3A342D; }
-  .hm-byline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font: 600 11px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .hm-byline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 18px; padding: 8px 0; border-top: 1px solid #16130F; border-bottom: 1px solid #16130F; font: 600 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 
   /* Photographs as plates */
   .hm-photos { margin: 22px 0 0; }
@@ -74,21 +74,21 @@
   .hm-plates .plate > img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
   .hm-plates .plate:hover > img { transform: scale(1.03); }
   .hm-plates .plate > span, .hm-plates .plate > b { position: relative; z-index: 1; }
-  .hm-plates .plate > span { background: #F3EEE3; border: 1px solid #16130F; padding: 3px 8px; font: 700 10px/1.3 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-  .hm-plates .plate > b { background: #16130F; color: #F3EEE3; padding: 8px 12px; font: 700 11px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .hm-plates .plate > span { background: #F3EEE3; border: 1px solid #16130F; padding: 3px 8px; font: 700 12.5px/1.3 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .hm-plates .plate > b { background: #16130F; color: #F3EEE3; padding: 8px 12px; font: 700 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
   .gl .hm-plates .plate > b { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background: rgba(22,19,15,.7); border-radius: 999px; }
   .hm-cover { flex: 2 1 520px; min-height: 380px; padding: 12px !important; touch-action: pan-y; }
   .hm-cover.solo { flex-basis: 100%; }
   .hm-sidep { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
   .hm-sidep .plate { flex: 1 1 120px; min-height: 120px; }
-  .hm-photos figcaption { margin-top: 8px; font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-photos figcaption { margin-top: 8px; font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
 
   /* Lightbox */
   .hm-lb { position: fixed; inset: 0; z-index: 300; display: none; flex-direction: column; background: rgba(22,19,15,.96); color: #F3EEE3; font-family: 'Libre Franklin', sans-serif; }
   .hm-lb.open { display: flex; }
   .hm-lb-top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid rgba(243,238,227,.25); }
   .hm-lb-cats { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .hm-lb-cats button, .hm-lb-x { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid rgba(243,238,227,.5); background: transparent; color: inherit; font: 700 11px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+  .hm-lb-cats button, .hm-lb-x { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid rgba(243,238,227,.5); background: transparent; color: inherit; font: 700 13px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
   .hm-lb-cats button i { font-style: normal; opacity: .6; margin-left: 6px; }
   .hm-lb-cats button[aria-pressed="true"] { background: #F3EEE3; color: #16130F; border-color: #F3EEE3; }
   .hm-lb-x { margin-left: auto; min-height: 44px; }
@@ -97,51 +97,51 @@
   .hm-lb-nav { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(243,238,227,.6); background: rgba(22,19,15,.55); color: #F3EEE3; font: 400 24px/1 'Newsreader', serif; cursor: pointer; }
   .hm-lb-nav.prev { left: 12px; }
   .hm-lb-nav.next { right: 12px; }
-  .hm-lb-cap { padding: 10px 16px 14px; text-align: center; font: 600 12px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .hm-lb-cap { padding: 10px 16px 14px; text-align: center; font: 600 14px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 
   /* Body: story column and the visit desk */
   .hm-body { display: flex; flex-wrap: wrap; margin-top: 30px; }
   .hm-h2 { margin: 0 0 12px; font-size: 32px; font-weight: 600; line-height: 1.1; }
   .hm-h2.ruled, .hm-h3 { padding-top: 14px; border-top: 3px solid #16130F; }
   .hm-h3 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.15; }
-  .hm-cols { columns: 2 240px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); font-size: 17.5px; line-height: 1.55; text-align: justify; hyphens: auto; }
+  .hm-cols { columns: 2 240px; column-gap: 28px; column-rule: 1px solid rgba(22,19,15,.3); font-size: 19.5px; line-height: 1.55; text-align: justify; hyphens: auto; }
   .hm-cols p { margin: 0 0 12px; }
   .hm-cols p:last-child { margin-bottom: 0; }
   .dropcap::first-letter { float: left; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 76px; line-height: .8; padding: 6px 10px 0 0; }
   .fl-chips { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .fl-chips li { border: 1px solid #16130F; padding: 6px 10px; font: 600 12px/1.3 'Libre Franklin', sans-serif; }
-  .hm-cells { display: flex; flex-wrap: wrap; margin-top: 14px; font: 400 13px/1.4 'Libre Franklin', sans-serif; border-top: 2px solid #16130F; border-bottom: 1px solid #16130F; }
+  .fl-chips li { border: 1px solid #16130F; padding: 6px 10px; font: 600 14px/1.3 'Libre Franklin', sans-serif; }
+  .hm-cells { display: flex; flex-wrap: wrap; margin-top: 14px; font: 400 15px/1.4 'Libre Franklin', sans-serif; border-top: 2px solid #16130F; border-bottom: 1px solid #16130F; }
   .hm-cells > div { flex: 1 1 140px; padding: 10px 12px; border-right: 1px solid rgba(22,19,15,.35); }
   .hm-cells > div:first-child { padding-left: 0; }
   .hm-cells > div:last-child { border-right: 0; padding-right: 0; }
-  .hm-cells small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
+  .hm-cells small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B544B; }
   .hm-cells b { display: block; margin-top: 2px; font: 600 22px/1.2 'Newsreader', serif; }
-  .hm-dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 17px; }
+  .hm-dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 19px; }
   .hm-dl dt { padding: 9px 0; border-bottom: 1px dotted #16130F; color: #5B544B; }
   .hm-dl dd { margin: 0; padding: 9px 0; border-bottom: 1px dotted #16130F; text-align: right; font-weight: 600; }
   .hm-dl dt:last-of-type, .hm-dl dd:last-of-type { border-bottom: 0; }
   .hm-dl dd.no { color: #5B544B; font-weight: 500; }
   .hm-pair { display: flex; flex-wrap: wrap; gap: 28px; }
   .hm-pair > div { flex: 1 1 260px; min-width: 0; }
-  .hm-tbl { width: 100%; border-collapse: collapse; font: 400 14px/1.35 'Libre Franklin', sans-serif; font-variant-numeric: tabular-nums; }
+  .hm-tbl { width: 100%; border-collapse: collapse; font: 400 16px/1.35 'Libre Franklin', sans-serif; font-variant-numeric: tabular-nums; }
   .hm-tbl thead tr { border-top: 2px solid #16130F; border-bottom: 1px solid #16130F; }
-  .hm-tbl thead th { padding: 8px 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .hm-tbl thead th { padding: 8px 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
   .hm-tbl tbody tr { border-bottom: 1px dotted #16130F; }
   .hm-tbl tbody tr:last-child { border-bottom: 2px solid #16130F; }
   .hm-tbl th { text-align: left; padding: 9px 0; font-weight: 500; }
-  .hm-tbl th small { display: block; font-weight: 400; font-size: 12px; color: #5B544B; }
+  .hm-tbl th small { display: block; font-weight: 400; font-size: 14px; color: #5B544B; }
   .hm-tbl td { text-align: right; padding: 9px 0 9px 10px; vertical-align: top; white-space: nowrap; }
-  .hm-tbl td small { display: block; font-size: 11px; color: #5B544B; }
+  .hm-tbl td small { display: block; font-size: 13px; color: #5B544B; }
   .hm-tbl tr.lead th, .hm-tbl tr.lead td { font-weight: 700; }
   .hm-tbl tr.lead td { color: #A3201C; }
   .hm-tbl .wait { color: #5B544B; }
-  .hm-note { margin: 8px 0 0; font: 400 11px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-note { margin: 8px 0 0; font: 400 13px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
   .hm-near { display: flex; flex-wrap: wrap; gap: 24px; }
   .hm-near > div, .hm-near > figure { flex: 1 1 280px; min-width: 0; margin: 0; }
   .hm-mapbox { border: 1px solid #16130F; padding: 4px; }
   .hm-map { height: 300px; background: #F3EEE3; }
   #home .base-tiles { filter: grayscale(1) sepia(.2) contrast(1.06) brightness(1.03); }
-  .hm-near figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font: 400 12px/1.4 'Libre Franklin', sans-serif; }
+  .hm-near figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font: 400 14px/1.4 'Libre Franklin', sans-serif; }
   .hm-near figcaption a { font-weight: 600; text-decoration: underline; }
   .hm-home-pin { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #A3201C; box-sizing: border-box; }
   .hm-home-pin::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #A3201C; box-shadow: 0 0 0 1.5px #16130F; }
@@ -152,53 +152,53 @@
 
   /* Reviews */
   .hm-gauge { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; background: #0D0D0D; color: rgba(255,255,255,.9); padding: 20px 24px; margin-bottom: 18px; }
-  .hm-gauge p { margin: 6px 0 0; font-size: 18px; line-height: 1.45; }
+  .hm-gauge p { margin: 6px 0 0; font-size: 20px; line-height: 1.45; }
   .hm-scores { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
   .hm-scores > div { flex: 1 1 200px; border: 1px solid #16130F; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
   .hm-scores b { font: 900 44px/1 'Playfair Display', serif; }
-  .hm-scores span { font: 400 12px/1.4 'Libre Franklin', sans-serif; }
+  .hm-scores span { font: 400 14px/1.4 'Libre Franklin', sans-serif; }
   .hm-scores strong { letter-spacing: .1em; text-transform: uppercase; }
   .hm-rv { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px dotted #16130F; }
   .hm-rv:last-of-type { border-bottom: 0; }
-  .hm-rv p { margin: 0; font-size: 19px; line-height: 1.5; font-style: italic; }
-  .hm-rv footer { margin-top: 6px; font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
-  .hm-empty { margin: 0; font-size: 18px; line-height: 1.5; color: #3A342D; }
-  .hm-linkbtn { padding: 10px 0; border: 0; background: none; color: #16130F; font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
+  .hm-rv p { margin: 0; font-size: 21px; line-height: 1.5; font-style: italic; }
+  .hm-rv footer { margin-top: 6px; font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-empty { margin: 0; font-size: 20px; line-height: 1.5; color: #3A342D; }
+  .hm-linkbtn { padding: 10px 0; border: 0; background: none; color: #16130F; font: 700 14px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
 
   /* The visit desk (price box) */
   .hm-desk { border: 1px solid #16130F; padding: 4px; }
   .hm-desk > div { border: 1px solid #16130F; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
   .hm-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .hm-total b { font: 900 40px/1 'Playfair Display', serif; }
-  .hm-ledger { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .hm-ledger { width: 100%; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums; }
   .hm-ledger tr { border-bottom: 1px dotted #16130F; }
   .hm-ledger tr:first-child { border-top: 2px solid #16130F; }
   .hm-ledger th { text-align: left; padding: 8px 0; font-weight: 400; }
   .hm-ledger td { text-align: right; padding: 8px 0 8px 10px; white-space: nowrap; }
   .hm-ledger tr.tot { border-bottom: 4px double #16130F; }
-  .hm-ledger tr.tot th { font-weight: 700; font-size: 17px; }
+  .hm-ledger tr.tot th { font-weight: 700; font-size: 19px; }
   .hm-ledger tr.tot td { font-weight: 700; font-size: 22px; }
-  .hm-dep { display: flex; justify-content: space-between; gap: 10px; font: 400 13px/1.4 'Libre Franklin', sans-serif; }
-  .hm-dep b { font: 600 18px/1.2 'Newsreader', serif; }
-  .hm-book { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 16px; background: #16130F; color: #F3EEE3 !important; font: 700 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
-  .hm-hours { margin: -6px 0 0; font: 400 11px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
-  .hm-lock { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dotted #16130F; font: 400 13px/1.35 'Libre Franklin', sans-serif; }
-  .hm-lock small { color: #5B544B; font-size: 12px; }
+  .hm-dep { display: flex; justify-content: space-between; gap: 10px; font: 400 15px/1.4 'Libre Franklin', sans-serif; }
+  .hm-dep b { font: 600 20px/1.2 'Newsreader', serif; }
+  .hm-book { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 16px; background: #16130F; color: #F3EEE3 !important; font: 700 15px/1.2 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+  .hm-hours { margin: -6px 0 0; font: 400 13px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-lock { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dotted #16130F; font: 400 15px/1.35 'Libre Franklin', sans-serif; }
+  .hm-lock small { color: #5B544B; font-size: 14px; }
   .hm-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .hm-acts > * { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; border: 1px solid #16130F; background: transparent; color: #16130F; font: 700 11px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: center; cursor: pointer; }
-  .hm-free { margin: 0; padding: 10px 12px; border-left: 3px solid #A3201C; background: rgba(163,32,28,.05); font: 400 13px/1.5 'Libre Franklin', sans-serif; }
-  .hm-state { margin: 0; padding: 10px 12px; border: 1px solid #A3201C; color: #A3201C; font: 600 13px/1.45 'Libre Franklin', sans-serif; }
+  .hm-acts > * { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; border: 1px solid #16130F; background: transparent; color: #16130F; font: 700 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: center; cursor: pointer; }
+  .hm-free { margin: 0; padding: 10px 12px; border-left: 3px solid #A3201C; background: rgba(163,32,28,.05); font: 400 15px/1.5 'Libre Franklin', sans-serif; }
+  .hm-state { margin: 0; padding: 10px 12px; border: 1px solid #A3201C; color: #A3201C; font: 600 15px/1.45 'Libre Franklin', sans-serif; }
   .hm-blk { border-top: 3px solid #16130F; padding-top: 12px; }
   .hm-blk.thin { border-top-width: 1px; }
-  .hm-blk p { margin: 6px 0 0; font-size: 17px; line-height: 1.5; }
-  .hm-blk p.sm { font-size: 15px; line-height: 1.45; color: #3A342D; }
+  .hm-blk p { margin: 6px 0 0; font-size: 19px; line-height: 1.5; }
+  .hm-blk p.sm { font-size: 17px; line-height: 1.45; color: #3A342D; }
   .hm-blk a { text-decoration: underline; }
-  .hm-sample { margin: 0; padding: 12px 14px; border: 1px dotted #16130F; font: 500 14px/1.45 'Libre Franklin', sans-serif; }
+  .hm-sample { margin: 0; padding: 12px 14px; border: 1px dotted #16130F; font: 500 16px/1.45 'Libre Franklin', sans-serif; }
 
   /* More homes nearby */
   .hm-more { margin-top: 48px; border-top: 4px solid #16130F; padding-top: 2px; }
   .hm-more > div:first-child { border-top: 1px solid #16130F; padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
-  .hm-more > div:first-child a { font: 700 12px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 12px 0; }
+  .hm-more > div:first-child a { font: 700 14px/1.2 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 12px 0; }
   .fl-tilts { display: flex; flex-wrap: wrap; margin-top: 16px; }
   .fl-tilts > a { flex: 1 1 260px; padding: 0 20px; border-right: 1px solid rgba(22,19,15,.35); box-sizing: border-box; }
   .fl-tilts > a:first-child { padding-left: 0; }
@@ -208,7 +208,7 @@
   .fl-tilts .t { font-size: 22px; font-weight: 600; margin-top: 4px; line-height: 1.2; }
   .fl-tilts .p { font-size: 20px; font-weight: 700; margin-top: 4px; }
   .hm-foot { margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px; }
-  .hm-foot > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 12px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+  .hm-foot > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
   .hm-foot a { color: #5B544B; }
   .hm-missing { max-width: 640px; margin: 10vh auto; text-align: center; }
   .hm-missing p { font-size: 20px; line-height: 1.45; color: #3A342D; }
@@ -476,7 +476,7 @@ Data.ready.then(async () => {
             ${monthly.map(c => `<tr><th scope="row">${esc(c.label)}</th><td>${fmtRent(c.v)}</td></tr>`).join('')}
             <tr class="tot"><th scope="row">Monthly total</th><td>${fmtRent(total)}</td></tr>
           </tbody></table>` : ''}
-          ${l.deposit ? `<div class="hm-dep"><span class="hm-lbl" style="font-size: 10px; letter-spacing: .14em; color: #5B544B">Deposit · one-time</span><b>${fmtRent(l.deposit)}</b></div>` : ''}
+          ${l.deposit ? `<div class="hm-dep"><span class="hm-lbl" style="font-size: 12.5px; letter-spacing: .14em; color: #5B544B">Deposit · one-time</span><b>${fmtRent(l.deposit)}</b></div>` : ''}
           ${st !== 'live' ? `<p class="hm-state">${{ rented: 'This home has been rented. It’s no longer taking visits.', paused: 'The lister has paused this listing for now.', expired: `Not updated in ${Data.EXPIRE_DAYS} days, so it may no longer be available.` }[st] || 'This home isn’t taking visits right now.'}</p>` : ''}
           ${l.flags ? `<p class="hm-state">Flagged by ${l.flags.count} visitor${l.flags.count === 1 ? '' : 's'} · ${esc(l.flags.top)}</p>` : ''}
           <a class="pk shimmer hm-book" href="${open}" data-track="home_book">Book a visit</a>
@@ -647,7 +647,7 @@ Data.ready.then(async () => {
   let rvAll = false;
   function renderReviews() {
     const rs = Data.reviewsFor(l.id), sum = l.rating, lr = l.listerRating;
-    const cta = !l.mine && user && Data.canReview(l.id, user.key) ? `<p class="hm-note" style="font-size: 13px; margin: 0 0 14px">You visited this home. <a class="u" href="${open}">Rate your visit →</a></p>` : '';
+    const cta = !l.mine && user && Data.canReview(l.id, user.key) ? `<p class="hm-note" style="font-size: 15px; margin: 0 0 14px">You visited this home. <a class="u" href="${open}">Rate your visit →</a></p>` : '';
     const head = `<h2 id="reviews" class="hm-h2 ruled">Reviews, <span class="fl-it">from confirmed visits</span></h2>`;
     const rvBox = document.getElementById('rvBox');
     if (!sum) { rvBox.innerHTML = head + cta + '<p class="hm-empty">No reviews yet. Renters can review a home after a confirmed visit, so every rating comes from someone who’s been there.</p>'; return; }
@@ -665,7 +665,7 @@ Data.ready.then(async () => {
           <text x="110" y="122" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="rgba(255,255,255,.65)">OUT OF 5</text>
         </svg>
         <div style="flex: 1 1 220px">
-          <div class="hm-sans" style="font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #E5FE40">Home score · ${word}</div>
+          <div class="hm-sans" style="font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #E5FE40">Home score · ${word}</div>
           <p>From ${sum.count} review${sum.count === 1 ? '' : 's'} by renters whose visit actually happened: the home against its photos, and the lister.</p>
         </div>
       </div></div>

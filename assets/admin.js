@@ -384,7 +384,7 @@ Data.ready.then(async () => {
             <a class="btn" id="eView" href="blog/${esc(p.slug)}" target="_blank" rel="noopener"${p.status === 'published' ? '' : ' hidden'}>View live post</a>
             ${p.id ? '<button type="button" class="btn btn-red" id="eDelete" data-icon="trash">Delete post</button>' : ''}
           </div>
-          <p class="muted" style="font-size:12px;line-height:1.5">Drafts are only visible here. Publishing puts the post on the blog, in the sitemap and in share previews.</p>
+          <p class="muted" style="font-size:14px;line-height:1.5">Drafts are only visible here. Publishing puts the post on the blog, in the sitemap and in share previews.</p>
         </aside>
       </div>`;
     hydrateIcons(main);
