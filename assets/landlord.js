@@ -74,7 +74,7 @@
         <section class="vw-hero">
           <div><span class="vw-kick">Your listing desk</span><h1>${Views.headline('Welcome', user.name)}</h1></div>
           <div class="vw-hero-r"><p class="vw-lead">Pin your home on the map, add photos room by room and set your visiting hours. Renters message you directly. Listing is free, and StayOs never charges a fee.</p>
-            <p><a class="vw-b dark pk big" href="/dashboard?mode=list&new=1">+ List a property</a></p></div>
+            <p><a class="vw-b dark pk big" href="/dashboard?mode=list&new=1">+ List a home</a></p></div>
         </section>
         <section class="vw-steps">
           <div><small>Step 1</small><b>Pin</b><span>Drop the pin on your building so renters see the real commute.</span></div>
@@ -95,7 +95,7 @@
         </div>
         <div class="vw-hero-r">
           <p class="vw-lead">${live.length} of ${mine.length} home${mine.length === 1 ? ' is' : 's are'} live on the map.${requests.length ? ` ${requests.length} visit request${requests.length === 1 ? ' needs' : 's need'} an answer.` : ''}${expiring.length ? ` ${expiring.length} ${expiring.length === 1 ? 'is' : 'are'} due for renewal this week.` : ''}${unread ? ` ${unread} unread message${unread === 1 ? '' : 's'}.` : ''}</p>
-          <p><a class="vw-b dark pk big" href="/dashboard?mode=list&new=1">+ List a property</a></p>
+          <p><a class="vw-b dark pk big" href="/dashboard?mode=list&new=1">+ List a home</a></p>
         </div>
       </section>
 

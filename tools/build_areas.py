@@ -9,7 +9,7 @@ import html, json, os, re
 from masthead import BLOCK
 
 SITE = 'https://stayos.rent'
-V = '112'
+V = '114'
 
 # Plain facts about each area: where it is, its pincodes and what it's known for.
 AREAS = [
@@ -400,7 +400,7 @@ def compass(zones):
         if spoke:
             parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#16130F" stroke-width=".8"></line>' % spoke)
         sub = items[0]['name'] if len(items) == 1 else f'{len(items)} areas'
-        fill = '#A3201C' if z == 'South-east Bengaluru' else '#16130F'
+        fill = '#951C18' if z == 'South-east Bengaluru' else '#16130F'
         parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="{fs}" font-weight="700" letter-spacing="2" fill="{fill}">{label}</text>')
         parts.append(f'<text x="{x}" y="{y + fs + 2}" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="{fs}" fill="#16130F">{esc(sub)}</text>')
     parts.append('<path d="M170 2 L176 16 L170 13 L164 16 Z" fill="#16130F"></path>')

@@ -96,20 +96,20 @@
 .bs .cm-x { background: transparent; box-shadow: inset 0 0 0 1px #16130F; border-radius: 50%; }
 .bs .cm-field > span { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; color: #16130F; }
 .bs .cm-field input[type=number], .bs .cm-field input[type=text], .bs .cm-field textarea { background: transparent; box-shadow: none; border-bottom: 1px solid #16130F; padding: 10px 2px; font: 400 20px/1.3 'Newsreader', Georgia, serif; color: #16130F; }
-.bs .cm-field input:focus, .bs .cm-field textarea:focus { outline: none; border-bottom: 2px solid #A3201C; }
+.bs .cm-field input:focus, .bs .cm-field textarea:focus { outline: none; border-bottom: 2px solid #951C18; }
 .bs .cm-chips span { background: transparent; box-shadow: inset 0 0 0 1px #16130F; font: 600 15px/1 'Libre Franklin', sans-serif; }
 .bs .cm-chips input:checked + span { background: #16130F; color: #F3EEE3; }
-.bs .cm-chips input:focus-visible + span { outline: 2px solid #A3201C; }
+.bs .cm-chips input:focus-visible + span { outline: 2px solid #951C18; }
 .bs .cm-map, .bs .cm-photo { box-shadow: inset 0 0 0 1px #16130F; border-radius: 10px; overflow: hidden; }
 .bs .cm-note { background: rgba(255, 253, 247, .5); box-shadow: inset 3px 0 0 #E5FE40, inset 0 0 0 1px #16130F; font: 400 17px/1.45 'Newsreader', Georgia, serif; }
-.bs .cm-loc.ok { color: #A3201C; }
-.bs .cm-err { color: #A3201C; }
+.bs .cm-loc.ok { color: #951C18; }
+.bs .cm-err { color: #951C18; }
 .bs .cm-rent-pin { background: #F3EEE3; color: #16130F; box-shadow: inset 0 0 0 1px #16130F; font: 700 13px/1 'Libre Franklin', sans-serif; }
-.bs .cm-rent-pin::before { background: #A3201C; }
-.bs .cm-tolet-pin b { background: #A3201C; color: #fff; box-shadow: inset 0 0 0 1.5px #16130F, 2px 2px 0 0 #16130F; font: 800 12px/1 'Libre Franklin', sans-serif; letter-spacing: .12em; }
+.bs .cm-rent-pin::before { background: #951C18; }
+.bs .cm-tolet-pin b { background: #951C18; color: #fff; box-shadow: inset 0 0 0 1.5px #16130F, 2px 2px 0 0 #16130F; font: 800 12px/1 'Libre Franklin', sans-serif; letter-spacing: .12em; }
 .bs .cm-tolet-pin i { background: #16130F; }
 .bs .cm-pop { font: 400 16px/1.45 'Newsreader', Georgia, serif; }
-.bs .cm-pop .k { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; color: #A3201C; }
+.bs .cm-pop .k { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; color: #951C18; }
 .bs .cm-pop .v { font: 700 26px/1.1 'Newsreader', Georgia, serif; }
 .bs .cm-pop li { border-top: 1px dotted #16130F; }
 .bs .cm-pop .med { background: rgba(255, 253, 247, .6); box-shadow: inset 0 0 0 1px #16130F; }
@@ -124,5 +124,5 @@
 .bs .cm-pulse { background: #E5FE40 !important; color: #0D0D0D !important; }
 .bs .cm-board img { box-shadow: inset 0 0 0 1px #16130F; border-radius: 10px; }
 .bs .cm-board b { font: 600 17px/1.25 'Newsreader', Georgia, serif; }
-.bs .cm-medians th { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; color: #5B544B; }
+.bs .cm-medians th { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .14em; color: #524B43; }
 .bs .cm-medians th, .bs .cm-medians td { border-top: 1px dotted #16130F; }

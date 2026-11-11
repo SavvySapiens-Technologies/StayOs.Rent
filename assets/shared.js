@@ -903,3 +903,24 @@ function enhanceSelect(sel) {
   });
   refresh();
 }
+
+// Phones: mark a sideways-scrolling nav row while more links sit past its right edge (the CSS fades that edge)
+(function () {
+  function mark(nav) {
+    const more = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4;
+    nav.classList.toggle('nav-more', more);
+  }
+  function wire() {
+    document.querySelectorAll('.glassnav nav, header nav, .mainnav').forEach(nav => {
+      if (nav.dataset.moreWired) return;
+      nav.dataset.moreWired = '1';
+      nav.addEventListener('scroll', () => mark(nav), { passive: true });
+      mark(nav);
+    });
+  }
+  const all = () => document.querySelectorAll('.glassnav nav, header nav, .mainnav').forEach(mark);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  addEventListener('load', () => { wire(); all(); });
+  addEventListener('resize', all);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+})();

@@ -33,13 +33,13 @@
 .bs .bs-nav > a.pk { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; }
 .bs-rule2 { border-top: 4px solid #16130F; padding-top: 2px; }
 .bs-rule2 > div { border-top: 1px solid #16130F; }
-.bs-kick { font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A3201C; }
+.bs-kick { font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #951C18; }
 .bs-sec { margin-top: 40px; border-top: 4px solid #16130F; padding-top: 2px; }
 .bs-sec-h { border-top: 1px solid #16130F; padding-top: 14px; }
 .bs-sec-h h2 { margin: 0; font-weight: 600; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; }
 .bs-colophon { margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px; }
-.bs-colophon > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 14px/1.5 'Libre Franklin', sans-serif; color: #5B544B; }
-.bs .bs-colophon a { color: #5B544B; text-decoration: underline; }
+.bs-colophon > div { border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 14px/1.5 'Libre Franklin', sans-serif; color: #524B43; }
+.bs .bs-colophon a { color: #524B43; text-decoration: underline; }
 /* common.css draws its own 3D edges on .pk with clip-paths; let broadsheet.css's NeoPOP edges win */
 .np :is(.pk, .pk-l, .pk-a, .pk-y, .pk-c)::before { top: auto; clip-path: none; opacity: 1; }
 .np :is(.pk, .pk-l, .pk-a, .pk-y, .pk-c)::after { left: auto; clip-path: none; opacity: 1; }
@@ -54,9 +54,9 @@
 .bs .bl-card .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bs .bl-card .b { display: grid; gap: 8px; padding-top: 12px; }
 .bs .bl-card h2 { margin: 0; font: 600 26px/1.15 'Newsreader', Georgia, serif; text-wrap: balance; }
-.bs .bl-card:hover h2 { color: #A3201C; }
+.bs .bl-card:hover h2 { color: #951C18; }
 .bs .bl-card p { margin: 0; font-size: 18.5px; line-height: 1.5; color: #3A342D; }
-.bs .bl-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5B544B; }
+.bs .bl-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 700 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #524B43; }
 .bs .bl-meta span + span::before { content: "·"; margin-right: 12px; }
 .bs .bl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .bs .bl-tags span { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #15102E; background: #FFE98A; font: 700 12.5px/1.4 'Libre Franklin', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #15102E; }
@@ -67,7 +67,7 @@
 
 /* One post */
 .bs .post { max-width: 760px; margin: 0 auto; padding-top: 4px; }
-.bs .post-crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 24px; padding: 12px 0; border-bottom: 1px solid rgba(22,19,15,.35); font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+.bs .post-crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 24px; padding: 12px 0; border-bottom: 1px solid rgba(22,19,15,.35); font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #524B43; }
 .bs .post-crumbs a { text-decoration: none; }
 .bs .post h1 { margin: 12px 0 0; font: 600 clamp(40px, 5.5vw, 68px)/1 'Newsreader', Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
 .bs .post-excerpt { margin: 16px 0 0; font: italic 400 clamp(19px, 1.8vw, 23px)/1.4 'Newsreader', Georgia, serif; color: #3A342D; }
@@ -79,11 +79,11 @@
 .bs .prose h2 { margin-top: 1.5em; font: 600 32px/1.1 'Newsreader', Georgia, serif; }
 .bs .prose h3 { margin-top: 1.3em; font: 600 24px/1.2 'Newsreader', Georgia, serif; }
 .bs .prose h4 { margin-top: 1.2em; font: 700 15px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.bs .prose a { color: #16130F; text-decoration: underline; text-decoration-color: #A3201C; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.bs .prose a:hover { color: #A3201C; }
-.bs .prose blockquote { margin: 1.4em 0; padding: 6px 0 6px 20px; box-shadow: none; border-left: 4px solid #A3201C; font: italic 700 25px/1.3 'Playfair Display', serif; color: #16130F; }
+.bs .prose a { color: #16130F; text-decoration: underline; text-decoration-color: #951C18; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.bs .prose a:hover { color: #951C18; }
+.bs .prose blockquote { margin: 1.4em 0; padding: 6px 0 6px 20px; box-shadow: none; border-left: 4px solid #951C18; font: italic 700 25px/1.3 'Playfair Display', serif; color: #16130F; }
 .bs .prose img { box-shadow: none; border: 1px solid #16130F; }
-.bs .prose figcaption { font: 400 14px/1.5 'Libre Franklin', sans-serif; color: #5B544B; text-align: left; }
+.bs .prose figcaption { font: 400 14px/1.5 'Libre Franklin', sans-serif; color: #524B43; text-align: left; }
 .bs .prose code { background: rgba(22,19,15,.07); }
 .bs .prose pre { background: #16130F; color: #F3EEE3; box-shadow: none; }
 .bs .prose hr { border-top: 1px solid #16130F; }

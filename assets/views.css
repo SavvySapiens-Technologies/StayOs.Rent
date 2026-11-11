@@ -8,7 +8,7 @@
 .vw { max-width: none; margin: 0; padding: 0; }
 #vwChrome { display: contents; } /* so the glass header sticks for the whole sheet */
 .pp header > a.bs-mast { text-shadow: 0 1px 0 rgba(255, 255, 255, .6), 0 0 .9px rgba(22, 19, 15, .65); }
-.bs input:focus, .bs select:focus, .bs textarea:focus, .bs button:focus-visible, .bs a:focus-visible { outline: 2px solid #A3201C; outline-offset: 2px; }
+.bs input:focus, .bs select:focus, .bs textarea:focus, .bs button:focus-visible, .bs a:focus-visible { outline: 2px solid #951C18; outline-offset: 2px; }
 
 /* ---- Folio strip, masthead, rules ---- */
 .vw-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 10px 0; border-bottom: 1px solid #16130F; font: 600 13px/1.4 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
@@ -19,13 +19,13 @@
 .gl .vw-head > .vw-me { background: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .vw-me { position: relative; }
 .vw-me > button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border: 1px solid #16130F; background: transparent; color: #16130F; font: 600 14px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-.vw-me > button:hover { color: #A3201C; }
+.vw-me > button:hover { color: #951C18; }
 .vw-me .av { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #16130F center / cover; color: #F3EEE3; font: 700 15px/1 'Libre Franklin', sans-serif; letter-spacing: 0; }
 .vw-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: 240px; display: grid; padding: 8px; background: #FBF8EF; border: 1px solid #16130F; box-shadow: 4px 4px 0 #16130F; }
 .vw-menu strong { padding: 6px 8px 0; font-size: 20px; font-weight: 600; }
-.vw-menu small { padding: 0 8px 8px; margin-bottom: 6px; border-bottom: 1px solid #16130F; color: #5B544B; font: 400 14px/1.4 'Libre Franklin', sans-serif; word-break: break-all; }
+.vw-menu small { padding: 0 8px 8px; margin-bottom: 6px; border-bottom: 1px solid #16130F; color: #524B43; font: 400 14px/1.4 'Libre Franklin', sans-serif; word-break: break-all; }
 .vw-menu a, .vw-menu button { padding: 10px 8px; border: 0; background: none; text-align: left; text-decoration: none; cursor: pointer; color: #16130F; font: 700 13px/1.2 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-.vw-menu a:hover, .vw-menu button:hover { background: rgba(22, 19, 15, .06); color: #A3201C; }
+.vw-menu a:hover, .vw-menu button:hover { background: rgba(22, 19, 15, .06); color: #951C18; }
 .vw-rule { border-top: 4px solid #16130F; padding-top: 2px; }
 .vw-rule > div { border-top: 1px solid #16130F; }
 
@@ -42,7 +42,7 @@
 
 /* ---- Greeting ---- */
 .vw-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; padding: 28px 0 20px; border-bottom: 1px solid #16130F; }
-.vw-kick { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A3201C; }
+.vw-kick { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #951C18; }
 .vw-hero h1 { margin: 8px 0 0; font-weight: 600; font-size: clamp(42px, 5.4vw, 72px); line-height: 1; letter-spacing: -.02em; }
 .vw-hero-r { max-width: 460px; }
 .vw-hero .vw-lead { margin: 0; font-style: italic; font-size: 21px; line-height: 1.4; }
@@ -52,7 +52,7 @@
 
 /* ---- Buttons ---- */
 .vw-b { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid #16130F; background: transparent; color: #16130F; font: 700 13px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.vw-b:hover { color: #A3201C; }
+.vw-b:hover { color: #951C18; }
 .vw-b.dark { background: #16130F; border-color: #16130F; color: #F3EEE3; }
 .vw-b.dark:hover { color: #E5FE40; }
 .vw-b.big, .vw-search .vw-b { min-height: 46px; padding: 0 22px; font-size: 14px; letter-spacing: .14em; }
@@ -71,7 +71,7 @@
 .vw-note { margin: 14px 0 0; }
 .vw-empty { margin: 0; padding: 16px 0 4px; font-size: 19px; font-style: italic; line-height: 1.5; color: #3A342D; }
 .vw-empty a { font-style: normal; font-weight: 600; text-decoration: underline; }
-.vw-err { margin: 0; color: #A3201C; font: 600 15px/1.4 'Libre Franklin', sans-serif; }
+.vw-err { margin: 0; color: #951C18; font: 600 15px/1.4 'Libre Franklin', sans-serif; }
 
 /* ---- Saved homes and your homes: the ruled list with photo plates ---- */
 .vw-list { display: flex; flex-direction: column; margin-top: 8px; }
@@ -81,13 +81,13 @@
 .vw-list .plate > img, .vw-list .plate > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vw-list .b { flex: 1 1 240px; min-width: 0; }
 .vw-list .k { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-.vw-list .k .tag { color: #A3201C; }
+.vw-list .k .tag { color: #951C18; }
 .vw-list h3 { margin: 6px 0 0; font-size: 23px; font-weight: 600; line-height: 1.2; }
 .vw-list h3 a { text-decoration: none; }
 .vw-list h3 .sample-tag { margin-left: 8px; vertical-align: middle; }
 .vw-list .p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
 .vw-list .r { font-size: 22px; font-weight: 700; }
-.vw-list .r small { font: 400 14px/1.3 'Libre Franklin', sans-serif; color: #5B544B; }
+.vw-list .r small { font: 400 14px/1.3 'Libre Franklin', sans-serif; color: #524B43; }
 .vw-list .cmp { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font: 600 14px 'Libre Franklin', sans-serif; cursor: pointer; }
 .vw-list input[type=checkbox], .vw-coupon input[type=checkbox] { accent-color: #16130F; width: 16px; height: 16px; margin: 0; }
 .vw-list .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -101,14 +101,14 @@
 .vw-st.live, .vw-st.accepted, .vw-st.approved { background: #CFF0E9; }
 .vw-st.paused, .vw-st.pending { background: #FFE98A; }
 .vw-st.rented { background: #DAD7F4; }
-.vw-st.expired, .vw-st.removed, .vw-st.declined, .vw-st.cancelled { background: #FFE3EE; color: #A3201C; }
+.vw-st.expired, .vw-st.removed, .vw-st.declined, .vw-st.cancelled { background: #FFE3EE; color: #951C18; }
 
 /* ---- Alerts (and renewals): bordered card, then the dashed coupon form ---- */
 .vw-alert { margin-top: 14px; border: 1px solid #16130F; padding: 16px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .vw-alert.off { opacity: .7; }
 .vw-alert .t { font-size: 22px; font-weight: 600; line-height: 1.2; }
 .vw-alert .s { margin-top: 4px; font: 400 14px/1.4 'Libre Franklin', sans-serif; }
-.vw-alert .hot { color: #A3201C; font-weight: 700; }
+.vw-alert .hot { color: #951C18; font-weight: 700; }
 .vw-alert .acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .vw-alert .vw-b { min-height: 44px; }
 .vw-coupon { margin-top: 18px; border: 2px dashed #16130F; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
@@ -144,26 +144,26 @@
 .vw-line { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px dotted #16130F; font-size: 19px; text-decoration: none; }
 .vw-line .d { flex: none; min-width: 64px; font: 700 14px/1.6 'Libre Franklin', sans-serif; }
 .vw-line .x { flex: 1 1 auto; min-width: 0; }
-.vw-line small { font: 700 13px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #5B544B; }
+.vw-line small { font: 700 13px/1 'Libre Franklin', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #524B43; }
 
 /* ---- Rows: messages, guides, approvals, your community posts ---- */
 .vw-panel { margin-top: 6px; }
 .vw-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px dotted #16130F; color: #16130F; text-decoration: none; }
 .vw-row:last-child { border-bottom: 0; }
-a.vw-row:hover b { color: #A3201C; }
+a.vw-row:hover b { color: #951C18; }
 .vw-row b { display: block; font-size: 20px; font-weight: 600; line-height: 1.25; }
-.vw-row small { display: block; margin-top: 3px; font: 400 14.5px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
+.vw-row small { display: block; margin-top: 3px; font: 400 14.5px/1.4 'Libre Franklin', sans-serif; color: #524B43; }
 .vw-row > small { margin: 0; white-space: nowrap; }
 .vw-row .acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
-.vw-row > .ico { color: #A3201C; }
+.vw-row > .ico { color: #951C18; }
 .vw-ph { width: 64px; height: 52px; overflow: hidden; border: 1px solid #16130F; border-radius: 10px; background-color: rgba(22, 19, 15, .07); }
 .vw-ph > svg, .vw-ph > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vw-dot { width: 10px; height: 10px; border-radius: 50%; background: #A3201C; }
+.vw-dot { width: 10px; height: 10px; border-radius: 50%; background: #951C18; }
 .vw-tips { margin: 6px 0 0; padding: 0; list-style: none; }
 .vw-tips li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px dotted #16130F; font-size: 18px; line-height: 1.45; color: #3A342D; }
 .vw-tips li:last-child { border-bottom: 0; }
 .vw-tips li b { color: #16130F; font-weight: 600; }
-.vw-tips .ico { margin-top: 3px; color: #A3201C; }
+.vw-tips .ico { margin-top: 3px; color: #951C18; }
 .vw-tips li.done { opacity: .5; }
 .vw-hoods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .vw-hoods a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid #15102E; color: #15102E; text-decoration: none; font: 600 14px/1 'Libre Franklin', sans-serif; letter-spacing: .06em; }
@@ -179,7 +179,7 @@ a.vw-row:hover b { color: #A3201C; }
 .vw-table tbody tr { border-bottom: 1px dotted #16130F; }
 .vw-table tbody tr:last-child { border-bottom: 2px solid #16130F; }
 .vw-table tbody th { font-weight: 600; }
-.vw-table tbody th small { display: block; margin-top: 2px; font: italic 400 16px/1.35 'Newsreader', serif; color: #5B544B; }
+.vw-table tbody th small { display: block; margin-top: 2px; font: italic 400 16px/1.35 'Newsreader', serif; color: #524B43; }
 .vw-table .slot { font: 400 16px/1.4 'Libre Franklin', sans-serif; }
 .vw-table .r { text-align: right; white-space: nowrap; }
 
@@ -187,31 +187,31 @@ a.vw-row:hover b { color: #A3201C; }
 .vw-steps { display: flex; flex-wrap: wrap; margin-top: 26px; border-top: 3px solid #16130F; }
 .vw-steps > div { flex: 1 1 220px; display: grid; gap: 6px; align-content: start; padding: 16px 20px 20px 0; margin-right: 20px; border-right: 1px solid #16130F; }
 .vw-steps > div:last-child { border-right: 0; margin-right: 0; }
-.vw-steps small { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A3201C; }
+.vw-steps small { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #951C18; }
 .vw-steps b { font: 900 40px/1 'Playfair Display', serif; }
 .vw-steps span { font-size: 18px; line-height: 1.45; color: #3A342D; }
 
 /* ---- From the street: the community section, set as a full-width band ---- */
 .vw-band { margin-top: 48px; border-top: 4px solid #16130F; padding-top: 2px; }
 .vw-band-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-top: 14px; border-top: 1px solid #16130F; }
-.vw-band-h .fl-pill { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A3201C; }
+.vw-band-h .fl-pill { font: 700 13px/1.3 'Libre Franklin', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #951C18; }
 .vw-band-h h2 { margin: 0; font-weight: 600; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
 #community { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; margin-top: 22px; }
 #community > .vw-sec:first-child, #community > .vw-sec:nth-child(4) { grid-column: 1 / -1; }
 #community > .vw-sec:first-child .vw-sec-h { border-top-width: 1px; }
-#community .muted { font: 400 14px 'Libre Franklin', sans-serif; color: #5B544B; }
+#community .muted { font: 400 14px 'Libre Franklin', sans-serif; color: #524B43; }
 #community .cm-cta { padding: 14px 0 0; gap: 10px; }
 #community .btn { height: auto; min-height: 46px; margin: 0 3px 3px 0; padding: 0 22px; border: 1px solid #16130F; border-radius: 0; background: transparent; color: #16130F; box-shadow: none; font: 700 14px/1 'Libre Franklin', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 #community .btn::before, #community .btn::after { display: none; }
 #community .btn-primary { background: #16130F; color: #F3EEE3; }
 #community .btn-sm { min-height: 40px; padding: 0 12px; font-size: 13px; letter-spacing: .1em; }
-#community .btn-red { color: #A3201C; border-color: #A3201C; }
+#community .btn-red { color: #951C18; border-color: #951C18; }
 #community .btn .ico { margin-right: 8px; }
 #community .cm-grid { padding: 14px 0 0; gap: 16px; }
 #community .cm-board { text-decoration: none; }
 #community .cm-board img { border: 1px solid #16130F; border-radius: 14px; box-shadow: none; }
 #community .cm-board b { font-size: 19px; font-weight: 600; }
-#community .cm-board small { font: 400 14px 'Libre Franklin', sans-serif; color: #5B544B; }
+#community .cm-board small { font: 400 14px 'Libre Franklin', sans-serif; color: #524B43; }
 #community .cm-medians { margin-top: 8px; font-size: 19px; }
 #community .cm-medians th, #community .cm-medians td { padding: 10px 8px; border-top: 1px dotted #16130F; }
 #community .cm-medians th:first-child, #community .cm-medians td:first-child { padding-left: 0; }
@@ -220,8 +220,8 @@ a.vw-row:hover b { color: #A3201C; }
 
 /* ---- Footer ---- */
 .vw-foot { margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px; }
-.vw-foot > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 16px 0; border-top: 1px solid #16130F; font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #5B544B; }
-.vw-foot a { color: #5B544B; }
+.vw-foot > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 16px 0; border-top: 1px solid #16130F; font: 400 14px/1.4 'Libre Franklin', sans-serif; color: #524B43; }
+.vw-foot a { color: #524B43; }
 .vw-foot > div > span:last-child { font-style: italic; }
 
 /* ---- Motion ---- */

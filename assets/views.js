@@ -19,7 +19,7 @@ const Views = (() => {
     const tenant = view === 'tenant';
     const nav = tenant
       ? [['/tenant', 'Overview'], ['/dashboard?mode=search', 'Find homes'], ['/dashboard?mode=search&view=saved', 'Saved'], ['/dashboard?mode=search&view=visits', 'My visits', counts.visits], ['/dashboard?mode=search&view=messages', 'Messages', counts.messages], ['/blog/', 'Guides']]
-      : [['/landlord', 'Overview'], ['/dashboard?mode=list&view=mine', 'My listings'], ['/dashboard?mode=list&view=visits', 'Visit requests', counts.visits], ['/dashboard?mode=list&view=messages', 'Messages', counts.messages], ['/dashboard?mode=list&new=1', 'List a property']];
+      : [['/landlord', 'Overview'], ['/dashboard?mode=list&view=mine', 'My listings'], ['/dashboard?mode=list&view=visits', 'Visit requests', counts.visits], ['/dashboard?mode=list&view=messages', 'Messages', counts.messages], ['/dashboard?mode=list&new=1', 'List a home']];
     const here = location.pathname.replace(/\.html$/, '') || '/tenant';
     const box = document.getElementById('vwChrome') || document.body.insertBefore(Object.assign(document.createElement('div'), { id: 'vwChrome' }), document.body.firstChild);
     box.className = 'vw-top';
@@ -31,9 +31,9 @@ const Views = (() => {
 </div>
       <header class="vw-head sb-navrow">
         <nav aria-label="Main">
-          <a href="/dashboard?mode=search">Search properties</a>
+          <a href="/dashboard?mode=search">Search homes</a>
           <a href="/rent">Neighbourhoods</a>
-          <a href="/landlord">List property</a>
+          <a href="/landlord">List a home</a>
         </nav>
         <div class="vw-me">
           <button type="button" aria-haspopup="true" aria-expanded="false"><span class="av"${user.avatar ? ` style="background-image:url('${String(user.avatar).replace(/['"()\\]/g, '')}')"` : ''}>${user.avatar ? '' : esc((user.name || 'G').trim()[0].toUpperCase())}</span>Your account</button>
