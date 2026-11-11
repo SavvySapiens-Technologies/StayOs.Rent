@@ -25,9 +25,9 @@ const Views = (() => {
     box.className = 'vw-top';
     box.innerHTML = `
       <div class="sb-top">
-<div class="sb-side"><span>Vol. I · The Bengaluru Edition</span><span>${esc(today())}</span></div>
+<div class="sb-side"><span>${esc(today())}</span></div>
 <a href="/" class="bs-mast sb-word" aria-label="StayOs home">StayOs</a>
-<div class="sb-side sb-side-r"><span>₹0 StayOs fees, always</span><span>Live in Bengaluru · more cities soon</span></div>
+<div class="sb-side sb-side-r"><span>₹0 StayOs fees</span></div>
 </div>
       <header class="vw-head sb-navrow">
         <nav aria-label="Main">

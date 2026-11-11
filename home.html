@@ -253,9 +253,9 @@
 
 <!-- masthead -->
 <div class="sb-top">
-<div class="sb-side"><span>Vol. I · The Bengaluru Edition</span><span data-today id="today"></span></div>
+<div class="sb-side"><span data-today id="today"></span></div>
 <a href="/" class="bs-mast sb-word" aria-label="StayOs home">StayOs</a>
-<div class="sb-side sb-side-r"><span>₹0 StayOs fees, always</span><span>Live in Bengaluru · more cities soon</span></div>
+<div class="sb-side sb-side-r"><span>₹0 StayOs fees</span></div>
 </div>
 <!-- /masthead -->
 <header class="hm-head sb-navrow">
@@ -361,7 +361,7 @@ Data.ready.then(async () => {
         <button type="button" class="plate hm-cover${side.length ? '' : ' solo'}" id="cover" data-lb="${coverI}" aria-label="Open the photographs"><img src="${esc(photos[coverI])}" alt="${esc(catLabel(catOf(coverI)))} photo of ${esc(l.title)}"><span id="coverTag">${esc(catLabel(catOf(coverI)))} · cover</span></button>
         ${side.length ? `<div class="hm-sidep">${side.map((i, k) => plate(i, k === side.length - 1 && photos.length > 1 ? `<b>All ${photos.length} photos</b>` : '')).join('')}</div>` : ''}
       </div>
-      <figcaption>${photos.length} photograph${photos.length === 1 ? '' : 's'}, sorted room by room by the lister.${photos.length > 1 ? ' Tap any to see them all, or swipe the cover.' : ''}</figcaption>`
+      <figcaption>${photos.length > 1 ? `Tap a photo to see all ${photos.length}.` : ''}</figcaption>`
     : `<div class="hm-plates"><div class="plate hm-cover solo" style="cursor: default">${roomArt(l)}<span>${esc(kindLabel(l))}</span></div></div>
       <figcaption>No photographs yet. The drawing stands in until the lister adds some.</figcaption>`;
 
@@ -490,12 +490,12 @@ Data.ready.then(async () => {
             <button type="button" id="copy">Copy link</button>
             <a target="_blank" rel="noopener" data-track="home_whatsapp" href="https://wa.me/?text=${encodeURIComponent(`${l.title}, ${l.area} · ${fmtRent(l.rent)}/month on StayOs ${location.href}`)}">WhatsApp</a>
           </div>
-          <p class="hm-free">StayOs is free for everyone. We don’t charge for anything. Please discuss individually whether there’s any brokerage applicable to either party.</p>
+          <p class="hm-free">StayOs is free. Any brokerage is between you and the lister, so agree on it first.</p>
         </div></div>
 
         <div class="hm-blk">
           <div class="hm-lbl">${esc(listedByTxt)}</div>
-          <p>${l.listerRating ? `Rated <b>${l.listerRating.avg.toFixed(1)}★</b> as a lister from ${l.listerRating.count} confirmed visit${l.listerRating.count === 1 ? '' : 's'}.` : ''} Pick a slot from the visiting hours and message through StayOs. <a href="${open}">Open it on the map with nearby places →</a></p>
+          <p>${l.listerRating ? `Rated <b>${l.listerRating.avg.toFixed(1)}★</b> as a lister from ${l.listerRating.count} confirmed visit${l.listerRating.count === 1 ? '' : 's'}.` : ''} <a href="${open}">See it on the map →</a></p>
         </div>
 
         <div class="hm-blk thin">

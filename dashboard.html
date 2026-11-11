@@ -1398,9 +1398,9 @@
 <div class="app">
   <header class="top">
     <div class="sb-top">
-      <div class="sb-side"><span>Vol. I · The Bengaluru Edition</span><span id="today"></span></div>
+      <div class="sb-side"><span id="today"></span></div>
       <a href="/" class="bs-mast sb-word" aria-label="StayOs home">StayOs</a>
-      <div class="sb-side sb-side-r"><span>₹0 StayOs fees, always</span><span>Live in Bengaluru · more cities soon</span></div>
+      <div class="sb-side sb-side-r"><span>₹0 StayOs fees</span></div>
     </div>
     <div class="mast-row">
       <nav class="mainnav" aria-label="Main">
@@ -4302,7 +4302,7 @@
       if (l.lockIn && l.lockIn !== 'None') rows.push(['Lock-in', esc(l.lockIn)]);
       if (rows.length === 1 && !l.charges) return '';
       return `<h3>Rent &amp; <em>charges</em></h3><dl class="d-charges">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-        <div class="total"><dt>Monthly total</dt><dd>${fmtRent(monthlyTotal(l))}</dd></div></dl><p class="d-zero">StayOs is free for everyone. We don’t charge for anything. Please discuss individually whether there’s any brokerage applicable to either party.</p>`;
+        <div class="total"><dt>Monthly total</dt><dd>${fmtRent(monthlyTotal(l))}</dd></div></dl><p class="d-zero">StayOs is free. Any brokerage is between you and the lister, so agree on it first.</p>`;
     }
 
     function renderDetailTop(l, photoIdx = 0, gcat = 'all') {

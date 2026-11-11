@@ -262,10 +262,10 @@ def page(a):
     near = ''.join(f'<a href="/rent/{s}">{esc(BY[s]["name"])}<span aria-hidden="true">→</span></a>' for s in a['near'] if s in BY)
     if a['img']:
         art = f'<img src="/assets/hoods/{a["img"]}.webp" alt="Sketch card of {n}, {z}" width="560" height="785">'
-        cap = f'{n}, sketched. Every home is pinned on the map by its lister.'
+        cap = f'{n}, sketched.'
     else:
         art = f'<img src="/assets/hoods/{a["slug"]}.svg?v=90" alt="Sketch of {n}, {z}" width="560" height="420" style="display:block;width:100%;height:auto;background:#FFE98A">'
-        cap = f'{n}, sketched. Every home is pinned on the map by its lister.'
+        cap = f'{n}, sketched.'
     tilts = ''.join(f'<div><div class="ar-num">{r}</div><h3>{t}</h3><p>{p}</p></div>' for r, t, p in TILTS)
     faq_html = ''.join(f'<div class="ar-qa"><h3>{esc(q)}</h3><p>{esc(ans)}</p></div>' for q, ans in qa)
     return f'''<!doctype html>
@@ -302,10 +302,9 @@ def page(a):
 <article>
 <span class="bs-kick">{z} · {pins_txt}</span>
 <h1>Homes for rent <span class="fl-it">in {n}</span></h1>
-<p class="ar-dek">{esc(DEK[a['slug']])}</p>
 <div class="ar-cols">
 <p class="dropcap">{esc(a['about'])}</p>
-<p>Browsing, messaging and visiting homes in {n} is free: StayOs never charges renters or listers a fee. If any brokerage applies, it’s between you and the lister — agree on it before you pay. Every listing shows the full monthly cost, the house rules and the road distance to the nearest hospital.</p>
+<p>StayOs is free for renters and listers. If any brokerage applies, agree on it with the lister before you pay.</p>
 </div>
 <div class="ar-stats" id="arStats" aria-live="polite"></div>
 <div class="ar-ctas">
@@ -333,7 +332,7 @@ def page(a):
 </div></div>
 <div class="ar-promo"><div class="popband ar-move">
 <div class="bs-kick"><span class="np-y">Moving out of {n}?</span></div>
-<p>Hand your lease over to the next tenant — your move-out shows up on this page.</p>
+<p>Hand your lease to the next tenant.</p>
 <a href="/signup?role=tenant" data-signed-in-href="/dashboard?mode=list&amp;new=1&amp;as=tenant" class="pk-y bd bs-btn line sm">List my move-out</a>
 </div></div>
 </div>
@@ -341,7 +340,6 @@ def page(a):
 
 <section aria-labelledby="check" class="bs-sec">
 <div class="bs-sec-h">
-<span class="bs-kick">Before you leave the house</span>
 <h2 id="check">What you can check <span class="fl-it">before you visit</span></h2>
 </div>
 <div class="fl-tilts ar-tilts">{tilts}</div>
@@ -459,9 +457,9 @@ def index_page():
 
 <section class="ar-intro">
 <div>
-<span class="bs-kick">Section H · Local Editions</span>
+<span class="bs-kick">Neighbourhoods</span>
 <h1>Homes for rent in Bengaluru, <span class="fl-it">by neighbourhood</span></h1>
-<p class="ar-dek">Rooms, flats and lease takeovers across Bengaluru, all on one map and free to use. Pick a neighbourhood to see what’s available, the pincodes it covers, and what to check before you visit.</p>
+<p class="ar-dek">Pick a neighbourhood to see its homes, pincodes and what to check before you visit.</p>
 <div class="ar-ctas">
 <a href="/dashboard?mode=search" class="pk shimmer bs-btn ink">Open the map</a>
 <a href="{alert_href}" class="pk-l bs-btn line">Alert me for an area</a>
@@ -491,7 +489,7 @@ def index_page():
 <div>
 <div class="ar-nl-text">
 <div class="bs-kick"><span class="np-y">Not listed yet?</span></div>
-<p>If your area isn’t here yet, set an alert — StayOs tells you the day a home appears there.</p>
+<p>Set an alert and we’ll tell you the day a home appears in your area.</p>
 </div>
 <a href="{alert_href}" class="pk-y bs-btn ink">Set an area alert</a>
 </div>
