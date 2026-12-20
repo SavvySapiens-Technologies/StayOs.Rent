@@ -124,7 +124,7 @@ def faq(a):
 
 
 # ---- Broadsheet chrome shared by the area pages and the directory ----
-FONTS = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Serif+Kannada:wght@600&display=swap'
 
 # Page-only CSS from the design artboards (beyond assets/broadsheet.css)
 EXTRA_COMMON = '''.pp header > a.bs-mast{text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 .9px rgba(22,19,15,.65)}
@@ -163,7 +163,7 @@ EXTRA_AREA = EXTRA_COMMON + '''
 .pp .fl-room > *:nth-child(3n+1){transform:rotate(-1.2deg)}
 .pp .fl-room > *:nth-child(3n+2){transform:rotate(.9deg) translateY(6px)}
 .pp .fl-room > *:nth-child(3n){transform:rotate(-.5deg) translateY(-2px)}
-.dropcap::first-letter{float:left;font-family:'Playfair Display',serif;font-weight:900;font-size:80px;line-height:.8;padding:6px 10px 0 0}'''
+.dropcap::first-letter{float:left;font-family:'Fraunces',serif;font-weight:900;font-size:80px;line-height:.8;padding:6px 10px 0 0}'''
 
 EXTRA_INDEX = EXTRA_COMMON + '''
 section[aria-label="Neighbourhood directory"] > div{padding-left:0!important;padding-right:0!important}
@@ -192,6 +192,7 @@ def head_links(extra_css):
 <link rel="stylesheet" href="/assets/common.css?v={V}">
 <link rel="stylesheet" href="/assets/area.css?v={V}">
 <link rel="stylesheet" href="/assets/broadsheet.css?v={V}">
+<link rel="stylesheet" href="/assets/theme.css?v=1">
 <style>
 {extra_css}
 </style>'''
@@ -277,7 +278,7 @@ def page(a):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F3EEE3">
+<meta name="theme-color" content="#F4F1E6">
 <link rel="icon" href="/assets/favicon.svg?v=90" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=90">
 <link rel="manifest" href="/site.webmanifest">
@@ -389,21 +390,21 @@ COLUMNS = [['South-east Bengaluru'], ['East Bengaluru', 'Central Bengaluru'], ['
 
 
 def compass(zones):
-    parts = ['<circle cx="170" cy="170" r="150" fill="none" stroke="#16130F" stroke-width="1.5"></circle>',
-             '<circle cx="170" cy="170" r="142" fill="none" stroke="#16130F" stroke-width=".6"></circle>',
-             '<circle cx="170" cy="170" r="44" fill="#F3EEE3" stroke="#16130F" stroke-width="1.2"></circle>',
-             '<line x1="130" y1="150" x2="34" y2="110" stroke="#16130F" stroke-width=".8"></line>']
+    parts = ['<circle cx="170" cy="170" r="150" fill="none" stroke="#14140F" stroke-width="1.5"></circle>',
+             '<circle cx="170" cy="170" r="142" fill="none" stroke="#14140F" stroke-width=".6"></circle>',
+             '<circle cx="170" cy="170" r="44" fill="#F4F1E6" stroke="#14140F" stroke-width="1.2"></circle>',
+             '<line x1="130" y1="150" x2="34" y2="110" stroke="#14140F" stroke-width=".8"></line>']
     for z, (label, x, y, fs, spoke) in COMPASS.items():
         items = zones.get(z, [])
         if not items:
             continue
         if spoke:
-            parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#16130F" stroke-width=".8"></line>' % spoke)
+            parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#14140F" stroke-width=".8"></line>' % spoke)
         sub = items[0]['name'] if len(items) == 1 else f'{len(items)} areas'
-        fill = '#951C18' if z == 'South-east Bengaluru' else '#16130F'
-        parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Libre Franklin, sans-serif" font-size="{fs}" font-weight="700" letter-spacing="2" fill="{fill}">{label}</text>')
-        parts.append(f'<text x="{x}" y="{y + fs + 2}" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="{fs}" fill="#16130F">{esc(sub)}</text>')
-    parts.append('<path d="M170 2 L176 16 L170 13 L164 16 Z" fill="#16130F"></path>')
+        fill = '#A3122F' if z == 'South-east Bengaluru' else '#14140F'
+        parts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="{fs}" font-weight="700" letter-spacing="2" fill="{fill}">{label}</text>')
+        parts.append(f'<text x="{x}" y="{y + fs + 2}" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="{fs}" fill="#14140F">{esc(sub)}</text>')
+    parts.append('<path d="M170 2 L176 16 L170 13 L164 16 Z" fill="#14140F"></path>')
     names = ', '.join(l for z, (l, *_r) in COMPASS.items() if zones.get(z)).title()
     return (f'<svg class="fl-compass" viewBox="0 0 340 340" role="img" aria-label="Compass diagram of Bengaluru divided into {names} sectors">'
             + ''.join(parts) + '</svg>')
@@ -439,7 +440,7 @@ def index_page():
 <title>Rooms and flats for rent in Bengaluru by neighbourhood — StayOs</title>
 <meta name="description" content="Browse rooms, flats and move-outs for rent across Bengaluru by neighbourhood: Koramangala, Indiranagar, HSR Layout, Whitefield, Bellandur and more. Free to use.">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F3EEE3">
+<meta name="theme-color" content="#F4F1E6">
 <link rel="icon" href="/assets/favicon.svg?v=90" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="StayOs">

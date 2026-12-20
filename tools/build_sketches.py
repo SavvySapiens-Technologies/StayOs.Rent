@@ -10,7 +10,7 @@ import os
 import random
 
 W, H = 280, 210
-INK, PAPER, RED = '#16130F', '#FBF7EC', '#A3201C'
+INK, PAPER, RED = '#14140F', '#FBF7EC', '#A3201C'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'hoods')
 
 
@@ -109,7 +109,7 @@ class Sketch:
 
     def auto(self, x, y, s=1.0):
         """An autorickshaw."""
-        self.path([(x, y - 3), (x + 2 * s, y - 15 * s), (x + 8 * s, y - 19 * s), (x + 19 * s, y - 19 * s), (x + 24 * s, y - 12 * s), (x + 24 * s, y - 3)], fill='#E5FE40', close=True)
+        self.path([(x, y - 3), (x + 2 * s, y - 15 * s), (x + 8 * s, y - 19 * s), (x + 19 * s, y - 19 * s), (x + 24 * s, y - 12 * s), (x + 24 * s, y - 3)], fill='#DEF46E', close=True)
         self.line(x + 13 * s, y - 19 * s, x + 13 * s, y - 3, sw=.9)
         for cx in (x + 5 * s, x + 20 * s):
             self.blob(cx, y - 1, 2.6 * s, 2.6 * s, fill=INK, n=8, wob=.2, sw=1)
@@ -143,7 +143,7 @@ class Sketch:
             for t0, t1 in ((.12, .36), (.37, .61), (.62, .86)):
                 ax, ay = x1 + (x2 - x1) * t0, y1 + (y2 - y1) * t0
                 bx, by = x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1
-                self.path([(ax, ay - 1), (ax, ay - 13), (bx, by - 13), (bx, by - 1)], fill='#E5FE40', close=True)
+                self.path([(ax, ay - 1), (ax, ay - 13), (bx, by - 13), (bx, by - 1)], fill='#DEF46E', close=True)
                 for k in range(1, 5):
                     wx = ax + (bx - ax) * k / 5
                     wy = ay + (by - ay) * k / 5
@@ -304,7 +304,7 @@ def marathahalli(s):
     # The bridge over the Outer Ring Road: towers behind, a hoarding, and always a bus
     s.floors(8, 124, 44, 88, 9); s.glass(56, 124, 52, 62, 4, 5); s.floors(212, 124, 58, 94, 9); s.glass(164, 124, 44, 54, 4, 4)
     # The hoarding
-    s.box(114, 58, 44, 26, fill='#E5FE40'); s.line(136, 84, 136, 124, sw=1.6)
+    s.box(114, 58, 44, 26, fill='#DEF46E'); s.line(136, 84, 136, 124, sw=1.6)
     s.line(120, 66, 152, 66, sw=1); s.line(120, 74, 144, 74, sw=1)
     s.line(-4, 124, 284, 124, sw=1.4)
     s.path([(-4, 158), (70, 136), (210, 136), (284, 158), (284, 172), (210, 150), (70, 150), (-4, 172)], fill=PAPER, close=True)

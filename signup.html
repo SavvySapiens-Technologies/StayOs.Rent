@@ -6,7 +6,7 @@
 <title>Sign up — StayOs</title>
 <meta name="description" content="Free for renters, owners and anyone moving out in Bengaluru. Continue with Google.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F3EEE3">
+<meta name="theme-color" content="#F4F1E6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="assets/favicon.svg?v=90" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=90">
@@ -35,9 +35,9 @@
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Serif+Kannada:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/common.css?v=114">
-<link rel="stylesheet" href="assets/broadsheet.css?v=114">
+<link rel="stylesheet" href="assets/broadsheet.css?v=115">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=113"></script>
 <script src="assets/analytics.js?v=90"></script>
@@ -69,11 +69,11 @@
   }
   @keyframes np-load{from{opacity:0;translate:0 28px} to{opacity:1;translate:0 0} }
   .fl .fl-it{font-style:italic;color:#7F5639}
-  .fl-roles > label{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;border:1px solid #16130F;cursor:pointer;color:#16130F}
+  .fl-roles > label{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 16px;border:1px solid #14140F;cursor:pointer;color:#14140F}
   .fl-roles > label.pk-y{border-width:2px}
-  .fl-roles input{accent-color:#16130F;width:18px;height:18px;margin:0;flex:none}
+  .fl-roles input{accent-color:#14140F;width:18px;height:18px;margin:0;flex:none}
   .fl-roles .r-t{display:block;font-size:20px;font-weight:600;line-height:1.25}
-  .fl-roles .r-s{font-family:'Libre Franklin',sans-serif;font-size:14px;color:#524B43}
+  .fl-roles .r-s{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:#4D4B3E}
   .fl .fl-roles > label:not(.pk-y){border-radius:0 16px 16px 0;box-shadow:-3px 3px 0 #000;background:#FFFFFF}
   .fl .fl-roles > label:nth-of-type(2):not(.pk-y){background:#DAD7F4}
   .fl .fl-roles > label:nth-of-type(3):not(.pk-y){background:#FFE3EE}
@@ -82,19 +82,20 @@
   .fl .fl-stats > li:nth-child(1){background:#FFE98A;transform:rotate(-1.5deg)}
   .fl .fl-stats > li:nth-child(2){background:#CFF0E9;transform:rotate(1.2deg)}
   .fl .fl-stats > li:nth-child(3){background:#DAD7F4;transform:rotate(-1deg)}
-  .gwrap{display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px;background:#16130F;box-sizing:border-box}
+  .gwrap{display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px;background:#14140F;box-sizing:border-box}
   .gwrap .gbtn{min-height:40px}
-  .gfall{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;border:0;background:#16130F;color:#F3EEE3;font-family:'Libre Franklin',sans-serif;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .gfall{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;border:0;background:#14140F;color:#F4F1E6;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
   .gfall[disabled]{opacity:.55;cursor:not-allowed}
   .gfall .g-logo{background:#fff;border-radius:50%;padding:3px;box-sizing:content-box}
-  .form-error{margin:0;padding:10px 12px;border:1px solid #951C18;color:#951C18;font-family:'Libre Franklin',sans-serif;font-size:15px;background:rgba(163,32,28,.06)}
+  .form-error{margin:0;padding:10px 12px;border:1px solid #A3122F;color:#A3122F;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;background:rgba(163,32,28,.06)}
 </style>
+<link rel="stylesheet" href="/assets/theme.css?v=1">
 </head>
 <body>
-<div class="bs np fl pp gl an" id="page" style="background: #F3EEE3; color: #16130F; font-family: 'Newsreader', Georgia, serif; min-height: 100vh">
+<div class="bs np fl pp gl an" id="page" style="background: #F4F1E6; color: #14140F; font-family: 'Fraunces', Georgia, serif; min-height: 100vh">
 <div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
 <div class="leaf-curl" aria-hidden="true"></div>
-<div class="sheet fill-page" style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3">
+<div class="sheet fill-page" style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F4F1E6">
 
 <!-- masthead -->
 <div class="sb-top">
@@ -103,68 +104,68 @@
 <div class="sb-side sb-side-r"><span>₹0 StayOs fees</span></div>
 </div>
 <!-- /masthead -->
-<div style="border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F"></div></div>
+<div style="border-top: 4px solid #14140F; padding-top: 2px"><div style="border-top: 1px solid #14140F"></div></div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 0; margin-top: 36px; align-items: stretch">
 
 <section style="flex: 1 1 440px; min-width: 0; padding-right: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
 <div>
-<span style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #951C18"><span class="fl-pill fl-butter">Join the register</span></span>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #A3122F"><span class="fl-pill fl-butter">Join the register</span></span>
 <h1 id="head" style="margin: 10px 0 0; font-weight: 600; font-size: clamp(48px, 6vw, 84px); line-height: .96; letter-spacing: -.02em">Find your room, <em class="fl-it" style="font-weight: 500">or fill one.</em></h1>
-<p id="lead" style="margin: 18px 0 0; font-style: italic; font-size: 21px; line-height: 1.45; color: #3A342D; max-width: 520px">Free for renters, landlords and anyone moving out. Pick what brings you here, then continue with Google.</p>
+<p id="lead" style="margin: 18px 0 0; font-style: italic; font-size: 21px; line-height: 1.45; color: #3E3F37; max-width: 520px">Free for renters, landlords and anyone moving out. Pick what brings you here, then continue with Google.</p>
 </div>
-<div style="border-top: 1px solid #16130F; padding-top: 18px; display: flex; gap: 18px; align-items: flex-start">
+<div style="border-top: 1px solid #14140F; padding-top: 18px; display: flex; gap: 18px; align-items: flex-start">
 <svg width="74" height="96" viewBox="0 0 74 96" aria-hidden="true" style="flex: 0 0 auto">
-<path d="M37 4 C18 4 6 18 6 34 C6 56 37 80 37 90 C37 80 68 56 68 34 C68 18 56 4 37 4 Z" fill="#951C18" stroke="#16130F" stroke-width="2"></path>
-<rect x="24" y="22" width="26" height="22" fill="#F3EEE3" stroke="#16130F" stroke-width="1.5"></rect>
-<path d="M21 24 L37 12 L53 24" fill="none" stroke="#16130F" stroke-width="1.5"></path>
-<rect x="33" y="32" width="8" height="12" fill="#16130F"></rect>
+<path d="M37 4 C18 4 6 18 6 34 C6 56 37 80 37 90 C37 80 68 56 68 34 C68 18 56 4 37 4 Z" fill="#A3122F" stroke="#14140F" stroke-width="2"></path>
+<rect x="24" y="22" width="26" height="22" fill="#F4F1E6" stroke="#14140F" stroke-width="1.5"></rect>
+<path d="M21 24 L37 12 L53 24" fill="none" stroke="#14140F" stroke-width="1.5"></path>
+<rect x="33" y="32" width="8" height="12" fill="#14140F"></rect>
 </svg>
 <div>
 <h2 id="artHead" style="margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1">Moving out? Drop a pin, pass it on.</h2>
 <p id="artLead" style="margin: 8px 0 0; font-size: 19.5px; line-height: 1.5">Pin your room or flat on the map. Renters searching nearby find it first and message you on StayOs.</p>
 </div>
 </div>
-<ul class="fl-stats" style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #16130F; display: flex; flex-wrap: wrap">
-<li style="flex: 1 1 140px; padding: 14px 14px 0 0; border-right: 1px solid rgba(22,19,15,.35)"><div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 34px; line-height: 1"><span class="hl">₹0</span></div><div style="font-family: 'Libre Franklin', sans-serif; font-size: 14px; margin-top: 4px">StayOs fees, for renters and listers</div></li>
-<li style="flex: 1 1 140px; padding: 14px 14px 0; border-right: 1px solid rgba(22,19,15,.35)"><div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 34px; line-height: 1">Map</div><div style="font-family: 'Libre Franklin', sans-serif; font-size: 14px; margin-top: 4px">Every home pinned where it is</div></li>
-<li style="flex: 1 1 140px; padding: 14px 0 0 14px"><div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 34px; line-height: 1">Google</div><div style="font-family: 'Libre Franklin', sans-serif; font-size: 14px; margin-top: 4px">One-tap sign-in, no password stored</div></li>
+<ul class="fl-stats" style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #14140F; display: flex; flex-wrap: wrap">
+<li style="flex: 1 1 140px; padding: 14px 14px 0 0; border-right: 1px solid rgba(22,19,15,.35)"><div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 34px; line-height: 1"><span class="hl">₹0</span></div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; margin-top: 4px">StayOs fees, for renters and listers</div></li>
+<li style="flex: 1 1 140px; padding: 14px 14px 0; border-right: 1px solid rgba(22,19,15,.35)"><div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 34px; line-height: 1">Map</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; margin-top: 4px">Every home pinned where it is</div></li>
+<li style="flex: 1 1 140px; padding: 14px 0 0 14px"><div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 34px; line-height: 1">Google</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; margin-top: 4px">One-tap sign-in, no password stored</div></li>
 </ul>
 </section>
 
-<form class="pk-c" id="form" novalidate style="flex: 1 1 400px; min-width: 0; border: 1px solid #16130F; padding: 5px; box-sizing: border-box">
-<div style="border: 3px solid #16130F; padding: clamp(20px, 3vw, 34px); display: flex; flex-direction: column; gap: 18px; height: 100%; box-sizing: border-box">
-<div style="text-align: center; border-bottom: 1px solid #16130F; padding-bottom: 14px">
-<div style="font-family: 'Playfair Display', serif; font-weight: 900; font-size: 30px">Subscription form</div>
-<div style="font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: 4px">Free · one tap with Google</div>
+<form class="pk-c" id="form" novalidate style="flex: 1 1 400px; min-width: 0; border: 1px solid #14140F; padding: 5px; box-sizing: border-box">
+<div style="border: 3px solid #14140F; padding: clamp(20px, 3vw, 34px); display: flex; flex-direction: column; gap: 18px; height: 100%; box-sizing: border-box">
+<div style="text-align: center; border-bottom: 1px solid #14140F; padding-bottom: 14px">
+<div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 30px">Subscription form</div>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: 4px">Free · one tap with Google</div>
 </div>
 <fieldset class="fl-roles" style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
-<legend style="padding: 0 0 8px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">I’m here to</legend>
+<legend style="padding: 0 0 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">I’m here to</legend>
 <label data-side="search"><input type="radio" name="role" value="seeker" checked><span><span class="r-t">Find a place</span><span class="r-s">Room or flat</span></span></label>
 <label data-side="list"><input type="radio" name="role" value="landlord"><span><span class="r-t">Rent my own property</span><span class="r-s">I’m the owner</span></span></label>
 <label data-side="list"><input type="radio" name="role" value="tenant"><span><span class="r-t">Find a replacement</span><span class="r-s">I’m moving out</span></span></label>
 <label data-side="list"><input type="radio" name="role" value="tolet"><span><span class="r-t">Pin a To-Let board</span><span class="r-s">Spotted one nearby</span></span></label>
 </fieldset>
-<label for="city" style="display: flex; flex-direction: column; gap: 6px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">City
-<select id="city" name="city" style="height: 48px; border: 0; border-bottom: 1px solid #16130F; background: transparent; font-family: 'Newsreader', serif; font-size: 21px; letter-spacing: 0; text-transform: none; color: #16130F"><option>Bengaluru</option></select>
-<span style="font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; color: #524B43">Live in Bengaluru only · more cities soon</span>
+<label for="city" style="display: flex; flex-direction: column; gap: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">City
+<select id="city" name="city" style="height: 48px; border: 0; border-bottom: 1px solid #14140F; background: transparent; font-family: 'Fraunces', serif; font-size: 21px; letter-spacing: 0; text-transform: none; color: #14140F"><option>Bengaluru</option></select>
+<span style="font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; color: #4D4B3E">Live in Bengaluru only · more cities soon</span>
 </label>
 <p class="form-error" id="err" role="alert" hidden></p>
 <div class="gwrap pk shimmer" id="gwrap"><div class="gbtn" id="gbtn" aria-live="polite"></div></div>
 <button hidden class="gfall pk shimmer" type="submit" id="google"><svg class="g-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-<p style="margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 14px; line-height: 1.5; color: #524B43; text-align: center">We use only your name, email and photo from Google. No password is ever stored. By continuing you agree to the <a href="/legal#terms" style="color: #524B43">Terms</a> · <a href="/contact">Contact</a> and <a href="/legal#privacy" style="color: #524B43">Privacy Policy</a>.</p>
-<p id="demoNote" hidden style="margin: 0; font-family: 'Libre Franklin', sans-serif; font-size: 14px; line-height: 1.5; text-align: center">Sign-in isn’t switched on in this build yet. <a href="/dashboard">Browse as a guest</a>.</p>
-<div style="border-top: 1px dotted #16130F; padding-top: 14px; text-align: center; font-size: 19px">Already have an account? <a href="/login" id="toLogin" style="font-weight: 600">Sign in</a></div>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.5; color: #4D4B3E; text-align: center">We use only your name, email and photo from Google. No password is ever stored. By continuing you agree to the <a href="/legal#terms" style="color: #4D4B3E">Terms</a> · <a href="/contact">Contact</a> and <a href="/legal#privacy" style="color: #4D4B3E">Privacy Policy</a>.</p>
+<p id="demoNote" hidden style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.5; text-align: center">Sign-in isn’t switched on in this build yet. <a href="/dashboard">Browse as a guest</a>.</p>
+<div style="border-top: 1px dotted #14140F; padding-top: 14px; text-align: center; font-size: 19px">Already have an account? <a href="/login" id="toLogin" style="font-weight: 600">Sign in</a></div>
 </div>
 </form>
 </div>
 
-<footer style="margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #524B43"><span><img class="bs-foot-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="30" height="42">© 2026 StayOs · <a href="/legal#privacy" style="color: #524B43">Privacy</a> · <a href="/legal#terms" style="color: #524B43">Terms</a></span><a href="/" style="color: #524B43">← Back to the front page</a></div></footer>
+<footer style="margin-top: 56px; border-top: 4px solid #14140F; padding-top: 2px"><div style="border-top: 1px solid #14140F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #4D4B3E"><span><img class="bs-foot-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="30" height="42">© 2026 StayOs · <a href="/legal#privacy" style="color: #4D4B3E">Privacy</a> · <a href="/legal#terms" style="color: #4D4B3E">Terms</a></span><a href="/" style="color: #4D4B3E">← Back to the front page</a></div></footer>
 
 </div>
 </div>
 
-<script src="assets/shared.js?v=114"></script>
+<script src="assets/shared.js?v=115"></script>
 <script>
   // Broadsheet chrome: today's date in the folio, and the page-turn clears itself
   try { const d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); document.querySelectorAll('[data-today]').forEach(el => { el.textContent = d; }); } catch {}

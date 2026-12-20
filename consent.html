@@ -6,13 +6,13 @@
 <title>Approve a move-out — StayOs</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#F3EEE3">
+<meta name="theme-color" content="#F4F1E6">
 <link rel="icon" href="assets/favicon.svg?v=90" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Serif+Kannada:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/common.css?v=114">
-<link rel="stylesheet" href="assets/broadsheet.css?v=114">
+<link rel="stylesheet" href="assets/broadsheet.css?v=115">
 <style>
   /* common.css draws its own push-button edges on .pk; let the broadsheet ones win */
   .np :is(.pk,.pk-l,.pk-a,.pk-y,.pk-c)::before { top: auto; clip-path: none; }
@@ -24,29 +24,29 @@
   .fl .fl-it{font-style:italic;font-weight:400;color:#7F5639}
   .fl .popband.fl-soft{border-radius:20px;overflow:hidden}
   .fl .fl-clause{display:inline-block;min-width:34px;text-align:center;padding:2px 8px;border-radius:999px;background:#FFE3EE;color:#15102E!important}
-  .bs a:focus-visible{outline:2px solid #951C18;outline-offset:2px}
+  .bs a:focus-visible{outline:2px solid #A3122F;outline-offset:2px}
   .cs { max-width: 680px; margin: 0 auto; padding: 34px 0 8px; }
   .cs h1 { margin: 10px 0 0; font-weight: 600; font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.02em; }
-  .cs .cs-lead { margin: 16px 0 0; font-style: italic; font-size: 20px; line-height: 1.45; color: #3A342D; }
-  .cs-kick { font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-  .cs-home { margin: 28px 0 0; border: 1px solid #16130F; padding: 5px; }
-  .cs-home > div { border: 3px solid #16130F; padding: 20px 22px; }
+  .cs .cs-lead { margin: 16px 0 0; font-style: italic; font-size: 20px; line-height: 1.45; color: #3E3F37; }
+  .cs-kick { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .cs-home { margin: 28px 0 0; border: 1px solid #14140F; padding: 5px; }
+  .cs-home > div { border: 3px solid #14140F; padding: 20px 22px; }
   .cs-home h2 { margin: 8px 0 6px; font-size: 30px; font-weight: 600; line-height: 1.15; }
-  .cs-where { font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #951C18; }
-  .cs-meta { font-family: 'Libre Franklin', sans-serif; font-size: 15px; color: #524B43; }
-  .cs-points { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid #16130F; font-size: 19px; line-height: 1.5; }
-  .cs-points li { padding: 12px 0; border-bottom: 1px dotted #16130F; display: flex; gap: 12px; }
-  .cs-points li::before { content: "§"; flex: none; font-family: 'Playfair Display', serif; font-weight: 900; color: #951C18; }
+  .cs-where { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #A3122F; }
+  .cs-meta { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; color: #4D4B3E; }
+  .cs-points { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid #14140F; font-size: 19px; line-height: 1.5; }
+  .cs-points li { padding: 12px 0; border-bottom: 1px dotted #14140F; display: flex; gap: 12px; }
+  .cs-points li::before { content: "§"; flex: none; font-family: 'Fraunces', serif; font-weight: 900; color: #A3122F; }
   .cs-done { margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: #CFF0E9; font-size: 19px; line-height: 1.45; }
   .cs-done.no { background: #FFE98A; }
-  .cs-field { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-  .cs-field small { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; color: #524B43; }
-  .cs-field textarea { min-height: 84px; resize: vertical; padding: 10px 0; border: 0; border-bottom: 1px solid #16130F; background: transparent; font-family: 'Newsreader', serif; font-size: 20px; letter-spacing: 0; text-transform: none; color: #16130F; }
+  .cs-field { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .cs-field small { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; color: #4D4B3E; }
+  .cs-field textarea { min-height: 84px; resize: vertical; padding: 10px 0; border: 0; border-bottom: 1px solid #14140F; background: transparent; font-family: 'Fraunces', serif; font-size: 20px; letter-spacing: 0; text-transform: none; color: #14140F; }
   .cs-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
-  .cs-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border: 1px solid #16130F; font-family: 'Libre Franklin', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .cs-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border: 1px solid #14140F; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
   .cs-acts button[disabled] { opacity: .55; cursor: wait; }
-  .cs-acts .cs-yes { background: #16130F; color: #F3EEE3; }
-  .cs-acts .cs-no { background: #FFFFFF; color: #16130F; }
+  .cs-acts .cs-yes { background: #14140F; color: #F4F1E6; }
+  .cs-acts .cs-no { background: #FFFFFF; color: #14140F; }
   @media (max-width: 480px) { .cs-acts { grid-template-columns: 1fr; } }
 </style>
 <!-- seo -->
@@ -59,12 +59,13 @@
 <meta name="geo.position" content="12.9716;77.5946">
 <meta name="ICBM" content="12.9716, 77.5946">
 <!-- /seo -->
+<link rel="stylesheet" href="/assets/theme.css?v=1">
 </head>
 <body>
-<div class="bs np fl pp gl an" id="page" style="background: #F3EEE3; color: #16130F; font-family: 'Newsreader', Georgia, serif; min-height: 100vh">
+<div class="bs np fl pp gl an" id="page" style="background: #F4F1E6; color: #14140F; font-family: 'Fraunces', Georgia, serif; min-height: 100vh">
 <div class="leaf" aria-hidden="true"><div class="leaf-ghost">StayOs</div></div>
 <div class="leaf-curl" aria-hidden="true"></div>
-<div class="sheet fill-page" style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F3EEE3">
+<div class="sheet fill-page" style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 40px) 40px; background-color: #F4F1E6">
 <div class="sprog" aria-hidden="true"></div>
 
 <!-- masthead -->
@@ -75,19 +76,19 @@
 </div>
 <!-- /masthead -->
 <header class="sb-navrow">
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; font-family: 'Libre Franklin', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">
 <a href="/dashboard?mode=search" style="padding: 15px 12px; text-decoration: none">Open the map</a>
 <a href="/rent" style="padding: 15px 12px; text-decoration: none">Neighbourhoods</a>
 <a href="/login" data-guest style="padding: 15px 12px; text-decoration: none">Log in</a>
-<a href="/signup" data-guest class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; text-decoration: none">Sign up</a>
-<a href="/tenant?auto=1" data-member hidden class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #16130F; color: #F3EEE3; text-decoration: none">Your overview</a>
+<a href="/signup" data-guest class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #14140F; color: #F4F1E6; text-decoration: none">Sign up</a>
+<a href="/tenant?auto=1" data-member hidden class="pk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 6px; background: #14140F; color: #F4F1E6; text-decoration: none">Your overview</a>
 </nav>
 </header>
-<div style="border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F"></div></div>
+<div style="border-top: 4px solid #14140F; padding-top: 2px"><div style="border-top: 1px solid #14140F"></div></div>
 
 <div class="cs"><main id="consent" aria-live="polite"></main></div>
 
-<footer style="margin-top: 56px; border-top: 4px solid #16130F; padding-top: 2px"><div style="border-top: 1px solid #16130F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: #524B43"><span><img class="bs-foot-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="30" height="42">© 2026 StayOs · <a href="/legal#privacy" style="color: #524B43">Privacy</a> · <a href="/legal#terms" style="color: #524B43">Terms</a> · <a href="/contact">Contact</a></span><a href="/" style="color: #524B43">← Back to the front page</a></div></footer>
+<footer style="margin-top: 56px; border-top: 4px solid #14140F; padding-top: 2px"><div style="border-top: 1px solid #14140F; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #4D4B3E"><span><img class="bs-foot-logo" src="/assets/logo.svg?v=90" alt="StayOs" width="30" height="42">© 2026 StayOs · <a href="/legal#privacy" style="color: #4D4B3E">Privacy</a> · <a href="/legal#terms" style="color: #4D4B3E">Terms</a> · <a href="/contact">Contact</a></span><a href="/" style="color: #4D4B3E">← Back to the front page</a></div></footer>
 </div>
 </div>
 
@@ -101,7 +102,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=113"></script>
 <script src="assets/auth.js?v=98"></script>
-<script src="assets/shared.js?v=114"></script>
+<script src="assets/shared.js?v=115"></script>
 <script src="assets/data.js?v=111"></script>
 <script>
 // The landlord's side of a move-out: approve or decline the tenant listing the home.

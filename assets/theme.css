@@ -1,0 +1,149 @@
+/* StayOs · Register of Homes — the 2026 look.
+   Engraved banknote and cheque details (guilloche, security thread, holographic seals),
+   glass panels, and Bengaluru landmarks engraved into the paper instead of a repeating pattern.
+   Loaded after common.css and broadsheet.css on every public page, so it only restyles:
+   no markup or script depends on it. */
+:root{
+  --sx-green:#0B3D2A;--sx-lime:#DEF46E;--sx-crimson:#A3122F;--sx-maroon:#5A1A12;--sx-ink:#14140F;--sx-paper:#F4F1E6;
+  --sx-lav:#DCC8F7;--sx-sage:#D0DBBB;--sx-apricot:#F6D084;--sx-pink:#FBC6BB;--sx-sky:#BFD9F4;--sx-mint:#C4E5DF;
+  --sx-serif:'Fraunces',Georgia,serif;--sx-sans:'Plus Jakarta Sans',system-ui,sans-serif;--sx-mono:'Space Mono',ui-monospace,monospace;
+  --sx-glass:rgba(255,255,255,.55);--sx-glass-edge:rgba(255,255,255,.85);
+  --bs-paper:#F4F1E6;--bs-ink:#14140F;--bs-ink-2:#3E3F37;--bs-muted:#4D4B3E;--bs-accent:#A3122F;--bs-pop:#DEF46E;
+  --bs-mast:'Fraunces',Georgia,serif;--bs-serif:'Fraunces',Georgia,serif;--bs-sans:'Plus Jakarta Sans',system-ui,sans-serif;--bs-didone:'Fraunces',Georgia,serif;
+  --font-serif:'Fraunces',Georgia,serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --tiles-filter:sepia(.32) saturate(.62) hue-rotate(-6deg) contrast(1.02) brightness(1.03);
+}
+
+/* ---------- Paper: soft colour washes and fine engraved lines, no repeating motif ---------- */
+html.bs,html.bs body{background:#F4F1E6}
+.pp,html.bs body.pp{
+  background-color:#F4F1E6!important;
+  background-image:
+    radial-gradient(900px 640px at 96% 2%,rgba(220,200,247,.55),transparent 70%),
+    radial-gradient(800px 560px at 2% 14%,rgba(246,208,132,.38),transparent 70%),
+    radial-gradient(900px 640px at 98% 34%,rgba(196,229,223,.6),transparent 70%),
+    radial-gradient(800px 600px at 0% 54%,rgba(251,198,187,.36),transparent 70%),
+    radial-gradient(900px 640px at 98% 74%,rgba(191,217,244,.5),transparent 70%),
+    radial-gradient(800px 600px at 3% 92%,rgba(208,219,187,.55),transparent 70%),
+    url(/assets/lm/paper.svg)!important;
+  background-size:auto,auto,auto,auto,auto,auto,480px 36px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat!important;
+  background-attachment:scroll!important;
+}
+.pp .sheet,.sheet[style*="background"]{background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+.leaf,.leaf-curl{display:none!important}
+.pp h1,.pp h2{text-shadow:none}
+.pp ::selection{background:rgba(222,244,110,.7);color:#14140F}
+
+/* ---------- Type ---------- */
+.bs,.bs body{font-family:var(--sx-sans)}
+.bs h1,.bs h2,.bs h3,.sh2{font-family:var(--sx-serif);letter-spacing:-.025em;font-optical-sizing:auto}
+.bs h1{font-weight:800}
+.sh2{font-weight:800!important}
+.fl-it,.bs h1 em,.bs h2 em{font-style:italic;font-weight:900}
+.bs p{font-family:var(--sx-sans)}
+.k{font-family:var(--sx-mono)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.2em!important;text-transform:uppercase}
+.k.acc,.acc{color:#A3122F}
+.np .hl{background-image:linear-gradient(transparent 62%,#DEF46E 62%,#DEF46E 92%,transparent 92%)}
+.u{text-decoration-color:#A3122F;text-underline-offset:3px}
+a:hover{color:#A3122F}
+:focus-visible{outline:3px solid #A3122F;outline-offset:2px}
+
+/* ---------- Masthead: a seal and an italic wordmark ---------- */
+.bs-mast,.sb-word{font-family:var(--sx-serif)!important;font-style:italic;font-weight:900!important;color:#0B3D2A!important;letter-spacing:-.02em!important;display:inline-flex;align-items:center;gap:.28em}
+a.bs-mast:not(.bs-mast-arch){width:auto!important;height:auto!important;overflow:visible!important;text-indent:0!important;color:#0B3D2A!important;background:none!important;text-shadow:none!important;line-height:1.05!important;white-space:nowrap}
+a.bs-mast:not(.bs-mast-arch)::before,.bs-mast.sx-seal::before{content:"";width:1.05em;height:1.05em;flex:none;border-radius:50%;background:url(/assets/lm/seal.svg) center/contain no-repeat,conic-gradient(from 30deg,#F6D084,#FBC6BB,#DCC8F7,#BFD9F4,#C4E5DF,#DEF46E,#F6D084);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 2px 6px rgba(20,20,15,.2)}
+.sb-top{border-bottom:0!important}
+
+/* ---------- Glass chrome ---------- */
+.glassnav,.gl .glassnav{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-top:0!important;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 20px rgba(11,61,42,.08)}
+.glassnav .navrow{border-top:0!important;border-bottom:3px double #0B3D2A!important}
+.nav-a{font-family:var(--sx-sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+.nav-a[aria-current="page"]{color:#A3122F!important}
+.sx-glass,.lcard,.thread,.tile,.stat,.mo-card,.art-card,.fq,.ft{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+
+/* ---------- Buttons: green with a crimson offset, like a stamped note ---------- */
+.np .pk::before,.np .pk::after,.np .pk-l::before,.np .pk-l::after,.np .pk-a::before,.np .pk-a::after,.np .pk-y::before,.np .pk-y::after,.np .pk-c::before,.np .pk-c::after{display:none!important}
+.pk,.np .pk,a.pk,button.pk{background:#0B3D2A!important;color:#FFFFFF!important;border:0!important;box-shadow:4px 4px 0 #A3122F!important;font-family:var(--sx-sans)!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:800!important;transition:transform .12s ease,box-shadow .12s ease,filter .12s}
+.pk:hover{filter:brightness(1.12);color:#FFFFFF!important}
+.pk:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #A3122F!important}
+.pk-l,.np .pk-l{background:rgba(255,255,255,.6)!important;color:#0B3D2A!important;border:1.5px solid #0B3D2A!important;box-shadow:3px 3px 0 rgba(11,61,42,.25)!important;font-family:var(--sx-sans)!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:800!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pk-l:hover{background:#DEF46E!important;color:#0B3D2A!important}
+.pk-a,.np .pk-a{background:#A3122F!important;color:#FFFFFF!important;border:0!important;box-shadow:4px 4px 0 #14140F!important;font-family:var(--sx-sans)!important;text-transform:none!important;letter-spacing:.02em!important;font-weight:800!important}
+.pk-y,.np .pk-y{background:#DEF46E!important;color:#0B3D2A!important;box-shadow:4px 4px 0 #0B3D2A!important}
+.np .tag{background:#F6D084!important;color:#5A1A12!important;border:1.5px solid #A3122F;border-radius:3px;font-family:var(--sx-mono)!important;letter-spacing:.12em!important}
+.btn-primary,.btn-dark{background:#0B3D2A!important;color:#fff!important}
+.chip.on,.chip[aria-pressed="true"],[aria-pressed="true"].chip{background:#0B3D2A!important;color:#DEF46E!important}
+
+/* ---------- Currency details, opt-in classes ---------- */
+.sx-thread{position:absolute;top:0;bottom:0;width:7px;background:repeating-linear-gradient(180deg,#D6D9D5 0 9px,#6F7874 9px 11px,#F3F4F1 11px 20px);box-shadow:inset 1px 0 rgba(255,255,255,.8),inset -1px 0 rgba(0,0,0,.25);pointer-events:none}
+.sx-holo{border-radius:50%;background:url(/assets/lm/seal.svg) center/contain no-repeat,conic-gradient(from 30deg,#F6D084,#FBC6BB,#DCC8F7,#BFD9F4,#C4E5DF,#DEF46E,#F6D084);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 2px 8px rgba(20,20,15,.18)}
+.sx-micro{font-family:var(--sx-mono);font-size:7px;letter-spacing:.28em;line-height:1;white-space:nowrap;overflow:hidden;opacity:.75;pointer-events:none}
+.sx-foil{background:linear-gradient(115deg,#F6D084,#DEF46E 20%,#B4DED8 40%,#DCC8F7 60%,#FBC6BB 80%,#F6D084)!important;background-size:300% 100%!important;color:#14140F!important;animation:sxfoil 7s linear infinite}
+.sx-foilt{background:linear-gradient(100deg,#0B3D2A 0%,#2F6FBF 30%,#7B4FC9 50%,#A3122F 70%,#0B3D2A 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sxfoil 8s linear infinite}
+@keyframes sxfoil{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){.sx-foil,.sx-foilt{animation:none}}
+
+/* ---------- Landmarks engraved into the paper ---------- */
+.sx-lm{position:absolute;z-index:-1;pointer-events:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center bottom;mask-position:center bottom;background:#0B3D2A}
+.sx-lm-vs{-webkit-mask-image:url(/assets/lm/vidhana.png);mask-image:url(/assets/lm/vidhana.png);aspect-ratio:1600/720}
+.sx-lm-pal{-webkit-mask-image:url(/assets/lm/palace.png);mask-image:url(/assets/lm/palace.png);aspect-ratio:1600/747}
+.sx-lm-gh{-webkit-mask-image:url(/assets/lm/glass.png);mask-image:url(/assets/lm/glass.png);aspect-ratio:1600/760}
+.sx-lm-tipu{-webkit-mask-image:url(/assets/lm/tipu.png);mask-image:url(/assets/lm/tipu.png);aspect-ratio:1600/747}
+.sx-lm-hc{-webkit-mask-image:url(/assets/lm/court.png);mask-image:url(/assets/lm/court.png);aspect-ratio:1600/747}
+.sx-lm-nandi{-webkit-mask-image:url(/assets/lm/nandi.png);mask-image:url(/assets/lm/nandi.png);aspect-ratio:1600/694}
+.sx-lm-kg{-webkit-mask-image:url(/assets/lm/tower.png);mask-image:url(/assets/lm/tower.png);aspect-ratio:1600/1014}
+.sx-lm-metro{-webkit-mask-image:url(/assets/lm/metro.png);mask-image:url(/assets/lm/metro.png);aspect-ratio:1600/652}
+.sx-lm-auto{-webkit-mask-image:url(/assets/lm/auto.png);mask-image:url(/assets/lm/auto.png);aspect-ratio:1600/983}
+.sx-lm-bloom{-webkit-mask-image:url(/assets/lm/bloom.png);mask-image:url(/assets/lm/bloom.png);aspect-ratio:1600/1240}
+.sx-lm-sky{-webkit-mask-image:url(/assets/lm/frieze.png);mask-image:url(/assets/lm/frieze.png);aspect-ratio:3200/356}
+.ink-g{background:linear-gradient(100deg,#0B3D2A,#1D6A57 35%,#2F6FBF 70%,#0B3D2A)!important}
+.ink-w{background:linear-gradient(100deg,#5A1A12,#A3122F 40%,#C77D1E 78%,#5A1A12)!important}
+.ink-p{background:linear-gradient(100deg,#3B1F78,#7B4FC9 45%,#2F6FBF 80%,#3B1F78)!important}
+.ink-r{background:linear-gradient(100deg,#9C2A63,#D6578E 50%,#A3122F)!important}
+.ink-l{background:linear-gradient(100deg,#DEF46E,#B4DED8 50%,#DEF46E)!important}
+.sx-lms{position:relative;isolation:isolate}
+/* Pages that don't place their own landmarks get the skyline along the bottom of the sheet */
+.pp .sheet{position:relative;isolation:isolate}
+.pp .sheet:not(.sx-own)::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;aspect-ratio:3200/356;pointer-events:none;background:linear-gradient(100deg,#0B3D2A,#1D6A57 35%,#2F6FBF 70%,#0B3D2A);-webkit-mask:url(/assets/lm/frieze.png) center bottom/contain no-repeat;mask:url(/assets/lm/frieze.png) center bottom/contain no-repeat;opacity:.16}
+
+/* ---------- Cards, forms, rules ---------- */
+.bs input,.bs select,.bs textarea{font-family:var(--sx-sans)!important}
+.bs-input input,.cp-field{background:rgba(255,255,255,.7)!important;border-radius:3px}
+details.fq{border-radius:6px;margin-bottom:8px;padding:0 16px;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 8px 24px rgba(11,61,42,.08)}
+details.fq summary h3{font-family:var(--sx-serif)!important;font-weight:700}
+
+/* ---------- Map: price tags, holographic cluster seals, glass popups ---------- */
+.leaflet-container{font-family:var(--sx-sans)!important;background:#E9E3D1}
+.price-wrap::before{background:#14140F;border-radius:50%}
+.price-wrap::after{background:#14140F}
+.pin{background:#0B3D2A!important;color:#DEF46E!important;box-shadow:inset 0 0 0 2px #0B3D2A,2px 2px 0 rgba(20,20,15,.35)!important;border-radius:3px;font:900 13px/1.25 var(--sx-serif)!important;letter-spacing:0!important;padding:6px 10px 5px!important}
+.pin.room{background:#FFFFFF!important;color:#4B2A86!important;box-shadow:inset 0 0 0 2px #5B2A9E,2px 2px 0 rgba(20,20,15,.35)!important}
+.pin.move{background:#F6D084!important;color:#5A1A12!important;box-shadow:inset 0 0 0 2px #A3122F,2px 2px 0 rgba(20,20,15,.35)!important}
+.pin.active{background:#A3122F!important;color:#FFFFFF!important;box-shadow:inset 0 0 0 2px #5A1A12,4px 4px 0 #14140F!important}
+.pin.flagged{background:repeating-linear-gradient(45deg,#FFFFFF 0 5px,#F6DCD8 5px 10px)!important;color:#A3122F!important}
+.pin::before,.pin::after{display:none!important}
+.mcl{width:52px!important;height:52px!important;min-width:0!important;padding:0!important;border-radius:50%!important;background:radial-gradient(circle,#0B3D2A 0 15px,#FFFFFF 15px 17px,transparent 17.5px),url(/assets/lm/seal.svg) center/contain no-repeat,conic-gradient(from 30deg,#F6D084,#FBC6BB,#DCC8F7,#BFD9F4,#C4E5DF,#DEF46E,#F6D084)!important;box-shadow:0 0 0 2px #0B3D2A,0 4px 10px rgba(20,20,15,.25)!important;color:#DEF46E!important;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif!important;display:grid!important;place-items:center}
+.mcl.mid,.mcl.big{width:60px!important;height:60px!important;background:radial-gradient(circle,#0B3D2A 0 18px,#FFFFFF 18px 20px,transparent 20.5px),url(/assets/lm/seal.svg) center/contain no-repeat,conic-gradient(from 30deg,#F6D084,#FBC6BB,#DCC8F7,#BFD9F4,#C4E5DF,#DEF46E,#F6D084)!important;font-size:15px!important}
+.mcl.big{background:radial-gradient(circle,#A3122F 0 18px,#FFFFFF 18px 20px,transparent 20.5px),url(/assets/lm/seal.svg) center/contain no-repeat,conic-gradient(from 30deg,#F6D084,#FBC6BB,#DCC8F7,#BFD9F4,#C4E5DF,#DEF46E,#F6D084)!important;color:#FFFFFF!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:0 12px 32px rgba(11,61,42,.2)!important;border:1px solid rgba(255,255,255,.9);border-radius:8px!important}
+.pop .price{font-family:var(--sx-serif)!important;font-weight:900!important}
+.leaflet-control-attribution{font-family:var(--sx-mono)!important;font-size:10px!important}
+.map-ctl button,.leaflet-bar a{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#0B3D2A!important}
+.near-circle{stroke:#0B3D2A!important;fill:#DEF46E!important;fill-opacity:.16!important}
+.commute-line{stroke:#0B3D2A!important}
+.leaflet-tooltip.commute-tip{background:#0B3D2A!important;color:#DEF46E!important;border-color:#0B3D2A!important;border-radius:999px}
+
+/* Nearest essentials: glass cards with a coloured seal, like the redesign's panel */
+.ess-head,.amen-key,.amen-hint{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border-radius:6px;box-shadow:0 6px 18px rgba(11,61,42,.12)!important}
+.ess-head{font-family:var(--sx-mono)!important;font-size:11px!important;letter-spacing:.16em!important;color:#A3122F}
+.ess-card{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:8px!important;box-shadow:0 0 0 1.5px #D9D2BD,0 6px 16px rgba(11,61,42,.1)!important}
+.ess-card .nb-ic{border-radius:50%!important;color:#FFFFFF}
+.ess-card.on{background:#FFFFFF!important;box-shadow:0 0 0 2px var(--c),0 8px 20px rgba(11,61,42,.18)!important}
+.ess-card em{font-family:var(--sx-serif)!important;font-weight:900!important}
+.amen-k i{border-radius:50%}
+
+/* ---------- Footer ---------- */
+footer .sx-micro{color:#A3122F}
+.bs .fl-it,.bs h1 .fl-it,.bs h2 .fl-it{color:#0B3D2A}
+.fp-mapband .fl-it,.popband .fl-it{color:#DEF46E}

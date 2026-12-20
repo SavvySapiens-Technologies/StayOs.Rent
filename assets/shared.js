@@ -3,12 +3,12 @@
 
 // Room illustration colours from NeoPOP's palette (100/300 walls, 500 accents).
 const PALETTES = [
-  '--wall:#E8DFFF;--floor:#B49AFF;--win:#F7FFC6;--sofa:#6A35FF;--plant:#3BFFAD;--pot:#FF426F;--art:#E5FE40',
+  '--wall:#E8DFFF;--floor:#B49AFF;--win:#F7FFC6;--sofa:#6A35FF;--plant:#3BFFAD;--pot:#FF426F;--art:#DEF46E',
   '--wall:#F7FFC6;--floor:#FFCB45;--win:#DDFFF1;--sofa:#0d0d0d;--plant:#29B379;--pot:#FF8744;--art:#6A35FF',
   '--wall:#FFE1E9;--floor:#FFA0B7;--win:#E8DFFF;--sofa:#AA3FFF;--plant:#3BFFAD;--pot:#0d0d0d;--art:#FFCB45',
   '--wall:#DDFFF1;--floor:#76FFC6;--win:#FBFFE6;--sofa:#FF426F;--plant:#1E8057;--pot:#6A35FF;--art:#0d0d0d',
   '--wall:#FFF8E5;--floor:#FFDB7D;--win:#E8DFFF;--sofa:#0d0d0d;--plant:#3BFFAD;--pot:#FF426F;--art:#B49AFF',
-  '--wall:#FFEFE6;--floor:#FFC3A2;--win:#DDFFF1;--sofa:#6A35FF;--plant:#29B379;--pot:#0d0d0d;--art:#E5FE40',
+  '--wall:#FFEFE6;--floor:#FFC3A2;--win:#DDFFF1;--sofa:#6A35FF;--plant:#29B379;--pot:#0d0d0d;--art:#DEF46E',
 ];
 
 // StayOs is live in Bengaluru only for now: homes must sit in a 560xxx pincode
