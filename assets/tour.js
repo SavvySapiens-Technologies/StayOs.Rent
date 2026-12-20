@@ -235,6 +235,10 @@
     });
   }
 
+  // the floating navbar firms up once the page moves
+  const head = $('.fp-head');
+  const headState = () => head && head.classList.toggle('is-scrolled', scrollY > 24);
+  addEventListener('scroll', headState, { passive: true }); headState();
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
   frame();
