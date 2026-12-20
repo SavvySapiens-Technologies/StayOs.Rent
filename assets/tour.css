@@ -43,7 +43,7 @@
   .tour .fp-notes .n-zero{translate:0 calc(var(--sy,0) * -.22px)}
 
   /* ---------- 3. Doorway wipes: the green rooms open as an arch ---------- */
-  .tour .fp-mapband,.tour .fp-foot{--q:calc(1 - var(--p,1));clip-path:inset(0 calc(var(--q) * 16%) 0 calc(var(--q) * 16%) round calc(var(--q) * 48vw) calc(var(--q) * 48vw) 0 0)}
+  .tour .fp-mapband{--q:calc(1 - var(--p,1));clip-path:inset(0 calc(var(--q) * 16%) 0 calc(var(--q) * 16%) round calc(var(--q) * 48vw) calc(var(--q) * 48vw) 0 0)}
   .tour .fp-mapband > .wrap{scale:calc(.94 + var(--p,1) * .06)}
 
   /* ---------- 4. Listing cards: flipped through like a stack of listings ---------- */

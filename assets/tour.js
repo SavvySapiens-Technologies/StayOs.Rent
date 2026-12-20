@@ -93,7 +93,7 @@
 
   // ---------- Scroll-linked: doorway wipes and drifting notes ----------
   const hero = $('.fp-hero');
-  const wipes = $$('.fp-mapband, .fp-foot');
+  const wipes = $$('.fp-mapband');
   let ticking = false;
   const frame = () => {
     ticking = false;
