@@ -192,7 +192,7 @@ def head_links(extra_css):
 <link rel="stylesheet" href="/assets/common.css?v={V}">
 <link rel="stylesheet" href="/assets/area.css?v={V}">
 <link rel="stylesheet" href="/assets/broadsheet.css?v={V}">
-<link rel="stylesheet" href="/assets/theme.css?v=1">
+<link rel="stylesheet" href="/assets/theme.css?v=2">
 <style>
 {extra_css}
 </style>'''
@@ -256,7 +256,7 @@ def page(a):
     ]
     n, z = esc(a['name']), esc(a['zone'])
     pins_txt = esc(', '.join(a['pins']))
-    img = f'{SITE}/assets/hoods/{a["img"]}.webp' if a['img'] else f'{SITE}/assets/og.png'
+    img = f'{SITE}/assets/hoods/{a["img"]}.webp' if a['img'] else f'{SITE}/assets/og.png?v=2'
     map_q = {'sarjapura-road': 'Sarjapur', 'hsr-layout': 'HSR', 'btm-layout': 'BTM'}.get(a['slug'], a['name'])
     map_href = f'/dashboard?q={esc(map_q)}&amp;city=Bengaluru'
     alert_href = '/dashboard?mode=search&amp;view=saved&amp;stab=alerts'
@@ -447,7 +447,7 @@ def index_page():
 <meta property="og:title" content="Homes for rent in Bengaluru, by neighbourhood · StayOs">
 <meta property="og:description" content="Rooms, flats and move-outs across Bengaluru, on one map. Free to use.">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image" content="{SITE}/assets/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 {head_links(EXTRA_INDEX)}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>

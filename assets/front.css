@@ -17,6 +17,7 @@
 .fp-head .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding-top:12px;padding-bottom:12px}
 .fp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0B3D2A}
 .fp-brand .seal{width:42px;height:42px;display:grid;place-items:center}
+.fp-mark{display:block;width:auto;height:46px;flex:none;filter:drop-shadow(2px 2px 0 #A3122F)}
 .fp-brand .seal i{width:24px;height:24px;border-radius:50%;background:#0B3D2A;color:#DEF46E;display:grid;place-items:center;font:900 13px 'Fraunces',serif;font-style:normal;box-shadow:0 0 0 2px #FFFFFF}
 .fp-brand b{display:block;font:italic 900 24px/1 'Fraunces',serif;letter-spacing:-.02em}
 .fp-brand small{display:block;font:700 8px/1.2 'Space Mono',monospace;letter-spacing:.2em;color:#A3122F;text-transform:uppercase}
@@ -81,6 +82,7 @@
 .n-zero .zl{position:absolute;left:5.5cqw;top:33cqw;font:600 2.2cqw 'Fraunces',serif;letter-spacing:.07em}
 .n-zero .nb{position:absolute;left:5.5cqw;bottom:5cqw;width:27cqw;font-size:1.6cqw;font-weight:700;line-height:1.35}
 .n-zero .seal{position:absolute;left:34cqw;top:8cqw;width:24cqw;height:24cqw}
+.n-zero img.n-mark{left:36cqw;top:5cqw;width:auto;height:30cqw;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(.6cqw .6cqw 0 rgba(47,19,88,.35))}
 .n-zero .right{position:absolute;left:66cqw;right:4.5cqw;top:5cqw;bottom:6cqw;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.2cqw}
 .n-zero .right .kn{font:600 2.6cqw 'Noto Serif Kannada',serif}
 .n-zero .right b{font:900 5cqw/1 'Fraunces',serif;letter-spacing:.04em}

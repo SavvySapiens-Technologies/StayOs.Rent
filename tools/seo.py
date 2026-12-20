@@ -15,7 +15,7 @@ Run from the repo root after editing a page or rebuilding the area pages:
 import glob, html, json, re
 
 SITE = 'https://stayos.rent'
-OG = f'{SITE}/assets/og.png'
+OG = f'{SITE}/assets/og.png?v=2'
 OG_ALT = 'StayOs: your next home is someone’s move-out. Bengaluru, free to use.'
 CENTRE = (12.9716, 77.5946)  # Bengaluru
 

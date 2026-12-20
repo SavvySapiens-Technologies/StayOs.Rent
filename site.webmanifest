@@ -5,7 +5,7 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FFFE56",
+  "background_color": "#F4F1E6",
   "theme_color": "#F3EEE3",
   "lang": "en-IN",
   "categories": [
@@ -15,13 +15,13 @@
   ],
   "icons": [
     {
-      "src": "/assets/favicon.svg?v=90",
+      "src": "/assets/favicon.svg?v=91",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/assets/apple-touch-icon.png?v=90",
+      "src": "/assets/apple-touch-icon.png?v=91",
       "sizes": "180x180",
       "type": "image/png"
     },
