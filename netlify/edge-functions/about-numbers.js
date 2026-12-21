@@ -4,7 +4,7 @@
 
 import { supabasePublic } from '../lib/supabase-public.mjs';
 
-const EXPIRE_DAYS = 30; // same rule as listingState in assets/data.js
+const EXPIRE_DAYS = 30; // same rule as listingState in assets/data.js (StayOs-managed homes don't expire)
 
 export default async (request, context) => {
   const page = await context.next();
@@ -15,11 +15,11 @@ export default async (request, context) => {
   const { url, key } = await supabasePublic(new URL(request.url).origin);
   if (!url || !key) return out('skip');
   try {
-    const res = await fetch(`${url}/rest/v1/listings?select=area:data->>area,status:data->>status,sample:data->>sample,updated:data->updated,created:data->created&removed_at=is.null&limit=5000`, { headers: { apikey: key }, signal: AbortSignal.timeout(3000) });
+    const res = await fetch(`${url}/rest/v1/listings?select=area:data->>area,status:data->>status,sample:data->>sample,updated:data->updated,created:data->created,managed:data->>managed&removed_at=is.null&limit=5000`, { headers: { apikey: key }, signal: AbortSignal.timeout(3000) });
     const rows = res.ok ? await res.json() : null;
     if (!Array.isArray(rows)) return out('no-data');
     const cutoff = Date.now() - EXPIRE_DAYS * 864e5;
-    const live = rows.filter(r => (r.status || 'live') === 'live' && r.sample !== 'true' && (+r.updated || +r.created || 0) > cutoff);
+    const live = rows.filter(r => (r.status || 'live') === 'live' && r.sample !== 'true' && (r.managed === 'true' || (+r.updated || +r.created || 0) > cutoff));
     const areas = new Set(live.map(r => String(r.area || '').trim().toLowerCase()).filter(Boolean)).size;
     html = html.replace('id="fHomes">—<', `id="fHomes">${live.length.toLocaleString('en-IN')}<`).replace('id="fAreas">—<', `id="fAreas">${areas}<`);
     return out(`ok:${live.length}`);

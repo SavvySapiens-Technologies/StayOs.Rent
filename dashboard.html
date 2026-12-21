@@ -1987,7 +1987,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script src="assets/shared.js?v=115"></script>
-<script src="assets/data.js?v=111"></script>
+<script src="assets/data.js?v=115"></script>
 <script src="assets/nearby.js?v=98"></script>
 <script src="assets/community.js?v=114"></script>
 <script>
@@ -3912,7 +3912,7 @@
     function lifeHTML(l, big) {
       const st = Data.listingState(l), left = Data.expiresIn(l);
       const note = {
-        live: left <= 7 ? `Expires in ${left} day${left === 1 ? '' : 's'}. Renew to keep it in search.` : `Live in search · expires in ${left} days`,
+        live: l.managed ? 'Live in search · managed by StayOs, doesn’t expire' : left <= 7 ? `Expires in ${left} day${left === 1 ? '' : 's'}. Renew to keep it in search.` : `Live in search · expires in ${left} days`,
         paused: 'Paused · hidden from search and alerts',
         rented: `Rented${l.rentedAt ? ' ' + fmtAgo(l.rentedAt, '').trim() : ''} · hidden from search`,
         expired: `Expired · not updated in ${Data.EXPIRE_DAYS} days, hidden from search`,

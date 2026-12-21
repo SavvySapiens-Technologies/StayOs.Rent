@@ -369,7 +369,7 @@ def page(a):
 <script src="/assets/auth.js?v={V}"></script>
 <script src="/assets/shared.js?v={V}"></script>
 <script>window.STAYOS_FIRST_LOAD = 0;</script>
-<script src="/assets/data.js?v={V}"></script>
+<script src="/assets/data.js?v=115"></script>
 <script>window.AREA = {json.dumps({'name': a['name'], 'pins': a['pins']})};</script>
 <script src="/assets/area.js?v={V}"></script>
 </body>

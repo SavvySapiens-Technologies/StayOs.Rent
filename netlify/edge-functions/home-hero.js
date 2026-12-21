@@ -23,13 +23,13 @@ export default async (request, context) => {
   if (!picks.length || !url || !key) return out('skip');
   let rows;
   try {
-    const res = await fetch(`${url}/rest/v1/listings?select=id,title:data->>title,area:data->>area,status:data->>status,updated:data->updated,created:data->created,photos:data->photos,photoCats:data->photoCats&removed_at=is.null&id=in.(${picks.join(',')})`, { headers: { apikey: key }, signal: AbortSignal.timeout(2500) });
+    const res = await fetch(`${url}/rest/v1/listings?select=id,title:data->>title,area:data->>area,status:data->>status,updated:data->updated,created:data->created,photos:data->photos,photoCats:data->photoCats,managed:data->>managed&removed_at=is.null&id=in.(${picks.join(',')})`, { headers: { apikey: key }, signal: AbortSignal.timeout(2500) });
     rows = res.ok ? await res.json() : null;
   } catch { rows = null; }
   if (!Array.isArray(rows)) return out('no-data');
 
   const cutoff = Date.now() - EXPIRE_DAYS * 864e5;
-  const live = l => (l.status || 'live') === 'live' && (+l.updated || +l.created || 0) > cutoff && Array.isArray(l.photos) && l.photos.length;
+  const live = l => (l.status || 'live') === 'live' && (l.managed === 'true' || (+l.updated || +l.created || 0) > cutoff) && Array.isArray(l.photos) && l.photos.length;
   const lead = picks.map(id => rows.find(r => r.id === id)).find(r => r && live(r));
   const photo = lead && lead.photos[coverIndex(lead)];
   if (!lead || typeof photo !== 'string' || !photo.startsWith('https://')) return out('none');

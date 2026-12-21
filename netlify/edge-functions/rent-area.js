@@ -21,7 +21,7 @@ const ldTag = ld => `<script type="application/ld+json">${JSON.stringify(ld).rep
 const ORG = origin => ({ '@type': 'Organization', '@id': `${origin}/#org`, name: 'StayOs', url: `${origin}/` });
 
 // Only the fields these pages use (not descriptions or photo lists), so the query stays small
-const FIELDS = ['area', 'pincode', 'kind', 'config', 'title', 'rent', 'charges', 'furnishing', 'moveOut', 'from', 'status', 'sample', 'updated', 'created'];
+const FIELDS = ['area', 'pincode', 'kind', 'config', 'title', 'rent', 'charges', 'furnishing', 'moveOut', 'from', 'status', 'sample', 'updated', 'created', 'managed'];
 const SELECT = ['id', 'consent_status', ...FIELDS.map(f => `${f}:data->${f}`), 'photo:data->photos->>0'].join(',');
 
 // Live homes in one neighbourhood, or across Bengaluru when name is empty
@@ -36,7 +36,7 @@ async function liveHomes(origin, name, pins = []) {
     const cutoff = Date.now() - EXPIRE_DAYS * 864e5;
     return (await res.json())
       .map(r => ({ ...r, photos: r.photo ? [r.photo] : [], declined: r.consent_status === 'declined' }))
-      .filter(l => (l.status || 'live') === 'live' && !l.sample && !(l.moveOut && l.declined) && +l.rent > 0 && (+l.updated || +l.created || 0) > cutoff)
+      .filter(l => (l.status || 'live') === 'live' && !l.sample && !(l.moveOut && l.declined) && +l.rent > 0 && (l.managed === true || l.managed === 'true' || (+l.updated || +l.created || 0) > cutoff))
       .sort((a, b) => (+b.updated || +b.created || 0) - (+a.updated || +a.created || 0));
   } catch { return null; }
 }

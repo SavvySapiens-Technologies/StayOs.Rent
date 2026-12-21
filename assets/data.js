@@ -99,7 +99,7 @@ const Data = (() => {
   }
 
   // How many homes load at first; the rest arrive by map area (loadArea)
-  const FIRST_LOAD = 400;
+  const FIRST_LOAD = 1000;
   // Adds homes from a query to what's loaded and says how many were new
   async function addListings(query) {
     const { data, error } = await query;
@@ -153,7 +153,8 @@ const Data = (() => {
     const [l, own, cnt, rv, fl, al, ls] = await Promise.all([
       window.STAYOS_FIRST_LOAD === 0 ? { data: [] } : sb.from('listings').select(LISTING_COLS).order('updated_at', { ascending: false }).limit(FIRST_LOAD),
       signed ? sb.from('listings').select(LISTING_COLS).eq('owner_id', me) : { data: [] },
-      sb.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'live').is('removed_at', null).gte('updated_at', new Date(Date.now() - 30 * 864e5).toISOString()),
+      // live homes: updated in the last 30 days, or managed by StayOs (those don't expire)
+      sb.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'live').is('removed_at', null).or(`updated_at.gte.${new Date(Date.now() - 30 * 864e5).toISOString()},data->>managed.eq.true`),
       sb.from('reviews').select('*'),
       sb.from('flags').select('*'),
       signed ? sb.from('alerts').select('id, data') : { data: [] },
@@ -268,6 +269,8 @@ const Data = (() => {
   const liveCount = () => (sb ? db.liveTotal ?? 0 : db.listings.filter(l => (l.status || 'live') === 'live').length);
 
   // ---- Listing lifecycle: live → paused or rented; live listings nobody touches expire ----
+  // Homes StayOs manages itself (the admin import, marked managed) don't expire: the team
+  // takes them down when they're rented, and there's no lister to press Renew.
   const EXPIRE_DAYS = 30;
   // live | paused | rented | expired
   function listingState(l) {
@@ -275,10 +278,11 @@ const Data = (() => {
     // A move-out whose landlord said no leaves search
     if (l.moveOut && l.consent?.status === 'declined' && st !== 'removed') return 'declined';
     if (st !== 'live') return st;
+    if (l.managed) return 'live';
     return Date.now() - (l.updated || l.created || Date.now()) > EXPIRE_DAYS * 864e5 ? 'expired' : 'live';
   }
   // Days left before a live listing expires
-  const expiresIn = l => Math.ceil((EXPIRE_DAYS * 864e5 - (Date.now() - (l.updated || l.created || Date.now()))) / 864e5);
+  const expiresIn = l => l.managed ? Infinity : Math.ceil((EXPIRE_DAYS * 864e5 - (Date.now() - (l.updated || l.created || Date.now()))) / 864e5);
   const isLive = l => listingState(l) === 'live';
 
   // Pause, resume, mark rented or renew one of your listings. Renewing and resuming

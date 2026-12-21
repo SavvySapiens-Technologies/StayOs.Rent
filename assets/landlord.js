@@ -29,7 +29,7 @@
     const rows = list.slice(0, homesShown).map(l => {
       const st = state(l);
       const vs = Data.visitsFor(l.id).length, ts = threads.filter(t => t.listingId === l.id).length;
-      const sub = st === 'live' ? `${Data.expiresIn(l)} day${Data.expiresIn(l) === 1 ? '' : 's'} left` : st === 'removed' && l.removedReason ? `Removed: ${esc(l.removedReason)}` : '';
+      const sub = st === 'live' && l.managed ? 'Managed by StayOs' : st === 'live' ? `${Data.expiresIn(l)} day${Data.expiresIn(l) === 1 ? '' : 's'} left` : st === 'removed' && l.removedReason ? `Removed: ${esc(l.removedReason)}` : '';
       return `<article>
         <a class="plate" href="/home?id=${encodeURIComponent(l.id)}" aria-label="View ${esc(l.title)}">${listingArt(l)}</a>
         <div class="b">
